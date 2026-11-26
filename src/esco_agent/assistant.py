@@ -1002,8 +1002,13 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
     mcp = {t.name: t for t in mcp_tools}
 
     async def link(text, k):
-        return parse_tool_result(await mcp["link_text"].ainvoke(
-            {"text": text, "k": k, "include_descriptions": True}))["skills"]
+        from esco_agent import linker_use
+        call = {"text": text, "k": k, "include_descriptions": True}
+        if linker_use.profile():
+            call["profile"] = linker_use.profile()
+        result = parse_tool_result(await mcp["link_text"].ainvoke(call))
+        linker_use.record(result.get("linker"))
+        return result["skills"]
 
     async def search_occupations(skill_ids, isco_prefix, k):
         call = {"skill_ids": skill_ids, "k": k}

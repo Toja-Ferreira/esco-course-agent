@@ -860,7 +860,9 @@ $("start").addEventListener("click", async () => {
   $("start").disabled = true;
   try {
     const r = await api("api/session", { email: $("email").value, language: lang, expected: expectedItems().join("\n"),
-                                         course_name: $("uc-name").value, esco_familiarity: familiarity() });
+                                         course_name: $("uc-name").value, esco_familiarity: familiarity(),
+                                         // forwarded as is; the backend checks the role and may ignore it
+                                         linker: new URLSearchParams(location.search).get("linker") || null });
     session = r.session; stage = r.stage; remember(session);
     if (r.course_name) $("course-name").textContent = r.course_name;
     showChat();

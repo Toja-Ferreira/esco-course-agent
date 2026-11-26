@@ -1,0 +1,88 @@
+"""The course-line profiles must reproduce esco-skill-linker's own fixture.
+
+Reference: tests/fixtures/course_lines_top3.json from esco-skill-linker @
+35512d061d2e748450c2a0f3475ea258d82bfaa4 (copied to tests/reference/): the top 3
+of each profile on the 123 dev course lines. The linker's tests check it the
+same way (tests/test_linker.py, class Profiles):
+  - course_lines: exact on every line;
+  - course_lines_rerank: exact on at least 90% of lines; elsewhere only swaps
+    between candidates whose reranker scores are within 0.01 (fp16 scores move
+    with which pairs share a batch).
+
+Needs the real data (ESCO_DATA_DIR, with the names index for course_lines) and
+the models; skipped otherwise. The reranker test is marked gpu and skips
+without CUDA, so the default suite runs anywhere.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from esco_core.linker import EMBEDDINGS_FILE, NAMES_FILE, SkillLinker, data_dir
+from esco_core.retrieval import clean
+
+REFERENCE = Path(__file__).parent / "reference" / "linker_35512d0_course_lines_top3.json"
+TIE = 0.01
+
+
+@pytest.fixture(scope="module")
+def fixture():
+    return json.loads(REFERENCE.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def linker():
+    if not (data_dir() / EMBEDDINGS_FILE).exists():
+        pytest.skip(f"no data in {data_dir()}")
+    return SkillLinker(device="cpu")
+
+
+def top3(linker, text, profile):
+    return [h.uri for h in linker.link(text, k=3, profile=profile)]
+
+
+def test_course_lines_matches_linker(linker, fixture):
+    if not (data_dir() / NAMES_FILE).exists():
+        pytest.skip(f"no names index {NAMES_FILE} in {data_dir()}")
+    linker.load_names()
+    diff = [k for k, text in fixture["lines"].items()
+            if top3(linker, text, "course_lines") != fixture["course_lines"][k]]
+    assert diff == [], f"{len(diff)} of {len(fixture['lines'])} lines differ: {diff[:5]}"
+
+
+def test_default_unchanged_by_loaded_extras(linker):
+    """Loading a profile's resources must not change the default ranking."""
+    from test_parity import QUERIES, REFERENCE as DEFAULT_REF
+    if not (data_dir() / NAMES_FILE).exists():
+        pytest.skip("no names index")
+    linker.load_names()
+    expected = json.loads(DEFAULT_REF.read_text())
+    for key, q in QUERIES.items():
+        got = [u for u, _ in linker.first_stage(clean(q))[:len(expected[key])]]
+        assert got == [u for u, _ in expected[key]], key
+
+
+@pytest.mark.gpu
+def test_course_lines_rerank_matches_linker(fixture):
+    torch = pytest.importorskip("torch")
+    if not torch.cuda.is_available():
+        pytest.skip("Qwen3-Reranker-4B needs a GPU")
+    if not (data_dir() / EMBEDDINGS_FILE).exists():
+        pytest.skip(f"no data in {data_dir()}")
+    L = SkillLinker(device="cuda")   # the linker's fixture was made with everything on the GPU
+    try:
+        L.load_reranker(device="cuda")
+    except OSError as exc:   # weights not in the local cache
+        pytest.skip(f"reranker weights not available locally: {exc}")
+    exact = 0
+    for k, text in fixture["lines"].items():
+        got, want = top3(L, text, "course_lines_rerank"), fixture["course_lines_rerank"][k]
+        if got == want:
+            exact += 1
+            continue
+        q = clean(text)
+        score = dict(zip(got + want, L.cross.score_pairs([(q, L.cross_text[u]) for u in got + want])))
+        for r, (a, b) in enumerate(zip(got, want), 1):
+            assert abs(score[a] - score[b]) < TIE, f"{k} rank {r}: {a} vs {b}"
+    assert exact >= 0.9 * len(fixture["lines"]), f"only {exact} of {len(fixture['lines'])} exact"
