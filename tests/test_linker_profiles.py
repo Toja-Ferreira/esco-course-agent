@@ -60,8 +60,8 @@ def test_reranker_is_loaded_only_when_some_setting_makes_it_usable(monkeypatch):
     assert linker_settings.resources_needed() == set()            # default: nothing extra
     monkeypatch.setenv("LINKER_PROFILE", "course_lines")
     assert linker_settings.resources_needed() == {"names"}
-    monkeypatch.setenv("LINKER_PROFILE", "course_lines_rerank")
-    assert linker_settings.resources_needed() == {"reranker"}
+    monkeypatch.setenv("LINKER_PROFILE", "course_lines_rerank")   # + its fallback, course_lines
+    assert linker_settings.resources_needed() == {"names", "reranker"}
     monkeypatch.setenv("LINKER_PROFILE", "default")
     monkeypatch.setenv("LINKER_TESTER_ROLES", "esco_test")       # testers may pick any profile
     assert linker_settings.resources_needed() == {"names", "reranker"}
@@ -133,40 +133,50 @@ def test_summary_marks_degraded_sessions():
 
 
 class FakeLinker:
+    """ranked/rerank/hits like esco_core.SkillLinker, without data or models."""
     def __init__(self):
         self.profiles = []
 
-    def link(self, text, k, profile):
-        from esco_core.linker import SkillHit
+    def ranked(self, text, profile):
         self.profiles.append(profile)
-        return [SkillHit("http://data.europa.eu/esco/skill/x", "x", "knowledge", 0.5)]
+        return [("http://data.europa.eu/esco/skill/x", 0.5)]
+
+    def hits(self, ranked, k):
+        from esco_core.linker import SkillHit
+        return [SkillHit(u, "x", "knowledge", s) for u, s in ranked[:k]]
 
 
 @pytest.fixture
 def fake_server(monkeypatch):
+    from esco_mcp.linker_runtime import LinkerRuntime
     linker = FakeLinker()
-    monkeypatch.setattr(server, "_state", {"linker": linker, "unavailable": {}})
+    monkeypatch.setattr(server, "_state", {"linker": linker, "runtime": LinkerRuntime(linker)})
     server._ready.set()
     return linker
 
 
+def link_text(**kw):
+    return asyncio.run(server.link_text(**kw))
+
+
 def test_link_text_runs_the_requested_profile(fake_server, monkeypatch):
     monkeypatch.setenv("LINKER_PROFILE", "course_lines")
-    out = server.link_text("C programming", k=1)
-    assert out["linker"] == {"requested": "course_lines", "profile": "course_lines", "fallback": None}
+    out = link_text(text="C programming", k=1)
+    assert (out["linker"]["requested"], out["linker"]["profile"], out["linker"]["fallback"]) == (
+        "course_lines", "course_lines", None)
     assert fake_server.profiles == ["course_lines"]
 
 
 def test_link_text_falls_back_to_default_when_resources_failed(fake_server, monkeypatch):
     monkeypatch.setenv("LINKER_PROFILE", "course_lines")
-    server._state["unavailable"]["names"] = "FileNotFoundError: no names index"
-    out = server.link_text("C programming", k=1)
+    server._state["runtime"].unavailable["names"] = "FileNotFoundError: no names index"
+    out = link_text(text="C programming", k=1)
     assert out["linker"]["profile"] == "default" and "names unavailable" in out["linker"]["fallback"]
     assert len(out["skills"]) == 1                       # the request still succeeds
 
 
 def test_link_text_refuses_profiles_not_enabled_here(fake_server):
-    out = server.link_text("C programming", k=1, profile="course_lines_rerank")
+    out = link_text(text="C programming", k=1, profile="course_lines_rerank")
     assert out["linker"]["profile"] == "default" and "not enabled" in out["linker"]["fallback"]
 
 

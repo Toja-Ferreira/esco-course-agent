@@ -369,6 +369,17 @@ class Sessions:
         self.sessions: dict[str, dict] = {}
         self._day, self._used_today = None, 0
         self._graph_lock = asyncio.Lock()
+        self.esco = None     # the MCP tools, once the graph has started
+
+    async def linker_status(self) -> dict:
+        """The ESCO server's linker state, for /api/health; never raises."""
+        try:
+            await asyncio.wait_for(self.graph(), 120)
+            if self.esco is None or self.esco.linker_status is None:
+                return {"available": False}
+            return await asyncio.wait_for(self.esco.linker_status(), 10)
+        except Exception as exc:
+            return {"error": f"{type(exc).__name__}: {exc}"[:300]}
 
     # The MCP server connection lives in a task of its own for the life of the process.
     async def graph(self):
@@ -389,8 +400,8 @@ class Sessions:
         try:
             async with MultiServerMCPClient(server_config()).session("esco") as session:
                 model, llm, judge = deepseek_models()
-                graph = build_assistant(esco_from_mcp(await load_mcp_tools(session)),
-                                        llm, judge, InMemorySaver())
+                self.esco = esco_from_mcp(await load_mcp_tools(session))
+                graph = build_assistant(self.esco, llm, judge, InMemorySaver())
                 ready.set_result((graph, model))
                 await asyncio.Event().wait()
         except Exception as exc:
@@ -974,6 +985,11 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
             return fn(*a)
         except Problem as e:
             raise HTTPException(400, str(e)) from None
+
+    @app.get("/api/health", dependencies=[Depends(login)])
+    async def health():
+        """The linker profile that runs and why (fallbacks), with fallback counts."""
+        return {"app_version": VERSION, "linker": await sessions.linker_status()}
 
     @app.get("/", response_class=HTMLResponse, dependencies=[Depends(login)])
     async def page():

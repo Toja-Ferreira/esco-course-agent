@@ -1,0 +1,10 @@
+{
+ "lines": 123,
+ "top3_same": 117,
+ "max_abs_diff": 0.0078123509883880615,
+ "diffs_over_001": 0,
+ "pairs": 6150,
+ "top3_diff_not_tie": [],
+ "t_per_phrase": 171.55436600100074,
+ "t_batched": 169.93964952799433
+}

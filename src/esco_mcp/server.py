@@ -10,11 +10,12 @@ Data comes from ESCO_DATA_DIR (default ./data). The models load in a
 background thread at startup, so the MCP handshake isn't held up; the first
 tool call waits for loading to finish.
 
-Linker profiles (esco_core.linker_settings): link_text takes a profile (the
-session's); the server-wide one (LINKER_PROFILE) otherwise. Only the extra
-resources of usable profiles are loaded, once, and shared by every session. A
-profile whose resources failed to load is not used: the call runs on "default"
-and says why ("linker" in the result), so the session log can mark it degraded.
+Linker profiles (esco_core.linker_settings, esco_mcp.linker_runtime): link_text
+takes a profile (the session's); the server-wide one (LINKER_PROFILE) otherwise.
+Only the extra resources of usable profiles are loaded, once, and shared by
+every session; whatever fails to load is turned off at startup and its profile
+falls back (rerank -> course_lines -> default). Every result says which profile
+ran, why, and whether the reranker fell back; linker_status reports the state.
 
 IDs: tools return the UUID part of ESCO URIs ("6c08403c-...") to keep
 responses short; they accept either that or the full URI.
@@ -22,6 +23,7 @@ responses short; they accept either that or the full URI.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import threading
@@ -29,8 +31,8 @@ import threading
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 
-from esco_core import linker_settings
-from esco_core.linker import PROFILES, SkillLinker, data_dir, needs
+from esco_core.linker import SkillLinker, data_dir
+from esco_mcp.linker_runtime import LinkerRuntime
 from esco_core.occupations import OccupationIndex
 
 SKILL_PREFIX = "http://data.europa.eu/esco/skill/"
@@ -52,55 +54,27 @@ mcp = FastMCP(
 # --- loading ------------------------------------------------------------------
 
 _ready = threading.Event()
-_state: dict = {"unavailable": {}}
+_state: dict = {}
 log = logging.getLogger("esco_mcp")
 
 
 def _load() -> None:
     try:
-        _state["linker"] = SkillLinker(data_dir())
+        # EmbeddingGemma on the CPU unless asked (LINKER_EMBED_DEVICE): the GPU, if
+        # any, is for the reranker, and CPU is what the deployed linker used
+        _state["linker"] = SkillLinker(data_dir(), device=os.environ.get("LINKER_EMBED_DEVICE") or "cpu")
         _state["occupations"] = OccupationIndex(data_dir())
     except Exception as exc:  # surfaced on the first tool call
         _state["error"] = exc
         _ready.set()
         return
-    _load_profiles(_state["linker"])
+    try:   # the profiles' extras never stop startup: what fails is turned off
+        _state["runtime"] = LinkerRuntime(_state["linker"]).load()
+    except Exception as exc:   # pragma: no cover - load() itself catches everything
+        log.warning("linker profiles not loaded, default only: %s", exc)
+        _state["runtime"] = LinkerRuntime(_state["linker"])
+        _state["runtime"].unavailable.update(names=str(exc), reranker=str(exc))
     _ready.set()
-
-
-def _load_profiles(linker) -> None:
-    """The extra resources of the usable profiles; a failure only disables the
-    profiles that need it (recorded in _state["unavailable"], logged)."""
-    _, warning = linker_settings.server_profile()
-    if warning:
-        log.warning(warning)
-    needed = linker_settings.resources_needed()
-    loaders = {"names": lambda: linker.load_names(os.environ.get("LINKER_NAMES_INDEX") or None),
-               "reranker": lambda: linker.load_reranker(
-                   os.environ.get("LINKER_RERANK_DEVICE") or "cuda:0",
-                   os.environ.get("LINKER_RERANKER_PATH") or None)}
-    for name in ("names", "reranker"):
-        if name in needed:
-            try:
-                loaders[name]()
-            except Exception as exc:
-                _state["unavailable"][name] = f"{type(exc).__name__}: {exc}"[:300]
-                log.warning("linker %s not loaded, profiles needing it fall back: %s",
-                            name, _state["unavailable"][name])
-
-
-def _resolve(requested: str | None) -> tuple[str, str, str | None]:
-    """(requested, profile that runs, why it differs or None)."""
-    server = linker_settings.server_profile()[0]
-    requested = requested or server
-    if requested not in PROFILES:
-        return requested, "default", f"unknown profile {requested!r}"
-    if requested not in linker_settings.usable_profiles():
-        return requested, "default", f"profile {requested!r} is not enabled on this server"
-    missing = [r for r in needs(requested) if r in _state["unavailable"]]
-    if missing:
-        return requested, "default", f"{missing[0]} unavailable: {_state['unavailable'][missing[0]]}"
-    return requested, requested, None
 
 
 def _get(name: str):
@@ -108,6 +82,12 @@ def _get(name: str):
     if "error" in _state:
         raise ToolError(f"ESCO data failed to load: {_state['error']}")
     return _state[name]
+
+
+async def _aget(name: str):
+    if not _ready.is_set():
+        await asyncio.to_thread(_ready.wait)
+    return _get(name)
 
 
 # --- ids ----------------------------------------------------------------------
@@ -124,8 +104,8 @@ def _full(id_or_uri: str, prefix: str) -> str:
 # --- tools --------------------------------------------------------------------
 
 @mcp.tool()
-def link_text(text: str, k: int = 20, include_descriptions: bool = False,
-              profile: str | None = None) -> dict:
+async def link_text(text: str, k: int = 20, include_descriptions: bool = False,
+                    profile: str | None = None, rerank_budget_s: float | None = None) -> dict:
     """Find the ESCO skills a text describes, best match first.
 
     Use on a course description (or any passage of it). Returns up to k skills
@@ -135,16 +115,13 @@ def link_text(text: str, k: int = 20, include_descriptions: bool = False,
     include_descriptions adds ESCO's definition of each skill; use it when a
     label alone is ambiguous ("types of strings" is about musical instruments).
     profile: the linker profile (default: the server's); "linker" in the result
-    says which one ran and why, if it differs.
+    says which one ran and why, if it differs. rerank_budget_s: reranking time
+    left in the caller's first turn (the reranker is skipped once it is spent).
     """
     if not text.strip():
         raise ToolError("text is empty")
     k = max(1, min(int(k), MAX_LINK_K))
-    linker = _get("linker")
-    requested, active, fallback = _resolve(profile)
-    if fallback:
-        log.warning("link_text: %s requested, %s used (%s)", requested, active, fallback)
-    hits = linker.link(text, k=k, profile=active)
+    hits, info = await (await _aget("runtime")).link(text, k, profile, rerank_budget_s)
     skills = []
     for h in hits:
         skill = {"id": _short(h.uri), "label": h.label,
@@ -152,8 +129,18 @@ def link_text(text: str, k: int = 20, include_descriptions: bool = False,
         if include_descriptions:
             skill["description"] = h.description
         skills.append(skill)
-    return {"skills": skills,
-            "linker": {"requested": requested, "profile": active, "fallback": fallback}}
+    return {"skills": skills, "linker": info}
+
+
+@mcp.tool()
+def linker_status() -> dict:
+    """The linker profiles on this server: the server-wide one, what it runs as
+    and why, the state of each usable profile, time limits and fallback counts."""
+    if not _ready.is_set():
+        return {"loading": True}
+    if "error" in _state:
+        return {"error": str(_state["error"])[:300]}
+    return _state["runtime"].status()
 
 
 @mcp.tool()

@@ -42,10 +42,13 @@ def test_server_end_to_end():
 
                 tools = {t.name for t in (await s.list_tools()).tools}
                 assert tools == {"link_text", "search_occupations",
-                                 "get_occupation_skills"}
+                                 "get_occupation_skills", "linker_status"}
 
                 err, linked = await call(s, "link_text", text=COURSE, k=20)
                 assert not err and len(linked["skills"]) == 20
+                assert linked["linker"]["profile"] == "default" and not linked["linker"]["fallback"]
+                err, status = await call(s, "linker_status")
+                assert not err and status["active_profile"] == "default"
                 ids = [x["id"] for x in linked["skills"]]
                 w = [x["score"] for x in linked["skills"]]
                 print("\nskills:", [x["label"] for x in linked["skills"][:6]])

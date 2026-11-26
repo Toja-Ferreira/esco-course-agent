@@ -21,6 +21,8 @@ import os
 from esco_core.linker import PROFILES, needs
 
 DEFAULT = "default"
+# What a profile runs as when its resources are missing: rerank -> course_lines -> default.
+FALLBACK = {"course_lines_rerank": "course_lines", "course_lines": DEFAULT}
 
 
 def server_profile() -> tuple[str, str | None]:
@@ -43,7 +45,14 @@ def usable_profiles() -> set[str]:
 
 
 def resources_needed() -> set[str]:
-    return set().union(*(needs(p) for p in usable_profiles()))
+    """Resources of the usable profiles and of what they fall back to (the
+    rerank profile falls back to course_lines, so it loads the names index too)."""
+    out: set[str] = set()
+    for p in usable_profiles():
+        while p != DEFAULT:
+            out |= needs(p)
+            p = FALLBACK[p]
+    return out
 
 
 def choose(requested: str | None, role: str | None) -> dict:

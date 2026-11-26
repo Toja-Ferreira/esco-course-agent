@@ -63,7 +63,7 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from esco_agent import llm_calls, usage
+from esco_agent import linker_use, llm_calls, usage
 from esco_agent.coverage import split_sentences
 from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
                                 propose_queries, suggest_skills)
@@ -82,6 +82,7 @@ class Esco:
     link: Callable[[str, int], Awaitable[list[dict]]]            # text, k -> skills (with descriptions)
     search_occupations: Callable[[list[str], str | None, int], Awaitable[list[dict]]]
     get_occupation_skills: Callable[[str], Awaitable[dict]]
+    linker_status: Callable[[], Awaitable[dict]] | None = None   # for the health endpoint
 
 
 def _fn(name: str, description: str, properties: dict, required: list[str] | None = None) -> dict:
@@ -483,7 +484,11 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("reading")
         queries = await propose_queries(judge_llm, sections)
         progress("searching", n=len(queries))
-        candidates = await gather_candidates(esco.link, sections, queries)
+        linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
+        try:
+            candidates = await gather_candidates(esco.link, sections, queries)
+        finally:
+            linker_use.set_budget(None)
         progress("checking", n=len(candidates))
         result = await suggest_skills(candidates, judge_llm, sections)
         known = []
@@ -1002,10 +1007,11 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
     mcp = {t.name: t for t in mcp_tools}
 
     async def link(text, k):
-        from esco_agent import linker_use
         call = {"text": text, "k": k, "include_descriptions": True}
         if linker_use.profile():
             call["profile"] = linker_use.profile()
+        if linker_use.budget() is not None:
+            call["rerank_budget_s"] = linker_use.budget()
         result = parse_tool_result(await mcp["link_text"].ainvoke(call))
         linker_use.record(result.get("linker"))
         return result["skills"]
@@ -1020,7 +1026,11 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
         return parse_tool_result(await mcp["get_occupation_skills"].ainvoke(
             {"occupation_id": occupation_id, "include_descriptions": True}))
 
-    return Esco(link, search_occupations, get_occupation_skills)
+    async def linker_status():
+        return parse_tool_result(await mcp["linker_status"].ainvoke({}))
+
+    return Esco(link, search_occupations, get_occupation_skills,
+                linker_status if "linker_status" in mcp else None)
 
 
 def deepseek_models():

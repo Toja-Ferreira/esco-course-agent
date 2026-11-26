@@ -1,0 +1,203 @@
+"""The linker profiles at run time: what loaded, what each profile runs as, one
+queue for the GPU, and time limits. The agent must never fail a request because
+of the new linker, so every failure here degrades instead of raising.
+
+At startup (load):
+  - names index (course_lines): read and sha256-checked; on failure course_lines
+    runs as default;
+  - reranker (course_lines_rerank): first a check of the configured GPU (CUDA
+    present, enough free memory: LINKER_RERANK_MIN_FREE_MIB), then the load; any
+    failure (no GPU, CUDA error, out of memory, missing weights) turns the
+    profile off: it runs as course_lines, or as default without the names index.
+  A clear warning is logged; status() reports it (health endpoint), and every
+  call's result says which profile ran and why.
+
+Per call (link):
+  - the first stage runs on one CPU worker (the models are not shared across
+    threads), the reranker on one GPU worker: a single queue for all sessions;
+  - a reranker call that takes longer than its limit (LINKER_RERANK_CALL_TIMEOUT_S,
+    default 10 s, counted from joining the GPU queue) returns the fused
+    first-stage order; so does a call when the first turn's reranking budget is
+    spent (the agent passes what is left: LINKER_RERANK_TURN_BUDGET_S, default
+    60 s). Both are logged in the result and counted.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+
+from esco_core import linker_settings
+from esco_core.linker import PROFILES, needs
+from esco_core.linker_settings import FALLBACK
+from esco_core.retrieval import clean
+
+log = logging.getLogger("esco_mcp.linker")
+
+
+def _env_float(name: str, default: float) -> float:
+    try:
+        return float(os.environ.get(name) or default)
+    except ValueError:
+        log.warning("%s=%r is not a number; using %s", name, os.environ.get(name), default)
+        return default
+
+
+def reranker_preflight(device: str, min_free_mib: float) -> str | None:
+    """Why the reranker must not be loaded on `device`, or None. Checked before
+    loading, so a busy or missing GPU is refused instead of risking an OOM."""
+    try:
+        import torch
+    except Exception as exc:   # pragma: no cover - torch is a dependency
+        return f"torch not importable: {exc}"
+    if not torch.cuda.is_available():
+        return f"no CUDA GPU (torch {torch.__version__})"
+    try:
+        idx = torch.device(device).index or 0
+        if idx >= torch.cuda.device_count():
+            return f"{device} not present ({torch.cuda.device_count()} GPU(s) visible)"
+        free, total = torch.cuda.mem_get_info(idx)
+    except Exception as exc:
+        return f"CUDA error checking {device}: {type(exc).__name__}: {exc}"
+    if free < min_free_mib * 2**20:
+        return (f"only {free / 2**20:.0f} MiB free of {total / 2**20:.0f} on {device}; "
+                f"the reranker needs {min_free_mib:.0f} MiB (LINKER_RERANK_MIN_FREE_MIB)")
+    return None
+
+
+class LinkerRuntime:
+    def __init__(self, linker):
+        self.linker = linker
+        self.unavailable: dict[str, str] = {}
+        self.counters: Counter = Counter()
+        self.call_timeout = _env_float("LINKER_RERANK_CALL_TIMEOUT_S", 10.0)
+        self.device = os.environ.get("LINKER_RERANK_DEVICE") or "cuda:0"
+        self.min_free_mib = _env_float("LINKER_RERANK_MIN_FREE_MIB", 8704.0)
+        self.cpu = ThreadPoolExecutor(1, thread_name_prefix="linker-cpu")
+        self.gpu = ThreadPoolExecutor(1, thread_name_prefix="linker-gpu")   # the GPU queue
+
+    # --- startup --------------------------------------------------------------
+
+    def load(self) -> "LinkerRuntime":
+        server, warning = linker_settings.server_profile()
+        if warning:
+            log.warning(warning)
+        needed = linker_settings.resources_needed()
+        if "names" in needed:
+            try:
+                self.linker.load_names(os.environ.get("LINKER_NAMES_INDEX") or None)
+            except Exception as exc:
+                self._off("names", exc)
+        if "reranker" in needed:
+            reason = reranker_preflight(self.device, self.min_free_mib)
+            if reason:
+                self._off("reranker", reason)
+            else:
+                try:
+                    self.linker.load_reranker(self.device,
+                                              os.environ.get("LINKER_RERANKER_PATH") or None)
+                except Exception as exc:   # missing weights, CUDA error, OOM, ...
+                    self._off("reranker", exc)
+                    self._free_gpu()
+        runs_as, why = self.runs_as(server)
+        if why:
+            log.warning("LINKER_PROFILE=%s runs as %s: %s", server, runs_as, why)
+        return self
+
+    def _off(self, resource: str, why) -> None:
+        text = why if isinstance(why, str) else f"{type(why).__name__}: {why}"
+        self.unavailable[resource] = text[:300]
+        log.warning("linker %s not loaded; profiles needing it fall back: %s",
+                    resource, self.unavailable[resource])
+
+    @staticmethod
+    def _free_gpu() -> None:
+        try:
+            import gc
+
+            import torch
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except Exception:
+            pass
+
+    def runs_as(self, profile: str) -> tuple[str, str | None]:
+        """(the profile that runs for a request of `profile`, why it differs or None)."""
+        if profile not in PROFILES:
+            return "default", f"unknown profile {profile!r}"
+        if profile not in linker_settings.usable_profiles():
+            return "default", f"profile {profile!r} is not enabled on this server"
+        reason, p = None, profile
+        while True:
+            missing = [r for r in sorted(needs(p)) if r in self.unavailable]
+            if not missing:
+                return p, reason
+            reason = reason or f"{missing[0]} unavailable: {self.unavailable[missing[0]]}"
+            p = FALLBACK[p]
+
+    def status(self) -> dict:
+        server, warning = linker_settings.server_profile()
+        runs_as, why = self.runs_as(server)
+        return {"server_profile": server, "setting_warning": warning,
+                "active_profile": runs_as, "fallback_reason": why,
+                "profiles": {p: dict(zip(("runs_as", "fallback_reason"), self.runs_as(p)))
+                             for p in sorted(linker_settings.usable_profiles())},
+                "unavailable": dict(self.unavailable),
+                "tester_override": bool(linker_settings.tester_roles()),
+                "limits": {"rerank_call_timeout_s": self.call_timeout,
+                           "rerank_turn_budget_s": _env_float("LINKER_RERANK_TURN_BUDGET_S", 60.0),
+                           "rerank_min_free_mib": self.min_free_mib, "rerank_device": self.device},
+                "counters": dict(self.counters)}
+
+    # --- per call ---------------------------------------------------------------
+
+    async def link(self, text: str, k: int, profile: str | None = None,
+                   rerank_budget_s: float | None = None) -> tuple[list, dict]:
+        """(hits, info). info: requested, profile (that ran), fallback (why it
+        differs), rerank (None, "ok", "timeout", "turn_limit", "error"), rerank_s."""
+        requested = profile or linker_settings.server_profile()[0]
+        active, fallback = self.runs_as(requested)
+        if fallback:
+            self.counters["profile_fallback"] += 1
+        info = {"requested": requested, "profile": active, "fallback": fallback,
+                "rerank": None, "rerank_s": None}
+        loop = asyncio.get_running_loop()
+        q = clean(text)
+        ranked = await loop.run_in_executor(self.cpu, self.linker.ranked, q, active)
+        opts = PROFILES[active]
+        if opts.get("cross_rerank"):
+            ranked = await self._rerank(loop, q, ranked, opts["cross_depth"], rerank_budget_s, info)
+        return self.linker.hits(ranked, k), info
+
+    async def _rerank(self, loop, q, ranked, depth, budget, info):
+        limit = self.call_timeout if budget is None else min(self.call_timeout, budget)
+        by_turn = budget is not None and budget < self.call_timeout
+        if limit <= 0:
+            info["rerank"], info["rerank_s"] = "turn_limit", 0.0
+            self.counters["rerank_turn_limit"] += 1
+            return ranked
+        t0 = time.monotonic()
+        job = loop.run_in_executor(self.gpu, self.linker.rerank, q, ranked, depth)
+        try:
+            out = await asyncio.wait_for(job, limit)
+            info["rerank"] = "ok"
+        except asyncio.TimeoutError:
+            # a job still waiting in the queue is cancelled; one already running finishes
+            # on the GPU and its result is dropped
+            info["rerank"] = "turn_limit" if by_turn else "timeout"
+            self.counters[f"rerank_{info['rerank']}"] += 1
+            log.warning("reranker %s after %.1f s; fused order used", info["rerank"], limit)
+            out = ranked
+        except Exception as exc:   # CUDA error, OOM while scoring, ...
+            info["rerank"] = "error"
+            info["rerank_error"] = f"{type(exc).__name__}: {exc}"[:200]
+            self.counters["rerank_error"] += 1
+            log.warning("reranker failed (%s); fused order used", info["rerank_error"])
+            out = ranked
+        info["rerank_s"] = round(time.monotonic() - t0, 3)
+        return out

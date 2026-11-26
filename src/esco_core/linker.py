@@ -26,6 +26,7 @@ never asks for more than cross_depth skills.
 
 from __future__ import annotations
 
+import hashlib
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -62,8 +63,19 @@ PROFILES: dict[str, dict] = {
 
 # The linker's cache file for the names index: cache_path("embeddinggemma",
 # "en", "names", n) with n = 101,488 English labels (preferred, alt, hidden)
-# of the 13,939 skills; load_names checks the row count.
+# of the 13,939 skills. load_names checks the file's sha256: of the linker
+# machine's cache file (built 26 Nov 00:15, before the profiles' fixture and the
+# frozen commit; the linker repo records no hash of its own).
 NAMES_FILE = "embeddinggemma_en_names_ffda2e52f1f3.npy"
+NAMES_SHA256 = "6c102b50fb3e049d52ca56e2c8c43306aa9e031fc70570502982540384c53039"
+
+
+def sha256_of(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def needs(profile: str) -> set[str]:
@@ -135,13 +147,17 @@ class SkillLinker:
                    & labels["conceptUri"].isin(set(self.uris))]
         n = n.sort_values(["conceptUri", "labelType", "label"])
         path = Path(path) if path is not None else self._data / NAMES_FILE
-        emb = np.load(path, mmap_mode="r")
-        if emb.shape != (len(n), self.dense.embeddings.shape[1]):
-            raise ValueError(f"{path} has shape {emb.shape}, expected ({len(n)}, "
-                             f"{self.dense.embeddings.shape[1]}): not this ESCO release's names index")
+        digest = sha256_of(path)
+        if digest != NAMES_SHA256:
+            raise ValueError(f"{path}: sha256 {digest[:12]}..., expected the linker's "
+                             f"{NAMES_SHA256[:12]}...")
+        emb = np.load(path)
+        if emb.shape[0] != len(n):   # the file is right; the labels must be too
+            raise ValueError(f"{len(n)} English labels in {self._data / 'labels.parquet'}, "
+                             f"the names index has {emb.shape[0]} rows")
         pos = {u: i for i, u in enumerate(self.uris)}
         self.name_owner = np.array([pos[u] for u in n["conceptUri"]])
-        self.names = np.ascontiguousarray(emb)
+        self.names = emb
 
     def load_reranker(self, device: str = "cuda", path: str | None = None,
                       key: str = "qwen3-4b") -> None:
