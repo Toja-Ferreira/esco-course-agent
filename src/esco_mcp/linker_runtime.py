@@ -27,8 +27,9 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import statistics
 import time
-from collections import Counter
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 
 from esco_core import linker_settings
@@ -77,6 +78,7 @@ class LinkerRuntime:
         self.call_timeout = _env_float("LINKER_RERANK_CALL_TIMEOUT_S", 10.0)
         self.device = os.environ.get("LINKER_RERANK_DEVICE") or "cuda:0"
         self.min_free_mib = _env_float("LINKER_RERANK_MIN_FREE_MIB", 8704.0)
+        self.rerank_times: deque = deque(maxlen=50)   # measured scoring time per call (s)
         self.cpu = ThreadPoolExecutor(1, thread_name_prefix="linker-cpu")
         self.gpu = ThreadPoolExecutor(1, thread_name_prefix="linker-gpu")   # the GPU queue
 
@@ -100,13 +102,32 @@ class LinkerRuntime:
                 try:
                     self.linker.load_reranker(self.device,
                                               os.environ.get("LINKER_RERANKER_PATH") or None)
-                except Exception as exc:   # missing weights, CUDA error, OOM, ...
+                    self._warm_up()
+                except Exception as exc:   # missing weights, CUDA error, OOM, a failed warm-up
                     self._off("reranker", exc)
+                    self.linker.cross = None
                     self._free_gpu()
         runs_as, why = self.runs_as(server)
         if why:
             log.warning("LINKER_PROFILE=%s runs as %s: %s", server, runs_as, why)
         return self
+
+    def _warm_up(self) -> None:
+        """Two reranker calls at startup (LINKER_RERANK_WARMUP, default on): the
+        first pays CUDA's start-up cost instead of a teacher's first turn; the second
+        is the first measured call time, so the all-or-nothing estimate has data."""
+        if (os.environ.get("LINKER_RERANK_WARMUP") or "1").strip().lower() in ("0", "false", "no", "off"):
+            return
+        q = "work in teams on a programming project"
+        ranked = self.linker.ranked(q, "course_lines_rerank")
+        depth = PROFILES["course_lines_rerank"]["cross_depth"]
+        self.linker.rerank(q, ranked, depth)
+        t = time.monotonic()
+        self.linker.rerank(q, ranked, depth)
+        self.rerank_times.append(time.monotonic() - t)
+
+    def rerank_mean_s(self) -> float | None:
+        return statistics.fmean(self.rerank_times) if self.rerank_times else None
 
     def _off(self, resource: str, why) -> None:
         text = why if isinstance(why, str) else f"{type(why).__name__}: {why}"
@@ -152,6 +173,7 @@ class LinkerRuntime:
                 "limits": {"rerank_call_timeout_s": self.call_timeout,
                            "rerank_turn_budget_s": _env_float("LINKER_RERANK_TURN_BUDGET_S", 60.0),
                            "rerank_min_free_mib": self.min_free_mib, "rerank_device": self.device},
+                "rerank_mean_s": self.rerank_mean_s(), "rerank_measured_calls": len(self.rerank_times),
                 "counters": dict(self.counters)}
 
     # --- per call ---------------------------------------------------------------
@@ -191,6 +213,7 @@ class LinkerRuntime:
         try:
             out, gpu_s = await asyncio.wait_for(job, limit)
             info["rerank"], info["gpu_s"] = "ok", round(gpu_s, 3)
+            self.rerank_times.append(gpu_s)
         except asyncio.TimeoutError:
             # a job still waiting in the queue is cancelled; one already running finishes
             # on the GPU and its result is dropped

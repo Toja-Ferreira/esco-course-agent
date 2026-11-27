@@ -13,7 +13,7 @@ from test_assistant import SECTIONS, Agent, Judge, get_occupation_skills, search
 
 from esco_agent import linker_use
 from esco_agent.assistant import Esco, build_assistant
-from esco_agent.suggest import gather_candidates
+from esco_agent.suggest import course_text, gather_candidates
 from esco_agent.web.app import Sessions, create_app
 from esco_core.linker import SkillHit, SkillLinker
 from esco_mcp import linker_runtime, server
@@ -26,11 +26,13 @@ URI = "http://data.europa.eu/esco/skill/"
 def env(monkeypatch):
     for v in ("LINKER_TESTER_ROLES", "LINKER_RERANK_CALL_TIMEOUT_S", "LINKER_RERANK_TURN_BUDGET_S",
               "LINKER_RERANKER_PATH", "LINKER_NAMES_INDEX", "LINKER_RERANK_ALL_OR_NOTHING",
-              "LINKER_RERANK_EST_S"):
+              "LINKER_RERANK_EST_S", "LINKER_RERANK_EST_MARGIN"):
         monkeypatch.delenv(v, raising=False)
     monkeypatch.setenv("LINKER_PROFILE", "course_lines_rerank")
+    monkeypatch.setenv("LINKER_RERANK_WARMUP", "0")      # on in production; tests that need it turn it on
     linker_use._committed.clear()
-    monkeypatch.setitem(linker_use._per_phrase, "s", None)
+    linker_use._times.clear()
+    monkeypatch.setitem(linker_use._server_mean, "s", None)
 
 
 class FakeLinker:
@@ -197,45 +199,82 @@ def test_first_turn_sets_the_reranking_budget_and_spends_it():
 
 # --- all or nothing -----------------------------------------------------------------
 
-def test_all_or_nothing_reranks_a_turn_that_fits_and_commits_its_phrases():
+def test_all_or_nothing_reranks_a_turn_that_fits_and_commits_its_phrases(monkeypatch):
+    monkeypatch.setitem(linker_use._server_mean, "s", 1.5)     # 25 x 1.5 x 1.25 = 47 s <= 60 s
     linker_use.start("course_lines_rerank")
-    d = linker_use.plan_rerank_turn(26)               # 26 x 1.5 s = 39 s <= 60 s
-    assert d["turn_profile"] == "course_lines_rerank" and linker_use.profile() == "course_lines_rerank"
-    assert sum(linker_use._committed.values()) == 26
-    linker_use.record({"profile": "course_lines_rerank", "rerank": "ok", "rerank_s": 1.5, "gpu_s": 1.5})
+    d = linker_use.plan_rerank_turn(25, whole_text="the whole course")
+    assert d["turn_profile"] == "course_lines_rerank" and d["per_phrase_s"] == 1.875
+    assert linker_use.profile_for("a phrase") == "course_lines_rerank"
+    assert linker_use.profile_for("the whole course") == "course_lines"   # only phrases are reranked
     assert sum(linker_use._committed.values()) == 25
+    linker_use.record({"requested": "course_lines_rerank", "profile": "course_lines_rerank",
+                       "rerank": "ok", "rerank_s": 1.5, "gpu_s": 1.5})
+    assert sum(linker_use._committed.values()) == 24
     linker_use.end_turn()
-    assert linker_use._committed == {}
+    assert linker_use._committed == {} and linker_use.profile_for("the whole course") == "course_lines_rerank"
 
 
-def test_all_or_nothing_runs_the_whole_turn_on_course_lines_when_the_queue_is_too_long():
-    linker_use._committed[999] = 26                    # another teacher's turn is reranking
+def test_all_or_nothing_runs_the_whole_turn_on_course_lines_when_the_queue_is_too_long(monkeypatch):
+    monkeypatch.setitem(linker_use._server_mean, "s", 1.5)
+    linker_use._committed[999] = 25                    # another teacher's turn is reranking
     linker_use.start("course_lines_rerank")
-    d = linker_use.plan_rerank_turn(26)                # (26 + 26) x 1.5 s = 78 s > 60 s
-    assert d["turn_profile"] == "course_lines" and "78 s" in d["reason"]
+    d = linker_use.plan_rerank_turn(25, whole_text="w")   # (25 + 25) x 1.875 s = 94 s > 60 s
+    assert d["turn_profile"] == "course_lines" and "94 s" in d["reason"]
     assert linker_use.profile() == "course_lines" and 999 in linker_use._committed
     linker_use.end_turn()
     assert linker_use.profile() == "course_lines_rerank"    # later turns ask for rerank again
     choice = {"requested": "course_lines_rerank", "profile": "course_lines_rerank",
               "chosen_by": "server", "override_refused": None}
-    log = linker_use.summary(choice, [{"profile": "course_lines", "fallback": None}], [d])
+    calls = [{"requested": "course_lines", "profile": "course_lines", "fallback": None}]
+    log = linker_use.summary(choice, calls, [d])
     assert log["degraded"] and log["turns"][0]["turn_profile"] == "course_lines"
+
+
+def test_the_whole_text_call_on_course_lines_is_not_degraded():
+    choice = {"requested": "course_lines_rerank", "profile": "course_lines_rerank",
+              "chosen_by": "server", "override_refused": None}
+    calls = [{"requested": "course_lines", "profile": "course_lines", "fallback": None, "whole_text": True},
+             {"requested": "course_lines_rerank", "profile": "course_lines_rerank", "fallback": None,
+              "rerank": "ok"}]
+    turn = {"turn_profile": "course_lines_rerank"}
+    assert linker_use.summary(choice, calls, [turn])["degraded"] is False
 
 
 def test_all_or_nothing_can_be_turned_off_and_skips_other_profiles(monkeypatch):
     monkeypatch.setenv("LINKER_RERANK_ALL_OR_NOTHING", "0")
     linker_use.start("course_lines_rerank")
-    assert linker_use.plan_rerank_turn(26) is None and linker_use.profile() == "course_lines_rerank"
+    assert linker_use.plan_rerank_turn(25, whole_text="w") is None
+    assert linker_use.profile_for("w") == "course_lines"          # still: only phrases reranked
     monkeypatch.delenv("LINKER_RERANK_ALL_OR_NOTHING")
     linker_use.start("course_lines")
-    assert linker_use.plan_rerank_turn(26) is None
+    assert linker_use.plan_rerank_turn(25, whole_text="w") is None and linker_use.profile_for("w") == "course_lines"
 
 
-def test_the_time_per_phrase_follows_the_reranker():
+def test_the_estimate_uses_measured_call_times_with_a_margin():
     linker_use.start("course_lines_rerank")
-    for _ in range(20):
-        linker_use.record({"profile": "course_lines_rerank", "rerank": "ok", "rerank_s": 4.0, "gpu_s": 3.0})
-    assert abs(linker_use.per_phrase_s() - 3.0) < 0.05   # queue waits are not counted
+    assert linker_use.per_phrase_s() == 2.0                   # no measurement at all: the stated prior
+    linker_use.seed({"rerank_mean_s": 1.2})                   # the server's measurements (warm-up)
+    assert linker_use.per_phrase_s() == 1.2
+    for t in (3.0, 3.0, 3.0):                                 # then this process's own calls
+        linker_use.record({"profile": "course_lines_rerank", "rerank": "ok", "rerank_s": 4.0, "gpu_s": t})
+    assert linker_use.per_phrase_s() == 3.0                   # queue waits (rerank_s) are not counted
+    assert linker_use.plan_rerank_turn(10, whole_text="w")["per_phrase_s"] == 3.75
+
+
+def test_the_server_measures_reranker_calls_from_a_warm_up(monkeypatch):
+    gpu_ok(monkeypatch)
+    monkeypatch.setenv("LINKER_RERANK_WARMUP", "1")
+    rt = LinkerRuntime(FakeLinker(latency=0.2)).load()
+    assert rt.status()["rerank_measured_calls"] == 1 and 0.15 < rt.status()["rerank_mean_s"] < 0.5
+    link(rt)
+    assert rt.status()["rerank_measured_calls"] == 2
+
+
+def test_a_failed_warm_up_turns_the_reranker_off(monkeypatch):
+    gpu_ok(monkeypatch)
+    monkeypatch.setenv("LINKER_RERANK_WARMUP", "1")
+    rt = LinkerRuntime(FakeLinker(score_fail=RuntimeError("CUDA error"))).load()
+    assert "CUDA error" in rt.unavailable["reranker"] and rt.runs_as("course_lines_rerank")[0] == "course_lines"
 
 
 # --- health ------------------------------------------------------------------------
@@ -264,12 +303,13 @@ def three_first_turns(monkeypatch):
     MCP tool, the GPU queue and the agent's budget, as assistant.first_turn does.
     The mocked reranker takes 1.5 s per phrase; all three share one GPU queue."""
     gpu_ok(monkeypatch)
+    monkeypatch.setenv("LINKER_RERANK_WARMUP", "1")          # as in production: measured 1.5 s
     fake = FakeLinker(latency=1.5)
     monkeypatch.setattr(server, "_state", {"linker": fake, "runtime": LinkerRuntime(fake).load()})
     server._ready.set()
 
     async def mcp_link(text, k):     # what esco_from_mcp does, without the stdio hop
-        call = {"text": text, "k": k, "profile": linker_use.profile()}
+        call = {"text": text, "k": k, "profile": linker_use.profile_for(text)}
         if linker_use.budget() is not None:
             call["rerank_budget_s"] = linker_use.budget()
         out = await server.link_text(**call)
@@ -280,15 +320,18 @@ def three_first_turns(monkeypatch):
         calls = linker_use.start("course_lines_rerank")
         queries = [f"session {n} phrase {i:02d}" for i in range(25)]
         t0 = time.monotonic()
-        decision = linker_use.plan_rerank_turn(len(queries) + 1)
+        linker_use.seed(server.linker_status())
+        decision = linker_use.plan_rerank_turn(len(queries), whole_text=course_text(SECTIONS))
         linker_use.set_budget(linker_use.turn_budget_s())
         try:
             await gather_candidates(mcp_link, SECTIONS, queries)
         finally:
             linker_use.set_budget(None)
             linker_use.end_turn()
-        ran = sorted({c["profile"] for c in calls})
-        return {"session": n, "elapsed_s": round(time.monotonic() - t0, 1), "phrases": len(calls),
+        phrases = [c for c in calls if not c.get("whole_text")]
+        ran = sorted({c["profile"] for c in phrases})
+        return {"session": n, "elapsed_s": round(time.monotonic() - t0, 1), "phrases": len(phrases),
+                "whole_text_ran": [c["profile"] for c in calls if c.get("whole_text")],
                 "ran": ran[0] if len(ran) == 1 else ran,
                 "why": decision["reason"] if decision else None,
                 "reranked": sum(c["rerank"] == "ok" for c in calls),
@@ -305,7 +348,8 @@ def show(title, results, capsys):
     with capsys.disabled():
         print(f"\n{title}:")
         for r in results:
-            print(f"  session {r['session']}: ran {r['ran']}, {r['elapsed_s']} s, {r['phrases']} phrases, "
+            print(f"  session {r['session']}: phrases ran {r['ran']} (whole text: {r['whole_text_ran'] or '-'}), "
+                  f"{r['elapsed_s']} s, {r['phrases']} phrases, "
                   f"{r['reranked']} reranked, {r['fell_back_at_60s']} fell back at the 60 s limit, "
                   f"{r['per_call_timeouts']} per-call timeouts" + (f" ({r['why']})" if r["why"] else ""))
 
@@ -319,11 +363,12 @@ def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
     ran = sorted(r["ran"] for r in results)
     assert ran == ["course_lines", "course_lines", "course_lines_rerank"]
     for r in results:
-        assert r["phrases"] == 26 and r["per_call_timeouts"] == 0
+        assert r["per_call_timeouts"] == 0
         if r["ran"] == "course_lines_rerank":
-            assert r["reranked"] == 26 and r["fell_back_at_60s"] == 0
+            assert r["phrases"] == 25 and r["reranked"] == 25 and r["fell_back_at_60s"] == 0
+            assert r["whole_text_ran"] == ["course_lines"]
         else:
-            assert r["reranked"] == 0 and r["elapsed_s"] < 5 and "turn limit" in r["why"]
+            assert r["phrases"] == 26 and r["reranked"] == 0 and r["elapsed_s"] < 5 and "turn limit" in r["why"]
 
 
 def test_three_concurrent_first_turns_partial(monkeypatch, capsys):
@@ -332,6 +377,6 @@ def test_three_concurrent_first_turns_partial(monkeypatch, capsys):
     results = three_first_turns(monkeypatch)
     show("three concurrent first turns, partial (all or nothing off)", results, capsys)
     for r in results:
-        assert r["ran"] == "course_lines_rerank" and r["phrases"] == 26
-        assert r["reranked"] + r["fell_back_at_60s"] + r["per_call_timeouts"] == 26
+        assert r["ran"] == "course_lines_rerank" and r["phrases"] == 25 and r["whole_text_ran"] == ["course_lines"]
+        assert r["reranked"] + r["fell_back_at_60s"] + r["per_call_timeouts"] == 25
         assert r["elapsed_s"] < 60 + 10 + 5 and r["fell_back_at_60s"] > 0

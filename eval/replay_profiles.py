@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from esco_agent import linker_use  # noqa: E402
-from esco_agent.suggest import gather_candidates, load_sections, propose_queries, suggest_skills  # noqa: E402
+from esco_agent.suggest import (course_text, gather_candidates, load_sections,  # noqa: E402
+                                propose_queries, suggest_skills)
 
 COURSES = sorted(p.stem for p in (ROOT / "courses").glob("*.json"))
 DATE = "2026-11-27"
@@ -50,6 +51,9 @@ PROFILES = ("default", "course_lines", "course_lines_rerank")
 
 def runs_file(profile: str) -> Path:
     return RES / f"{DATE}_replay_{profile}.json"
+
+
+SHEET = RES / f"{DATE}_replay_new_unlabelled_v2.csv"   # v1 (53 rows, whole text reranked) deleted unlabelled
 
 
 def judge_llm():
@@ -99,7 +103,7 @@ def start_server():
 async def first_turn(server, judge, course: str, queries: list[str], profile: str) -> dict:
     """assistant.first_turn's steps, with the cached phrases."""
     async def link(text, k):     # esco_from_mcp's link, calling the tool in process
-        call = {"text": text, "k": k, "include_descriptions": True, "profile": linker_use.profile()}
+        call = {"text": text, "k": k, "include_descriptions": True, "profile": linker_use.profile_for(text)}
         if linker_use.budget() is not None:
             call["rerank_budget_s"] = linker_use.budget()
         out = await server.link_text(**call)
@@ -109,7 +113,9 @@ async def first_turn(server, judge, course: str, queries: list[str], profile: st
     sec = sections(course)
     calls = linker_use.start(profile)
     t0 = time.monotonic()
-    decision = linker_use.plan_rerank_turn(len(queries) + 1)
+    if linker_use.profile() == linker_use.RERANK:
+        linker_use.seed(server.linker_status())
+    decision = linker_use.plan_rerank_turn(len(queries), whole_text=course_text(sec))
     linker_use.set_budget(linker_use.turn_budget_s())
     try:
         candidates = await gather_candidates(link, sec, queries)
@@ -262,7 +268,7 @@ def write_sheet(data: dict, labels: dict, seed: int = 0) -> None:
                           "verdict": "", "note": "", "skill_id": k[1],
                           "reuse_level": r["skill"].get("reuse") or ""})
             key.append({"course": c, "row": n, "skill_id": k[1], "seen": r["seen"]})
-    out = RES / f"{DATE}_replay_new_unlabelled.csv"
+    out = SHEET
     with open(out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS); w.writeheader(); w.writerows(sheet)
     out.with_suffix(".key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")

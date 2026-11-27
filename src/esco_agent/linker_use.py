@@ -9,14 +9,20 @@ The first turn also has a reranking budget (LINKER_RERANK_TURN_BUDGET_S, default
 60 s): set_budget() before its searches, each call passes what is left
 (rerank_budget_s) and spends its rerank_s; set_budget(None) after.
 
+In a first turn on course_lines_rerank only the search phrases are reranked:
+the whole-course-text call asks for course_lines (the reranker was selected on
+single course lines, and a whole course in 50 long pairs ran past the call limit).
+
 All or nothing (LINKER_RERANK_ALL_OR_NOTHING, default on): a first turn on
 course_lines_rerank first estimates whether all its phrases can be reranked within
 the budget, given the phrases other turns have already committed to the GPU queue
 (plan_rerank_turn). If not, the whole turn runs on course_lines and the decision
 is logged, so a turn is either fully reranked or not reranked at all. All sessions
-live in this one web process, so the queue is tracked here; the time per phrase
-is a running average of the reranker's own scoring time (start:
-LINKER_RERANK_EST_S, default 1.5 s).
+live in this one web process, so the queue is tracked here. The time per phrase
+is the running average of measured reranker call times (the last 50 calls this
+process saw; before 3, the server's own measurements, which start with a warm-up
+call; before any, LINKER_RERANK_EST_S, default 2.0 s), times a margin
+(LINKER_RERANK_EST_MARGIN, default 1.25).
 """
 
 from __future__ import annotations
@@ -24,6 +30,8 @@ from __future__ import annotations
 import itertools
 import logging
 import os
+import statistics
+from collections import deque
 from contextvars import ContextVar
 from datetime import datetime, timezone
 
@@ -33,7 +41,8 @@ RERANK = "course_lines_rerank"
 INSTEAD = "course_lines"
 _committed: dict[int, int] = {}       # turn -> phrases it still has to rerank (whole process)
 _turn_ids = itertools.count(1)
-_per_phrase: dict[str, float | None] = {"s": None}
+_times: deque = deque(maxlen=50)       # measured reranker call times (gpu_s), this process
+_server_mean: dict[str, float | None] = {"s": None}
 
 
 def _env_float(name: str, default: float) -> float:
@@ -52,13 +61,28 @@ def all_or_nothing() -> bool:
 
 
 def per_phrase_s() -> float:
-    return _per_phrase["s"] or _env_float("LINKER_RERANK_EST_S", 1.5)
+    """Measured time per reranker call (no margin): see the module docstring."""
+    if len(_times) >= 3:
+        return statistics.fmean(_times)
+    return _server_mean["s"] or (statistics.fmean(_times) if _times else None) \
+        or _env_float("LINKER_RERANK_EST_S", 2.0)
+
+
+def seed(server_status: dict | None) -> None:
+    """The server's measured mean (linker_status), for a process that has not
+    measured enough calls itself."""
+    if server_status and server_status.get("rerank_mean_s"):
+        _server_mean["s"] = float(server_status["rerank_mean_s"])
+
+
+def margin() -> float:
+    return _env_float("LINKER_RERANK_EST_MARGIN", 1.25)
 
 
 def start(profile: str | None) -> list[dict]:
     calls: list[dict] = []
     _current.set({"profile": profile, "calls": calls, "budget": None, "turn_profile": None,
-                  "commit": None, "turns": []})
+                  "commit": None, "turns": [], "whole_text": None})
     return calls
 
 
@@ -68,15 +92,23 @@ def turns() -> list[dict]:
     return cur["turns"] if cur else []
 
 
-def plan_rerank_turn(n_phrases: int) -> dict | None:
-    """Before a first turn's searches: rerank all n phrases, or none (course_lines).
-    None when the turn is not on the rerank profile or the option is off."""
+def plan_rerank_turn(n_phrases: int, whole_text: str | None = None) -> dict | None:
+    """Before a first turn's searches. whole_text: the course text the turn links
+    as one query; on the rerank profile it asks for course_lines (profile_for).
+    n_phrases: the search phrases, which are reranked: all of them, or none
+    (course_lines). None when the turn is not on the rerank profile or the
+    option is off."""
     cur = _current.get()
-    if cur is None or cur["profile"] != RERANK or not all_or_nothing():
+    if cur is None or cur["profile"] != RERANK:
         return None
-    queued, each, budget = sum(_committed.values()), per_phrase_s(), turn_budget_s()
+    cur["whole_text"] = whole_text
+    if not all_or_nothing():
+        return None
+    queued, measured, budget = sum(_committed.values()), per_phrase_s(), turn_budget_s()
+    each = measured * margin()
     estimate = (queued + n_phrases) * each
     decision = {"t": _now(), "phrases": n_phrases, "queued_phrases": queued,
+                "measured_per_phrase_s": round(measured, 3), "margin": margin(),
                 "per_phrase_s": round(each, 3), "estimate_s": round(estimate, 1), "budget_s": budget}
     if estimate <= budget:
         cur["commit"] = next(_turn_ids)
@@ -98,7 +130,7 @@ def end_turn() -> None:
     if cur is not None:
         if cur["commit"] is not None:
             _committed.pop(cur["commit"], None)
-        cur["commit"], cur["turn_profile"] = None, None
+        cur["commit"], cur["turn_profile"], cur["whole_text"] = None, None, None
 
 
 def _now() -> str:
@@ -124,6 +156,16 @@ def profile() -> str | None:
     return (cur["turn_profile"] or cur["profile"]) if cur else None
 
 
+def profile_for(text: str) -> str | None:
+    """The profile one call asks for: course_lines for the whole course text of a
+    rerank turn (only search phrases are reranked), else profile()."""
+    cur = _current.get()
+    p = profile()
+    if cur is not None and p == RERANK and cur["whole_text"] is not None and text == cur["whole_text"]:
+        return INSTEAD
+    return p
+
+
 def record(info: dict | None) -> None:
     """One link_text call's "linker" result; ignored outside a turn."""
     cur = _current.get()
@@ -131,14 +173,15 @@ def record(info: dict | None) -> None:
         cur["calls"].append({"t": _now(),
                              "requested": info.get("requested"), "profile": info.get("profile"),
                              "fallback": info.get("fallback"), "rerank": info.get("rerank"),
-                             "rerank_s": info.get("rerank_s"), "gpu_s": info.get("gpu_s")})
+                             "rerank_s": info.get("rerank_s"), "gpu_s": info.get("gpu_s"),
+                             "whole_text": info.get("requested") == INSTEAD and cur["whole_text"] is not None
+                             and cur["profile"] == RERANK and not cur["turn_profile"]})
         if cur["budget"] is not None and info.get("rerank_s"):
             cur["budget"] -= info["rerank_s"]
         if cur["commit"] in _committed:
             _committed[cur["commit"]] = max(0, _committed[cur["commit"]] - 1)
         if info.get("gpu_s"):
-            old = _per_phrase["s"]
-            _per_phrase["s"] = info["gpu_s"] if old is None else 0.8 * old + 0.2 * info["gpu_s"]
+            _times.append(info["gpu_s"])
 
 
 def summary(choice: dict, calls: list[dict], turn_log: list[dict] | None = None) -> dict:
@@ -148,8 +191,12 @@ def summary(choice: dict, calls: list[dict], turn_log: list[dict] | None = None)
     fallback = next((c["fallback"] for c in calls if c.get("fallback")), None)
     rerank = {r: sum(c.get("rerank") == r for c in calls)
               for r in ("ok", "timeout", "turn_limit", "error")}
-    degraded = any(c.get("fallback") or c.get("profile") != choice["profile"]
-                   or c.get("rerank") in ("timeout", "turn_limit", "error") for c in calls)
+    # degraded: a call ran on another profile than it asked for, or the reranker fell
+    # back, or a rerank turn ran on course_lines (all or nothing). The whole-text call
+    # of a rerank turn asks for course_lines by design and is not degraded.
+    degraded = any(c.get("fallback") or (c.get("requested") and c.get("profile") != c.get("requested"))
+                   or c.get("rerank") in ("timeout", "turn_limit", "error") for c in calls) or any(
+        t.get("turn_profile") and t["turn_profile"] != choice["profile"] for t in (turn_log or []))
     return {**choice,
             "active": used[0] if len(used) == 1 else (used or None),
             "fallback_reason": fallback, "degraded": degraded,

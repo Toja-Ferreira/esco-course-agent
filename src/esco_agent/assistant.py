@@ -484,8 +484,14 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("reading")
         queries = await propose_queries(judge_llm, sections)
         progress("searching", n=len(queries))
-        # rerank turns: all phrases (+ the whole text) reranked, or the turn runs on course_lines
-        linker_use.plan_rerank_turn(len(queries) + 1)
+        # rerank turns: the whole text on course_lines; all phrases reranked, or the
+        # whole turn on course_lines (estimate from measured reranker times)
+        if linker_use.profile() == linker_use.RERANK and esco.linker_status is not None:
+            try:
+                linker_use.seed(await esco.linker_status())
+            except Exception:
+                pass
+        linker_use.plan_rerank_turn(len(queries), whole_text=course_text(sections))
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
         try:
             candidates = await gather_candidates(esco.link, sections, queries)
@@ -1011,8 +1017,8 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
 
     async def link(text, k):
         call = {"text": text, "k": k, "include_descriptions": True}
-        if linker_use.profile():
-            call["profile"] = linker_use.profile()
+        if linker_use.profile_for(text):
+            call["profile"] = linker_use.profile_for(text)
         if linker_use.budget() is not None:
             call["rerank_budget_s"] = linker_use.budget()
         result = parse_tool_result(await mcp["link_text"].ainvoke(call))
