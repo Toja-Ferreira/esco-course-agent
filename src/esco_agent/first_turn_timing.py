@@ -48,7 +48,13 @@ async def run(courses: list[str], profiles: list[str]) -> dict:
         esco = esco_from_mcp(await load_mcp_tools(session))
         graph = build_assistant(esco, llm, judge, InMemorySaver())
         out["judge_model"] = model
-        out["linker_status_start"] = await esco.linker_status()
+        t0 = time.monotonic()                 # wait for the server's models (and the warm-up),
+        status = await esco.linker_status()   # so no turn below pays for the start-up
+        while status.get("loading"):
+            await asyncio.sleep(2)
+            status = await esco.linker_status()
+        out["server_start_s"] = round(time.monotonic() - t0, 1)
+        out["linker_status_start"] = status
 
         async def first_turn(profile: str, course: str, tag: str) -> dict:
             calls = linker_use.start(profile)
