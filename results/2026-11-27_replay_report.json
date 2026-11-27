@@ -500,20 +500,16 @@
   },
   "course_lines_rerank": {
    "suggestions_per_run": [
+    107,
     106,
-    104,
-    107
+    105
    ],
    "distinct_in_some_run": 112,
    "in_all_3_runs": 101,
    "differ_from_default_beyond_noise": {
-    "added": 31,
-    "removed": 15,
+    "added": 35,
+    "removed": 18,
     "added_skills": [
-     [
-      "industrial-electronics",
-      "02c71cde-f513-43da-8952-0974763c7568"
-     ],
      [
       "industrial-electronics",
       "31c69100-b612-4a61-8db5-fd314318854c"
@@ -564,15 +560,7 @@
      ],
      [
       "maths-and-statistics",
-      "57231a22-4da7-49c8-97b8-75672feadf1e"
-     ],
-     [
-      "maths-and-statistics",
       "5dd01a1e-7ba0-4b7f-a76c-ed811c12bfde"
-     ],
-     [
-      "maths-and-statistics",
-      "a571ae14-3e16-4fd3-a615-5646e0b0b696"
      ],
      [
       "maths-and-statistics",
@@ -588,19 +576,27 @@
      ],
      [
       "molecular-cell-biology-labs",
+      "0b917c3e-e49f-40d9-8f95-3bc8e9c06fd2"
+     ],
+     [
+      "molecular-cell-biology-labs",
+      "36ff57b0-637d-4a83-a0e8-d14f86f9f078"
+     ],
+     [
+      "molecular-cell-biology-labs",
       "3aeab77e-daa2-4851-95fc-d236c3b5718e"
      ],
      [
       "molecular-cell-biology-labs",
-      "6b29b77f-7265-4dae-8309-78077f99ab60"
-     ],
-     [
-      "molecular-cell-biology-labs",
-      "a8b3957f-08b4-4a76-927d-0b2e3d0dbd39"
+      "7837ef5c-2c81-4a89-8227-b4d4f1f7331e"
      ],
      [
       "molecular-cell-biology-labs",
       "cd4b9e72-a18d-44bd-b227-14bbdd162dc1"
+     ],
+     [
+      "molecular-cell-biology-labs",
+      "f715be1d-5fc4-49d3-82a5-0b8090d12849"
      ],
      [
       "plurilingual-intercultural-education",
@@ -624,11 +620,31 @@
      ],
      [
       "programming-fundamentals",
-      "fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5"
+      "5b9cde20-f1b9-4adc-bfb3-dbf70b14138d"
+     ],
+     [
+      "programming-fundamentals",
+      "5ef0c719-5bcb-49f8-b8eb-824388225333"
+     ],
+     [
+      "tourism-economics",
+      "387ee646-0aaa-4161-ab3b-cde87ec09fdf"
      ],
      [
       "tourism-economics",
       "88af9294-b697-4687-ae19-aefbb6234dfa"
+     ],
+     [
+      "tourism-economics",
+      "c624c6a3-b0ba-4a31-a296-0d433fe47e41"
+     ],
+     [
+      "tourism-economics",
+      "ceb175c2-fcf3-400e-833a-0a7b25131be7"
+     ],
+     [
+      "tourism-economics",
+      "d5111703-c344-484d-bef1-9565a278166a"
      ],
      [
       "tourism-economics",
@@ -638,15 +654,7 @@
     "removed_skills": [
      [
       "industrial-electronics",
-      "4ed385bf-3e87-476a-9f06-08c2e801133a"
-     ],
-     [
-      "industrial-electronics",
       "57869946-cec2-4121-981c-84c9846c58d0"
-     ],
-     [
-      "industrial-electronics",
-      "b92758d4-4591-4df1-9ceb-f907aa71ebd9"
      ],
      [
       "industrial-electronics",
@@ -654,11 +662,19 @@
      ],
      [
       "maths-and-statistics",
+      "06670261-ea6b-4b52-a915-c7d4ff837f74"
+     ],
+     [
+      "maths-and-statistics",
       "0d6714c6-720e-4985-9791-5ab85d28da79"
      ],
      [
       "maths-and-statistics",
-      "4339176e-3acd-4f7f-a5d9-445bee3d23f2"
+      "1b70a55d-b8a4-49fc-96c6-15ab4cff2522"
+     ],
+     [
+      "maths-and-statistics",
+      "65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1"
      ],
      [
       "maths-and-statistics",
@@ -670,7 +686,15 @@
      ],
      [
       "molecular-cell-biology-labs",
-      "8259c2c0-2749-41e2-a4a8-4a64a76eab37"
+      "70bc4cfe-16c8-4433-a873-15ea8620453e"
+     ],
+     [
+      "molecular-cell-biology-labs",
+      "89db623e-e1fc-4ec2-9a0f-7b72b4c35303"
+     ],
+     [
+      "molecular-cell-biology-labs",
+      "9359cabf-2521-4f8c-9abc-107f2aa70329"
      ],
      [
       "molecular-cell-biology-labs",
@@ -686,7 +710,11 @@
      ],
      [
       "molecular-cell-biology-labs",
-      "de134835-030e-4f79-9873-e87c34c1a0db"
+      "d512d178-37a6-4eab-a660-412d2bb0824a"
+     ],
+     [
+      "plurilingual-intercultural-education",
+      "310da5da-517c-4496-a673-92001098a2b7"
      ],
      [
       "plurilingual-intercultural-education",
@@ -699,39 +727,39 @@
     ]
    },
    "judge_pass_rate_per_run": [
-    0.299,
-    0.293,
-    0.301
+    0.307,
+    0.305,
+    0.302
    ],
    "overlap_with_the_93": {
-    "rows": 218,
-    "of_rows": 317,
-    "strict": 0.917,
+    "rows": 210,
+    "of_rows": 318,
+    "strict": 0.929,
     "lenient": 0.986,
     "wrong": 3
    },
-   "new_unlabelled_distinct": 38,
+   "new_unlabelled_distinct": 41,
    "per_course": {
     "industrial-electronics": {
      "suggested_per_run": [
+      24,
       23,
-      22,
       24
      ],
      "candidates_per_run": [
-      66,
-      66,
-      66
+      64,
+      64,
+      64
      ],
      "linker_s_per_run": [
-      36.71,
-      45.42,
-      46.08
+      29.62,
+      30.42,
+      30.49
      ],
      "turn_s_without_queries_per_run": [
-      38.93,
-      48.08,
-      48.0
+      32.35,
+      33.09,
+      33.12
      ],
      "reranked_whole_turn": [
       true,
@@ -742,24 +770,24 @@
     },
     "maths-and-statistics": {
      "suggested_per_run": [
-      26,
-      26,
-      26
+      23,
+      22,
+      22
      ],
      "candidates_per_run": [
-      52,
-      52,
-      52
+      54,
+      54,
+      54
      ],
      "linker_s_per_run": [
-      29.17,
-      40.53,
-      41.33
+      25.53,
+      26.12,
+      26.43
      ],
      "turn_s_without_queries_per_run": [
-      31.32,
-      42.87,
-      43.69
+      27.62,
+      28.29,
+      29.2
      ],
      "reranked_whole_turn": [
       true,
@@ -770,80 +798,80 @@
     },
     "molecular-cell-biology-labs": {
      "suggested_per_run": [
-      20,
-      18,
-      20
+      17,
+      17,
+      16
      ],
      "candidates_per_run": [
-      79,
-      79,
-      79
+      67,
+      67,
+      67
      ],
      "linker_s_per_run": [
-      63.4,
-      63.68,
-      63.26
+      28.86,
+      29.96,
+      29.66
      ],
      "turn_s_without_queries_per_run": [
-      65.35,
-      65.79,
-      65.67
+      31.38,
+      33.03,
+      32.73
      ],
      "reranked_whole_turn": [
       true,
       true,
       true
      ],
-     "calls_degraded": 69
+     "calls_degraded": 0
     },
     "plurilingual-intercultural-education": {
      "suggested_per_run": [
-      12,
+      11,
       11,
       11
      ],
      "candidates_per_run": [
-      58,
-      58,
-      58
+      56,
+      56,
+      56
      ],
      "linker_s_per_run": [
-      52.65,
-      53.58,
-      53.07
+      28.83,
+      31.49,
+      29.47
      ],
      "turn_s_without_queries_per_run": [
-      54.39,
-      56.27,
-      55.67
+      31.21,
+      33.98,
+      31.99
      ],
      "reranked_whole_turn": [
       true,
       true,
       true
      ],
-     "calls_degraded": 3
+     "calls_degraded": 0
     },
     "programming-fundamentals": {
      "suggested_per_run": [
-      19,
-      20,
-      20
+      22,
+      22,
+      22
      ],
      "candidates_per_run": [
-      57,
-      57,
-      57
+      61,
+      61,
+      61
      ],
      "linker_s_per_run": [
-      38.27,
-      39.56,
-      38.68
+      25.55,
+      38.11,
+      24.64
      ],
      "turn_s_without_queries_per_run": [
-      40.46,
-      42.56,
-      40.96
+      28.58,
+      43.09,
+      27.37
      ],
      "reranked_whole_turn": [
       true,
@@ -854,24 +882,24 @@
     },
     "tourism-economics": {
      "suggested_per_run": [
-      6,
-      7,
-      6
+      10,
+      11,
+      10
      ],
      "candidates_per_run": [
-      43,
-      43,
-      43
+      46,
+      46,
+      46
      ],
      "linker_s_per_run": [
-      41.0,
-      41.73,
-      40.27
+      26.4,
+      29.98,
+      26.06
      ],
      "turn_s_without_queries_per_run": [
-      42.82,
-      43.67,
-      42.02
+      28.16,
+      33.35,
+      28.86
      ],
      "reranked_whole_turn": [
       true,
