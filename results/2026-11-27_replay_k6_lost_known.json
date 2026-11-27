@@ -1,0 +1,215 @@
+{
+ "source": "results/2026-11-26_labels_human.csv (the author's 93) vs the k6 replay runs",
+ "profiles": {
+  "default": {
+   "lost": 2,
+   "right": 2,
+   "borderline": 0,
+   "wrong": 0,
+   "skills": [
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "d05d0dc5-95f6-4287-8884-f54fcfea5178",
+     "skill": "report the results of treatment",
+     "label": "right"
+    },
+    {
+     "course": "tourism-economics",
+     "skill_id": "88af9294-b697-4687-ae19-aefbb6234dfa",
+     "skill": "economics",
+     "label": "right"
+    }
+   ]
+  },
+  "course_lines": {
+   "lost": 16,
+   "right": 12,
+   "borderline": 2,
+   "wrong": 2,
+   "skills": [
+    {
+     "course": "industrial-electronics",
+     "skill_id": "3f6dc31c-ceef-4e93-9d8a-b4b862cf9b51",
+     "skill": "test electrical equipment",
+     "label": "right"
+    },
+    {
+     "course": "industrial-electronics",
+     "skill_id": "c8ac1986-38fa-43b2-89dc-50a4beeb420e",
+     "skill": "electricity",
+     "label": "right"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "06670261-ea6b-4b52-a915-c7d4ff837f74",
+     "skill": "identify statistical patterns",
+     "label": "borderline"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+     "skill": "use data processing techniques",
+     "label": "right"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "382c11ed-20d5-4ae7-b60e-15fec527fa6c",
+     "skill": "apply statistical analysis techniques",
+     "label": "borderline"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "6360a934-cc87-4954-9656-b32db20592e3",
+     "skill": "quantitative analysis",
+     "label": "right"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "d5ac6a93-7fba-49d4-93fd-b38d23b556e8",
+     "skill": "inform on interest rates",
+     "label": "wrong"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "e2887d71-8ff4-4188-9926-22bdaefa7713",
+     "skill": "develop predictive models",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "9359cabf-2521-4f8c-9abc-107f2aa70329",
+     "skill": "follow laboratory manuals",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "c544a9f3-5945-4b54-afed-de0697852817",
+     "skill": "report analysis results",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "d05d0dc5-95f6-4287-8884-f54fcfea5178",
+     "skill": "report the results of treatment",
+     "label": "right"
+    },
+    {
+     "course": "plurilingual-intercultural-education",
+     "skill_id": "310da5da-517c-4496-a673-92001098a2b7",
+     "skill": "modern languages",
+     "label": "right"
+    },
+    {
+     "course": "tourism-economics",
+     "skill_id": "469e19ed-a0bd-445a-ae2d-4ba9430e296b",
+     "skill": "promote sustainability",
+     "label": "wrong"
+    },
+    {
+     "course": "tourism-economics",
+     "skill_id": "7cefbd03-d544-4184-a9b4-caa1eea2a646",
+     "skill": "environmental impact of tourism",
+     "label": "right"
+    },
+    {
+     "course": "tourism-economics",
+     "skill_id": "d1910ad7-0c87-4f38-8a41-7c193e5dc16d",
+     "skill": "macroeconomics",
+     "label": "right"
+    },
+    {
+     "course": "tourism-economics",
+     "skill_id": "f975091a-e5a5-4472-ac17-11680e53e98f",
+     "skill": "seek innovation in current practices",
+     "label": "right"
+    }
+   ]
+  },
+  "course_lines_rerank": {
+   "lost": 13,
+   "right": 9,
+   "borderline": 2,
+   "wrong": 2,
+   "skills": [
+    {
+     "course": "industrial-electronics",
+     "skill_id": "f0ab5d57-4be7-411b-afce-b4a76a142302",
+     "skill": "electrical machines",
+     "label": "right"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "06670261-ea6b-4b52-a915-c7d4ff837f74",
+     "skill": "identify statistical patterns",
+     "label": "borderline"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "d5ac6a93-7fba-49d4-93fd-b38d23b556e8",
+     "skill": "inform on interest rates",
+     "label": "wrong"
+    },
+    {
+     "course": "maths-and-statistics",
+     "skill_id": "e2887d71-8ff4-4188-9926-22bdaefa7713",
+     "skill": "develop predictive models",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+     "skill": "gather experimental data",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "c544a9f3-5945-4b54-afed-de0697852817",
+     "skill": "report analysis results",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "d05d0dc5-95f6-4287-8884-f54fcfea5178",
+     "skill": "report the results of treatment",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "d512d178-37a6-4eab-a660-412d2bb0824a",
+     "skill": "test procedures",
+     "label": "right"
+    },
+    {
+     "course": "molecular-cell-biology-labs",
+     "skill_id": "de134835-030e-4f79-9873-e87c34c1a0db",
+     "skill": "laboratory-based sciences",
+     "label": "right"
+    },
+    {
+     "course": "plurilingual-intercultural-education",
+     "skill_id": "c683335e-b862-44a5-9d37-fc85b39cf022",
+     "skill": "establish communication with foreign cultures",
+     "label": "borderline"
+    },
+    {
+     "course": "plurilingual-intercultural-education",
+     "skill_id": "dfd158e3-dc56-4415-b24b-3d3554347863",
+     "skill": "foster dialogue in society",
+     "label": "wrong"
+    },
+    {
+     "course": "tourism-economics",
+     "skill_id": "7cefbd03-d544-4184-a9b4-caa1eea2a646",
+     "skill": "environmental impact of tourism",
+     "label": "right"
+    },
+    {
+     "course": "tourism-economics",
+     "skill_id": "f975091a-e5a5-4472-ac17-11680e53e98f",
+     "skill": "seek innovation in current practices",
+     "label": "right"
+    }
+   ]
+  }
+ }
+}
