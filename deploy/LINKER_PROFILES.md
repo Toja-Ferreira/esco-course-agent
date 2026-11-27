@@ -205,7 +205,8 @@ see the note below). If `LINKER_PROFILE` changes, these describe another system:
 | line 42 (occupation search 0.942): not affected (occupation index, not the skill linker) | 2026-11-20 "Occupation search smoke test" | — |
 
 **Note on candidates per phrase:** README line 46 and the 19 Nov finding say 6 was
-adopted, and the 93 suggestions of 20 Nov were made with 6, but commit 53fb1c6
-(23 Nov, "Study logging …") set `PER_QUERY_K` back to 4 without saying so; the current
-code and the 27 Nov replay use 4. Decide which is intended before the study; whichever
-it is, the 93-row precision was measured on 6.
+adopted (0a71976), and the 93 suggestions of 20 Nov were made with 6. Commit 53fb1c6
+(23 Nov) had set `PER_QUERY_K` back to 4 without saying so; 9b3f87b (on master, under
+this branch) restores 6 and pins it with a test, and findings (27 Nov) records that the
+deployed agent ran with 4 from 53fb1c6 until then. Deploying this branch therefore also
+changes the deployed agent from 4 to 6 candidates per phrase, whatever the linker profile.

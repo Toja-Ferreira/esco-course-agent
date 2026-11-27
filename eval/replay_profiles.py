@@ -37,8 +37,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from esco_agent import linker_use  # noqa: E402
-from esco_agent.suggest import (course_text, gather_candidates, load_sections,  # noqa: E402
-                                propose_queries, suggest_skills)
+from esco_agent.suggest import (PER_QUERY_K, course_text, gather_candidates,  # noqa: E402
+                                load_sections, propose_queries, suggest_skills)
 
 COURSES = sorted(p.stem for p in (ROOT / "courses").glob("*.json"))
 DATE = "2026-11-27"
@@ -49,11 +49,19 @@ RUNS = 3
 PROFILES = ("default", "course_lines", "course_lines_rerank")
 
 
+# Outputs carry the candidates per phrase they ran with. The first replays (files
+# without "k6": 2026-11-27_replay_<profile>.json, _report.json) ran with 4, the value
+# 53fb1c6 had set by mistake; 6 is the agent's (restored in 9b3f87b).
+TAG = f"k{PER_QUERY_K}"
+
+
 def runs_file(profile: str) -> Path:
-    return RES / f"{DATE}_replay_{profile}.json"
+    return RES / f"{DATE}_replay_{TAG}_{profile}.json"
 
 
-SHEET = RES / f"{DATE}_replay_new_unlabelled_v2.csv"   # v1 (53 rows, whole text reranked) deleted unlabelled
+REPORT = RES / f"{DATE}_replay_{TAG}_report.json"
+# v1 (53 rows, whole text reranked) and v2 (58 rows, k=4) were deleted unlabelled
+SHEET = RES / f"{DATE}_replay_new_unlabelled_v3.csv"
 
 
 def judge_llm():
@@ -141,7 +149,8 @@ async def run_profile(profile: str) -> None:
     phrases = json.loads(PHRASES.read_text(encoding="utf-8"))
     model, judge = judge_llm()
     server = start_server()
-    out = {"profile": profile, "judge_model": model, "phrases": PHRASES.name, "runs": []}
+    out = {"profile": profile, "judge_model": model, "phrases": PHRASES.name,
+           "per_query_k": PER_QUERY_K, "runs": []}
     for r in range(1, RUNS + 1):
         run = []
         for c in COURSES:
@@ -191,7 +200,7 @@ def report() -> None:
     sets = {p: suggestion_sets(r) for p, r in data.items()}
     stable = {p: set.intersection(*s) for p, s in sets.items()}
     anyrun = {p: set.union(*s) for p, s in sets.items()}
-    out = {"noise_default_per_course": {}, "profiles": {}}
+    out = {"per_query_k": PER_QUERY_K, "noise_default_per_course": {}, "profiles": {}}
     for c in COURSES:
         a = {x for x in anyrun["default"] if x[0] == c}
         st = {x for x in stable["default"] if x[0] == c}
@@ -230,7 +239,7 @@ def report() -> None:
                                     "wrong": lab.count("wrong")},
             "new_unlabelled_distinct": len(anyrun[p] - labels.keys()),
             "per_course": per_course}
-    (RES / f"{DATE}_replay_report.json").write_text(json.dumps(out, indent=1, ensure_ascii=False),
+    REPORT.write_text(json.dumps(out, indent=1, ensure_ascii=False),
                                                     encoding="utf-8")
     write_sheet(data, labels)
     print(json.dumps({p: {k: v for k, v in d.items() if k not in ("per_course",)}
