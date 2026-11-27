@@ -13,6 +13,20 @@ COPY requirements.txt .
 RUN pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu \
  && pip install -r requirements.txt
 
+# GPU build, only for the linker profile course_lines_rerank (deploy/LINKER_PROFILES.md):
+#   docker compose build --build-arg TORCH_VARIANT=cu126
+# The default (cpu) leaves the layers above untouched and this step changes nothing,
+# so the usual deploy builds the same image. The CUDA variant must exist for
+# torch 2.14.0 and suit the VM's driver (nvidia-smi); the second pip line re-asserts
+# the pins, and pip check fails the build on a broken set.
+ARG TORCH_VARIANT=cpu
+RUN if [ "$TORCH_VARIANT" != "cpu" ]; then \
+      pip uninstall -y torch \
+   && pip install torch==2.14.0 --index-url "https://download.pytorch.org/whl/$TORCH_VARIANT" \
+   && pip install -r requirements.txt \
+   && pip check; \
+    fi
+
 # Saved in every session file, so results can be tied to the code that produced them:
 #   GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build
 ARG GIT_COMMIT=unknown
