@@ -39,20 +39,21 @@ def tester_roles() -> frozenset[str]:
 
 
 def usable_profiles() -> set[str]:
-    """Profiles a session can run with: the server's, or all of them once some
-    role may override. Only their resources are loaded."""
-    return set(PROFILES) if tester_roles() else {server_profile()[0]}
+    """Profiles a session can run with: the server's and what it falls back to,
+    or all of them once some role may override. Only their resources are loaded."""
+    if tester_roles():
+        return set(PROFILES)
+    out, p = {DEFAULT}, server_profile()[0]
+    while p != DEFAULT:
+        out.add(p)
+        p = FALLBACK[p]
+    return out
 
 
 def resources_needed() -> set[str]:
-    """Resources of the usable profiles and of what they fall back to (the
-    rerank profile falls back to course_lines, so it loads the names index too)."""
-    out: set[str] = set()
-    for p in usable_profiles():
-        while p != DEFAULT:
-            out |= needs(p)
-            p = FALLBACK[p]
-    return out
+    """Resources of the usable profiles (the rerank profile falls back to
+    course_lines, so with it the names index is loaded too)."""
+    return set().union(*(needs(p) for p in usable_profiles()))
 
 
 def choose(requested: str | None, role: str | None) -> dict:

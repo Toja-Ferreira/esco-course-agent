@@ -114,10 +114,12 @@ async def link_text(text: str, k: int = 20, include_descriptions: bool = False,
     probabilities and are not comparable across calls.
     include_descriptions adds ESCO's definition of each skill; use it when a
     label alone is ambiguous ("types of strings" is about musical instruments).
-    profile: the linker profile (default: the server's); "linker" in the result
-    says which one ran and why, if it differs. rerank_budget_s: reranking time
-    left in the caller's first turn (the reranker is skipped once it is spent).
     """
+    # Not in the docstring (an LLM may read it as the tool's description):
+    # profile: the linker profile (default: the server's); "linker" in the result
+    # says which one ran and why, if it differs. rerank_budget_s: reranking time
+    # left in the caller's first turn (the reranker is skipped once it is spent).
+    # Both are set by the agent's code, never by a model (graph.llm_tools).
     if not text.strip():
         raise ToolError("text is empty")
     k = max(1, min(int(k), MAX_LINK_K))

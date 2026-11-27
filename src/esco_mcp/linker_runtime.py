@@ -165,7 +165,7 @@ class LinkerRuntime:
         if fallback:
             self.counters["profile_fallback"] += 1
         info = {"requested": requested, "profile": active, "fallback": fallback,
-                "rerank": None, "rerank_s": None}
+                "rerank": None, "rerank_s": None, "gpu_s": None}
         loop = asyncio.get_running_loop()
         q = clean(text)
         ranked = await loop.run_in_executor(self.cpu, self.linker.ranked, q, active)
@@ -182,10 +182,15 @@ class LinkerRuntime:
             self.counters["rerank_turn_limit"] += 1
             return ranked
         t0 = time.monotonic()
-        job = loop.run_in_executor(self.gpu, self.linker.rerank, q, ranked, depth)
+
+        def scored():   # on the GPU worker: the scoring time alone, without the queue
+            t = time.monotonic()
+            return self.linker.rerank(q, ranked, depth), time.monotonic() - t
+
+        job = loop.run_in_executor(self.gpu, scored)
         try:
-            out = await asyncio.wait_for(job, limit)
-            info["rerank"] = "ok"
+            out, gpu_s = await asyncio.wait_for(job, limit)
+            info["rerank"], info["gpu_s"] = "ok", round(gpu_s, 3)
         except asyncio.TimeoutError:
             # a job still waiting in the queue is cancelled; one already running finishes
             # on the GPU and its result is dropped

@@ -467,7 +467,7 @@ class Sessions:
             "first_turn": s.get("first_turn_log", []),
             # linker profile: requested, chosen by (server / tester override), what ran,
             # fallbacks; "degraded" marks sessions to drop or separate in the analysis
-            "linker": linker_use.summary(s["linker"], s.get("linker_calls", [])),
+            "linker": linker_use.summary(s["linker"], s.get("linker_calls", []), s.get("linker_turns", [])),
             "ui": s.get("ui", []),            # cards the teacher opened, with times
             "chat": s["chat"],            # what the teacher saw, with button use marked
             "resumed": s.get("resumed", []),   # times the page was reloaded and picked up again
@@ -515,7 +515,7 @@ class Sessions:
              "expected": expected[:5000], "stage": stage, "course_name": course_name or None,
              "sections": {}, "started": False, "turns": 0, "chat": [],
              "created": _now(), "lock": asyncio.Lock(),
-             "linker": choice, "linker_calls": [],
+             "linker": choice, "linker_calls": [], "linker_turns": [],
              "path": self.dir / f"{datetime.now():%Y-%m-%d_%H%M%S}_{participant}_{sid[:6]}.json"}
         self.sessions[sid] = s
         hello = (intake.MESSAGES[language]["hello_named"].format(name=course_name) if course_name
@@ -696,6 +696,7 @@ class Sessions:
             s["usage"] = usage.add(s.get("usage"), turn)
             s.setdefault("llm_timeouts", []).extend(timeouts)
             s["linker_calls"].extend(calls)
+            s["linker_turns"].extend(linker_use.turns())
 
     async def _stream(self, s: dict, graph, graph_input: dict, report) -> dict:
         async for mode, chunk in graph.astream(graph_input, self._config(s),

@@ -86,3 +86,31 @@ def test_course_lines_rerank_matches_linker(fixture):
         for r, (a, b) in enumerate(zip(got, want), 1):
             assert abs(score[a] - score[b]) < TIE, f"{k} rank {r}: {a} vs {b}"
     assert exact >= 0.9 * len(fixture["lines"]), f"only {exact} of {len(fixture['lines'])} exact"
+
+
+def test_default_is_identical_under_three_concurrent_calls(linker, monkeypatch):
+    """The deployed path (async link_text -> CPU worker -> first_stage) with three
+    calls at once must give the 3645d54f reference rankings."""
+    import asyncio
+
+    from test_parity import QUERIES, REFERENCE as DEFAULT_REF
+
+    from esco_mcp import server
+    from esco_mcp.linker_runtime import LinkerRuntime
+
+    monkeypatch.delenv("LINKER_PROFILE", raising=False)
+    monkeypatch.delenv("LINKER_TESTER_ROLES", raising=False)
+    monkeypatch.setattr(server, "_state", {"linker": linker, "runtime": LinkerRuntime(linker).load()})
+    server._ready.set()
+    expected = json.loads(DEFAULT_REF.read_text())
+
+    async def go():
+        keys = sorted(QUERIES)
+        outs = await asyncio.gather(*(server.link_text(QUERIES[k], k=len(expected[k])) for k in keys))
+        return dict(zip(keys, outs))
+
+    for key, out in asyncio.run(go()).items():
+        assert out["linker"]["profile"] == "default"
+        got = [("http://data.europa.eu/esco/skill/" + s["id"], s["score"]) for s in out["skills"]]
+        assert [u for u, _ in got] == [u for u, _ in expected[key]], key
+        assert all(abs(s - e) <= 1e-3 for (_, s), (_, e) in zip(got, expected[key]))  # rounded to 3 places

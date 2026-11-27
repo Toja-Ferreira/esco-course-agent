@@ -25,9 +25,12 @@ URI = "http://data.europa.eu/esco/skill/"
 @pytest.fixture(autouse=True)
 def env(monkeypatch):
     for v in ("LINKER_TESTER_ROLES", "LINKER_RERANK_CALL_TIMEOUT_S", "LINKER_RERANK_TURN_BUDGET_S",
-              "LINKER_RERANKER_PATH", "LINKER_NAMES_INDEX"):
+              "LINKER_RERANKER_PATH", "LINKER_NAMES_INDEX", "LINKER_RERANK_ALL_OR_NOTHING",
+              "LINKER_RERANK_EST_S"):
         monkeypatch.delenv(v, raising=False)
     monkeypatch.setenv("LINKER_PROFILE", "course_lines_rerank")
+    linker_use._committed.clear()
+    monkeypatch.setitem(linker_use._per_phrase, "s", None)
 
 
 class FakeLinker:
@@ -189,6 +192,50 @@ def test_first_turn_sets_the_reranking_budget_and_spends_it():
 
     after = asyncio.run(go())
     assert seen[0] == 60.0 and seen[1] == 58.0 and after is None   # spent per call, cleared after
+    assert linker_use._committed == {}                              # released after the searches
+
+
+# --- all or nothing -----------------------------------------------------------------
+
+def test_all_or_nothing_reranks_a_turn_that_fits_and_commits_its_phrases():
+    linker_use.start("course_lines_rerank")
+    d = linker_use.plan_rerank_turn(26)               # 26 x 1.5 s = 39 s <= 60 s
+    assert d["turn_profile"] == "course_lines_rerank" and linker_use.profile() == "course_lines_rerank"
+    assert sum(linker_use._committed.values()) == 26
+    linker_use.record({"profile": "course_lines_rerank", "rerank": "ok", "rerank_s": 1.5, "gpu_s": 1.5})
+    assert sum(linker_use._committed.values()) == 25
+    linker_use.end_turn()
+    assert linker_use._committed == {}
+
+
+def test_all_or_nothing_runs_the_whole_turn_on_course_lines_when_the_queue_is_too_long():
+    linker_use._committed[999] = 26                    # another teacher's turn is reranking
+    linker_use.start("course_lines_rerank")
+    d = linker_use.plan_rerank_turn(26)                # (26 + 26) x 1.5 s = 78 s > 60 s
+    assert d["turn_profile"] == "course_lines" and "78 s" in d["reason"]
+    assert linker_use.profile() == "course_lines" and 999 in linker_use._committed
+    linker_use.end_turn()
+    assert linker_use.profile() == "course_lines_rerank"    # later turns ask for rerank again
+    choice = {"requested": "course_lines_rerank", "profile": "course_lines_rerank",
+              "chosen_by": "server", "override_refused": None}
+    log = linker_use.summary(choice, [{"profile": "course_lines", "fallback": None}], [d])
+    assert log["degraded"] and log["turns"][0]["turn_profile"] == "course_lines"
+
+
+def test_all_or_nothing_can_be_turned_off_and_skips_other_profiles(monkeypatch):
+    monkeypatch.setenv("LINKER_RERANK_ALL_OR_NOTHING", "0")
+    linker_use.start("course_lines_rerank")
+    assert linker_use.plan_rerank_turn(26) is None and linker_use.profile() == "course_lines_rerank"
+    monkeypatch.delenv("LINKER_RERANK_ALL_OR_NOTHING")
+    linker_use.start("course_lines")
+    assert linker_use.plan_rerank_turn(26) is None
+
+
+def test_the_time_per_phrase_follows_the_reranker():
+    linker_use.start("course_lines_rerank")
+    for _ in range(20):
+        linker_use.record({"profile": "course_lines_rerank", "rerank": "ok", "rerank_s": 4.0, "gpu_s": 3.0})
+    assert abs(linker_use.per_phrase_s() - 3.0) < 0.05   # queue waits are not counted
 
 
 # --- health ------------------------------------------------------------------------
@@ -212,10 +259,10 @@ def test_health_reports_the_active_profile_and_fallback_reason(tmp_path, monkeyp
 
 # --- three teachers at once ---------------------------------------------------------
 
-def test_three_concurrent_first_turns_on_the_rerank_profile(monkeypatch, capsys):
+def three_first_turns(monkeypatch):
     """Each first turn: the whole course text plus 25 search phrases, through the
-    MCP tool, the GPU queue and the agent's budget. The mocked reranker takes
-    1.5 s per phrase; all three share one GPU queue."""
+    MCP tool, the GPU queue and the agent's budget, as assistant.first_turn does.
+    The mocked reranker takes 1.5 s per phrase; all three share one GPU queue."""
     gpu_ok(monkeypatch)
     fake = FakeLinker(latency=1.5)
     monkeypatch.setattr(server, "_state", {"linker": fake, "runtime": LinkerRuntime(fake).load()})
@@ -231,11 +278,19 @@ def test_three_concurrent_first_turns_on_the_rerank_profile(monkeypatch, capsys)
 
     async def first_turn(n):
         calls = linker_use.start("course_lines_rerank")
-        linker_use.set_budget(linker_use.turn_budget_s())
         queries = [f"session {n} phrase {i:02d}" for i in range(25)]
         t0 = time.monotonic()
-        await gather_candidates(mcp_link, SECTIONS, queries)
+        decision = linker_use.plan_rerank_turn(len(queries) + 1)
+        linker_use.set_budget(linker_use.turn_budget_s())
+        try:
+            await gather_candidates(mcp_link, SECTIONS, queries)
+        finally:
+            linker_use.set_budget(None)
+            linker_use.end_turn()
+        ran = sorted({c["profile"] for c in calls})
         return {"session": n, "elapsed_s": round(time.monotonic() - t0, 1), "phrases": len(calls),
+                "ran": ran[0] if len(ran) == 1 else ran,
+                "why": decision["reason"] if decision else None,
                 "reranked": sum(c["rerank"] == "ok" for c in calls),
                 "fell_back_at_60s": sum(c["rerank"] == "turn_limit" for c in calls),
                 "per_call_timeouts": sum(c["rerank"] == "timeout" for c in calls)}
@@ -243,14 +298,40 @@ def test_three_concurrent_first_turns_on_the_rerank_profile(monkeypatch, capsys)
     async def go():
         return await asyncio.gather(*(first_turn(n) for n in (1, 2, 3)))
 
-    results = asyncio.run(go())
+    return asyncio.run(go())
+
+
+def show(title, results, capsys):
     with capsys.disabled():
-        print("\nthree concurrent first turns, reranker mocked at 1.5 s per phrase:")
+        print(f"\n{title}:")
         for r in results:
-            print(f"  session {r['session']}: {r['elapsed_s']} s, {r['phrases']} phrases, "
+            print(f"  session {r['session']}: ran {r['ran']}, {r['elapsed_s']} s, {r['phrases']} phrases, "
                   f"{r['reranked']} reranked, {r['fell_back_at_60s']} fell back at the 60 s limit, "
-                  f"{r['per_call_timeouts']} per-call timeouts")
+                  f"{r['per_call_timeouts']} per-call timeouts" + (f" ({r['why']})" if r["why"] else ""))
+
+
+def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
+    """The default: the first turn to plan reranks all its phrases; the others,
+    which could not finish within 60 s behind it, run whole on course_lines."""
+    results = three_first_turns(monkeypatch)
+    show("three concurrent first turns, all or nothing (default), reranker mocked at 1.5 s/phrase",
+         results, capsys)
+    ran = sorted(r["ran"] for r in results)
+    assert ran == ["course_lines", "course_lines", "course_lines_rerank"]
     for r in results:
-        assert r["phrases"] == 26 and r["reranked"] + r["fell_back_at_60s"] + r["per_call_timeouts"] == 26
-        assert r["elapsed_s"] < 60 + 10 + 5      # the budget, one call's limit, slack
-        assert r["fell_back_at_60s"] > 0         # 3 x 26 x 1.5 s of GPU work cannot fit in 60 s
+        assert r["phrases"] == 26 and r["per_call_timeouts"] == 0
+        if r["ran"] == "course_lines_rerank":
+            assert r["reranked"] == 26 and r["fell_back_at_60s"] == 0
+        else:
+            assert r["reranked"] == 0 and r["elapsed_s"] < 5 and "turn limit" in r["why"]
+
+
+def test_three_concurrent_first_turns_partial(monkeypatch, capsys):
+    """With all or nothing off: each turn reranks until its 60 s are spent."""
+    monkeypatch.setenv("LINKER_RERANK_ALL_OR_NOTHING", "0")
+    results = three_first_turns(monkeypatch)
+    show("three concurrent first turns, partial (all or nothing off)", results, capsys)
+    for r in results:
+        assert r["ran"] == "course_lines_rerank" and r["phrases"] == 26
+        assert r["reranked"] + r["fell_back_at_60s"] + r["per_call_timeouts"] == 26
+        assert r["elapsed_s"] < 60 + 10 + 5 and r["fell_back_at_60s"] > 0

@@ -484,11 +484,14 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("reading")
         queries = await propose_queries(judge_llm, sections)
         progress("searching", n=len(queries))
+        # rerank turns: all phrases (+ the whole text) reranked, or the turn runs on course_lines
+        linker_use.plan_rerank_turn(len(queries) + 1)
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
         try:
             candidates = await gather_candidates(esco.link, sections, queries)
         finally:
             linker_use.set_budget(None)
+            linker_use.end_turn()
         progress("checking", n=len(candidates))
         result = await suggest_skills(candidates, judge_llm, sections)
         known = []

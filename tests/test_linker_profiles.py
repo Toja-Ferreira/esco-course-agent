@@ -200,3 +200,44 @@ async def _agent_passes_profile():
     await esco.link("C programming", 4)
     assert seen[0]["profile"] == "course_lines"
     assert [(c["requested"], c["profile"], c["fallback"]) for c in calls] == [("course_lines", "default", "x")]
+
+
+# --- the LLM's tools do not change --------------------------------------------
+
+def test_llm_sees_the_same_mcp_tools_as_before_the_profiles():
+    """graph.py (the CLI agent) binds MCP tools to its LLM: names, descriptions
+    and argument schemas must equal what the server exposed at 5e3f41a."""
+    from pathlib import Path
+
+    from langchain_mcp_adapters.tools import load_mcp_tools
+    from mcp import ClientSession
+    from mcp.client.stdio import stdio_client
+    from test_mcp_server import SERVER
+
+    from esco_agent.graph import llm_tools
+
+    async def tools():
+        async with stdio_client(SERVER) as (r, w):
+            async with ClientSession(r, w) as s:
+                await s.initialize()
+                return await load_mcp_tools(s)
+
+    before = json.loads((Path(__file__).parent / "reference" / "mcp_tool_schemas_5e3f41a.json").read_text())
+    now = {t.name: {"description": t.description, "args_schema": t.args_schema}
+           for t in llm_tools(asyncio.run(tools()))}
+    assert now == before
+
+
+def test_web_assistant_tools_have_no_linker_tool():
+    from esco_agent.assistant import TOOLS
+    names = {t["function"]["name"] for t in TOOLS}
+    assert not any("link" in n and "status" in n for n in names) and "linker_status" not in names
+
+
+def test_a_server_profile_enables_its_fallbacks(monkeypatch):
+    monkeypatch.setenv("LINKER_PROFILE", "course_lines_rerank")
+    assert linker_settings.usable_profiles() == {"course_lines_rerank", "course_lines", "default"}
+    monkeypatch.setenv("LINKER_PROFILE", "course_lines")
+    assert linker_settings.usable_profiles() == {"course_lines", "default"}
+    monkeypatch.setenv("LINKER_PROFILE", "default")
+    assert linker_settings.usable_profiles() == {"default"}
