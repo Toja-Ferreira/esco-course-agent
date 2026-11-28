@@ -31,6 +31,7 @@ import hmac
 import json
 import logging
 import os
+import re
 import secrets
 import uuid
 from datetime import datetime, timezone
@@ -218,6 +219,19 @@ GENERIC_START = ("understand ", "implement ", "design ", "apply ", "analyse ", "
 
 
 
+# a sentence that says the skills in it have nothing to do with the course
+UNRELATED = re.compile(r"(não|nao)\s+(têm|tem|estão|está)\s+relaç|sem relação|não\s+(se\s+)?relaciona"
+                       r"|nada a ver|unrelated|not related|no relation|nothing to do with|irrelevant",
+                       re.I)
+
+
+def presented(label: str, reply: str) -> bool:
+    """Whether the reply names the skill in a sentence that doesn't call it unrelated
+    ("…não têm relação com a UC (por exemplo, "manipulate puppets")")."""
+    return any(label.lower() in part.lower() and not UNRELATED.search(part)
+               for part in re.split(r"\n+|(?<=[.!?])\s+(?=[A-ZÀ-Ý*\"«-])", reply))
+
+
 def suggestions(state: dict, language: str, asked: set[str] | None = None) -> list[dict]:
     """Next messages worth offering, chosen by rules from the conversation's state
     (no LLM call: instant, free, and the same for every teacher in the same state).
@@ -236,6 +250,9 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
             out.append({"key": key, "text": text, "send": send})
 
     changed = {ch["skill_id"] for ch in state.get("text_changes") or []}
+    # text is offered only for a skill the last reply presented as relevant to the course
+    reply = next((m.content for m in reversed(state.get("messages") or [])
+                  if m.type == "ai" and isinstance(m.content, str) and m.content.strip()), "")
     # a text change waiting for a decision comes first (a failed one can't be accepted as is;
     # if it only described what the course already does, the way on is to teach the skill)
     for n, ch in enumerate(state.get("text_changes") or [], 1):
@@ -251,7 +268,8 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
     if searches:
         origin = f"search '{searches[-1]}'"
         for skill in (state.get("offered") or {}).values():
-            if skill.get("origin") == origin and skill["id"] not in changed:
+            if (skill.get("origin") == origin and skill["id"] not in changed
+                    and presented(skill["label"], reply)):
                 add("text", c["text"].format(skill=skill["label"]))
                 break
     pending = [n for n, k in enumerate(known, 1) if k["status"] == "pending"]
@@ -269,7 +287,8 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
         add("gap", c["gap"].format(occupation=occupations[0]["label"]))
     # a skill an occupation needs that the text doesn't show: offer a text change
     for skill in (state.get("offered") or {}).values():
-        if skill["origin"].startswith("required by") and skill["id"] not in changed:
+        if (skill["origin"].startswith("required by") and skill["id"] not in changed
+                and presented(skill["label"], reply)):
             add("text", c["text"].format(skill=skill["label"]))
             break
     # a topic from the first turn's search phrases that led to no suggestion and hasn't

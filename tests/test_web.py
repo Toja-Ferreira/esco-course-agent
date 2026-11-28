@@ -222,6 +222,7 @@ def test_suggested_messages_follow_the_conversation():
 
     state["occupations"] = [{"label": "software developer"}]
     state["offered"] = {"d": {"id": "d", "label": "debug software", "origin": "required by 'software developer'"}}
+    state["messages"] = [AIMessage("The course text does not show: debug software.")]
     chips = suggestions(state, "en")
     assert [c["text"] for c in chips][:2] == ["What is missing for software developer?",
                                               'Suggest text to cover "debug software"']
@@ -295,6 +296,7 @@ def test_suggestions_are_not_repeated_and_follow_searches_and_failed_drafts():
     state["offered"] = {
         "o": {"id": "o", "label": "older one", "origin": "search 'old'"},
         "g": {"id": "g", "label": "genetic engineering", "origin": "search 'manipulate DNA'"}}
+    state["messages"] = [AIMessage("O texto não mostra genetic engineering nem older one.")]
     texts = [c["text"] for c in suggestions(state, "pt")]
     assert "Sugere texto para cobrir «genetic engineering»" in texts
     assert not any("older one" in x for x in texts)
@@ -521,3 +523,27 @@ def test_a_skill_shown_by_an_accepted_text_change_carries_that_text_as_evidence(
     for not_yet in ({"status": "proposed"}, {"verified": False}):    # not accepted, or failed
         state["text_changes"] = [{**change, **not_yet}]
         assert panel(state)["skills"][0]["change_evidence"] is None
+
+
+# the reply to «manipulate DNA» in the genetics acceptance test (27 Nov 2026)
+PUPPETS = ("A pesquisa por «manipulate DNA» deu uma competência que o texto da UC suporta:\n\n"
+           "**7. genetic engineering** [knowledge] - \"Manipulation of the genetic material of an "
+           "organism using methods that insert new DNA into or remove heritable material from the "
+           "genome.\"\n- \"To manipulate DNA and to analyze nucleotide sequences\" (Objectives)\n\n"
+           "As restantes sugestões da ESCO para este tema não têm relação com a UC (por exemplo, "
+           "\"manipulate puppets\", \"manipulate plastic\", \"manipulate metal\", \"manipulate "
+           "wicker material\", \"manipulate sails on vessels\").\n\nQuer manter a 7 na lista?")
+
+
+def test_no_text_chip_for_a_skill_the_reply_calls_unrelated():
+    from esco_agent.web.app import suggestions
+    search = "search 'manipulate DNA'"
+    state = {"queries": ["manipulate DNA"], "events": [{"type": "search", "topic": "manipulate DNA"}],
+             "known": [{"id": "g", "label": "genetic engineering", "status": "pending", "origin": search}],
+             "offered": {i: {"id": i, "label": l, "origin": search} for i, l in
+                         [("p", "manipulate puppets"), ("m", "manipulate metal")]},
+             "messages": [AIMessage(PUPPETS)]}
+    assert not any(c["key"] == "text" for c in suggestions(state, "pt"))
+    # the same skill presented as one the course could cover does get the chip
+    state["messages"] = [AIMessage("A ESCO tem ainda «manipulate metal», que o texto não mostra.")]
+    assert "Sugere texto para cobrir «manipulate metal»" in [c["text"] for c in suggestions(state, "pt")]
