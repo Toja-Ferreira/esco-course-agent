@@ -1237,19 +1237,38 @@ function reveal(sel) {
   el.open = true; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 }
-// Skill and occupation names in the assistant's replies become links to the panel.
-// words after which a skill name still stands on its own ("and genetics", "a genetics")
-const LINK_AFTER = new Set(["e", "and", "ou", "or", "de", "do", "da", "dos", "das", "of", "a", "o",
-  "as", "os", "the", "com", "with", "em", "no", "na", "in", "para", "for", "to", "sobre", "on",
-  "about", "como", "é", "is", "nº", "number", "número", "competência", "skill", "ocupação", "occupation"]);
+// Skill and occupation names in the assistant's replies become links to the panel, but
+// only where the reply refers to that list item: with its number ("genetics (1)",
+// "1. genetics"), as a list item, or in «». The same word in prose ("the genetics of")
+// is just a word.
+function lineText(node, idx, dir) {
+  // the text of node's line (up to a <br> or the end of its block) before / after idx
+  const block = node.parentElement.closest("li, blockquote, .bubble");
+  let s = dir < 0 ? node.nodeValue.slice(0, idx) : node.nodeValue.slice(idx), n = node;
+  for (;;) {
+    while (n !== block && !(dir < 0 ? n.previousSibling : n.nextSibling)) n = n.parentNode;
+    if (n === block) return s;
+    n = dir < 0 ? n.previousSibling : n.nextSibling;
+    if (n.nodeName === "BR" || /^(UL|BLOCKQUOTE)$/.test(n.nodeName)) return s;
+    s = dir < 0 ? n.textContent + s : s + n.textContent;
+  }
+}
+function refersTo(node, start, end, id) {
+  const before = lineText(node, start, -1), after = lineText(node, end, 1);
+  const num = (before.match(/(?:^|[^\w])(\d{1,2})\.\s*$/) || after.match(/^\s*\((\d{1,2})\)/) || [])[1];
+  if (num) return +num === +id;
+  if (/«\s*$/.test(before) && /^\s*»/.test(after)) return true;
+  return node.parentElement.closest("li") !== null && !before.trim();   // starts a list item
+}
 function linkifyChat() {
   const refs = [];
   for (const sk of panelState.skills || []) if (sk.label.length >= 4) refs.push({ label: sk.label, kind: "n", id: sk.number });
   for (const o of panelState.occupations || []) if (o.label.length >= 4) refs.push({ label: o.label, kind: "o", id: o.rank });
   if (!refs.length) return;
   refs.sort((a, b) => b.label.length - a.label.length);
-  const byLabel = new Map(refs.map(r => [r.label.toLowerCase(), r]));
-  const rx = new RegExp("(?:\\b\\d{1,2}\\.\\s*)?(?<![\\w-])(" +
+  const byLabel = new Map();
+  for (const r of refs) { const k = r.label.toLowerCase(); byLabel.set(k, [...(byLabel.get(k) || []), r]); }
+  const rx = new RegExp("(?<![\\w-])(" +
     refs.map(r => r.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\w-])", "gi");
   document.querySelectorAll("#chat .msg.assistant:not(.typing):not(.streaming) .bubble, #chat .msg.action .bubble").forEach(b => {
     if (b.classList.contains("caret")) return;
@@ -1260,19 +1279,18 @@ function linkifyChat() {
       acceptNode: n => n.parentElement.closest(".ref, a, code, .flag") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
-      const text = node.nodeValue; rx.lastIndex = 0;
-      if (!rx.test(text)) continue;
-      rx.lastIndex = 0;
-      const frag = document.createDocumentFragment(); let last = 0, m;
+      const text = node.nodeValue, found = []; rx.lastIndex = 0; let m;
       while ((m = rx.exec(text))) {
-        const r = byLabel.get(m[1].toLowerCase()); if (!r) continue;
-        // "genetics" in "medical genetics" is part of another name, not skill "genetics"
-        const prev = /([A-Za-zÀ-ÿ]+)\s+$/.exec(text.slice(0, m.index));
-        if (!/^\d/.test(m[0]) && prev && !LINK_AFTER.has(prev[1].toLowerCase())) continue;
-        frag.append(text.slice(last, m.index));
+        const r = (byLabel.get(m[1].toLowerCase()) || []).find(r => refersTo(node, m.index, m.index + m[0].length, r.id));
+        if (r) found.push([m.index, m[0], r]);
+      }
+      if (!found.length) continue;
+      const frag = document.createDocumentFragment(); let last = 0;
+      for (const [at, word, r] of found) {
+        frag.append(text.slice(last, at));
         const btn = document.createElement("button");
-        btn.className = "ref"; btn.dataset[r.kind] = r.id; btn.textContent = m[0];
-        frag.append(btn); last = m.index + m[0].length;
+        btn.className = "ref"; btn.dataset[r.kind] = r.id; btn.textContent = word;
+        frag.append(btn); last = at + word.length;
       }
       frag.append(text.slice(last));
       node.replaceWith(frag);
