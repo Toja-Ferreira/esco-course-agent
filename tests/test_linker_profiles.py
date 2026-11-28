@@ -206,7 +206,9 @@ async def _agent_passes_profile():
 
 def test_llm_sees_the_same_mcp_tools_as_before_the_profiles():
     """graph.py (the CLI agent) binds MCP tools to its LLM: names, descriptions
-    and argument schemas must equal what the server exposed at 5e3f41a."""
+    and argument schemas must equal what master's server exposes (1d79c42; the
+    snapshot before was 5e3f41a, and master has since added include_descriptions
+    to get_occupation_skills)."""
     from pathlib import Path
 
     from langchain_mcp_adapters.tools import load_mcp_tools
@@ -222,7 +224,7 @@ def test_llm_sees_the_same_mcp_tools_as_before_the_profiles():
                 await s.initialize()
                 return await load_mcp_tools(s)
 
-    before = json.loads((Path(__file__).parent / "reference" / "mcp_tool_schemas_5e3f41a.json").read_text())
+    before = json.loads((Path(__file__).parent / "reference" / "mcp_tool_schemas_1d79c42.json").read_text())
     now = {t.name: {"description": t.description, "args_schema": t.args_schema}
            for t in llm_tools(asyncio.run(tools()))}
     assert now == before
