@@ -129,3 +129,10 @@ def test_the_occupation_button_sends_the_gap_check_and_logs_it(page):
     assert ui.value.post_data_json == {"session": "s1", "event": "button",
                                        "kind": "occupation_gap", "number": 1}
     assert page.locator("#chat .msg.user").last.text_content() == "O que falta para geneticist?"
+
+
+def test_a_portuguese_name_on_the_panel_still_links_the_english_name_in_the_reply(page):
+    show(page, {"skills": [skill(1, "genética", label_en="genetics")]},
+         ["A lista cobre **genetics** (1)."])
+    assert links(page) == [("genetics", "1")]
+    assert "genética" in page.text_content('#panel details.skill[data-n="1"] summary')

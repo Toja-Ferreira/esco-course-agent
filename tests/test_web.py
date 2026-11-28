@@ -551,3 +551,35 @@ def test_no_text_chip_for_a_skill_the_reply_calls_unrelated():
     # the same skill presented as one the course could cover does get the chip
     state["messages"] = [AIMessage("A ESCO tem ainda «manipulate metal», que o texto não mostra.")]
     assert "Sugere texto para cobrir «manipulate metal»" in [c["text"] for c in suggestions(state, "pt")]
+
+
+def test_portuguese_sessions_show_esco_names_in_portuguese(monkeypatch):
+    from esco_agent.web import app
+    monkeypatch.setattr(app, "pt_names", lambda: {
+        "g": ("genética", "Ciência da hereditariedade."), "occ": ("geneticista", "Investiga genes.")})
+    state = {"language": "pt",
+             "known": [{"id": "g", "label": "genetics", "type": "knowledge", "status": "accepted",
+                        "in_text": True, "description": "The study of heredity.", "evidence": []},
+                       {"id": "x", "label": "no translation", "type": "skill", "status": "pending",
+                        "in_text": True, "description": "English only.", "evidence": []}],
+             "occupations": [{"id": "occ", "label": "geneticist", "description": "Researches genes.",
+                              "top_matching_skills": [{"id": "g", "label": "genetics"}],
+                              "essential": [{"id": "g", "label": "genetics"}]}]}
+    p = app.panel(state)
+    assert [(s["label"], s["label_en"], s["definition"]) for s in p["skills"]] == [
+        ("genética", "genetics", "Ciência da hereditariedade."),
+        ("no translation", "no translation", "English only.")]          # falls back to English
+    o = p["occupations"][0]
+    assert (o["label"], o["label_en"], o["description"]) == ("geneticista", "geneticist", "Investiga genes.")
+    assert o["matched_on"] == ["genética"] and o["essential"][0]["label"] == "genética"
+    assert app.panel({**state, "language": "en"})["skills"][0]["label"] == "genetics"
+    # display only: the conversation's state is untouched
+    assert state["known"][0]["label"] == "genetics"
+
+
+def test_portuguese_esco_names_come_from_the_esco_data():
+    from esco_agent.web.app import pt_names
+    names = pt_names()
+    if not names:
+        pytest.skip("no ESCO data")
+    assert names["54b2c5ea-4475-4bf5-a433-b0dc5442e691"][0] == "genética"

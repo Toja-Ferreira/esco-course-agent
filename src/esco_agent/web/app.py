@@ -26,6 +26,7 @@ the same email gives the same hash across restarts; keep that file).
 from __future__ import annotations
 
 import asyncio
+import functools
 import hashlib
 import hmac
 import json
@@ -132,7 +133,29 @@ REASON_WORDS = {
            "not_wanted": "not wanted on the list"}}
 
 
-def gap_now(gap: dict | None, known: list[dict]) -> dict | None:
+@functools.cache
+def pt_names() -> dict[str, tuple[str, str]]:
+    """ESCO id -> (Portuguese label, Portuguese description), from the ESCO v1.2.1 data
+    (texts.parquet), for showing in Portuguese sessions. Display only: search, judge
+    and logs keep the English label and the URI. Empty if the data isn't there."""
+    import pandas as pd
+
+    from esco_core.linker import data_dir
+    try:
+        t = pd.read_parquet(data_dir() / "texts.parquet",
+                            columns=["conceptUri", "language", "preferredLabel", "description"])
+    except Exception:
+        return {}
+    t = t[(t["language"] == "pt") & t["preferredLabel"].fillna("").str.strip().astype(bool)]
+    return {u.rsplit("/", 1)[-1]: (lab, d or "")
+            for u, lab, d in zip(t["conceptUri"], t["preferredLabel"], t["description"])}
+
+
+def _english(i: str, label: str) -> str:
+    return label
+
+
+def gap_now(gap: dict | None, known: list[dict], name=_english) -> dict | None:
     """An occupation's gap against the list as it is now (not as it was when checked)."""
     if not gap or not isinstance(gap.get("essential"), list):
         return gap
@@ -143,24 +166,34 @@ def gap_now(gap: dict | None, known: list[dict]) -> dict | None:
         if n and known[n - 1]["status"] == "accepted":
             on_list += 1
         elif n and sk["in_text"]:
-            in_text.append({"number": n, "label": sk["label"]})
+            in_text.append({"number": n, "label": name(sk["id"], sk["label"])})
         else:
-            missing.append(sk["label"])
+            missing.append(name(sk["id"], sk["label"]))
     return {"essential": len(gap["essential"]), "on_list": on_list,
             "in_text": in_text, "not_in_text": missing}
 
 
-def essential_now(essential: list[dict], known: list[dict]) -> list[dict]:
+def essential_now(essential: list[dict], known: list[dict], name=_english) -> list[dict]:
     """An occupation's essential skills, those on the list now first, with their numbers."""
     number = {s["id"]: n for n, s in enumerate(known, 1)}
-    out = [{"label": sk["label"], "number": number.get(sk["id"]),
+    out = [{"label": name(sk["id"], sk["label"]), "number": number.get(sk["id"]),
             "on_list": bool(number.get(sk["id"]) and known[number[sk["id"]] - 1]["status"] == "accepted")}
            for sk in essential]
     return sorted(out, key=lambda sk: not sk["on_list"])
 
 
 def panel(state: dict) -> dict:
-    """The skill list and suggested text changes, as the page renders them."""
+    """The skill list and suggested text changes, as the page renders them. In a
+    Portuguese session, ESCO names and descriptions are shown in Portuguese (English
+    where ESCO has none); label_en is the name the conversation uses."""
+    pt = pt_names() if state.get("language") == "pt" else {}
+
+    def name(i: str, label: str) -> str:
+        return pt[i][0] if i in pt else label
+
+    def described(i: str, text: str) -> str:
+        return pt[i][1] if pt.get(i, ("", ""))[1] else text
+
     skills, changes_by_no = [], dict(enumerate(state.get("text_changes") or [], 1))
     for n, s in enumerate(state.get("known") or [], 1):
         # not on the page yet, but an accepted text change that passed its check shows it
@@ -169,30 +202,33 @@ def panel(state: dict) -> dict:
                        if c and c["status"] == "accepted" and c["verified"] else None)
         skills.append({
             "change_evidence": from_change,
-            "number": n, "label": s["label"], "type": s["type"], "status": s["status"],
+            "number": n, "label": name(s["id"], s["label"]), "label_en": s["label"],
+            "type": s["type"], "status": s["status"],
             "reuse": s.get("reuse", ""), "reject_reason": s.get("reject_reason"),
-            "reject_note": s.get("reject_note"), "in_text": s["in_text"], "definition": s["description"],
+            "reject_note": s.get("reject_note"), "in_text": s["in_text"], "definition": described(s["id"], s["description"]),
             "evidence": [{"section": e["section"], "text": e["text"]} for e in s["evidence"][:3]],
             "url": ESCO_PAGE + quote(SKILL_URI + s["id"], safe=""),
         })
     skill_no = {s["id"]: n for n, s in enumerate(state.get("known") or [], 1)}
-    changes = [{"number": n, "label": c["label"], "mode": c.get("mode", "show"),
+    changes = [{"number": n, "label": name(c.get("skill_id"), c["label"]), "label_en": c["label"],
+                "mode": c.get("mode", "show"),
                 "skill_number": skill_no.get(c.get("skill_id")),
                 "edited": bool(c.get("edited_by_teacher")),
                 "add_to_course": c.get("add_to_course") or [], "section": c["section"],
                 "section_text": (state.get("sections") or {}).get(c["section"], ""),
                 # the section around the new text, to show it in place
                 "around": split_at((state.get("sections") or {}).get(c["section"], ""), c.get("after")),
-                "definition": c.get("definition", ""),
+                "definition": described(c.get("skill_id"), c.get("definition", "")),
                 "text": c["text"], "verified": c["verified"], "reason": c.get("reason", ""),
                 "status": c["status"]}
                for n, c in enumerate(state.get("text_changes") or [], 1)]
-    occupations = [{"rank": r, "label": o["label"], "isco_group": o.get("isco_group", ""),
-                    "matched_on": [m["label"] for m in o.get("top_matching_skills", [])][:4],
+    occupations = [{"rank": r, "label": name(o["id"], o["label"]), "label_en": o["label"],
+                    "isco_group": o.get("isco_group", ""),
+                    "matched_on": [name(m["id"], m["label"]) for m in o.get("top_matching_skills", [])][:4],
                     "url": OCCUPATION_PAGE + quote(OCCUPATION_URI + o["id"], safe=""),
-                    "description": o.get("description", ""),
-                    "essential": essential_now(o.get("essential") or [], state.get("known") or []),
-                    "gap": gap_now(o.get("gap"), state.get("known") or [])}
+                    "description": described(o["id"], o.get("description", "")),
+                    "essential": essential_now(o.get("essential") or [], state.get("known") or [], name),
+                    "gap": gap_now(o.get("gap"), state.get("known") or [], name)}
                    for r, o in enumerate(state.get("occupations") or [], 1)]
     return {"skills": skills, "text_changes": changes, "occupations": occupations}
 

@@ -1270,8 +1270,11 @@ function refersTo(node, start, end, id) {
 }
 function linkifyChat() {
   const refs = [];
-  for (const sk of panelState.skills || []) if (sk.label.length >= 4) refs.push({ label: sk.label, kind: "n", id: sk.number });
-  for (const o of panelState.occupations || []) if (o.label.length >= 4) refs.push({ label: o.label, kind: "o", id: o.rank });
+  // the conversation uses ESCO's English names; a Portuguese session shows Portuguese ones
+  const add = (x, kind, id) => new Set([x.label_en || x.label, x.label]).forEach(
+    label => label.length >= 4 && refs.push({ label, kind, id }));
+  for (const sk of panelState.skills || []) add(sk, "n", sk.number);
+  for (const o of panelState.occupations || []) add(o, "o", o.rank);
   if (!refs.length) return;
   refs.sort((a, b) => b.label.length - a.label.length);
   const byLabel = new Map();
