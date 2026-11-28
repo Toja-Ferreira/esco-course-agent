@@ -136,3 +136,12 @@ def test_a_portuguese_name_on_the_panel_still_links_the_english_name_in_the_repl
          ["A lista cobre **genetics** (1)."])
     assert links(page) == [("genetics", "1")]
     assert "genética" in page.text_content('#panel details.skill[data-n="1"] summary')
+
+
+@pytest.mark.parametrize("width", [1366, 1920, 2560])
+def test_the_list_panel_takes_40_percent_of_the_width_up_to_900_px(page, width):
+    page.set_viewport_size({"width": width, "height": 900})
+    show(page, GENETICS, [])
+    panel = page.evaluate("document.getElementById('panel').getBoundingClientRect().width")
+    assert panel == pytest.approx(min(0.4 * width, 900), abs=1)
+    page.set_viewport_size({"width": 1280, "height": 720})
