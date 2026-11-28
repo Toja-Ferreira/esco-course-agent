@@ -505,3 +505,19 @@ def test_accepted_text_is_shown_and_kept_where_it_was_placed():
     assert panel(state)["text_changes"][0]["around"] == ("THEME I. PCR\nTOPIC V. Ames", "notes")
     assert sections_after(state)["Contents"] == "THEME I. PCR\nTOPIC V. Ames\nTOPIC VI. Cloning\nnotes"
     assert state["sections"]["Contents"] == "THEME I. PCR\nTOPIC V. Ames\nnotes"   # original kept
+
+
+def test_a_skill_shown_by_an_accepted_text_change_carries_that_text_as_evidence():
+    from esco_agent.web.app import panel
+    stem = {"id": "s", "label": "stem cells", "type": "knowledge", "status": "accepted",
+            "in_text": False, "description": "", "evidence": [], "origin": "required by 'g'",
+            "text_change": 1}
+    change = {"skill_id": "s", "label": "stem cells", "section": "Contents",
+              "text": "THEME VII. Stem cells and pluripotency.", "verified": True,
+              "status": "accepted"}
+    state = {"known": [stem], "text_changes": [change], "sections": {"Contents": "THEME I."}}
+    assert panel(state)["skills"][0]["change_evidence"] == {
+        "change": 1, "section": "Contents", "text": "THEME VII. Stem cells and pluripotency."}
+    for not_yet in ({"status": "proposed"}, {"verified": False}):    # not accepted, or failed
+        state["text_changes"] = [{**change, **not_yet}]
+        assert panel(state)["skills"][0]["change_evidence"] is None

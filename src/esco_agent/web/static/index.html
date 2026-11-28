@@ -510,7 +510,7 @@ const T = {
     placeholder: "Escreva aqui…",
     list: "Lista de competências", readDefinition: "Antes de decidir, leia a definição ESCO: o nome da competência, sozinho, pode enganar.", listEmpty: "Ainda vazia. Diga ao assistente quais quer manter, ou use os botões abaixo.",
     pending: "Sugeridas, por decidir", rejected: "Removidas", changes: "Alterações de texto sugeridas",
-    keep: "Manter", remove: "Remover", notInText: "não está no texto",
+    keep: "Manter", remove: "Remover", notInText: "não está no texto", fromChange: n => `alteração ${n} aceite`,
     definition: "Definição ESCO", evidence: "No seu texto", esco: "Ver na ESCO ↗",
     noEvidence: "O texto da unidade curricular não mostra esta competência.",
     passed: "verificação passou", failed: "verificação falhou",
@@ -591,7 +591,7 @@ const T = {
     placeholder: "Write here…",
     list: "Skill list", readDefinition: "Before deciding, read the ESCO definition: a skill's name alone can mislead.", listEmpty: "Empty so far. Tell the assistant which skills to keep, or use the buttons below.",
     pending: "Suggested, not decided", rejected: "Removed", changes: "Suggested text changes",
-    keep: "Keep", remove: "Remove", notInText: "not in the text",
+    keep: "Keep", remove: "Remove", notInText: "not in the text", fromChange: n => `accepted text change ${n}`,
     definition: "ESCO definition", evidence: "In your text", esco: "View on ESCO ↗",
     noEvidence: "The course text doesn't show this skill.",
     passed: "check passed", failed: "check failed",
@@ -1076,8 +1076,10 @@ async function send() {
 }
 
 function skillCard(s, open) {
+  const c = !s.in_text && s.change_evidence;
   const ev = s.in_text
     ? s.evidence.map(e => `<div class="quote">“${esc(e.text)}” <small>(${esc(e.section)})</small></div>`).join("")
+    : c ? `<div class="quote">“${esc(c.text)}” <small>(${esc(c.section)}, ${esc(t().fromChange(c.change))})</small></div>`
     : `<p>${esc(t().noEvidence)}</p>`;
   const act = s.status === "accepted"
     ? `<button class="btn small outline" data-act="reject-ask" data-n="${s.number}">${t().remove}</button>`
@@ -1091,7 +1093,7 @@ function skillCard(s, open) {
         s.reject_reason === "not_taught" && s.in_text ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : "";
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
     <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}</span>
-      ${s.in_text ? "" : `<span class="tag warn">${t().notInText}</span>`}</summary>
+      ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}</summary>
     <div class="body">
       ${why}
       <p><strong>${t().definition}:</strong> ${esc(s.definition) || "—"}</p>

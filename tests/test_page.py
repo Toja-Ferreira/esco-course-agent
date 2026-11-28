@@ -88,3 +88,13 @@ def test_a_skill_card_does_not_say_how_the_skill_was_found(page):
         {"section": "Objectives", "text": "An introduction to modern genetics."}])]}, [])
     card = page.text_content('#panel details.skill[data-n="1"]')
     assert "No seu texto" in card and "Encontrada por" not in card and "pesquisa" not in card
+
+
+def test_a_skill_shown_by_an_accepted_text_change_is_not_marked_not_in_the_text(page):
+    accepted = skill(23, "stem cells", in_text=False, change_evidence={
+        "change": 1, "section": "Contents", "text": "THEME VII. Stem cells and pluripotency."})
+    show(page, {"skills": [accepted, skill(24, "bioethics", in_text=False)]}, [])
+    card = page.text_content('#panel details.skill[data-n="23"]')
+    assert "não está no texto" not in card
+    assert "THEME VII. Stem cells and pluripotency." in card and "alteração 1 aceite" in card
+    assert "não está no texto" in page.text_content('#panel details.skill[data-n="24"]')

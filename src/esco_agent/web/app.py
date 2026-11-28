@@ -150,9 +150,14 @@ def gap_now(gap: dict | None, known: list[dict]) -> dict | None:
 
 def panel(state: dict) -> dict:
     """The skill list and suggested text changes, as the page renders them."""
-    skills = []
+    skills, changes_by_no = [], dict(enumerate(state.get("text_changes") or [], 1))
     for n, s in enumerate(state.get("known") or [], 1):
+        # not on the page yet, but an accepted text change that passed its check shows it
+        c = changes_by_no.get(s.get("text_change"))
+        from_change = ({"change": s["text_change"], "section": c["section"], "text": c["text"]}
+                       if c and c["status"] == "accepted" and c["verified"] else None)
         skills.append({
+            "change_evidence": from_change,
             "number": n, "label": s["label"], "type": s["type"], "status": s["status"],
             "reuse": s.get("reuse", ""), "reject_reason": s.get("reject_reason"),
             "reject_note": s.get("reject_note"), "in_text": s["in_text"], "definition": s["description"],
