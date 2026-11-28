@@ -49,7 +49,9 @@ async def search_occupations(skill_ids, isco_prefix, k):
 async def get_occupation_skills(occupation_id):
     return {"id": occupation_id, "label": "software developer", "isco_group": "2512",
             "description": f"description of {occupation_id}", "optional": [],
-            "essential": [{"id": i, "label": l, "type": "skill"} for i, l in ESSENTIAL.get(occupation_id, [])]}
+            "essential": [{"id": i, "label": l, "type": "skill",
+                           "description": ESCO[i]["description"] if i in ESCO else "Find and fix faults."}
+                          for i, l in ESSENTIAL.get(occupation_id, [])]}
 
 
 FAKE_ESCO = Esco(link, search_occupations, get_occupation_skills)
@@ -108,9 +110,9 @@ def call(name, **args):
     return AIMessage("", tool_calls=[{"name": name, "args": args, "id": name, "type": "tool_call"}])
 
 
-def run(agent, turns, language="en"):
+def run(agent, turns, language="en", judge=None):
     async def go():
-        graph = build_assistant(FAKE_ESCO, agent, Judge(), InMemorySaver())
+        graph = build_assistant(FAKE_ESCO, agent, judge or Judge(), InMemorySaver())
         cfg = {"configurable": {"thread_id": "t"}}
         state = await graph.ainvoke({"sections": SECTIONS, "language": language,
                                      "messages": [HumanMessage("course")]}, cfg)
@@ -297,7 +299,7 @@ def test_show_mode_draft_is_verified_and_accepting_it_adds_the_skill():
         "number": 1, "skill_id": "dbg", "label": "debug software", "mode": "show",
         "add_to_course": [], "section": "Contents",
         "text": "Students find and fix faults in their programs with gdb.", "verified": True,
-        "reason": "", "attempts": 1, "edited_by_teacher": False, "definition": "",
+        "reason": "", "attempts": 1, "edited_by_teacher": False, "definition": "Find and fix faults.",
         "after": "", "tried_description": False, "description_reason": "",
         "status": "accepted"}]
     assert saved["skills"][-1]["label"] == "debug software" and saved["skills"][-1]["text_change"] == 1
@@ -531,3 +533,34 @@ def test_new_text_is_placed_after_the_line_it_belongs_to():
     assert out["placed"] == 'after the line "- pointers and dynamic memory"'
     assert s["text_changes"][0]["after"] == "- pointers and dynamic memory"
     assert s["sections"] == SECTIONS                      # the course text itself is unchanged
+
+
+def test_the_gap_check_judges_like_the_first_turn():
+    """Same judge and rule as the first turn: ESCO definitions, numbered sentences, and
+    "shown" only with a cited sentence; a skill without one is "not in the text"."""
+    class Recording(Judge):
+        prompts = []
+
+        async def ainvoke(self, messages):
+            Recording.prompts.append(messages[-1][1] if len(messages) > 1 else messages[0][1])
+            if "operating systems: " in messages[0][1]:      # the gap check's call
+                return AIMessage(json.dumps({"judgements": [   # "covered", but no sentence
+                    {"skill": n, "verdict": "covered", "sentences": [4] if n == 1 else []}
+                    for n in (1, 2)]}))
+            return await super().ainvoke(messages)
+
+    agent = Agent(call("update_skill_list", accept=[1]), AIMessage("Kept."),
+                  call("find_occupations"), AIMessage("1. software developer"),
+                  call("check_occupation_gap", occupation=1), AIMessage("Gap."))
+    *_, s = run(agent, ["keep 1", "jobs?", "missing for 1?"], judge=Recording())
+    gap_prompt = next(p for p in Recording.prompts if "operating systems: " in p)
+    assert "Candidate skills" in gap_prompt and "Skills required by the occupation" not in gap_prompt
+    assert "operating systems: Features of operating systems such as Linux." in gap_prompt
+    assert "debug software: Find and fix faults." in gap_prompt
+    gap = last_result(s)
+    assert [x["label"] for x in gap["in_course_text_but_not_on_list"]] == [
+        "perform software unit testing", "operating systems"]   # 2 was already suggested
+    assert gap["in_course_text_but_not_on_list"][1]["evidence"] == [
+        {"section": "Contents", "text": "the Linux command line"}]
+    # cited no sentence, even after the validator's retry: under "the text doesn't show"
+    assert gap["not_in_course_text"] == ["debug software"]

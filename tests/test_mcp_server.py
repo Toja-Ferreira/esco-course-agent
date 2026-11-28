@@ -69,6 +69,11 @@ def test_server_end_to_end():
                 print(f"{top['label']}: {len(req['essential'])} essential, "
                       f"missing by id: {missing[:6]}")
 
+                assert "description" not in req["essential"][0]
+                err, desc = await call(s, "get_occupation_skills", occupation_id=top["id"],
+                                       include_descriptions=True)
+                assert not err and all(x["description"] for x in desc["essential"])
+
                 # full URIs are accepted too
                 err, _ = await call(s, "get_occupation_skills", occupation_id=
                                     "http://data.europa.eu/esco/occupation/" + top["id"])

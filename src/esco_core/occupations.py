@@ -33,6 +33,7 @@ class SkillRef:
     label: str
     skill_type: str
     reuse_level: str = ""
+    description: str = ""   # ESCO's definition of the skill
 
 
 @dataclass(frozen=True)
@@ -75,6 +76,7 @@ class OccupationIndex:
         self.occ_label = dict(zip(o["conceptUri"], o["preferredLabel"]))
         self.occ_description = dict(zip(o["conceptUri"], o["description"]))
         self.skill_label = dict(zip(s["conceptUri"], s["preferredLabel"]))
+        self.skill_description = dict(zip(s["conceptUri"], s["description"].fillna("")))
         self.isco_group = dict(zip(occ["conceptUri"], occ["iscoGroup"]))
         skills_file = data / "skills.parquet"
         sk = pd.read_parquet(skills_file) if skills_file.exists() else pd.DataFrame()
@@ -123,7 +125,8 @@ class OccupationIndex:
 
         def refs(kind: str) -> list[SkillRef]:
             sub = r[r["relationType"] == kind].sort_values("skillUri")
-            return [SkillRef(u, self.skill_label.get(u, u), t, self.skill_reuse.get(u, ""))
+            return [SkillRef(u, self.skill_label.get(u, u), t, self.skill_reuse.get(u, ""),
+                             self.skill_description.get(u, ""))
                     for u, t in zip(sub["skillUri"], sub["skillType"])]
 
         return OccupationSkills(

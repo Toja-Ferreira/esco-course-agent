@@ -157,12 +157,13 @@ def search_occupations(skill_ids: list[str], weights: list[float] | None = None,
 
 
 @mcp.tool()
-def get_occupation_skills(occupation_id: str) -> dict:
+def get_occupation_skills(occupation_id: str, include_descriptions: bool = False) -> dict:
     """List what one ESCO occupation requires: its essential and optional skills.
 
     occupation_id: an id from search_occupations. To find which essential
     skills a course is missing, compare the essential list here with the
     skills link_text found in the course.
+    include_descriptions adds ESCO's definition of each skill, as in link_text.
     """
     try:
         o = _get("occupations").get_occupation_skills(_full(occupation_id, OCC_PREFIX))
@@ -171,7 +172,9 @@ def get_occupation_skills(occupation_id: str) -> dict:
 
     def refs(skills):
         return [{"id": _short(s.uri), "label": s.label, "type": s.skill_type,
-                 "reuse": s.reuse_level} for s in skills]
+                 "reuse": s.reuse_level,
+                 **({"description": s.description} if include_descriptions else {})}
+                for s in skills]
 
     return {"id": _short(o.uri), "label": o.label, "isco_group": o.isco_group,
             "description": o.description,

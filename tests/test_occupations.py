@@ -35,6 +35,7 @@ def test_lookup_known_occupation(index):
     assert KNOWN_ESSENTIAL in {s.uri for s in occ.essential}
     assert not occ.label.startswith("http")
     assert all(not s.label.startswith("http") for s in occ.essential + occ.optional)
+    assert all(s.description for s in occ.essential)       # ESCO's definition, for the judge
     print(f"\n{occ.label} (ISCO {occ.isco_group}): "
           f"{len(occ.essential)} essential, {len(occ.optional)} optional")
 

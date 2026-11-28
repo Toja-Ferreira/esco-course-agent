@@ -64,10 +64,9 @@ from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
 from esco_agent import llm_calls, usage
-from esco_agent.coverage import judge_coverage, split_sentences
-from esco_agent.suggest import (Sections, _shorten, as_sections, course_text,
-                                gather_candidates, numbered_sentences, propose_queries,
-                                suggest_skills)
+from esco_agent.coverage import split_sentences
+from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
+                                propose_queries, suggest_skills)
 
 SKILL_URI = "http://data.europa.eu/esco/skill/"
 FIND_K = 8          # ESCO skills fetched per "anything on X?" search
@@ -672,22 +671,17 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 to_judge.append(skill)
         first_ok = True
         if to_judge:
-            sentences = numbered_sentences(w["sections"])
-            multi = len(as_sections(w["sections"])) > 1
-            shown = [f"[{s['section']}] {s['text']}" if multi else s["text"] for s in sentences]
-            res = await judge_coverage(judge_llm, shown, occ["label"],
-                                       [s["label"] for s in to_judge])
-            first_ok = res.first_attempt_valid
+            # the first turn's judge and rule: ESCO definitions, numbered sentences, and a
+            # skill counts as shown only with a cited sentence (otherwise: not in the text)
+            res = await suggest_skills(to_judge, judge_llm, w["sections"])
+            first_ok = res["first_attempt_valid"]
             origin = f"required by '{occ['label']}'"
-            for i, skill in enumerate(to_judge, 1):
-                jd = res.judgements[i]
-                if jd.verdict == "covered":
-                    evidence = [{"sentence": n, **sentences[n - 1]} for n in jd.sentences]
-                    known.append(_entry({**skill, "evidence": evidence}, origin, True))
-                    in_text.append((len(known), known[-1]))
-                else:
-                    offered[skill["id"]] = _entry(skill, origin, False)
-                    missing.append((None, offered[skill["id"]]))
+            for skill in res["suggested"]:
+                known.append(_entry(skill, origin, True))
+                in_text.append((len(known), known[-1]))
+            for skill in res["rejected"] + res["unverified"]:
+                offered[skill["id"]] = _entry(skill, origin, False)
+                missing.append((None, offered[skill["id"]]))
         # stored with the occupation: which essential skills, and whether the course
         # text shows each. The page works out "on the list" from the list as it is
         # now, so keeping a skill afterwards updates the card without a new check.
@@ -1019,7 +1013,7 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
 
     async def get_occupation_skills(occupation_id):
         return parse_tool_result(await mcp["get_occupation_skills"].ainvoke(
-            {"occupation_id": occupation_id}))
+            {"occupation_id": occupation_id, "include_descriptions": True}))
 
     return Esco(link, search_occupations, get_occupation_skills)
 
