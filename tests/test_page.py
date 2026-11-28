@@ -145,3 +145,15 @@ def test_the_list_panel_takes_40_percent_of_the_width_up_to_900_px(page, width):
     panel = page.evaluate("document.getElementById('panel').getBoundingClientRect().width")
     assert panel == pytest.approx(min(0.4 * width, 900), abs=1)
     page.set_viewport_size({"width": 1280, "height": 720})
+
+
+def test_a_portuguese_panel_shows_the_english_esco_name_under_the_portuguese_one(page):
+    occ = {**GENETICIST, "label": "Geneticista", "label_en": "geneticist"}
+    show(page, {"skills": [skill(1, "genética", label_en="genetics"),
+                           skill(2, "Haskell", label_en="Haskell")],       # same name: shown once
+                "occupations": [occ]}, [])
+    en = lambda sel: page.locator(f"#panel {sel} summary .label small.en").all_text_contents()
+    assert en('details.skill[data-n="1"]') == ["genetics"]
+    assert page.text_content('#panel details.skill[data-n="1"] summary .label').startswith("genética")
+    assert en('details.skill[data-n="2"]') == []
+    assert en('details.occ[data-o="1"]') == ["geneticist"]

@@ -215,6 +215,7 @@
   .change.st-failed .st { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
   .change.st-rejected { opacity: .75; }
   .change .label, .occ .label { font-weight: 600; flex: 1; }
+  .label small.en { display: block; font-weight: 400; font-size: 12px; color: var(--grey-3); margin-top: 1px; }
   .change .kind { display: block; font-size: 12px; font-weight: 400; color: var(--grey-3); margin-top: 1px; }
   .change .body, .occ .body { padding: 0 14px 12px; font-size: 13.5px; color: var(--grey-2); }
   .change .body .what { color: var(--text); margin: 2px 0 8px; }
@@ -1080,6 +1081,11 @@ async function send() {
   busy = false; $("send").disabled = false; $("box").focus();
 }
 
+// In a Portuguese session the panel shows ESCO's Portuguese name; the chat uses the
+// English one, so it goes underneath, small
+function enName(x) {
+  return x.label_en && x.label_en !== x.label ? `<small class="en" lang="en">${esc(x.label_en)}</small>` : "";
+}
 function skillCard(s, open) {
   const c = !s.in_text && s.change_evidence;
   const ev = s.in_text
@@ -1097,7 +1103,7 @@ function skillCard(s, open) {
         s.reject_note ? `: “${esc(s.reject_note)}”` : ""}${
         s.reject_reason === "not_taught" && s.in_text ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : "";
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
-    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}</span>
+    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${enName(s)}</span>
       ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}</summary>
     <div class="body">
       ${why}
@@ -1167,7 +1173,7 @@ function occCard(o, open) {
     : `<div class="actions"><button class="btn small" data-act="occ-gap" data-o="${o.rank}" data-msg="${esc(s.occGapMsg(o.label_en || o.label))}">${s.occCloser}</button></div>`;
   const [have, all] = ess.length ? [on, ess.length] : g ? [g.on_list, g.essential] : [null, null];
   return `<details class="occ" data-o="${o.rank}" ${open ? "open" : ""}>
-    <summary><span class="num">${o.rank}.</span><span class="label">${esc(o.label)}</span>
+    <summary><span class="num">${o.rank}.</span><span class="label">${esc(o.label)}${enName(o)}</span>
       ${all ? `<span class="tag ${have === all ? "" : "warn"}">${have}/${all}</span>` : ""}</summary>
     <div class="body">
       ${o.description ? `<p class="desc">${esc(o.description)}</p>` : ""}
