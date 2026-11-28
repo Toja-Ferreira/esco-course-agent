@@ -222,6 +222,10 @@
   .change dd { margin: 0; color: var(--text); }
   .change .h, .occ .h { margin: 8px 0 2px; font-weight: 600; color: var(--text); }
   .occ .h2 { margin: 6px 0 0; color: var(--grey-3); }
+  .occ .desc { color: var(--text); margin: 2px 0 8px; }
+  .occ ul.ess { max-height: 220px; overflow-y: auto; }
+  .occ ul.ess li.on { color: var(--text); }
+  .occ ul.ess .tag { font-size: 11px; }
   .change .txt { border-left: 3px solid var(--lime); padding: 2px 0 2px 10px; color: var(--text); white-space: pre-wrap; }
   .change ul, .occ ul { margin: 2px 0 4px; padding-left: 18px; }
   .change .check { font-size: 12.5px; margin: 8px 0 0; }
@@ -550,9 +554,9 @@ const T = {
     transversal: "Transversais", transversalHint: "gerais, comuns a muitas áreas",
     occupations: "Ocupações", occLead: n => `Ordenadas pelas ${n} competências da sua lista.`,
     occMatched: "Ligada a", occIsco: "Grupo ISCO", occEsco: "Ver na ESCO ↗",
-    occGap: (on, all) => `${on} de ${all} competências essenciais na lista`,
     occInText: "No texto, mas fora da lista", occMissing: "Não estão no texto da UC",
-    occNoGap: n => `Para ver o que falta, pergunte: “O que falta para a ocupação ${n}?”`,
+    occEssential: (on, all) => `Competências essenciais na ESCO: ${on} de ${all} na lista`, occOnList: "na lista",
+    occCloser: "Aproximar a UC desta ocupação", occGapMsg: o => `O que falta para ${o}?`,
     flagged: "⚠ Atenção: esta resposta cita algo que não foi encontrado no texto da unidade curricular nem nos resultados da ESCO. Confirme antes de usar.",
     recapExpected: "O que escreveu antes de começar", recapList: "A lista que construiu", recapLog: "A conversa",
     formTitle: "Perguntas finais", formLead: "Cerca de 3 minutos. Use a coluna da esquerda para se lembrar da sessão.",
@@ -631,9 +635,9 @@ const T = {
     transversal: "Transversal", transversalHint: "general, common to many fields",
     occupations: "Occupations", occLead: n => `Ranked by the ${n} skills on your list.`,
     occMatched: "Linked to", occIsco: "ISCO group", occEsco: "View on ESCO ↗",
-    occGap: (on, all) => `${on} of ${all} essential skills on the list`,
     occInText: "In the text, not on the list", occMissing: "Not in the course text",
-    occNoGap: n => `To see what is missing, ask: “What is missing for occupation ${n}?”`,
+    occEssential: (on, all) => `Essential skills in ESCO: ${on} of ${all} on the list`, occOnList: "on the list",
+    occCloser: "Bring the UC closer to this occupation", occGapMsg: o => `What is missing for ${o}?`,
     flagged: "⚠ Note: this reply quotes something that wasn't found in the course text or the ESCO results. Check it before relying on it.",
     recapExpected: "What you wrote before starting", recapList: "The list you built", recapLog: "The conversation",
     formTitle: "Closing questions", formLead: "About 3 minutes. Use the left column to recall the session.",
@@ -1150,16 +1154,24 @@ function changeActions(c) {
   return "";
 }
 function occCard(o, open) {
-  const s = t(), g = o.gap;
-  const gap = g ? `<p class="h">${esc(s.occGap(g.on_list, g.essential))}</p>
-      ${g.in_text.length ? `<p class="h2">${s.occInText}</p><ul>${g.in_text.map(k => `<li><button class="ref" data-n="${k.number}">${k.number}. ${esc(k.label)}</button></li>`).join("")}</ul>` : ""}
+  const s = t(), g = o.gap, ess = o.essential || [], on = ess.filter(k => k.on_list).length;
+  // ESCO's essential skills, from ESCO itself (no LLM): those on the list first, marked
+  const essential = ess.length ? `<p class="h">${esc(s.occEssential(on, ess.length))}</p>
+      <ul class="ess">${ess.map(k => k.on_list
+        ? `<li class="on"><button class="ref" data-n="${k.number}">${esc(k.label)}</button> <span class="tag">${s.occOnList}</span></li>`
+        : `<li>${esc(k.label)}</li>`).join("")}</ul>` : "";
+  // after "Aproximar a UC desta ocupação": what the course text shows (the judge's check)
+  const gap = g ? `${g.in_text.length ? `<p class="h2">${s.occInText}</p><ul>${g.in_text.map(k => `<li><button class="ref" data-n="${k.number}">${k.number}. ${esc(k.label)}</button></li>`).join("")}</ul>` : ""}
       ${g.not_in_text.length ? `<p class="h2">${s.occMissing}</p><ul>${g.not_in_text.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}`
-    : `<p class="hint">${esc(s.occNoGap(o.rank))}</p>`;
+    : `<div class="actions"><button class="btn small" data-act="occ-gap" data-o="${o.rank}" data-msg="${esc(s.occGapMsg(o.label_en || o.label))}">${s.occCloser}</button></div>`;
+  const [have, all] = ess.length ? [on, ess.length] : g ? [g.on_list, g.essential] : [null, null];
   return `<details class="occ" data-o="${o.rank}" ${open ? "open" : ""}>
     <summary><span class="num">${o.rank}.</span><span class="label">${esc(o.label)}</span>
-      ${g ? `<span class="tag ${g.on_list === g.essential ? "" : "warn"}">${g.on_list}/${g.essential}</span>` : ""}</summary>
+      ${all ? `<span class="tag ${have === all ? "" : "warn"}">${have}/${all}</span>` : ""}</summary>
     <div class="body">
+      ${o.description ? `<p class="desc">${esc(o.description)}</p>` : ""}
       ${o.matched_on.length ? `<p><strong>${s.occMatched}:</strong> ${o.matched_on.map(esc).join(", ")}</p>` : ""}
+      ${essential}
       ${gap}
       <div class="actions"><span class="hint">${s.occIsco} ${esc(o.isco_group)}</span>
         <a href="${esc(o.url)}" target="_blank" rel="noopener">${s.occEsco}</a></div>
@@ -1301,6 +1313,13 @@ document.addEventListener("click", e => {
 });
 $("panel").addEventListener("click", async e => {
   const b = e.target.closest("button[data-act]"); if (!b || busy) return;
+  if (b.dataset.act === "occ-gap") {               // the gap check, as a message; logged as a button
+    authFetch("api/ui", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify({ session, event: "button", kind: "occupation_gap", number: +b.dataset.o }) }).catch(() => {});
+    chip = { key: "occupation_gap", text: b.dataset.msg };
+    $("box").value = b.dataset.msg; send();
+    return;
+  }
   if (b.dataset.act === "change-msg") {
     chip = { key: b.dataset.key, text: b.dataset.msg };
     $("box").value = b.dataset.msg; autosize();

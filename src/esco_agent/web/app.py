@@ -64,7 +64,8 @@ OCCUPATION_URI = "http://data.europa.eu/esco/occupation/"
 
 
 FAMILIARITY = ("none", "low", "medium", "high")    # "Have you used ESCO before?" -> how well
-UI_EVENTS = {"open": ("skill", "text_change", "occupation", "before_after")}
+UI_EVENTS = {"open": ("skill", "text_change", "occupation", "before_after"),
+             "button": ("occupation_gap",)}   # "Aproximar a UC desta ocupação"
 MAX_UI_EVENTS = 3000
 
 
@@ -149,6 +150,15 @@ def gap_now(gap: dict | None, known: list[dict]) -> dict | None:
             "in_text": in_text, "not_in_text": missing}
 
 
+def essential_now(essential: list[dict], known: list[dict]) -> list[dict]:
+    """An occupation's essential skills, those on the list now first, with their numbers."""
+    number = {s["id"]: n for n, s in enumerate(known, 1)}
+    out = [{"label": sk["label"], "number": number.get(sk["id"]),
+            "on_list": bool(number.get(sk["id"]) and known[number[sk["id"]] - 1]["status"] == "accepted")}
+           for sk in essential]
+    return sorted(out, key=lambda sk: not sk["on_list"])
+
+
 def panel(state: dict) -> dict:
     """The skill list and suggested text changes, as the page renders them."""
     skills, changes_by_no = [], dict(enumerate(state.get("text_changes") or [], 1))
@@ -180,6 +190,8 @@ def panel(state: dict) -> dict:
     occupations = [{"rank": r, "label": o["label"], "isco_group": o.get("isco_group", ""),
                     "matched_on": [m["label"] for m in o.get("top_matching_skills", [])][:4],
                     "url": OCCUPATION_PAGE + quote(OCCUPATION_URI + o["id"], safe=""),
+                    "description": o.get("description", ""),
+                    "essential": essential_now(o.get("essential") or [], state.get("known") or []),
                     "gap": gap_now(o.get("gap"), state.get("known") or [])}
                    for r, o in enumerate(state.get("occupations") or [], 1)]
     return {"skills": skills, "text_changes": changes, "occupations": occupations}
@@ -641,7 +653,7 @@ class Sessions:
 
     async def log_ui(self, sid: str, event: str, kind: str, number: int | None) -> None:
         """A card opened in the panel (whether the teacher looked at the definition,
-        the evidence or a text change before deciding)."""
+        the evidence or a text change before deciding), or a button on a card used."""
         s = self.get(sid)
         if kind not in UI_EVENTS.get(event, ()):
             raise Problem("Unknown event.")

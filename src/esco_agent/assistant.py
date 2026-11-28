@@ -52,6 +52,7 @@ Every session is saved under results/sessions/ after each turn.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import operator
 from dataclasses import dataclass
@@ -623,6 +624,12 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("find_occupations", isco_prefix=prefix)
         occupations = await esco.search_occupations([s["id"] for s in accepted], prefix,
                                                     OCCUPATIONS_K)
+        # each occupation's ESCO description and essential skills, for its card (a lookup
+        # in ESCO, no LLM call); the page marks which are on the list
+        details = await asyncio.gather(*(esco.get_occupation_skills(o["id"]) for o in occupations))
+        occupations = [{**o, "description": d.get("description") or "",
+                        "essential": [{"id": k["id"], "label": k["label"]} for k in d["essential"]]}
+                       for o, d in zip(occupations, details)]
         # keep a gap already checked for an occupation that is still in the ranking
         old_gaps = {o["id"]: o["gap"] for o in w["occupations"] if o.get("gap")}
         occupations = [{**o, "gap": old_gaps[o["id"]]} if o["id"] in old_gaps else o

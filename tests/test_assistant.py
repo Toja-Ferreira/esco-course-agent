@@ -48,8 +48,8 @@ async def search_occupations(skill_ids, isco_prefix, k):
 
 async def get_occupation_skills(occupation_id):
     return {"id": occupation_id, "label": "software developer", "isco_group": "2512",
-            "description": "", "optional": [],
-            "essential": [{"id": i, "label": l, "type": "skill"} for i, l in ESSENTIAL[occupation_id]]}
+            "description": f"description of {occupation_id}", "optional": [],
+            "essential": [{"id": i, "label": l, "type": "skill"} for i, l in ESSENTIAL.get(occupation_id, [])]}
 
 
 FAKE_ESCO = Esco(link, search_occupations, get_occupation_skills)
@@ -226,6 +226,16 @@ def test_occupations_come_from_the_accepted_list_and_gap_adds_numbered_skills():
                                    "score": 0.5, "matched_on": ["computer programming"]}]
     assert "LATEST OCCUPATIONS (rank. name): 1. software developer" in agent.systems[-1]
 
+    # the card shows the description and essential skills before any gap check (no LLM)
+    from esco_agent.web.app import panel
+    card = panel(s3)["occupations"][0]
+    assert card["gap"] is None and card["description"] == "description of dev"
+    assert card["essential"] == [
+        {"label": "computer programming", "number": 1, "on_list": True},
+        {"label": "perform software unit testing", "number": 2, "on_list": False},
+        {"label": "operating systems", "number": None, "on_list": False},
+        {"label": "debug software", "number": None, "on_list": False}]
+
     gap = last_result(s4)
     assert gap["occupation"] == "software developer" and gap["essential_skills"] == 4
     assert gap["on_the_list"] == ["1. computer programming"]
@@ -237,7 +247,6 @@ def test_occupations_come_from_the_accepted_list_and_gap_adds_numbered_skills():
     assert gap["not_in_course_text"] == ["debug software"]
     assert s4["known"][2]["origin"] == "required by 'software developer'"
     # the page's occupation card, worked out from the list as it is now
-    from esco_agent.web.app import panel
     shown = panel(s4)["occupations"]
     assert shown[0]["gap"] == {
         "essential": 4, "on_list": 1,

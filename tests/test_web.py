@@ -480,7 +480,11 @@ def test_session_file_records_familiarity_version_usage_and_opened_cards(tmp_pat
     assert c.post("/api/ui", json={"session": sid, "event": "open", "kind": "skill",
                                    "number": 1}).status_code == 200
     assert c.post("/api/ui", json={"session": sid, "event": "open", "kind": "script"}).status_code == 400
+    assert c.post("/api/ui", json={"session": sid, "event": "button", "kind": "occupation_gap",
+                                   "number": 2}).status_code == 200
     data = saved(sessions, sid)
+    assert data["ui"][-1] == {**data["ui"][-1], "event": "button", "kind": "occupation_gap", "number": 2}
+    data["ui"].pop()
     assert data["esco_familiarity"] == "medium"
     assert data["expected_skills_list"] == ["programar em C"]     # one per field
     assert data["ui"] == [{**data["ui"][0], "event": "open", "kind": "skill", "number": 1}]

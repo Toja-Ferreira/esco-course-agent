@@ -1,6 +1,6 @@
 """The page's own JavaScript (static/index.html), run in headless Chromium.
 
-The page is opened from disk with every request to the server answered with an
+The page is served from disk with every request to the server answered with an
 error, so only its functions are used: the tests set the panel's state, put a
 reply in the chat and look at what the page draws. Skipped without Playwright's
 Chromium.
@@ -22,8 +22,11 @@ def page():
     except Exception as exc:          # no browser installed
         pytest.skip(f"Chromium not available: {exc}")
     pg = browser.new_page()
-    pg.route("**/api/**", lambda route: route.fulfill(status=503, body="{}"))
-    pg.goto(PAGE.as_uri())
+    # served from a made-up address: the page itself, and an error for every API call
+    pg.route("http://page.test/**", lambda route: route.fulfill(
+        status=503, body="{}") if "/api/" in route.request.url else route.fulfill(
+        body=PAGE.read_text(encoding="utf-8"), content_type="text/html"))
+    pg.goto("http://page.test/")
     yield pg
     browser.close()
     pw.stop()
@@ -32,7 +35,7 @@ def page():
 def show(page, state: dict, replies: list[str], lang: str = "pt") -> None:
     """Set the panel's state and put the replies in the chat, as the page would."""
     page.evaluate("""([state, replies, l]) => {
-        lang = l;
+        lang = l; showChat();
         panelState = { skills: [], text_changes: [], occupations: [], ...state };
         document.getElementById("chat").innerHTML = "";
         lastStatus = {}; lastChanges = {}; lastOcc = "";
@@ -98,3 +101,31 @@ def test_a_skill_shown_by_an_accepted_text_change_is_not_marked_not_in_the_text(
     assert "não está no texto" not in card
     assert "THEME VII. Stem cells and pluripotency." in card and "alteração 1 aceite" in card
     assert "não está no texto" in page.text_content('#panel details.skill[data-n="24"]')
+
+
+GENETICIST = {"rank": 1, "label": "geneticist", "isco_group": "2131", "matched_on": ["genetics"],
+              "url": "https://esco", "gap": None,
+              "description": "Geneticists research the field of genetics.",
+              "essential": [{"label": "genetics", "number": 1, "on_list": True},
+                            {"label": "medical genetics", "number": None, "on_list": False}]}
+
+
+def test_an_occupation_card_shows_its_description_and_essential_skills(page):
+    show(page, {**GENETICS, "occupations": [GENETICIST]}, [])
+    card = page.locator('#panel details.occ[data-o="1"]')
+    text = card.text_content()
+    assert "Geneticists research the field of genetics." in text
+    assert "Competências essenciais na ESCO: 1 de 2 na lista" in text
+    assert card.locator("ul.ess li.on").text_content() == "genetics na lista"
+    assert "Para ver o que falta" not in text
+
+
+def test_the_occupation_button_sends_the_gap_check_and_logs_it(page):
+    show(page, {**GENETICS, "occupations": [GENETICIST]}, [])
+    page.evaluate("session = 's1'")
+    page.locator('#panel details.occ[data-o="1"] summary').click()
+    with page.expect_request(lambda r: r.url.endswith("api/ui") and "button" in (r.post_data or "")) as ui:
+        page.get_by_role("button", name="Aproximar a UC desta ocupação").click()
+    assert ui.value.post_data_json == {"session": "s1", "event": "button",
+                                       "kind": "occupation_gap", "number": 1}
+    assert page.locator("#chat .msg.user").last.text_content() == "O que falta para geneticist?"
