@@ -511,7 +511,7 @@ const T = {
     list: "Lista de competências", readDefinition: "Antes de decidir, leia a definição ESCO: o nome da competência, sozinho, pode enganar.", listEmpty: "Ainda vazia. Diga ao assistente quais quer manter, ou use os botões abaixo.",
     pending: "Sugeridas, por decidir", rejected: "Removidas", changes: "Alterações de texto sugeridas",
     keep: "Manter", remove: "Remover", notInText: "não está no texto",
-    definition: "Definição ESCO", evidence: "No seu texto", foundBy: "Encontrada por", esco: "Ver na ESCO ↗",
+    definition: "Definição ESCO", evidence: "No seu texto", esco: "Ver na ESCO ↗",
     noEvidence: "O texto da unidade curricular não mostra esta competência.",
     passed: "verificação passou", failed: "verificação falhou",
     status: { proposed: "proposta", accepted: "aceite", rejected: "rejeitada", failed: "por aceitar" }, addTo: "acrescentar a",
@@ -592,7 +592,7 @@ const T = {
     list: "Skill list", readDefinition: "Before deciding, read the ESCO definition: a skill's name alone can mislead.", listEmpty: "Empty so far. Tell the assistant which skills to keep, or use the buttons below.",
     pending: "Suggested, not decided", rejected: "Removed", changes: "Suggested text changes",
     keep: "Keep", remove: "Remove", notInText: "not in the text",
-    definition: "ESCO definition", evidence: "In your text", foundBy: "Found by", esco: "View on ESCO ↗",
+    definition: "ESCO definition", evidence: "In your text", esco: "View on ESCO ↗",
     noEvidence: "The course text doesn't show this skill.",
     passed: "check passed", failed: "check failed",
     status: { proposed: "proposed", accepted: "accepted", rejected: "rejected", failed: "not accepted" }, addTo: "add to",
@@ -1075,11 +1075,6 @@ async function send() {
   busy = false; $("send").disabled = false; $("box").focus();
 }
 
-function origin(o) {
-  if (lang !== "pt") return o;
-  return o.replace(/^search '(.*)'$/, "pesquisa '$1'").replace(/^required by '(.*)'$/, "exigida por '$1'")
-          .replace(/^the whole course text$/, "o texto completo da unidade curricular");
-}
 function skillCard(s, open) {
   const ev = s.in_text
     ? s.evidence.map(e => `<div class="quote">“${esc(e.text)}” <small>(${esc(e.section)})</small></div>`).join("")
@@ -1101,7 +1096,6 @@ function skillCard(s, open) {
       ${why}
       <p><strong>${t().definition}:</strong> ${esc(s.definition) || "—"}</p>
       <p><strong>${t().evidence}:</strong></p>${ev}
-      <p><strong>${t().foundBy}:</strong> ${esc(origin(s.origin))}</p>
       <div class="actions">${act}<a href="${esc(s.url)}" target="_blank" rel="noopener">${t().esco}</a></div>
     </div></details>`;
 }

@@ -157,7 +157,6 @@ def panel(state: dict) -> dict:
             "reuse": s.get("reuse", ""), "reject_reason": s.get("reject_reason"),
             "reject_note": s.get("reject_note"), "in_text": s["in_text"], "definition": s["description"],
             "evidence": [{"section": e["section"], "text": e["text"]} for e in s["evidence"][:3]],
-            "origin": s["origin"],
             "url": ESCO_PAGE + quote(SKILL_URI + s["id"], safe=""),
         })
     skill_no = {s["id"]: n for n, s in enumerate(state.get("known") or [], 1)}

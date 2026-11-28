@@ -50,7 +50,7 @@ def links(page) -> list[tuple[str, str]]:
 def skill(n, label, **kw):
     return {"number": n, "label": label, "type": "knowledge", "status": "accepted",
             "reuse": "", "in_text": True, "definition": "", "evidence": [],
-            "origin": "search 'x'", "url": "https://esco", **kw}
+            "url": "https://esco", **kw}
 
 
 GENETICS = {"skills": [skill(1, "genetics"), skill(7, "genetic engineering")]}
@@ -81,3 +81,10 @@ def test_the_same_word_in_prose_is_not_linked(page, reply):
 def test_a_list_of_numbered_items_links_each_one(page):
     show(page, GENETICS, ["Na lista:\n- 1. genetics\n- 7. genetic engineering"])
     assert links(page) == [("genetics", "1"), ("genetic engineering", "7")]
+
+
+def test_a_skill_card_does_not_say_how_the_skill_was_found(page):
+    show(page, {"skills": [skill(1, "genetics", evidence=[
+        {"section": "Objectives", "text": "An introduction to modern genetics."}])]}, [])
+    card = page.text_content('#panel details.skill[data-n="1"]')
+    assert "No seu texto" in card and "Encontrada por" not in card and "pesquisa" not in card
