@@ -483,7 +483,6 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         sections = state["sections"]
         progress("reading")
         queries = await propose_queries(judge_llm, sections)
-        progress("searching", n=len(queries))
         # rerank turns: the whole text on course_lines; all phrases reranked, or the
         # whole turn on default (estimate from measured reranker times, or a fallback
         # during the searches: then they all run again on default)
@@ -493,6 +492,9 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             except Exception:
                 pass
         linker_use.plan_rerank_turn(len(queries), whole_text=course_text(sections))
+        # a turn that will be reranked takes longer: the page says so (slow)
+        progress("searching", n=len(queries),
+                 **({"slow": True} if linker_use.profile() == linker_use.RERANK else {}))
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
         try:
             candidates = await gather_candidates(esco.link, sections, queries)

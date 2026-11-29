@@ -654,7 +654,7 @@ const T = {
 
 const STEPS = {
   pt: { reading: "A ler a unidade curricular e a escolher termos de pesquisa",
-        searching: d => `A pesquisar na ESCO (${d.n} pesquisas)`,
+        searching: d => d.slow ? "A procurar competências na ESCO (pode demorar até um minuto)" : `A pesquisar na ESCO (${d.n} pesquisas)`,
         checking: d => `A verificar ${d.n} competências contra o texto`,
         thinking: "A pensar",
         find_skills: d => `A pesquisar “${d.topic}” na ESCO e a verificar no texto`,
@@ -665,7 +665,7 @@ const STEPS = {
         verifying: d => `A verificar se o texto mostra “${d.skill}”`,
         rechecking: () => "A ver que outras competências o texto aceite mostra" },
   en: { reading: "Reading the course and choosing search terms",
-        searching: d => `Searching ESCO (${d.n} searches)`,
+        searching: d => d.slow ? "Searching ESCO skills (may take up to a minute)" : `Searching ESCO (${d.n} searches)`,
         checking: d => `Checking ${d.n} skills against the text`,
         thinking: "Thinking",
         find_skills: d => `Searching ESCO for “${d.topic}” and checking it in the text`,

@@ -449,3 +449,29 @@ def test_three_concurrent_first_turns_without_all_or_nothing(monkeypatch, capsys
             assert r["reranked"] == 0 and r["phrases"] == 26 and "all searches run again on default" in r["why"]
         assert r["elapsed_s"] < 60 + 10 + 5
     assert "default" in [r["ran"] for r in results]
+
+
+def test_only_a_reranked_first_turn_sends_the_slow_search_step(monkeypatch):
+    """The page shows "may take up to a minute" only when the turn will be reranked:
+    not on default, and not on a rerank turn all or nothing sent to default."""
+    async def quiet_link(text, k):
+        return []
+
+    async def steps(profile, queued=0):
+        linker_use._committed.clear()
+        if queued:
+            linker_use._committed[999] = queued
+        esco = Esco(quiet_link, search_occupations, get_occupation_skills)
+        graph = build_assistant(esco, Agent(), Judge(), InMemorySaver())
+        linker_use.start(profile)
+        out = []
+        async for mode, chunk in graph.astream(
+                {"sections": SECTIONS, "language": "en", "messages": [HumanMessage("course")]},
+                {"configurable": {"thread_id": profile + str(queued)}}, stream_mode=["custom"]):
+            out.append(chunk)
+        return [c for c in out if c.get("stage") == "searching"]
+
+    monkeypatch.setitem(linker_use._server_mean, "s", 1.0)
+    assert asyncio.run(steps("course_lines_rerank"))[0].get("slow") is True
+    assert "slow" not in asyncio.run(steps("default"))[0]
+    assert "slow" not in asyncio.run(steps("course_lines_rerank", queued=100))[0]   # sent to default

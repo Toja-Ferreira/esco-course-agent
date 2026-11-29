@@ -157,3 +157,19 @@ def test_a_portuguese_panel_shows_the_english_esco_name_under_the_portuguese_one
     assert page.text_content('#panel details.skill[data-n="1"] summary .label').startswith("genética")
     assert en('details.skill[data-n="2"]') == []
     assert en('details.occ[data-o="1"]') == ["geneticist"]
+
+
+@pytest.mark.parametrize("lang,slow,plain", [
+    ("pt", "A procurar competências na ESCO (pode demorar até um minuto)", "A pesquisar na ESCO (20 pesquisas)"),
+    ("en", "Searching ESCO skills (may take up to a minute)", "Searching ESCO (20 searches)"),
+])
+def test_a_reranked_first_turn_says_the_search_may_take_up_to_a_minute(page, lang, slow, plain):
+    show(page, {}, [], lang=lang)
+    shown = page.evaluate("""() => {
+        steps = []; typing(true);
+        showStep({ stage: "reading" }); showStep({ stage: "searching", n: 20, slow: true });
+        const out = document.querySelector(".msg.typing .bubble").textContent;
+        typing(false); return out; }""")
+    assert slow in shown
+    # other profiles (no "slow"): the usual step
+    assert page.evaluate("stepText({ stage: 'searching', n: 20 })") == plain
