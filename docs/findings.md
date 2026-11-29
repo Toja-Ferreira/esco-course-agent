@@ -319,7 +319,7 @@ URIs if known, and the supporting sentence (JSON). 6 real POF courses x 3 runs, 
 
 ## 2026-11-20 — Evidence precision of the judge (spec item 3)
 
-All 93 first-turn suggestions for 6 real POF courses (k=6), labelled by Claude (a different
+All 93 first-turn suggestions for 6 real POF courses (measured with k=6 candidates per phrase), labelled by Claude (a different
 model family from the judge, DeepSeek) with a fixed rule: knowledge -> right if the cited
 sentence names/covers the topic, borderline if touched/narrower/broader; activity -> right if
 students are shown doing it, borderline if only the topic is named; wrong = different sense.
@@ -338,7 +338,7 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
 
 ## 23 Nov 2026 — judge precision from full LLM labels (Gemini)
 
-- All 93 first-turn suggestions (6 courses, 6 candidates per phrase) labelled by an LLM (Gemini) with
+- All 93 first-turn suggestions (6 courses, measured with k=6 candidates per phrase) labelled by an LLM (Gemini) with
   the fixed rule (`results/2026-11-20_labels.csv`): right 78, borderline 15, wrong 0.
   Strict precision **0.839 [0.750, 0.903]**, lenient **1.000** (95% bootstrap over courses).
   Course-specific 0.852 (n=81), transversal 0.750 (n=12). Lowest course: tourism economics
@@ -427,6 +427,9 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
 - Limitation: 4 tool names are alternative labels shared by several ESCO concepts and resolve to the
   alphabetically first one ("confidence" → show confidence, "speak foreign languages" → speak different
   languages, "electrical current" → electricity principles, "Cascading Style Sheets" → style sheet languages).
+- Measured with k=6 candidates per phrase: the agent's side is the 93 suggestions of 20 Nov
+  (`results/2026-11-20_labels.csv`, made with `PER_QUERY_K = 6`). The retriever-vs-retriever part
+  does not use candidates per phrase: the bare linker's top 3 on each line.
 - Audit of this comparison and the changes it led to: `results/2026-11-26_comparison_audit.md`.
 - Files: `results/2026-11-26_tool_vs_linker.csv` (Gemini) and `_claude.csv` (Claude), key with the
   top-3 rule `results/2026-11-26_tool_vs_linker.top3.key.json`, scores
@@ -446,6 +449,7 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   author's 4 wrong are borderline for Gemini and borderline or wrong (2/2) for Claude. κ is low
   because about 85% of rows are right (chance agreement 0.70–0.75); AC1 holds up.
 - The author labelled all 93 without seeing any LLM label or agreement figure.
+- Measured with k=6 candidates per phrase: the 93 suggestions were made on 20 Nov by `labelsheet make` with `PER_QUERY_K = 6` (0a71976, 19 Nov, until 53fb1c6 on 23 Nov); the same 93 rows are in every label file.
 - Supersedes the 20 Nov 19-row human check (agreement 16/19 with Claude).
 - Files: `results/2026-11-26_labels_human.csv`, `results/2026-11-26_labels_human_score.json`
   (`python -m esco_agent.labelsheet score` / `agree`).
