@@ -61,6 +61,7 @@ _committed: dict[int, int] = {}       # turn -> phrases it still has to rerank (
 _turn_ids = itertools.count(1)
 _times: deque = deque(maxlen=50)       # measured reranker call times (gpu_s), this process
 _server_mean: dict[str, float | None] = {"s": None}
+_rerank_off: dict[str, str | None] = {"why": None}   # the server can't rerank (linker_status)
 _turn_lock: dict = {}                  # event loop -> its FIFO lock (gpu_turn)
 
 
@@ -92,6 +93,12 @@ def seed(server_status: dict | None) -> None:
     measured enough calls itself."""
     if server_status and server_status.get("rerank_mean_s"):
         _server_mean["s"] = float(server_status["rerank_mean_s"])
+    # the rerank profile runs as something else on the server (reranker not loaded at
+    # startup, ...): a rerank turn then goes to default before searching, not after
+    runs = ((server_status or {}).get("profiles") or {}).get(RERANK) or {}
+    if server_status is not None:
+        _rerank_off["why"] = (runs.get("fallback_reason") or f"runs as {runs.get('runs_as')}"
+                              if runs.get("runs_as") not in (None, RERANK) else None)
 
 
 def margin() -> float:
@@ -121,6 +128,13 @@ def plan_rerank_turn(n_phrases: int, whole_text: str | None = None) -> dict | No
     if cur is None or cur["profile"] != RERANK:
         return None
     cur["whole_text"] = whole_text
+    if _rerank_off["why"]:
+        cur["turn_profile"] = INSTEAD
+        decision = {"t": _now(), "phrases": n_phrases, "turn_profile": INSTEAD,
+                    "reason": f"the server can't rerank: {_rerank_off['why']}"}
+        log.warning("first turn runs on %s: %s", INSTEAD, decision["reason"])
+        cur["turns"].append(decision)
+        return decision
     if not all_or_nothing():
         return None
     queued, measured, budget = sum(_committed.values()), per_phrase_s(), turn_budget_s()

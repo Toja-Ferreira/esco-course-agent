@@ -33,6 +33,7 @@ def env(monkeypatch):
     linker_use._committed.clear()
     linker_use._times.clear()
     monkeypatch.setitem(linker_use._server_mean, "s", None)
+    monkeypatch.setitem(linker_use._rerank_off, "why", None)
 
 
 class FakeLinker:
@@ -500,3 +501,38 @@ def test_the_gpu_queue_serves_whole_turns_in_order_and_waiting_is_not_a_timeout(
         assert r["per_call_timeouts"] == 0 and r["fell_back_at_limit"] == 0
     assert results[0]["queue_wait_s"] == 0.0
     assert results[1]["queue_wait_s"] >= 1.5 and results[2]["queue_wait_s"] >= 3.5   # ~2 s per turn
+
+
+def test_a_reranker_unavailable_from_startup_sends_the_turn_to_default_before_searching(monkeypatch):
+    """No reranking planned, no searches run twice: every call asks for default."""
+    import torch
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    rt = LinkerRuntime(FakeLinker()).load()                 # reranker off: no CUDA
+    asked = []
+
+    async def link_(text, k):
+        p = linker_use.profile_for(text)
+        asked.append(p)
+        hits, info = await rt.link(text, k, p, linker_use.budget())
+        linker_use.record(info)
+        return []
+
+    async def status():
+        return rt.status()
+
+    async def go():
+        esco = Esco(link_, search_occupations, get_occupation_skills, status)
+        graph = build_assistant(esco, Agent(), Judge(), InMemorySaver())
+        linker_use.start("course_lines_rerank")
+        await graph.ainvoke({"sections": SECTIONS, "language": "en",
+                             "messages": [HumanMessage("course")]}, {"configurable": {"thread_id": "t"}})
+        return linker_use.turns()
+
+    turns = asyncio.run(go())
+    assert asked == ["default", "default"]                  # whole text + one phrase, once each
+    assert len(turns) == 1 and turns[0]["turn_profile"] == "default"
+    assert "the server can't rerank" in turns[0]["reason"] and "no CUDA" in turns[0]["reason"]
+    assert linker_use._committed == {}
+    rt.unavailable.clear()                                  # the server reranks again
+    linker_use.seed(rt.status())
+    assert linker_use._rerank_off["why"] is None
