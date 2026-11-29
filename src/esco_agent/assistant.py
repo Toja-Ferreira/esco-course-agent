@@ -491,10 +491,12 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 linker_use.seed(await esco.linker_status())
             except Exception:
                 pass
-        linker_use.plan_rerank_turn(len(queries), whole_text=course_text(sections))
-        # a turn that will be reranked takes longer: the page says so (slow)
-        progress("searching", n=len(queries),
-                 **({"slow": True} if linker_use.profile() == linker_use.RERANK else {}))
+        plan = linker_use.plan_rerank_turn(len(queries), whole_text=course_text(sections))
+        # a turn that will be reranked takes longer: the page says so (slow), and that
+        # another teacher's phrases are ahead of it in the GPU queue (queued)
+        reranked = linker_use.profile() == linker_use.RERANK
+        progress("searching", n=len(queries), **({"slow": True} if reranked else {}),
+                 **({"queued": True} if reranked and plan and plan["queued_phrases"] else {}))
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
         try:
             async with linker_use.gpu_turn():      # first come, first served by turn

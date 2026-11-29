@@ -477,7 +477,10 @@ def test_only_a_reranked_first_turn_sends_the_slow_search_step(monkeypatch):
         return [c for c in out if c.get("stage") == "searching"]
 
     monkeypatch.setitem(linker_use._server_mean, "s", 1.0)
-    assert asyncio.run(steps("course_lines_rerank"))[0].get("slow") is True
+    alone = asyncio.run(steps("course_lines_rerank"))[0]
+    assert alone.get("slow") is True and "queued" not in alone
+    behind = asyncio.run(steps("course_lines_rerank", queued=10))[0]   # another turn's phrases first
+    assert behind.get("slow") is True and behind.get("queued") is True
     assert "slow" not in asyncio.run(steps("default"))[0]
     assert "slow" not in asyncio.run(steps("course_lines_rerank", queued=100))[0]   # sent to default
 

@@ -134,6 +134,7 @@
   .caret::after { content: "▍"; color: var(--lime); animation: blink 1s infinite; margin-left: 1px; }
   .steps li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; }
   .steps li.done { color: var(--grey-3); }
+  .steps .note { display: block; color: var(--grey-3); font-size: .92em; }
   .steps li .ic { width: 14px; flex: none; text-align: center; }
   .steps li.done .ic { color: var(--lime); font-weight: 800; }
   .spin { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--line);
@@ -654,7 +655,9 @@ const T = {
 
 const STEPS = {
   pt: { reading: "A ler a unidade curricular e a escolher termos de pesquisa",
-        searching: d => d.slow ? "A procurar competências na ESCO (pode demorar até um minuto)" : `A pesquisar na ESCO (${d.n} pesquisas)`,
+        searching: d => !d.slow ? `A pesquisar na ESCO (${d.n} pesquisas)` :
+          "A procurar competências na ESCO (pode demorar até um minuto e meio)" +
+          (d.queued ? "\nOutro docente está a usar o assistente: a resposta pode demorar um pouco mais." : ""),
         checking: d => `A verificar ${d.n} competências contra o texto`,
         thinking: "A pensar",
         find_skills: d => `A pesquisar “${d.topic}” na ESCO e a verificar no texto`,
@@ -665,7 +668,9 @@ const STEPS = {
         verifying: d => `A verificar se o texto mostra “${d.skill}”`,
         rechecking: () => "A ver que outras competências o texto aceite mostra" },
   en: { reading: "Reading the course and choosing search terms",
-        searching: d => d.slow ? "Searching ESCO skills (may take up to a minute)" : `Searching ESCO (${d.n} searches)`,
+        searching: d => !d.slow ? `Searching ESCO (${d.n} searches)` :
+          "Searching ESCO skills (may take up to a minute and a half)" +
+          (d.queued ? "\nAnother teacher is using the assistant, so this may take a little longer." : ""),
         checking: d => `Checking ${d.n} skills against the text`,
         thinking: "Thinking",
         find_skills: d => `Searching ESCO for “${d.topic}” and checking it in the text`,
@@ -970,9 +975,12 @@ function addMessage(m, animate = false) {
 // then the reply, written as the model produces it.
 let steps = [], streamEl = null, streamText = "", streamed = false;
 function stepsHtml(allDone) {
+  // a step may carry a note on a second line ("another teacher is using the assistant")
+  const text = (s, active) => { const [main, note] = s.split("\n");
+    return `<span>${esc(main)}${active ? "…" : ""}${note ? `<small class="note">${esc(note)}</small>` : ""}</span>`; };
   return '<ul class="steps">' + steps.map((s, i) => allDone || i < steps.length - 1
-    ? `<li class="done"><span class="ic">✓</span><span>${esc(s)}</span></li>`
-    : `<li><span class="ic"><span class="spin"></span></span><span>${esc(s)}…</span></li>`).join("") + "</ul>";
+    ? `<li class="done"><span class="ic">✓</span>${text(s, false)}</li>`
+    : `<li><span class="ic"><span class="spin"></span></span>${text(s, true)}</li>`).join("") + "</ul>";
 }
 function typing(on) {
   if (on) {
