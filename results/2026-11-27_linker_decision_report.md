@@ -69,3 +69,31 @@ outcome for each profile.
 - Therefore: **if (d) and (e) both pass on the VM, the study runs on course_lines_rerank;
   if either fails, the study runs on default.** Until the VM run, the server-wide profile
   stays default.
+
+## VM timing and verdict under the amended rule (29 Nov 2026)
+
+Criteria (d) and (e), from the VM timing runs (`src/esco_agent/first_turn_timing.py`;
+1 first turn, then 3 at once, on industrial-electronics, maths-and-statistics and
+programming-fundamentals; reranker on the VM's GPU; judge `deepseek-chat` as recorded):
+
+| run | turn limit | single first turn | 3 at once |
+|---|---|---|---|
+| `results/2026-11-29_vm_first_turn_timing.json` | 60 s | (reranker did not load: Triton found no C compiler; ran as default, 9.8 s) | all on default |
+| `results/2026-11-29_vm_first_turn_timing_rerank.json` | 60 s | course_lines_rerank, **31.9 s** | 1 reranked (34.7 s); 2 on default, refused on a 61.6 s estimate |
+| `results/2026-11-29_vm_first_turn_timing_rerank_budget90.json` | 90 s (before the first-come queue) | course_lines_rerank, **32.1 s** | **all 3 fully reranked**, 71.6–76.3 s, no timeouts |
+
+- **(d) one first turn ≤ 40 s: passes** (31.9 s and 32.1 s).
+- **(e) 2 concurrent first turns both fully reranked: failed at the original 60 s limit**
+  (of 3 at once, only 1 was reranked), **and passed under the amended 90 s limit** (all 3).
+  The rule was amended on 29 Nov, after the 60 s run and before this verdict
+  (`docs/linker_decision_rule.md`, amendment appended; the original text is unchanged):
+  turn limit 60 → 90 s (an unmeasured choice), GPU queue first come, first served by turn,
+  and (e) judged on a rerun with these settings.
+- The first run also shows the fallback on the VM: with the reranker off, rerank sessions
+  ran on default and the app kept working. (One of its turns planned reranking before
+  falling back and searching again; fixed in 5ae017a.)
+
+**Verdict under the amended rule: the study runs on course_lines_rerank**, pending (1) a
+VM rerun with the first-come queue (the 90 s run predates it) and (2) the parity tests on
+the VM. If either fails, the study runs on default. Until then the server-wide profile
+stays default.

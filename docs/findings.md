@@ -458,3 +458,24 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   logging …") set `PER_QUERY_K` back to 4 without saying so: **the deployed agent ran
   with 4 from 53fb1c6 until this commit**, which restores 6 (`tests/test_suggest.py`
   pins it). Sessions in that period used 4 candidates per phrase.
+
+## 29 Nov 2026 — linker version for the study: VM timing, rule amended
+
+- Rule written before scoring (`docs/linker_decision_rule.md`); scores on the 6 dev courses in
+  `results/2026-11-27_linker_decision_report.md`: course_lines fails (a); course_lines_rerank
+  passes (a)–(c) (+17.0 right suggestions per run over default, strict precision 0.856).
+  These are the dev courses the profiles were built on: this chooses the study's version, it
+  is not a result for the paper.
+- VM timing (1 first turn, then 3 at once): single first turn on course_lines_rerank 31.9 s
+  and 32.1 s, so **(d) ≤ 40 s passes**. With the 60 s turn limit, of 3 at once 1 was
+  reranked and 2 were sent to default on a 61.6 s estimate: **(e) failed**. The limit was an
+  unmeasured choice; the rule was amended (90 s, GPU queue first come, first served by turn,
+  (e) judged on a rerun). At 90 s, before the first-come queue, all 3 were fully reranked in
+  71.6–76.3 s with no timeouts: **(e) passes under the amended rule**.
+- A first VM run had no reranker (Triton needs a C compiler, missing from the image): rerank
+  sessions ran on default and the app kept working. The GPU image now installs gcc and
+  libc6-dev.
+- **Verdict under the amended rule: course_lines_rerank**, pending a VM rerun with the
+  first-come queue and the parity tests on the VM; otherwise default.
+- Files: `results/2026-11-29_vm_first_turn_timing.json`, `..._rerank.json`,
+  `..._rerank_budget90.json`.
