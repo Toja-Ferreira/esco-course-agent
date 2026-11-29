@@ -6,7 +6,7 @@
         {"t", "requested", "profile", "fallback", "rerank", "rerank_s"} to calls
 
 The first turn also has a reranking budget (LINKER_RERANK_TURN_BUDGET_S, default
-60 s): set_budget() before its searches, each call passes what is left
+90 s; 60 s until 29 Nov, an unmeasured choice): set_budget() before its searches, each call passes what is left
 (rerank_budget_s) and spends its rerank_s; set_budget(None) after.
 
 In a first turn on course_lines_rerank only the search phrases are reranked:
@@ -72,7 +72,7 @@ def _env_float(name: str, default: float) -> float:
 
 
 def turn_budget_s() -> float:
-    return _env_float("LINKER_RERANK_TURN_BUDGET_S", 60.0)
+    return _env_float("LINKER_RERANK_TURN_BUDGET_S", 90.0)
 
 
 def all_or_nothing() -> bool:

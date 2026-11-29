@@ -246,7 +246,7 @@ def test_first_turn_sets_the_reranking_budget_and_spends_it():
 
     after = asyncio.run(go())
     # spent per call (and the wait for the GPU queue, here none), cleared after
-    assert seen[0] == pytest.approx(60.0, abs=0.01) and seen[1] == pytest.approx(58.0, abs=0.01)
+    assert seen[0] == pytest.approx(90.0, abs=0.01) and seen[1] == pytest.approx(88.0, abs=0.01)
     assert after is None
     assert linker_use._committed == {}                              # released after the searches
 
@@ -254,7 +254,7 @@ def test_first_turn_sets_the_reranking_budget_and_spends_it():
 # --- all or nothing -----------------------------------------------------------------
 
 def test_all_or_nothing_reranks_a_turn_that_fits_and_commits_its_phrases(monkeypatch):
-    monkeypatch.setitem(linker_use._server_mean, "s", 1.5)     # 25 x 1.5 x 1.25 = 47 s <= 60 s
+    monkeypatch.setitem(linker_use._server_mean, "s", 1.5)     # 25 x 1.5 x 1.25 = 47 s <= 90 s
     linker_use.start("course_lines_rerank")
     d = linker_use.plan_rerank_turn(25, whole_text="the whole course")
     assert d["turn_profile"] == "course_lines_rerank" and d["per_phrase_s"] == 1.875
@@ -272,7 +272,7 @@ def test_all_or_nothing_runs_the_whole_turn_on_default_when_the_queue_is_too_lon
     monkeypatch.setitem(linker_use._server_mean, "s", 1.5)
     linker_use._committed[999] = 25                    # another teacher's turn is reranking
     linker_use.start("course_lines_rerank")
-    d = linker_use.plan_rerank_turn(25, whole_text="w")   # (25 + 25) x 1.875 s = 94 s > 60 s
+    d = linker_use.plan_rerank_turn(25, whole_text="w")   # (25 + 25) x 1.875 s = 94 s > 90 s
     assert d["turn_profile"] == "default" and "94 s" in d["reason"]
     assert linker_use.profile() == "default" and 999 in linker_use._committed
     assert linker_use.profile_for("w") == "default"           # the whole text too
@@ -402,7 +402,7 @@ def three_first_turns(monkeypatch, latency=1.5, n_phrases=25):
                 "why": (decision["reason"] if decision and decision["reason"] else
                         linker_use.turns()[-1]["reason"] if redone else None),
                 "reranked": sum(c["rerank"] == "ok" for c in calls),
-                "fell_back_at_60s": sum(c["rerank"] == "turn_limit" for c in calls),
+                "fell_back_at_limit": sum(c["rerank"] == "turn_limit" for c in calls),
                 "per_call_timeouts": sum(c["rerank"] == "timeout" for c in calls)}
 
     async def go():
@@ -417,13 +417,13 @@ def show(title, results, capsys):
         for r in results:
             print(f"  session {r['session']}: phrases ran {r['ran']} (whole text: {r['whole_text_ran'] or '-'}), "
                   f"{r['elapsed_s']} s, {r['phrases']} phrases, "
-                  f"{r['reranked']} reranked, {r['fell_back_at_60s']} fell back at the 60 s limit, "
+                  f"{r['reranked']} reranked, {r['fell_back_at_limit']} fell back at the turn limit, "
                   f"{r['per_call_timeouts']} per-call timeouts" + (f" ({r['why']})" if r["why"] else ""))
 
 
 def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
     """The default: the first turn to plan reranks all its phrases; the others,
-    which could not finish within 60 s behind it, run whole on default."""
+    which could not finish within 90 s behind it, run whole on default."""
     results = three_first_turns(monkeypatch)
     show("three concurrent first turns, all or nothing (default), reranker mocked at 1.5 s/phrase",
          results, capsys)
@@ -432,7 +432,7 @@ def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
     for r in results:
         assert r["per_call_timeouts"] == 0
         if r["ran"] == "course_lines_rerank":
-            assert r["phrases"] == 25 and r["reranked"] == 25 and r["fell_back_at_60s"] == 0
+            assert r["phrases"] == 25 and r["reranked"] == 25 and r["fell_back_at_limit"] == 0
             assert r["whole_text_ran"] == ["course_lines"]
         else:
             assert r["phrases"] == 26 and r["reranked"] == 0 and r["elapsed_s"] < 5 and "turn limit" in r["why"]
@@ -441,7 +441,7 @@ def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
 
 def test_three_concurrent_first_turns_without_all_or_nothing(monkeypatch, capsys):
     """With all or nothing off: each turn starts reranking; one that cannot finish
-    (60 s spent, or a call over its limit) is run again whole on default. No turn
+    (90 s spent, or a call over its limit) is run again whole on default. No turn
     ends with some phrases reranked and some not."""
     monkeypatch.setenv("LINKER_RERANK_ALL_OR_NOTHING", "0")
     results = three_first_turns(monkeypatch)
@@ -494,6 +494,6 @@ def test_the_gpu_queue_serves_whole_turns_in_order_and_waiting_is_not_a_timeout(
     assert [r["session"] for r in sorted(results, key=lambda r: r["finished"])] == [1, 2, 3]
     for r in results:
         assert r["ran"] == "course_lines_rerank" and r["reranked"] == 10
-        assert r["per_call_timeouts"] == 0 and r["fell_back_at_60s"] == 0
+        assert r["per_call_timeouts"] == 0 and r["fell_back_at_limit"] == 0
     assert results[0]["queue_wait_s"] == 0.0
     assert results[1]["queue_wait_s"] >= 1.5 and results[2]["queue_wait_s"] >= 3.5   # ~2 s per turn

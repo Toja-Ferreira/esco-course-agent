@@ -172,7 +172,7 @@ match exactly, `course_lines_rerank` within the 0.01 tie tolerance on ≥ 90% ex
 ## 5. Settings for the new behaviour (defaults shown; all in .env.example)
 
 `LINKER_PROFILE=default`, `LINKER_TESTER_ROLES=` (empty: nobody overrides),
-`LINKER_RERANK_CALL_TIMEOUT_S=10`, `LINKER_RERANK_TURN_BUDGET_S=60`,
+`LINKER_RERANK_CALL_TIMEOUT_S=10`, `LINKER_RERANK_TURN_BUDGET_S=90`,
 `LINKER_RERANK_ALL_OR_NOTHING=1`, `LINKER_RERANK_EST_MARGIN=1.25`,
 `LINKER_RERANK_MIN_FREE_MIB=8704`, `LINKER_RERANK_WARMUP=1`, `LINKER_EMBED_DEVICE=cpu`.
 

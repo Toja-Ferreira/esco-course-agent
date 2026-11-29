@@ -21,7 +21,7 @@ Per call (link):
     default 10 s, counted from when it starts on the GPU; waiting in the queue
     counts only against the first turn's limit) runs on default instead;
     so does a call when the first turn's reranking budget is spent (the agent
-    passes what is left: LINKER_RERANK_TURN_BUDGET_S, default 60 s), and one whose
+    passes what is left: LINKER_RERANK_TURN_BUDGET_S, default 90 s), and one whose
     scoring fails. Each is logged in the result (profile "default", fallback and
     rerank say why) and counted. The agent then runs the rest of that turn, and
     a first turn's searches all over again, on default (linker_use).
@@ -178,7 +178,7 @@ class LinkerRuntime:
                 "rerank_fallback_profile": FALLBACK["course_lines_rerank"],
                 "tester_override": bool(linker_settings.tester_roles()),
                 "limits": {"rerank_call_timeout_s": self.call_timeout,
-                           "rerank_turn_budget_s": _env_float("LINKER_RERANK_TURN_BUDGET_S", 60.0),
+                           "rerank_turn_budget_s": _env_float("LINKER_RERANK_TURN_BUDGET_S", 90.0),
                            "rerank_min_free_mib": self.min_free_mib, "rerank_device": self.device},
                 "rerank_mean_s": self.rerank_mean_s(), "rerank_measured_calls": len(self.rerank_times),
                 "counters": dict(self.counters)}
