@@ -22,6 +22,11 @@ the budget, given the phrases other turns have already committed to the GPU queu
 (plan_rerank_turn). If not, the whole turn runs on default and the decision is
 logged, so a turn is either fully reranked or runs on default.
 
+GPU queue, first come first served by turn (gpu_turn): a rerank first turn's
+searches hold a process-wide FIFO lock, so all of one turn's reranker calls run
+before the next turn's. The time a turn waits for it counts against its turn
+limit (the budget), not against the per-call limit.
+
 Any other fallback during a rerank turn (a call that could not be reranked: call
 limit, turn limit, scoring error; or a call that ran on another profile than it
 asked for) switches the rest of the turn to default (record), and a first turn
@@ -36,10 +41,13 @@ call; before any, LINKER_RERANK_EST_S, default 2.0 s), times a margin
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import itertools
 import logging
 import os
 import statistics
+import time
 from collections import deque
 from contextvars import ContextVar
 from datetime import datetime, timezone
@@ -53,6 +61,7 @@ _committed: dict[int, int] = {}       # turn -> phrases it still has to rerank (
 _turn_ids = itertools.count(1)
 _times: deque = deque(maxlen=50)       # measured reranker call times (gpu_s), this process
 _server_mean: dict[str, float | None] = {"s": None}
+_turn_lock: dict = {}                  # event loop -> its FIFO lock (gpu_turn)
 
 
 def _env_float(name: str, default: float) -> float:
@@ -132,6 +141,34 @@ def plan_rerank_turn(n_phrases: int, whole_text: str | None = None) -> dict | No
         log.warning("first turn runs on %s: %s", INSTEAD, decision["reason"])
     cur["turns"].append(decision)
     return decision
+
+
+def _lock() -> asyncio.Lock:
+    loop = asyncio.get_running_loop()
+    if loop not in _turn_lock:
+        _turn_lock.clear()             # one loop at a time (the web app has one)
+        _turn_lock[loop] = asyncio.Lock()
+    return _turn_lock[loop]
+
+
+@contextlib.asynccontextmanager
+async def gpu_turn():
+    """Around a first turn's searches: a turn that will be reranked waits for the
+    turns that planned before it (asyncio.Lock is first in, first out), then runs
+    all its reranker calls. The wait is taken from its budget and logged
+    (queue_wait_s). Other turns pass straight through."""
+    cur = _current.get()
+    if cur is None or profile() != RERANK:
+        yield
+        return
+    t0 = time.monotonic()
+    async with _lock():
+        waited = time.monotonic() - t0
+        if cur["budget"] is not None:
+            cur["budget"] -= waited
+        if cur["turns"]:
+            cur["turns"][-1]["queue_wait_s"] = round(waited, 1)
+        yield
 
 
 def end_turn() -> None:

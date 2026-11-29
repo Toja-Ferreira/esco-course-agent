@@ -245,7 +245,9 @@ def test_first_turn_sets_the_reranking_budget_and_spends_it():
         return linker_use.budget()
 
     after = asyncio.run(go())
-    assert seen[0] == 60.0 and seen[1] == 58.0 and after is None   # spent per call, cleared after
+    # spent per call (and the wait for the GPU queue, here none), cleared after
+    assert seen[0] == pytest.approx(60.0, abs=0.01) and seen[1] == pytest.approx(58.0, abs=0.01)
+    assert after is None
     assert linker_use._committed == {}                              # released after the searches
 
 
@@ -353,13 +355,13 @@ def test_health_reports_the_active_profile_and_fallback_reason(tmp_path, monkeyp
 
 # --- three teachers at once ---------------------------------------------------------
 
-def three_first_turns(monkeypatch):
+def three_first_turns(monkeypatch, latency=1.5, n_phrases=25):
     """Each first turn: the whole course text plus 25 search phrases, through the
     MCP tool, the GPU queue and the agent's budget, as assistant.first_turn does.
     The mocked reranker takes 1.5 s per phrase; all three share one GPU queue."""
     gpu_ok(monkeypatch)
     monkeypatch.setenv("LINKER_RERANK_WARMUP", "1")          # as in production: measured 1.5 s
-    fake = FakeLinker(latency=1.5)
+    fake = FakeLinker(latency=latency)
     monkeypatch.setattr(server, "_state", {"linker": fake, "runtime": LinkerRuntime(fake).load()})
     server._ready.set()
 
@@ -373,13 +375,14 @@ def three_first_turns(monkeypatch):
 
     async def first_turn(n):
         calls = linker_use.start("course_lines_rerank")
-        queries = [f"session {n} phrase {i:02d}" for i in range(25)]
+        queries = [f"session {n} phrase {i:02d}" for i in range(n_phrases)]
         t0 = time.monotonic()
         linker_use.seed(server.linker_status())
         decision = linker_use.plan_rerank_turn(len(queries), whole_text=course_text(SECTIONS))
         linker_use.set_budget(linker_use.turn_budget_s())
         try:
-            await gather_candidates(mcp_link, SECTIONS, queries)
+            async with linker_use.gpu_turn():
+                await gather_candidates(mcp_link, SECTIONS, queries)
             if linker_use.redo_on_default():
                 linker_use.set_budget(None)
                 await gather_candidates(mcp_link, SECTIONS, queries)
@@ -388,10 +391,12 @@ def three_first_turns(monkeypatch):
             linker_use.end_turn()
         redone = any(t.get("redone") for t in linker_use.turns())
         if redone:                       # only the second pass gave the candidates
-            calls = calls[len(calls) - 26:]
+            calls = calls[len(calls) - n_phrases - 1:]
         phrases = [c for c in calls if not c.get("whole_text")]
         ran = sorted({c["profile"] for c in phrases})
         return {"session": n, "elapsed_s": round(time.monotonic() - t0, 1), "phrases": len(phrases),
+                "finished": time.monotonic(),
+                "queue_wait_s": (decision or {}).get("queue_wait_s"),
                 "whole_text_ran": [c["profile"] for c in calls if c.get("whole_text")],
                 "ran": ran[0] if len(ran) == 1 else ran,
                 "why": (decision["reason"] if decision and decision["reason"] else
@@ -447,7 +452,7 @@ def test_three_concurrent_first_turns_without_all_or_nothing(monkeypatch, capsys
             assert r["reranked"] == 25 and r["whole_text_ran"] == ["course_lines"]
         else:
             assert r["reranked"] == 0 and r["phrases"] == 26 and "all searches run again on default" in r["why"]
-        assert r["elapsed_s"] < 60 + 10 + 5
+        assert r["elapsed_s"] < 90 + 10 + 5
     assert "default" in [r["ran"] for r in results]
 
 
@@ -475,3 +480,20 @@ def test_only_a_reranked_first_turn_sends_the_slow_search_step(monkeypatch):
     assert asyncio.run(steps("course_lines_rerank"))[0].get("slow") is True
     assert "slow" not in asyncio.run(steps("default"))[0]
     assert "slow" not in asyncio.run(steps("course_lines_rerank", queued=100))[0]   # sent to default
+
+
+def test_the_gpu_queue_serves_whole_turns_in_order_and_waiting_is_not_a_timeout(monkeypatch, capsys):
+    """Three simultaneous first turns, reranker mocked at 0.2 s per phrase and a
+    per-call limit of 0.3 s: each turn's calls run together, in the order the turns
+    started, so all finish in order, fully reranked; the 2nd and 3rd wait for the GPU
+    longer than 0.3 s and none of their calls times out (the wait counts only
+    against the turn limit)."""
+    monkeypatch.setenv("LINKER_RERANK_CALL_TIMEOUT_S", "0.3")
+    results = three_first_turns(monkeypatch, latency=0.2, n_phrases=10)
+    show("three simultaneous first turns, first come first served by turn", results, capsys)
+    assert [r["session"] for r in sorted(results, key=lambda r: r["finished"])] == [1, 2, 3]
+    for r in results:
+        assert r["ran"] == "course_lines_rerank" and r["reranked"] == 10
+        assert r["per_call_timeouts"] == 0 and r["fell_back_at_60s"] == 0
+    assert results[0]["queue_wait_s"] == 0.0
+    assert results[1]["queue_wait_s"] >= 1.5 and results[2]["queue_wait_s"] >= 3.5   # ~2 s per turn

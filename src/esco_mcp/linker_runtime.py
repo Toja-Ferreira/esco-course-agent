@@ -18,7 +18,8 @@ Per call (link):
   - the first stage runs on one CPU worker (the models are not shared across
     threads), the reranker on one GPU worker: a single queue for all sessions;
   - a reranker call that takes longer than its limit (LINKER_RERANK_CALL_TIMEOUT_S,
-    default 10 s, counted from joining the GPU queue) runs on default instead;
+    default 10 s, counted from when it starts on the GPU; waiting in the queue
+    counts only against the first turn's limit) runs on default instead;
     so does a call when the first turn's reranking budget is spent (the agent
     passes what is left: LINKER_RERANK_TURN_BUDGET_S, default 60 s), and one whose
     scoring fails. Each is logged in the result (profile "default", fallback and
@@ -211,26 +212,34 @@ class LinkerRuntime:
         return self.linker.hits(ranked, k), info
 
     async def _rerank(self, loop, q, ranked, depth, budget, info):
-        limit = self.call_timeout if budget is None else min(self.call_timeout, budget)
-        by_turn = budget is not None and budget < self.call_timeout
-        if limit <= 0:
+        if budget is not None and budget <= 0:
             info["rerank"], info["rerank_s"] = "turn_limit", 0.0
             self.counters["rerank_turn_limit"] += 1
             return ranked
         t0 = time.monotonic()
+        started = asyncio.Event()
 
         def scored():   # on the GPU worker: the scoring time alone, without the queue
+            loop.call_soon_threadsafe(started.set)
             t = time.monotonic()
             return self.linker.rerank(q, ranked, depth), time.monotonic() - t
 
         job = loop.run_in_executor(self.gpu, scored)
+        by_turn, limit = True, budget          # while waiting: only the turn limit applies
         try:
+            # waiting for the GPU counts only against the turn's limit (if any) ...
+            await asyncio.wait_for(started.wait(), budget)
+            # ... the call's own limit starts when it runs
+            left = None if budget is None else budget - (time.monotonic() - t0)
+            limit = self.call_timeout if left is None else max(0.0, min(self.call_timeout, left))
+            by_turn = left is not None and left < self.call_timeout
             out, gpu_s = await asyncio.wait_for(job, limit)
             info["rerank"], info["gpu_s"] = "ok", round(gpu_s, 3)
             self.rerank_times.append(gpu_s)
         except asyncio.TimeoutError:
             # a job still waiting in the queue is cancelled; one already running finishes
             # on the GPU and its result is dropped
+            job.cancel()
             info["rerank"] = "turn_limit" if by_turn else "timeout"
             self.counters[f"rerank_{info['rerank']}"] += 1
             log.warning("reranker %s after %.1f s; the call runs on default", info["rerank"], limit)

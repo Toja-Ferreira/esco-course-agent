@@ -497,7 +497,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                  **({"slow": True} if linker_use.profile() == linker_use.RERANK else {}))
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
         try:
-            candidates = await gather_candidates(esco.link, sections, queries)
+            async with linker_use.gpu_turn():      # first come, first served by turn
+                candidates = await gather_candidates(esco.link, sections, queries)
             if linker_use.redo_on_default():
                 linker_use.set_budget(None)
                 candidates = await gather_candidates(esco.link, sections, queries)
