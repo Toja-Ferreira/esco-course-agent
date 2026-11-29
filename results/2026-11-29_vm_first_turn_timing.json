@@ -1,0 +1,392 @@
+{
+ "courses": [
+  "industrial-electronics",
+  "maths-and-statistics",
+  "programming-fundamentals"
+ ],
+ "runs": [
+  {
+   "profile": "default",
+   "single": {
+    "profile": "default",
+    "ran": "default",
+    "course": "industrial-electronics",
+    "elapsed_s": 7.5,
+    "suggestions": 20,
+    "rerank_s_total": 0,
+    "degraded": false,
+    "rerank": {
+     "ok": 0,
+     "timeout": 0,
+     "turn_limit": 0,
+     "error": 0
+    },
+    "turns": [],
+    "whole_text_call": [],
+    "calls": 23,
+    "llm_calls": 5
+   },
+   "three_at_once": [
+    {
+     "profile": "default",
+     "ran": "default",
+     "course": "industrial-electronics",
+     "elapsed_s": 13.2,
+     "suggestions": 21,
+     "rerank_s_total": 0,
+     "degraded": false,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [],
+     "whole_text_call": [],
+     "calls": 24,
+     "llm_calls": 5
+    },
+    {
+     "profile": "default",
+     "ran": "default",
+     "course": "maths-and-statistics",
+     "elapsed_s": 12.7,
+     "suggestions": 21,
+     "rerank_s_total": 0,
+     "degraded": false,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [],
+     "whole_text_call": [],
+     "calls": 21,
+     "llm_calls": 5
+    },
+    {
+     "profile": "default",
+     "ran": "default",
+     "course": "programming-fundamentals",
+     "elapsed_s": 12.6,
+     "suggestions": 16,
+     "rerank_s_total": 0,
+     "degraded": false,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [],
+     "whole_text_call": [],
+     "calls": 21,
+     "llm_calls": 5
+    }
+   ]
+  },
+  {
+   "profile": "course_lines",
+   "single": {
+    "profile": "course_lines",
+    "ran": "course_lines",
+    "course": "industrial-electronics",
+    "elapsed_s": 7.1,
+    "suggestions": 16,
+    "rerank_s_total": 0,
+    "degraded": false,
+    "rerank": {
+     "ok": 0,
+     "timeout": 0,
+     "turn_limit": 0,
+     "error": 0
+    },
+    "turns": [],
+    "whole_text_call": [],
+    "calls": 23,
+    "llm_calls": 5
+   },
+   "three_at_once": [
+    {
+     "profile": "course_lines",
+     "ran": "course_lines",
+     "course": "industrial-electronics",
+     "elapsed_s": 13.9,
+     "suggestions": 21,
+     "rerank_s_total": 0,
+     "degraded": false,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [],
+     "whole_text_call": [],
+     "calls": 24,
+     "llm_calls": 5
+    },
+    {
+     "profile": "course_lines",
+     "ran": "course_lines",
+     "course": "maths-and-statistics",
+     "elapsed_s": 13.9,
+     "suggestions": 23,
+     "rerank_s_total": 0,
+     "degraded": false,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [],
+     "whole_text_call": [],
+     "calls": 21,
+     "llm_calls": 5
+    },
+    {
+     "profile": "course_lines",
+     "ran": "course_lines",
+     "course": "programming-fundamentals",
+     "elapsed_s": 13.6,
+     "suggestions": 17,
+     "rerank_s_total": 0,
+     "degraded": false,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [],
+     "whole_text_call": [],
+     "calls": 21,
+     "llm_calls": 5
+    }
+   ]
+  },
+  {
+   "profile": "course_lines_rerank",
+   "single": {
+    "profile": "course_lines_rerank",
+    "ran": "default",
+    "course": "industrial-electronics",
+    "elapsed_s": 9.8,
+    "suggestions": 18,
+    "rerank_s_total": 0,
+    "degraded": true,
+    "rerank": {
+     "ok": 0,
+     "timeout": 0,
+     "turn_limit": 0,
+     "error": 0
+    },
+    "turns": [
+     {
+      "t": "2026-11-29T00:55:32+00:00",
+      "phrases": 21,
+      "queued_phrases": 0,
+      "measured_per_phrase_s": 2.0,
+      "margin": 1.25,
+      "per_phrase_s": 2.5,
+      "estimate_s": 52.5,
+      "budget_s": 60.0,
+      "turn_profile": "course_lines_rerank",
+      "reason": null
+     },
+     {
+      "t": "2026-11-29T00:55:36+00:00",
+      "turn_profile": "default",
+      "redone": true,
+      "reason": "reranker unavailable: RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.; all searches run again on default"
+     }
+    ],
+    "whole_text_call": [
+     "course_lines"
+    ],
+    "calls": 44,
+    "llm_calls": 5
+   },
+   "three_at_once": [
+    {
+     "profile": "course_lines_rerank",
+     "ran": "default",
+     "course": "industrial-electronics",
+     "elapsed_s": 13.5,
+     "suggestions": 18,
+     "rerank_s_total": 0,
+     "degraded": true,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [
+      {
+       "t": "2026-11-29T00:55:42+00:00",
+       "phrases": 21,
+       "queued_phrases": 20,
+       "measured_per_phrase_s": 2.0,
+       "margin": 1.25,
+       "per_phrase_s": 2.5,
+       "estimate_s": 102.5,
+       "budget_s": 60.0,
+       "turn_profile": "default",
+       "reason": "estimated 102 s to rerank 21 phrases behind 20 queued (2.5 s each) > the 60 s turn limit"
+      }
+     ],
+     "whole_text_call": [],
+     "calls": 22,
+     "llm_calls": 5
+    },
+    {
+     "profile": "course_lines_rerank",
+     "ran": "default",
+     "course": "maths-and-statistics",
+     "elapsed_s": 13.7,
+     "suggestions": 25,
+     "rerank_s_total": 0,
+     "degraded": true,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [
+      {
+       "t": "2026-11-29T00:55:42+00:00",
+       "phrases": 21,
+       "queued_phrases": 20,
+       "measured_per_phrase_s": 2.0,
+       "margin": 1.25,
+       "per_phrase_s": 2.5,
+       "estimate_s": 102.5,
+       "budget_s": 60.0,
+       "turn_profile": "default",
+       "reason": "estimated 102 s to rerank 21 phrases behind 20 queued (2.5 s each) > the 60 s turn limit"
+      }
+     ],
+     "whole_text_call": [],
+     "calls": 22,
+     "llm_calls": 5
+    },
+    {
+     "profile": "course_lines_rerank",
+     "ran": "default",
+     "course": "programming-fundamentals",
+     "elapsed_s": 16.2,
+     "suggestions": 15,
+     "rerank_s_total": 0,
+     "degraded": true,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [
+      {
+       "t": "2026-11-29T00:55:42+00:00",
+       "phrases": 20,
+       "queued_phrases": 0,
+       "measured_per_phrase_s": 2.0,
+       "margin": 1.25,
+       "per_phrase_s": 2.5,
+       "estimate_s": 50.0,
+       "budget_s": 60.0,
+       "turn_profile": "course_lines_rerank",
+       "reason": null
+      },
+      {
+       "t": "2026-11-29T00:55:52+00:00",
+       "turn_profile": "default",
+       "redone": true,
+       "reason": "reranker unavailable: RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.; all searches run again on default"
+      }
+     ],
+     "whole_text_call": [
+      "course_lines"
+     ],
+     "calls": 42,
+     "llm_calls": 5
+    }
+   ]
+  }
+ ],
+ "judge_model": "deepseek-chat",
+ "server_start_s": 35.1,
+ "linker_status_start": {
+  "server_profile": "default",
+  "setting_warning": null,
+  "active_profile": "default",
+  "fallback_reason": null,
+  "profiles": {
+   "course_lines": {
+    "runs_as": "course_lines",
+    "fallback_reason": null
+   },
+   "course_lines_rerank": {
+    "runs_as": "default",
+    "fallback_reason": "reranker unavailable: RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl."
+   },
+   "default": {
+    "runs_as": "default",
+    "fallback_reason": null
+   }
+  },
+  "unavailable": {
+   "reranker": "RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl."
+  },
+  "rerank_fallback_profile": "default",
+  "tester_override": true,
+  "limits": {
+   "rerank_call_timeout_s": 10.0,
+   "rerank_turn_budget_s": 60.0,
+   "rerank_min_free_mib": 8704.0,
+   "rerank_device": "cuda:0"
+  },
+  "rerank_mean_s": null,
+  "rerank_measured_calls": 0,
+  "counters": {}
+ },
+ "linker_status_end": {
+  "server_profile": "default",
+  "setting_warning": null,
+  "active_profile": "default",
+  "fallback_reason": null,
+  "profiles": {
+   "course_lines": {
+    "runs_as": "course_lines",
+    "fallback_reason": null
+   },
+   "course_lines_rerank": {
+    "runs_as": "default",
+    "fallback_reason": "reranker unavailable: RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl."
+   },
+   "default": {
+    "runs_as": "default",
+    "fallback_reason": null
+   }
+  },
+  "unavailable": {
+   "reranker": "RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl."
+  },
+  "rerank_fallback_profile": "default",
+  "tester_override": true,
+  "limits": {
+   "rerank_call_timeout_s": 10.0,
+   "rerank_turn_budget_s": 60.0,
+   "rerank_min_free_mib": 8704.0,
+   "rerank_device": "cuda:0"
+  },
+  "rerank_mean_s": null,
+  "rerank_measured_calls": 0,
+  "counters": {
+   "profile_fallback": 2
+  }
+ }
+}
