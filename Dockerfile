@@ -18,10 +18,14 @@ RUN pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu \
 # The default (cpu) leaves the layers above untouched and this step changes nothing,
 # so the usual deploy builds the same image. The CUDA variant must exist for
 # torch 2.14.0 and suit the VM's driver (nvidia-smi); the second pip line re-asserts
-# the pins, and pip check fails the build on a broken set.
+# the pins, and pip check fails the build on a broken set. The GPU build also gets a C
+# compiler: Triton (used by torch on CUDA) compiles kernels at run time.
 ARG TORCH_VARIANT=cpu
 RUN if [ "$TORCH_VARIANT" != "cpu" ]; then \
-      pip uninstall -y torch \
+      apt-get update \
+   && apt-get install -y --no-install-recommends gcc libc6-dev \
+   && rm -rf /var/lib/apt/lists/* \
+   && pip uninstall -y torch \
    && pip install torch==2.14.0 --index-url "https://download.pytorch.org/whl/$TORCH_VARIANT" \
    && pip install -r requirements.txt \
    && pip check; \
