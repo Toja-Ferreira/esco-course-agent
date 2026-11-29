@@ -66,7 +66,10 @@ async def run(courses: list[str], profiles: list[str]) -> dict:
             elapsed = time.monotonic() - t0
             log = linker_use.summary({"requested": profile, "profile": profile, "chosen_by": "timing run",
                                       "override_refused": None}, calls, linker_use.turns())
-            return {"profile": profile, "course": course, "elapsed_s": round(elapsed, 1),
+            # the version the turn ran: a rerank turn's last decision (all or nothing, or a
+            # fallback that ran it again on default), else what its calls ran
+            ran = log["turns"][-1]["turn_profile"] if log["turns"] else log["active"]
+            return {"profile": profile, "ran": ran, "course": course, "elapsed_s": round(elapsed, 1),
                     "suggestions": len(state.get("known", [])),
                     "rerank_s_total": round(sum(c.get("rerank_s") or 0 for c in calls), 1),
                     "degraded": log["degraded"], "rerank": log["rerank"], "turns": log["turns"],
@@ -78,7 +81,7 @@ async def run(courses: list[str], profiles: list[str]) -> dict:
             print(f"{profile} single: {single['elapsed_s']} s, degraded {single['degraded']}", flush=True)
             together = await asyncio.gather(*(first_turn(profile, c, "three") for c in names[:3]))
             for r in together:
-                print(f"{profile} 3 at once, {r['course']}: {r['elapsed_s']} s, degraded {r['degraded']}, "
+                print(f"{profile} 3 at once, {r['course']}: ran {r['ran']}, {r['elapsed_s']} s, degraded {r['degraded']}, "
                       f"rerank {r['rerank']}", flush=True)
             out["runs"].append({"profile": profile, "single": single, "three_at_once": together})
         out["linker_status_end"] = await esco.linker_status()

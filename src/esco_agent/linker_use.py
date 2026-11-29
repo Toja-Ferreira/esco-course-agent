@@ -13,11 +13,20 @@ In a first turn on course_lines_rerank only the search phrases are reranked:
 the whole-course-text call asks for course_lines (the reranker was selected on
 single course lines, and a whole course in 50 long pairs ran past the call limit).
 
+A study session runs only default or course_lines_rerank, so every fallback of a
+rerank turn is to default, never course_lines:
+
 All or nothing (LINKER_RERANK_ALL_OR_NOTHING, default on): a first turn on
 course_lines_rerank first estimates whether all its phrases can be reranked within
 the budget, given the phrases other turns have already committed to the GPU queue
-(plan_rerank_turn). If not, the whole turn runs on course_lines and the decision
-is logged, so a turn is either fully reranked or not reranked at all. All sessions
+(plan_rerank_turn). If not, the whole turn runs on default and the decision is
+logged, so a turn is either fully reranked or runs on default.
+
+Any other fallback during a rerank turn (a call that could not be reranked: call
+limit, turn limit, scoring error; or a call that ran on another profile than it
+asked for) switches the rest of the turn to default (record), and a first turn
+then runs all its searches again on default (redo_on_default), so its candidates
+all come from one version. The switch is logged in turns(). All sessions
 live in this one web process, so the queue is tracked here. The time per phrase
 is the running average of measured reranker call times (the last 50 calls this
 process saw; before 3, the server's own measurements, which start with a warm-up
@@ -38,7 +47,8 @@ from datetime import datetime, timezone
 _current: ContextVar[dict | None] = ContextVar("esco_linker", default=None)
 log = logging.getLogger("esco_agent.linker")
 RERANK = "course_lines_rerank"
-INSTEAD = "course_lines"
+INSTEAD = "default"          # what a rerank turn runs on when it can't be reranked
+WHOLE_TEXT = "course_lines"  # a rerank turn's whole-text call, part of that version
 _committed: dict[int, int] = {}       # turn -> phrases it still has to rerank (whole process)
 _turn_ids = itertools.count(1)
 _times: deque = deque(maxlen=50)       # measured reranker call times (gpu_s), this process
@@ -82,7 +92,7 @@ def margin() -> float:
 def start(profile: str | None) -> list[dict]:
     calls: list[dict] = []
     _current.set({"profile": profile, "calls": calls, "budget": None, "turn_profile": None,
-                  "commit": None, "turns": [], "whole_text": None})
+                  "commit": None, "turns": [], "whole_text": None, "fell_back": None})
     return calls
 
 
@@ -96,7 +106,7 @@ def plan_rerank_turn(n_phrases: int, whole_text: str | None = None) -> dict | No
     """Before a first turn's searches. whole_text: the course text the turn links
     as one query; on the rerank profile it asks for course_lines (profile_for).
     n_phrases: the search phrases, which are reranked: all of them, or none
-    (course_lines). None when the turn is not on the rerank profile or the
+    (the turn runs on default). None when the turn is not on the rerank profile or the
     option is off."""
     cur = _current.get()
     if cur is None or cur["profile"] != RERANK:
@@ -130,7 +140,7 @@ def end_turn() -> None:
     if cur is not None:
         if cur["commit"] is not None:
             _committed.pop(cur["commit"], None)
-        cur["commit"], cur["turn_profile"], cur["whole_text"] = None, None, None
+        cur["commit"], cur["turn_profile"], cur["whole_text"], cur["fell_back"] = None, None, None, None
 
 
 def _now() -> str:
@@ -150,19 +160,19 @@ def budget() -> float | None:
 
 
 def profile() -> str | None:
-    """The profile this turn's calls ask for (course_lines for a turn that could
-    not be reranked whole)."""
+    """The profile this turn's calls ask for (default for a rerank turn that could
+    not be reranked whole, or after a fallback)."""
     cur = _current.get()
     return (cur["turn_profile"] or cur["profile"]) if cur else None
 
 
 def profile_for(text: str) -> str | None:
     """The profile one call asks for: course_lines for the whole course text of a
-    rerank turn (only search phrases are reranked), else profile()."""
+    rerank turn (only search phrases are reranked; part of that version), else profile()."""
     cur = _current.get()
     p = profile()
     if cur is not None and p == RERANK and cur["whole_text"] is not None and text == cur["whole_text"]:
-        return INSTEAD
+        return WHOLE_TEXT
     return p
 
 
@@ -174,8 +184,14 @@ def record(info: dict | None) -> None:
                              "requested": info.get("requested"), "profile": info.get("profile"),
                              "fallback": info.get("fallback"), "rerank": info.get("rerank"),
                              "rerank_s": info.get("rerank_s"), "gpu_s": info.get("gpu_s"),
-                             "whole_text": info.get("requested") == INSTEAD and cur["whole_text"] is not None
+                             "whole_text": info.get("requested") == WHOLE_TEXT and cur["whole_text"] is not None
                              and cur["profile"] == RERANK and not cur["turn_profile"]})
+        # a fallback in a rerank turn: the rest of the turn runs on default
+        if cur["profile"] == RERANK and cur["turn_profile"] is None and (
+                info.get("fallback") or info.get("profile") != info.get("requested")):
+            cur["turn_profile"] = INSTEAD
+            cur["fell_back"] = info.get("fallback") or f"ran on {info.get('profile')}"
+            log.warning("rerank turn switches to %s: %s", INSTEAD, cur["fell_back"])
         if cur["budget"] is not None and info.get("rerank_s"):
             cur["budget"] -= info["rerank_s"]
         if cur["commit"] in _committed:
@@ -184,15 +200,29 @@ def record(info: dict | None) -> None:
             _times.append(info["gpu_s"])
 
 
+def redo_on_default() -> bool:
+    """After a first turn's searches: True if a fallback happened during them, so
+    they must all run again on default (each call now asks for default). Logged."""
+    cur = _current.get()
+    if cur is None or not cur["fell_back"]:
+        return False
+    cur["turns"].append({"t": _now(), "turn_profile": INSTEAD, "redone": True,
+                         "reason": f"{cur['fell_back']}; all searches run again on {INSTEAD}"})
+    cur["fell_back"] = None
+    return True
+
+
 def summary(choice: dict, calls: list[dict], turn_log: list[dict] | None = None) -> dict:
     """The session log's "linker": the session's choice, what ran, and whether it
     ran degraded (any call on another profile than requested, or with a fallback)."""
-    used = sorted({c["profile"] for c in calls if c.get("profile")})
+    # the version each call ran: a rerank turn's whole-text call (course_lines) is
+    # part of course_lines_rerank
+    used = sorted({RERANK if c.get("whole_text") else c["profile"] for c in calls if c.get("profile")})
     fallback = next((c["fallback"] for c in calls if c.get("fallback")), None)
     rerank = {r: sum(c.get("rerank") == r for c in calls)
               for r in ("ok", "timeout", "turn_limit", "error")}
     # degraded: a call ran on another profile than it asked for, or the reranker fell
-    # back, or a rerank turn ran on course_lines (all or nothing). The whole-text call
+    # back, or a rerank turn ran on default (all or nothing, or after a fallback). The whole-text call
     # of a rerank turn asks for course_lines by design and is not degraded.
     degraded = any(c.get("fallback") or (c.get("requested") and c.get("profile") != c.get("requested"))
                    or c.get("rerank") in ("timeout", "turn_limit", "error") for c in calls) or any(

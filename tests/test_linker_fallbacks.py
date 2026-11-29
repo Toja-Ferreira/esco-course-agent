@@ -80,16 +80,17 @@ def link(rt, text="design databases", profile=None, budget=None, k=3):
 
 # --- startup decisions --------------------------------------------------------
 
-def test_no_gpu_turns_the_reranker_off_and_rerank_runs_as_course_lines(monkeypatch):
+def test_no_gpu_turns_the_reranker_off_and_rerank_runs_as_default(monkeypatch):
     import torch
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
     fake = FakeLinker()
     rt = LinkerRuntime(fake).load()
     assert "no CUDA GPU" in rt.unavailable["reranker"] and fake.loaded == ["names"]
     status = rt.status()
-    assert status["active_profile"] == "course_lines" and "reranker unavailable" in status["fallback_reason"]
+    assert status["active_profile"] == "default" and "reranker unavailable" in status["fallback_reason"]
+    assert status["rerank_fallback_profile"] == "default"
     hits, info = link(rt)
-    assert (info["profile"], info["rerank"]) == ("course_lines", None) and "no CUDA" in info["fallback"]
+    assert (info["profile"], info["rerank"]) == ("default", None) and "no CUDA" in info["fallback"]
     assert len(hits) == 3 and fake.reranked == 0
 
 
@@ -99,6 +100,13 @@ def test_no_gpu_and_no_names_index_runs_as_default(monkeypatch):
     rt = LinkerRuntime(FakeLinker(names_fail=FileNotFoundError("no names index"))).load()
     assert rt.runs_as("course_lines_rerank")[0] == "default"
     assert rt.status()["active_profile"] == "default"
+
+
+def test_without_the_names_index_rerank_runs_as_default(monkeypatch):
+    """Its whole-text call needs the names index (course_lines), so rerank is off too."""
+    gpu_ok(monkeypatch)
+    rt = LinkerRuntime(FakeLinker(names_fail=FileNotFoundError("no names index"))).load()
+    assert rt.runs_as("course_lines_rerank") == ("default", "names unavailable: FileNotFoundError: no names index")
 
 
 def test_memory_guard_refuses_a_busy_gpu_before_loading(monkeypatch):
@@ -120,7 +128,7 @@ def test_missing_weights_never_stop_startup_and_requests_fall_back(monkeypatch, 
     rt = LinkerRuntime(fake).load()                    # does not raise
     assert "reranker" in rt.unavailable
     hits, info = link(rt)
-    assert info["profile"] == "course_lines" and len(hits) == 3
+    assert info["profile"] == "default" and len(hits) == 3
 
 
 def test_a_cuda_error_or_oom_while_loading_turns_the_reranker_off(monkeypatch):
@@ -129,7 +137,7 @@ def test_a_cuda_error_or_oom_while_loading_turns_the_reranker_off(monkeypatch):
                 MemoryError("CUDA out of memory")):
         rt = LinkerRuntime(FakeLinker(reranker_fail=exc)).load()
         assert type(exc).__name__ in rt.unavailable["reranker"]
-        assert rt.runs_as("course_lines_rerank")[0] == "course_lines"
+        assert rt.runs_as("course_lines_rerank")[0] == "default"
 
 
 def test_reranker_is_not_loaded_unless_some_setting_makes_it_usable(monkeypatch):
@@ -149,31 +157,75 @@ def test_reranker_reorders_when_it_answers_in_time(monkeypatch):
     assert info["rerank"] == "ok" and hits[0].uri.endswith("-49")    # top 50 reversed
 
 
-def test_per_call_timeout_returns_the_fused_order(monkeypatch):
+class ProfileLinker(FakeLinker):
+    """Its first stage says which profile it ran."""
+    def ranked(self, text, profile):
+        return [(f"{URI}{profile}-{i}", 1.0 - i / 100) for i in range(60)]
+
+
+def test_per_call_timeout_runs_the_call_on_default(monkeypatch):
     gpu_ok(monkeypatch)
     monkeypatch.setenv("LINKER_RERANK_CALL_TIMEOUT_S", "0.1")
-    rt = LinkerRuntime(FakeLinker(latency=0.5)).load()
+    rt = LinkerRuntime(ProfileLinker(latency=0.5)).load()
     hits, info = link(rt)
-    assert info["rerank"] == "timeout" and hits[0].uri.endswith("-0")  # first-stage order
+    assert info["rerank"] == "timeout" and hits[0].uri.endswith("default-0")   # not course_lines_rerank's
+    assert (info["requested"], info["profile"], info["fallback"]) == (
+        "course_lines_rerank", "default", "reranker timeout")
     assert rt.status()["counters"]["rerank_timeout"] == 1
+    assert rt.status()["counters"]["rerank_to_default"] == 1
 
 
-def test_first_turn_limit_returns_the_fused_order(monkeypatch):
+def test_first_turn_limit_runs_the_call_on_default(monkeypatch):
     gpu_ok(monkeypatch)
-    fake = FakeLinker(latency=0.5)
+    fake = ProfileLinker(latency=0.5)
     rt = LinkerRuntime(fake).load()
     _, spent = link(rt, budget=0.0)
     assert (spent["rerank"], spent["rerank_s"]) == ("turn_limit", 0.0) and fake.reranked == 0
     hits, short = link(rt, budget=0.1)                 # less left than the reranker needs
-    assert short["rerank"] == "turn_limit" and hits[0].uri.endswith("-0")
+    assert short["rerank"] == "turn_limit" and hits[0].uri.endswith("default-0")
+    assert spent["profile"] == short["profile"] == "default"
     assert rt.status()["counters"]["rerank_turn_limit"] == 2
 
 
-def test_a_failure_while_scoring_returns_the_fused_order(monkeypatch):
+def test_a_failure_while_scoring_runs_the_call_on_default(monkeypatch):
     gpu_ok(monkeypatch)
-    rt = LinkerRuntime(FakeLinker(score_fail=RuntimeError("CUDA error"))).load()
+    rt = LinkerRuntime(ProfileLinker(score_fail=RuntimeError("CUDA error"))).load()
     hits, info = link(rt)
     assert info["rerank"] == "error" and "CUDA error" in info["rerank_error"] and len(hits) == 3
+    assert info["profile"] == "default" and hits[0].uri.endswith("default-0")
+
+
+def test_a_fallback_during_a_first_turn_reruns_all_its_searches_on_default():
+    """One phrase could not be reranked: the rest of the turn asks for default, and
+    then every search runs again on default, so no candidate comes from another version."""
+    asked = []
+
+    async def flaky_link(text, k):
+        p = linker_use.profile_for(text)
+        asked.append(p)
+        failed = p == "course_lines_rerank" and asked.count(p) == 1      # the first phrase
+        linker_use.record({"requested": p, "profile": "default" if failed else p,
+                           "fallback": "reranker timeout" if failed else None,
+                           "rerank": "timeout" if failed else ("ok" if p == "course_lines_rerank" else None)})
+        return []
+
+    async def go():
+        esco = Esco(flaky_link, search_occupations, get_occupation_skills)
+        graph = build_assistant(esco, Agent(), Judge(), InMemorySaver())
+        calls = linker_use.start("course_lines_rerank")
+        await graph.ainvoke({"sections": SECTIONS, "language": "en",
+                             "messages": [HumanMessage("course")]}, {"configurable": {"thread_id": "t"}})
+        return calls, linker_use.turns()
+
+    calls, turns = asyncio.run(go())
+    # first pass: whole text (course_lines, part of the version), one phrase that fell back;
+    # second pass: everything on default
+    assert asked == ["course_lines", "course_lines_rerank", "default", "default"]
+    assert turns[-1]["turn_profile"] == "default" and turns[-1]["redone"]
+    assert "reranker timeout" in turns[-1]["reason"]
+    choice = {"requested": "course_lines_rerank", "profile": "course_lines_rerank",
+              "chosen_by": "server", "override_refused": None}
+    assert linker_use.summary(choice, calls, turns)["degraded"]
 
 
 def test_first_turn_sets_the_reranking_budget_and_spends_it():
@@ -214,20 +266,21 @@ def test_all_or_nothing_reranks_a_turn_that_fits_and_commits_its_phrases(monkeyp
     assert linker_use._committed == {} and linker_use.profile_for("the whole course") == "course_lines_rerank"
 
 
-def test_all_or_nothing_runs_the_whole_turn_on_course_lines_when_the_queue_is_too_long(monkeypatch):
+def test_all_or_nothing_runs_the_whole_turn_on_default_when_the_queue_is_too_long(monkeypatch):
     monkeypatch.setitem(linker_use._server_mean, "s", 1.5)
     linker_use._committed[999] = 25                    # another teacher's turn is reranking
     linker_use.start("course_lines_rerank")
     d = linker_use.plan_rerank_turn(25, whole_text="w")   # (25 + 25) x 1.875 s = 94 s > 60 s
-    assert d["turn_profile"] == "course_lines" and "94 s" in d["reason"]
-    assert linker_use.profile() == "course_lines" and 999 in linker_use._committed
+    assert d["turn_profile"] == "default" and "94 s" in d["reason"]
+    assert linker_use.profile() == "default" and 999 in linker_use._committed
+    assert linker_use.profile_for("w") == "default"           # the whole text too
     linker_use.end_turn()
     assert linker_use.profile() == "course_lines_rerank"    # later turns ask for rerank again
     choice = {"requested": "course_lines_rerank", "profile": "course_lines_rerank",
               "chosen_by": "server", "override_refused": None}
-    calls = [{"requested": "course_lines", "profile": "course_lines", "fallback": None}]
+    calls = [{"requested": "default", "profile": "default", "fallback": None}]
     log = linker_use.summary(choice, calls, [d])
-    assert log["degraded"] and log["turns"][0]["turn_profile"] == "course_lines"
+    assert log["degraded"] and log["turns"][0]["turn_profile"] == "default" and log["active"] == "default"
 
 
 def test_the_whole_text_call_on_course_lines_is_not_degraded():
@@ -237,7 +290,8 @@ def test_the_whole_text_call_on_course_lines_is_not_degraded():
              {"requested": "course_lines_rerank", "profile": "course_lines_rerank", "fallback": None,
               "rerank": "ok"}]
     turn = {"turn_profile": "course_lines_rerank"}
-    assert linker_use.summary(choice, calls, [turn])["degraded"] is False
+    log = linker_use.summary(choice, calls, [turn])
+    assert log["degraded"] is False and log["active"] == "course_lines_rerank"   # one version
 
 
 def test_all_or_nothing_can_be_turned_off_and_skips_other_profiles(monkeypatch):
@@ -274,7 +328,7 @@ def test_a_failed_warm_up_turns_the_reranker_off(monkeypatch):
     gpu_ok(monkeypatch)
     monkeypatch.setenv("LINKER_RERANK_WARMUP", "1")
     rt = LinkerRuntime(FakeLinker(score_fail=RuntimeError("CUDA error"))).load()
-    assert "CUDA error" in rt.unavailable["reranker"] and rt.runs_as("course_lines_rerank")[0] == "course_lines"
+    assert "CUDA error" in rt.unavailable["reranker"] and rt.runs_as("course_lines_rerank")[0] == "default"
 
 
 # --- health ------------------------------------------------------------------------
@@ -292,7 +346,8 @@ def test_health_reports_the_active_profile_and_fallback_reason(tmp_path, monkeyp
     r = TestClient(create_app(sessions)).get("/api/health")
     assert r.status_code == 200
     linker = r.json()["linker"]
-    assert linker["server_profile"] == "course_lines_rerank" and linker["active_profile"] == "course_lines"
+    assert linker["server_profile"] == "course_lines_rerank" and linker["active_profile"] == "default"
+    assert linker["rerank_fallback_profile"] == "default"
     assert "no CUDA GPU" in linker["fallback_reason"]
 
 
@@ -325,15 +380,22 @@ def three_first_turns(monkeypatch):
         linker_use.set_budget(linker_use.turn_budget_s())
         try:
             await gather_candidates(mcp_link, SECTIONS, queries)
+            if linker_use.redo_on_default():
+                linker_use.set_budget(None)
+                await gather_candidates(mcp_link, SECTIONS, queries)
         finally:
             linker_use.set_budget(None)
             linker_use.end_turn()
+        redone = any(t.get("redone") for t in linker_use.turns())
+        if redone:                       # only the second pass gave the candidates
+            calls = calls[len(calls) - 26:]
         phrases = [c for c in calls if not c.get("whole_text")]
         ran = sorted({c["profile"] for c in phrases})
         return {"session": n, "elapsed_s": round(time.monotonic() - t0, 1), "phrases": len(phrases),
                 "whole_text_ran": [c["profile"] for c in calls if c.get("whole_text")],
                 "ran": ran[0] if len(ran) == 1 else ran,
-                "why": decision["reason"] if decision else None,
+                "why": (decision["reason"] if decision and decision["reason"] else
+                        linker_use.turns()[-1]["reason"] if redone else None),
                 "reranked": sum(c["rerank"] == "ok" for c in calls),
                 "fell_back_at_60s": sum(c["rerank"] == "turn_limit" for c in calls),
                 "per_call_timeouts": sum(c["rerank"] == "timeout" for c in calls)}
@@ -356,12 +418,12 @@ def show(title, results, capsys):
 
 def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
     """The default: the first turn to plan reranks all its phrases; the others,
-    which could not finish within 60 s behind it, run whole on course_lines."""
+    which could not finish within 60 s behind it, run whole on default."""
     results = three_first_turns(monkeypatch)
     show("three concurrent first turns, all or nothing (default), reranker mocked at 1.5 s/phrase",
          results, capsys)
     ran = sorted(r["ran"] for r in results)
-    assert ran == ["course_lines", "course_lines", "course_lines_rerank"]
+    assert ran == ["course_lines_rerank", "default", "default"]
     for r in results:
         assert r["per_call_timeouts"] == 0
         if r["ran"] == "course_lines_rerank":
@@ -369,14 +431,21 @@ def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
             assert r["whole_text_ran"] == ["course_lines"]
         else:
             assert r["phrases"] == 26 and r["reranked"] == 0 and r["elapsed_s"] < 5 and "turn limit" in r["why"]
+            assert r["whole_text_ran"] == []                  # the whole text ran on default too
 
 
-def test_three_concurrent_first_turns_partial(monkeypatch, capsys):
-    """With all or nothing off: each turn reranks until its 60 s are spent."""
+def test_three_concurrent_first_turns_without_all_or_nothing(monkeypatch, capsys):
+    """With all or nothing off: each turn starts reranking; one that cannot finish
+    (60 s spent, or a call over its limit) is run again whole on default. No turn
+    ends with some phrases reranked and some not."""
     monkeypatch.setenv("LINKER_RERANK_ALL_OR_NOTHING", "0")
     results = three_first_turns(monkeypatch)
-    show("three concurrent first turns, partial (all or nothing off)", results, capsys)
+    show("three concurrent first turns, all or nothing off", results, capsys)
     for r in results:
-        assert r["ran"] == "course_lines_rerank" and r["phrases"] == 25 and r["whole_text_ran"] == ["course_lines"]
-        assert r["reranked"] + r["fell_back_at_60s"] + r["per_call_timeouts"] == 25
-        assert r["elapsed_s"] < 60 + 10 + 5 and r["fell_back_at_60s"] > 0
+        assert r["ran"] in ("course_lines_rerank", "default")
+        if r["ran"] == "course_lines_rerank":
+            assert r["reranked"] == 25 and r["whole_text_ran"] == ["course_lines"]
+        else:
+            assert r["reranked"] == 0 and r["phrases"] == 26 and "all searches run again on default" in r["why"]
+        assert r["elapsed_s"] < 60 + 10 + 5
+    assert "default" in [r["ran"] for r in results]

@@ -485,7 +485,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         queries = await propose_queries(judge_llm, sections)
         progress("searching", n=len(queries))
         # rerank turns: the whole text on course_lines; all phrases reranked, or the
-        # whole turn on course_lines (estimate from measured reranker times)
+        # whole turn on default (estimate from measured reranker times, or a fallback
+        # during the searches: then they all run again on default)
         if linker_use.profile() == linker_use.RERANK and esco.linker_status is not None:
             try:
                 linker_use.seed(await esco.linker_status())
@@ -495,6 +496,9 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
         try:
             candidates = await gather_candidates(esco.link, sections, queries)
+            if linker_use.redo_on_default():
+                linker_use.set_budget(None)
+                candidates = await gather_candidates(esco.link, sections, queries)
         finally:
             linker_use.set_budget(None)
             linker_use.end_turn()

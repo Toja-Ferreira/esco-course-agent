@@ -8,7 +8,9 @@ At startup (load):
   - reranker (course_lines_rerank): first a check of the configured GPU (CUDA
     present, enough free memory: LINKER_RERANK_MIN_FREE_MIB), then the load; any
     failure (no GPU, CUDA error, out of memory, missing weights) turns the
-    profile off: it runs as course_lines, or as default without the names index.
+    profile off: it runs as default (never course_lines: a study session runs
+    only default or course_lines_rerank). It also runs as default without the
+    names index, which its whole-text call (course_lines) needs.
   A clear warning is logged; status() reports it (health endpoint), and every
   call's result says which profile ran and why.
 
@@ -16,10 +18,12 @@ Per call (link):
   - the first stage runs on one CPU worker (the models are not shared across
     threads), the reranker on one GPU worker: a single queue for all sessions;
   - a reranker call that takes longer than its limit (LINKER_RERANK_CALL_TIMEOUT_S,
-    default 10 s, counted from joining the GPU queue) returns the fused
-    first-stage order; so does a call when the first turn's reranking budget is
-    spent (the agent passes what is left: LINKER_RERANK_TURN_BUDGET_S, default
-    60 s). Both are logged in the result and counted.
+    default 10 s, counted from joining the GPU queue) runs on default instead;
+    so does a call when the first turn's reranking budget is spent (the agent
+    passes what is left: LINKER_RERANK_TURN_BUDGET_S, default 60 s), and one whose
+    scoring fails. Each is logged in the result (profile "default", fallback and
+    rerank say why) and counted. The agent then runs the rest of that turn, and
+    a first turn's searches all over again, on default (linker_use).
 """
 
 from __future__ import annotations
@@ -33,8 +37,8 @@ from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 
 from esco_core import linker_settings
-from esco_core.linker import PROFILES, needs
-from esco_core.linker_settings import FALLBACK
+from esco_core.linker import PROFILES
+from esco_core.linker_settings import DEFAULT, FALLBACK, needs_for
 from esco_core.retrieval import clean
 
 log = logging.getLogger("esco_mcp.linker")
@@ -155,7 +159,7 @@ class LinkerRuntime:
             return "default", f"profile {profile!r} is not enabled on this server"
         reason, p = None, profile
         while True:
-            missing = [r for r in sorted(needs(p)) if r in self.unavailable]
+            missing = [r for r in sorted(needs_for(p)) if r in self.unavailable]
             if not missing:
                 return p, reason
             reason = reason or f"{missing[0]} unavailable: {self.unavailable[missing[0]]}"
@@ -169,6 +173,8 @@ class LinkerRuntime:
                 "profiles": {p: dict(zip(("runs_as", "fallback_reason"), self.runs_as(p)))
                              for p in sorted(linker_settings.usable_profiles())},
                 "unavailable": dict(self.unavailable),
+                # what any rerank fallback runs (startup, call limit, turn limit, error)
+                "rerank_fallback_profile": FALLBACK["course_lines_rerank"],
                 "tester_override": bool(linker_settings.tester_roles()),
                 "limits": {"rerank_call_timeout_s": self.call_timeout,
                            "rerank_turn_budget_s": _env_float("LINKER_RERANK_TURN_BUDGET_S", 60.0),
@@ -194,6 +200,14 @@ class LinkerRuntime:
         opts = PROFILES[active]
         if opts.get("cross_rerank"):
             ranked = await self._rerank(loop, q, ranked, opts["cross_depth"], rerank_budget_s, info)
+            if info["rerank"] != "ok":
+                # not the first stage of course_lines_rerank on its own: that is neither
+                # study version. The call runs on default.
+                info["profile"] = DEFAULT
+                info["fallback"] = f"reranker {info['rerank']}" + (
+                    f": {info['rerank_error']}" if info.get("rerank_error") else "")
+                self.counters["rerank_to_default"] += 1
+                ranked = await loop.run_in_executor(self.cpu, self.linker.ranked, q, DEFAULT)
         return self.linker.hits(ranked, k), info
 
     async def _rerank(self, loop, q, ranked, depth, budget, info):
@@ -219,13 +233,13 @@ class LinkerRuntime:
             # on the GPU and its result is dropped
             info["rerank"] = "turn_limit" if by_turn else "timeout"
             self.counters[f"rerank_{info['rerank']}"] += 1
-            log.warning("reranker %s after %.1f s; fused order used", info["rerank"], limit)
+            log.warning("reranker %s after %.1f s; the call runs on default", info["rerank"], limit)
             out = ranked
         except Exception as exc:   # CUDA error, OOM while scoring, ...
             info["rerank"] = "error"
             info["rerank_error"] = f"{type(exc).__name__}: {exc}"[:200]
             self.counters["rerank_error"] += 1
-            log.warning("reranker failed (%s); fused order used", info["rerank_error"])
+            log.warning("reranker failed (%s); the call runs on default", info["rerank_error"])
             out = ranked
         info["rerank_s"] = round(time.monotonic() - t0, 3)
         return out

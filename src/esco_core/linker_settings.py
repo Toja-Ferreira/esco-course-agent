@@ -21,8 +21,20 @@ import os
 from esco_core.linker import PROFILES, needs
 
 DEFAULT = "default"
-# What a profile runs as when its resources are missing: rerank -> course_lines -> default.
-FALLBACK = {"course_lines_rerank": "course_lines", "course_lines": DEFAULT}
+RERANK = "course_lines_rerank"
+# What a profile runs as when its resources are missing. A study session runs only
+# default or course_lines_rerank, so the rerank profile falls back to default, never
+# to course_lines.
+FALLBACK = {RERANK: DEFAULT, "course_lines": DEFAULT}
+# A first turn on course_lines_rerank links the whole course text on course_lines
+# (only its search phrases are reranked): that call is part of the rerank version.
+WHOLE_TEXT = "course_lines"
+
+
+def needs_for(profile: str) -> set[str]:
+    """Resources a profile needs to run as itself; the rerank profile also needs
+    what its whole-text call (course_lines) needs."""
+    return needs(profile) | (needs(WHOLE_TEXT) if profile == RERANK else set())
 
 
 def server_profile() -> tuple[str, str | None]:
@@ -47,13 +59,15 @@ def usable_profiles() -> set[str]:
     while p != DEFAULT:
         out.add(p)
         p = FALLBACK[p]
+    if RERANK in out:
+        out.add(WHOLE_TEXT)       # its whole-text call, not a version of its own
     return out
 
 
 def resources_needed() -> set[str]:
-    """Resources of the usable profiles (the rerank profile falls back to
-    course_lines, so with it the names index is loaded too)."""
-    return set().union(*(needs(p) for p in usable_profiles()))
+    """Resources of the usable profiles (with the rerank profile, the names index
+    too, for its whole-text call)."""
+    return set().union(*(needs_for(p) for p in usable_profiles()))
 
 
 def choose(requested: str | None, role: str | None) -> dict:

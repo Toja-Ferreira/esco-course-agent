@@ -14,8 +14,24 @@ What the three profiles need:
 | `course_lines_rerank` | the names index, Qwen3-Reranker-4B (7.6 GB), a GPU with ≥ 8.5 GB free | the CUDA image (`TORCH_VARIANT`) and GPU 0 |
 
 If anything for a profile is missing at startup, the app logs it, turns that profile
-off and falls back (rerank → course_lines → default); `GET /esco/api/health` says
-what runs and why. It never stops the app.
+off and falls back to `default`; `GET /esco/api/health` says what runs and why
+(`rerank_fallback_profile`: `default`). It never stops the app.
+
+**A study session runs only `default` or `course_lines_rerank`** (the decision rule,
+`docs/linker_decision_rule.md`), so `course_lines_rerank` never falls back to
+`course_lines`. Every fallback runs `default`:
+- at startup: no GPU, too little free memory, missing weights, a CUDA error, a failed
+  warm-up, or a missing names index (the rerank version's whole-text call needs it);
+- a first turn that all-or-nothing estimates it can't rerank within the turn limit;
+- a reranker call over its limit, a first turn's reranking time spent, or a scoring
+  error: that call runs on `default`, the rest of the turn too, and a first turn runs
+  all its searches again on `default`, so its candidates come from one version.
+
+The one `course_lines` call in a rerank session is by design: a rerank first turn links
+the whole course text on `course_lines` and reranks only its search phrases; that is how
+the version was replayed and scored. The session log's `linker.turns` says which version
+each first turn ran and why; `linker.active` counts that whole-text call as
+`course_lines_rerank`.
 
 ## 0. The guard (before every step that restarts or rebuilds the container)
 
@@ -103,7 +119,7 @@ settings; same image). Check:
 curl -s 127.0.0.1:8090/api/health | python3 -m json.tool   # course_lines: runs_as course_lines
 ```
 With `LINKER_TESTER_ROLES` set, the app also tries to load the reranker; on the CPU
-image it finds no GPU, logs it, and `course_lines_rerank` runs as `course_lines`. That
+image it finds no GPU, logs it, and `course_lines_rerank` runs as `default`. That
 is expected until step 4.
 
 ## 4. With the GPU: the CUDA image and GPU 0 by UUID (only for course_lines_rerank)
@@ -176,7 +192,8 @@ sudo docker compose -f docker-compose.yml -f docker-compose.gpu.yml run --rm --n
 ```
 (`courses/` is not in the repo; copy the dev course files first.) It costs about
 12 first turns of DeepSeek tokens. Read per profile: time of the single turn, time
-of each of the three at once, `degraded`, the reranker outcomes, and the
+of each of the three at once, `ran` (the version each session ran: `course_lines_rerank`
+or `default`, never `course_lines`), `degraded`, the reranker outcomes, and the
 all-or-nothing decisions (`turns`). On the laptop the replay took 29–64 s of linker
 time per rerank turn before the whole-text call moved to course_lines; the VM's 3080
 will differ.

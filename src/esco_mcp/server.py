@@ -14,7 +14,7 @@ Linker profiles (esco_core.linker_settings, esco_mcp.linker_runtime): link_text
 takes a profile (the session's); the server-wide one (LINKER_PROFILE) otherwise.
 Only the extra resources of usable profiles are loaded, once, and shared by
 every session; whatever fails to load is turned off at startup and its profile
-falls back (rerank -> course_lines -> default). Every result says which profile
+falls back to default (a study session runs only default or course_lines_rerank). Every result says which profile
 ran, why, and whether the reranker fell back; linker_status reports the state.
 
 IDs: tools return the UUID part of ESCO URIs ("6c08403c-...") to keep
