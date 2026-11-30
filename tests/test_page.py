@@ -310,10 +310,9 @@ def test_the_help_dialog_and_the_toast_have_no_accent_bar(page):
     assert all(len(set(w)) == 1 and w[0] == "1px" for w in widths)
 
 
-def test_resuming_inside_pof_the_toggle_wins_over_the_sessions_language():
+def test_resuming_inside_pof_the_toggle_wins_over_the_sessions_language(page):
     """The page in a frame of a same-origin POF page set to EN; the stored session is
     Portuguese: on resume the session switches to English (and the list comes back in it)."""
-    import json as _json
     saved_key = __import__("re").search(r'const SAVED = "([^"]+)"', PAGE.read_text(encoding="utf-8")).group(1)
     resume = {"session": "s1", "language": "pt", "stage": "chat", "course_name": "Genetics",
               "answered": False, "chat": [{"role": "assistant", "content": "Olá."}],
@@ -333,14 +332,8 @@ def test_resuming_inside_pof_the_toggle_wins_over_the_sessions_language():
             return r.fulfill(json=body) if body else r.fulfill(status=503, body="{}")
         return r.fulfill(body=PAGE.read_text(encoding="utf-8"), content_type="text/html")
 
-    pw = sync_api.sync_playwright().start()
+    pg = page.context.browser.new_page()      # a page of its own: POF's, with the frame
     try:
-        browser = pw.chromium.launch()
-    except Exception as exc:
-        pw.stop()
-        pytest.skip(f"Chromium not available: {exc}")
-    try:
-        pg = browser.new_page()
         pg.route("http://pof.test/**", route)
         pg.goto("http://pof.test/pof/")
         frame = pg.frame_locator("iframe")
@@ -348,5 +341,4 @@ def test_resuming_inside_pof_the_toggle_wins_over_the_sessions_language():
         assert ("language", {"session": "s1", "language": "en"}) in calls
         assert frame.locator("#keys").text_content().startswith("Enter to send")
     finally:
-        browser.close()
-        pw.stop()
+        pg.close()
