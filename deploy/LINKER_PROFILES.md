@@ -1,6 +1,6 @@
 # Linker profiles on the VM: deployment plan (not applied)
 
-Written on 27 Nov 2026 for branch `linker-profiles`. Nothing here has been run on the
+Written on 27 Nov 2026 for branch `linker-profiles`; step 9 (30 Nov) is the production checklist for the study. Steps 1–8 were written before anything ran on the
 VM or against the running container. Every fact about the VM below is a **check for
 you to run**, not something this plan assumes. The server-wide profile stays `default`
 until you change it; the steps below only make the other profiles *available*.
@@ -228,3 +228,108 @@ adopted (0a71976), and the 93 suggestions of 20 Nov were made with 6. Commit 53f
 this branch) restores 6 and pins it with a test, and findings (27 Nov) records that the
 deployed agent ran with 4 from 53fb1c6 until then. Deploying this branch therefore also
 changes the deployed agent from 4 to 6 candidates per phrase, whatever the linker profile.
+
+## 9. Production checklist: the study on course_lines_rerank
+
+The decision (`results/2026-11-27_linker_decision_report.md`, 30 Nov) is made: the study
+runs on `course_lines_rerank`. The checklist uses what the VM runs established:
+
+- **GPU 0:** NVIDIA GeForce RTX 3080 (10 GB), `GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e`.
+- **Image:** `TORCH_VARIANT=cu126`, which gives torch 2.14.0+cu126 and CUDA 12.6
+  (`results/2026-11-30_parity_odyssey-server.json`).
+- **gcc and libc6-dev:** the GPU build installs them, because Triton needs a C compiler
+  (19ef3a0). Without them the reranker does not load
+  (`results/2026-11-29_vm_first_turn_timing.json`).
+- **Files on the VM, relative to `<base-dir>/esco-course-agent`:**
+  - the names index: `data/embeddinggemma_en_names_ffda2e52f1f3.npy`;
+  - the reranker: `hf-cache/hub/models--Qwen--Qwen3-Reranker-4B`, snapshot `22e68366...`,
+    mounted at `/hf`;
+  - `results/`.
+- **Free memory needed:** 9,400 MiB (`LINKER_RERANK_MIN_FREE_MIB`). The reranker's peak on
+  the VM was 9,098 MiB reserved.
+- **Timing:** one first turn takes about 37 s. Two at once are both reranked (54 s for the
+  second). A third first turn started at the same moment runs on default
+  (`..._rerank_fifo.json`).
+
+Every `[ ]` is one step. Do them in order, on the VM, in `<base-dir>/esco-course-agent`.
+
+**Before**
+- [ ] `git pull` on the branch to deploy (master once the merge is pushed).
+  `git log -1 --format=%h` is the commit; record it.
+- [ ] Guard (step 0): `find results/sessions -mmin -30 -type f | wc -l` prints 0.
+- [ ] `nvidia-smi --query-gpu=index,uuid,name,memory.used,memory.total --format=csv`:
+  - GPU 0 is `GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e`, RTX 3080, `memory.used` near 0.
+  - Note GPU 1's UUID and its processes (Ollama).
+- [ ] `nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv`:
+  no process on GPU 0.
+- [ ] `sha256sum data/embeddinggemma_en_names_ffda2e52f1f3.npy` prints
+  `6c102b50fb3e049d52ca56e2c8c43306aa9e031fc70570502982540384c53039`.
+- [ ] `ls hf-cache/hub/models--Qwen--Qwen3-Reranker-4B/snapshots/` lists
+  `22e683669bc0f0bd69640a1354a6d0aebcfeede5`.
+- [ ] `ls -ld results hf-cache`: both are owned by `APP_UID`:`APP_GID` (default 1000:1000).
+- [ ] `df -h .`: a few GB free for the CUDA image.
+
+**Configuration**
+- [ ] `docker-compose.gpu.yml` (step 4b) has `TORCH_VARIANT: cu126`,
+  `LINKER_RERANK_DEVICE: "cuda:0"` and `device_ids: ["GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e"]`.
+  Use the one from the VM runs if it is still there, or create it from step 4b.
+- [ ] `.env`:
+  ```
+  LINKER_PROFILE=course_lines_rerank
+  LINKER_TESTER_ROLES=
+  ```
+  Leave every other `LINKER_*` setting unset, so the code's defaults apply: call limit 10 s,
+  turn limit 90 s, margin 1.25, minimum free memory 9400 MiB, warm-up on, embeddings on the
+  CPU. If an old `LINKER_RERANK_MIN_FREE_MIB=8704` or `LINKER_RERANK_TURN_BUDGET_S=60`
+  is in `.env`, delete it.
+
+**Build and start** (run the guard again just before)
+- [ ] ```bash
+  sudo GIT_COMMIT=$(git rev-parse --short HEAD) docker compose \
+      -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+  ```
+  The build log ends with `pip check` passing.
+- [ ] `docker exec esco-assistant printenv ESCO_VERSION` prints the commit recorded above.
+- [ ] `docker exec esco-assistant python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"`
+  prints `2.14.0+cu126 12.6 NVIDIA GeForce RTX 3080`.
+- [ ] `docker exec esco-assistant gcc --version` prints a version.
+
+**Checks after the start** (the models load and the reranker warms up first, about 45 s)
+- [ ] `curl -s 127.0.0.1:8090/api/health | python3 -m json.tool` (add `-u user:password` if
+  basic auth is set):
+  - `linker.server_profile` and `linker.active_profile` are both `course_lines_rerank`;
+  - `linker.fallback_reason` is null and `linker.unavailable` is `{}`;
+  - `linker.tester_override` is false and `linker.rerank_fallback_profile` is `default`;
+  - `linker.limits` is `rerank_turn_budget_s` 90, `rerank_call_timeout_s` 10,
+    `rerank_min_free_mib` 9400;
+  - `linker.rerank_mean_s` is set, about 1.1 s (the warm-up).
+- [ ] `nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory --format=csv`: ours on GPU 0
+  only, and GPU 1's processes as noted before.
+- [ ] Parity in the running image (the reranker loads a second copy, so this needs about
+  9.4 GB free on GPU 0 beside the app's: run it **before** the step above or with the app
+  stopped, `docker compose stop`, guard first):
+  ```bash
+  sudo docker compose -f docker-compose.yml -f docker-compose.gpu.yml run --rm --no-deps \
+      -e PARITY_HOST=odyssey-server -v "$PWD/tests:/app/tests:ro" esco-assistant \
+      python -m pytest -q tests/test_parity.py tests/test_parity_profiles.py
+  ```
+  All 8 pass. `results/<date>_parity_odyssey-server.json` shows course_lines_rerank
+  exact ≥ 111 of 123 (119 on 30 Nov). Copy that file back and commit it.
+- [ ] One real first turn on a dev course, logged in as yourself:
+  - the "may take up to a minute and a half" step shows;
+  - the session file's `linker.turns[0].turn_profile` is `course_lines_rerank`;
+  - `linker.degraded` is false;
+  - the first turn takes about 40 s or less.
+
+**During the study**
+- [ ] Stagger start times: at most two teachers start their first turn at the same moment.
+  A third runs on default and its session is marked `degraded`.
+- [ ] After each day: `grep -l '"degraded": true' results/sessions/*.json` lists the sessions
+  to drop or report separately.
+- [ ] Rollback if needed (step 7): set `LINKER_PROFILE=default` in `.env`, run the guard,
+  then `docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d`.
+
+**After deploying**
+- [ ] The README and findings numbers in step 8 were made with `default`. They describe the
+  deployed system only once they are rerun on `course_lines_rerank`, or labelled as
+  `default`.
