@@ -10,7 +10,7 @@ same way (tests/test_linker.py, class Profiles):
     between candidates whose reranker scores are within 0.01 (fp16 scores move
     with which pairs share a batch).
 
-Each test writes its result to results/<date>_parity_<hostname>.json (parity_record).
+With PARITY_WRITE=1 each test writes its result to results/<date>_parity_<host>.json (parity_record).
 
 Needs the real data (ESCO_DATA_DIR, with the names index for course_lines) and
 the models; skipped otherwise. The reranker test is marked gpu and skips

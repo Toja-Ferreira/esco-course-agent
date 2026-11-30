@@ -1,0 +1,17 @@
+# GPU override, only for the linker profile course_lines_rerank (deploy/LINKER_PROFILES.md):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+# Without this file the app runs as today: CPU image, no GPU.
+services:
+  esco-assistant:
+    build:
+      args:
+        TORCH_VARIANT: cu126            # torch 2.14.0+cu126; the VM's driver (results/2026-11-30_parity_odyssey-server.json)
+    environment:
+      LINKER_RERANK_DEVICE: "cuda:0"    # the container sees only GPU 0, as cuda:0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e"]   # GPU 0 (RTX 3080) by UUID, never by index
+              capabilities: [gpu]
