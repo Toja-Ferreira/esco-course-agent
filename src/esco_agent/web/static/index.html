@@ -204,16 +204,23 @@
   .skill:focus-within, .change:focus-within, .occ:focus-within { outline: none; }
   summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
   .flash { animation: flash 1.6s ease-out; }
-  @keyframes flash { 0%, 30% { background: var(--lime-soft); border-color: var(--lime); } 100% { background: var(--surface); } }
-  .skill.accepted { border-left: 4px solid var(--lime); }
+  @keyframes flash { 0%, 30% { background: var(--lime-soft); border-color: var(--lime); } }
+  /* a skill's state reads without colour: kept has a ✓ and a word (and a light lime tint),
+     suggested stays plain, removed is muted with its reason under the name */
+  .skill.accepted { background: color-mix(in srgb, var(--lime) 9%, var(--surface)); }
+  .skill .state { font-size: 12px; font-weight: 600; white-space: nowrap; padding: 1px 8px; border-radius: 999px;
+                  color: var(--text); border: 1px solid var(--lime); align-self: center; }
+  .skill.rejected { background: transparent; }
+  .skill.rejected .num, .skill.rejected .label { color: var(--grey-3); }
+  .skill .removed-line { display: block; font-weight: 400; font-size: 12.5px; color: var(--grey-2); margin-top: 2px; }
   .num { font-variant-numeric: tabular-nums; color: var(--grey-3); min-width: 22px; }
   .skill .label { font-weight: 600; flex: 1; }
   .tag { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
   .tag.warn { background: var(--warn-soft); color: var(--warn); }
   /* where a skill's evidence comes from, when it is not the page: a line of its own under the name */
   .label .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; font-weight: 500; }
-  .tag.pending-page { background: var(--lime-soft); color: var(--text); border: 1px solid var(--lime); }
-  .tag.after-change { background: transparent; color: var(--grey-2); border: 1px solid var(--line); }
+  .tag.pending-page { background: var(--surface); color: var(--text); border: 1px solid var(--lime); }
+  .tag.after-change { background: var(--surface); color: var(--grey-2); border: 1px solid var(--field-line, var(--line)); }
   .recap-change .h { margin: 12px 0 4px; font-weight: 600; }
   .skill .body { padding: 0 12px 12px 40px; font-size: 13.5px; color: var(--grey-2); }
   .skill .body p { margin: 6px 0; }
@@ -221,7 +228,7 @@
   .skill .quote small { color: var(--grey-3); }
   .skill .actions { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
   .skill .actions a { margin-left: auto; font-size: 13px; }
-  .skill.rejected .label { color: var(--grey-2); font-weight: 500; }
+  .skill.rejected .label { font-weight: 500; }
   details.removed-group > summary { cursor: pointer; color: var(--grey-3); font-size: 14px; margin-top: 16px; }
   .change .st { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
                 background: var(--bg); color: var(--grey-2); border: 1px solid var(--line); }
@@ -558,7 +565,7 @@ const T = {
     chAcceptMsg: n => `Aceito a alteração ${n}`, chRejectMsg: n => `Rejeito a alteração ${n}`,
     chRewordMsg: n => `Quero reescrever a alteração ${n}: `,
     resultSections: "Secções com as alterações aceites (para colar na página)",
-    whyRemove: "Porquê?", removedBecause: "Removida:",
+    whyRemove: "Porquê?", removedBecause: "Removida:", kept: "Mantida",
     reasonHelp: { not_in_text: "O texto não diz realmente isto. A sugestão estava errada.",
                   not_taught: "O texto diz isto, mas está desatualizado ou é um erro da página.",
                   misleading_name: "Leu a definição ESCO e serve, mas o nome sugere outra coisa.",
@@ -643,7 +650,7 @@ const T = {
     chAcceptMsg: n => `I accept text change ${n}`, chRejectMsg: n => `I reject text change ${n}`,
     chRewordMsg: n => `I want to reword text change ${n}: `,
     resultSections: "Sections with the accepted changes (to paste into the page)",
-    whyRemove: "Why?", removedBecause: "Removed:",
+    whyRemove: "Why?", removedBecause: "Removed:", kept: "Kept",
     reasonHelp: { not_in_text: "The text doesn't really say this. The suggestion was wrong.",
                   not_taught: "The text says it, but it's outdated or a mistake on the page.",
                   misleading_name: "You read the ESCO definition and it fits, but the name suggests something else.",
@@ -1136,8 +1143,11 @@ function skillCard(s, open) {
         s.reject_note ? `: “${esc(s.reject_note)}”` : ""}${
         s.reject_reason === "not_taught" && s.in_text ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : "";
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
-    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${changePills(s)}</span>
-      ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}</summary>
+    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${
+        s.status === "rejected" ? `<span class="removed-line">${esc(t().removedBecause)} ${
+          esc(t().reasons[s.reject_reason] || "—")}${s.reject_note ? `: “${esc(s.reject_note)}”` : ""}</span>` : ""}${changePills(s)}</span>
+      ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}${
+      s.status === "accepted" ? `<span class="state">✓ ${esc(t().kept)}</span>` : ""}</summary>
     <div class="body">
       ${why}
       <p><strong>${t().definition}:</strong> ${esc(s.definition) || "—"}</p>

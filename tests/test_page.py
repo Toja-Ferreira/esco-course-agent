@@ -279,3 +279,26 @@ def test_the_english_interface_never_says_uc(page):
         walk(T.en); walk(STEPS.en); return out; }""")
     assert not [x for x in texts if re.search(r"\bUC\b", x)]
     assert "Bring the course unit closer to this occupation" in texts
+
+
+@pytest.mark.parametrize("lang,kept,removed", [("pt", "✓ Mantida", "Removida: A UC não ensina isto"),
+                                               ("en", "✓ Kept", "Removed: The course doesn't teach it")])
+def test_kept_suggested_and_removed_read_without_colour(page, lang, kept, removed):
+    show(page, {"skills": [
+        skill(1, "genética", from_change=1),
+        skill(2, "bioética", status="pending", after_change=1),
+        skill(3, "biologia", status="rejected", reject_reason="not_taught", after_change=1),
+        skill(4, "trabalho em equipa", reuse="transversal")]}, [], lang=lang)
+    card = lambda n: page.locator(f'#panel details.skill[data-n="{n}"]')
+    assert card(1).locator("summary .state").text_content() == kept
+    assert card(4).locator("summary .state").text_content() == kept          # transversal too
+    assert card(2).locator(".state").count() == 0 and card(2).locator(".removed-line").count() == 0
+    assert card(3).locator("summary .removed-line").text_content() == removed
+    # the text-change pills on every state
+    assert card(1).locator(".pills .tag").count() == card(2).locator(".pills .tag").count() == 1
+    page.evaluate("document.querySelector('details.removed-group').open = true")
+    assert card(3).locator(".pills .tag").is_visible()
+    # no side bar: the same border all round
+    widths = page.evaluate("""() => { const c = getComputedStyle(document.querySelector('#panel details.skill.accepted'));
+        return [c.borderLeftWidth, c.borderRightWidth]; }""")
+    assert widths[0] == widths[1] == "1px"
