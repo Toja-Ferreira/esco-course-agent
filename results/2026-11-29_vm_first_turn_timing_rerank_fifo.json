@@ -1,0 +1,217 @@
+{
+ "courses": [
+  "industrial-electronics",
+  "maths-and-statistics",
+  "programming-fundamentals"
+ ],
+ "runs": [
+  {
+   "profile": "course_lines_rerank",
+   "single": {
+    "profile": "course_lines_rerank",
+    "ran": "course_lines_rerank",
+    "course": "industrial-electronics",
+    "elapsed_s": 36.9,
+    "suggestions": 16,
+    "rerank_s_total": 25.4,
+    "degraded": false,
+    "rerank": {
+     "ok": 22,
+     "timeout": 0,
+     "turn_limit": 0,
+     "error": 0
+    },
+    "turns": [
+     {
+      "t": "2026-11-29T23:51:32+00:00",
+      "phrases": 22,
+      "queued_phrases": 0,
+      "measured_per_phrase_s": 1.096,
+      "margin": 1.25,
+      "per_phrase_s": 1.369,
+      "estimate_s": 30.1,
+      "budget_s": 90.0,
+      "turn_profile": "course_lines_rerank",
+      "reason": null,
+      "queue_wait_s": 0.0
+     }
+    ],
+    "whole_text_call": [
+     "course_lines"
+    ],
+    "calls": 23,
+    "llm_calls": 4
+   },
+   "three_at_once": [
+    {
+     "profile": "course_lines_rerank",
+     "ran": "default",
+     "course": "industrial-electronics",
+     "elapsed_s": 8.2,
+     "suggestions": 18,
+     "rerank_s_total": 0,
+     "degraded": true,
+     "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [
+      {
+       "t": "2026-11-29T23:52:04+00:00",
+       "phrases": 22,
+       "queued_phrases": 41,
+       "measured_per_phrase_s": 1.152,
+       "margin": 1.25,
+       "per_phrase_s": 1.44,
+       "estimate_s": 90.7,
+       "budget_s": 90.0,
+       "turn_profile": "default",
+       "reason": "estimated 91 s to rerank 22 phrases behind 41 queued (1.4 s each) > the 90 s turn limit"
+      }
+     ],
+     "whole_text_call": [],
+     "calls": 23,
+     "llm_calls": 5
+    },
+    {
+     "profile": "course_lines_rerank",
+     "ran": "course_lines_rerank",
+     "course": "maths-and-statistics",
+     "elapsed_s": 54.1,
+     "suggestions": 27,
+     "rerank_s_total": 21.8,
+     "degraded": false,
+     "rerank": {
+      "ok": 20,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [
+      {
+       "t": "2026-11-29T23:52:04+00:00",
+       "phrases": 20,
+       "queued_phrases": 21,
+       "measured_per_phrase_s": 1.152,
+       "margin": 1.25,
+       "per_phrase_s": 1.44,
+       "estimate_s": 59.1,
+       "budget_s": 90.0,
+       "turn_profile": "course_lines_rerank",
+       "reason": null,
+       "queue_wait_s": 26.1
+      }
+     ],
+     "whole_text_call": [
+      "course_lines"
+     ],
+     "calls": 21,
+     "llm_calls": 4
+    },
+    {
+     "profile": "course_lines_rerank",
+     "ran": "course_lines_rerank",
+     "course": "programming-fundamentals",
+     "elapsed_s": 29.7,
+     "suggestions": 22,
+     "rerank_s_total": 22.8,
+     "degraded": false,
+     "rerank": {
+      "ok": 21,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+     },
+     "turns": [
+      {
+       "t": "2026-11-29T23:52:04+00:00",
+       "phrases": 21,
+       "queued_phrases": 0,
+       "measured_per_phrase_s": 1.152,
+       "margin": 1.25,
+       "per_phrase_s": 1.44,
+       "estimate_s": 30.2,
+       "budget_s": 90.0,
+       "turn_profile": "course_lines_rerank",
+       "reason": null,
+       "queue_wait_s": 0.0
+      }
+     ],
+     "whole_text_call": [
+      "course_lines"
+     ],
+     "calls": 22,
+     "llm_calls": 4
+    }
+   ]
+  }
+ ],
+ "judge_model": "deepseek-chat",
+ "server_start_s": 44.6,
+ "linker_status_start": {
+  "server_profile": "default",
+  "setting_warning": null,
+  "active_profile": "default",
+  "fallback_reason": null,
+  "profiles": {
+   "course_lines": {
+    "runs_as": "course_lines",
+    "fallback_reason": null
+   },
+   "course_lines_rerank": {
+    "runs_as": "course_lines_rerank",
+    "fallback_reason": null
+   },
+   "default": {
+    "runs_as": "default",
+    "fallback_reason": null
+   }
+  },
+  "unavailable": {},
+  "rerank_fallback_profile": "default",
+  "tester_override": true,
+  "limits": {
+   "rerank_call_timeout_s": 10.0,
+   "rerank_turn_budget_s": 90.0,
+   "rerank_min_free_mib": 8704.0,
+   "rerank_device": "cuda:0"
+  },
+  "rerank_mean_s": 1.095592524856329,
+  "rerank_measured_calls": 1,
+  "counters": {}
+ },
+ "linker_status_end": {
+  "server_profile": "default",
+  "setting_warning": null,
+  "active_profile": "default",
+  "fallback_reason": null,
+  "profiles": {
+   "course_lines": {
+    "runs_as": "course_lines",
+    "fallback_reason": null
+   },
+   "course_lines_rerank": {
+    "runs_as": "course_lines_rerank",
+    "fallback_reason": null
+   },
+   "default": {
+    "runs_as": "default",
+    "fallback_reason": null
+   }
+  },
+  "unavailable": {},
+  "rerank_fallback_profile": "default",
+  "tester_override": true,
+  "limits": {
+   "rerank_call_timeout_s": 10.0,
+   "rerank_turn_budget_s": 90.0,
+   "rerank_min_free_mib": 8704.0,
+   "rerank_device": "cuda:0"
+  },
+  "rerank_mean_s": 1.099752535391599,
+  "rerank_measured_calls": 50,
+  "counters": {}
+ }
+}
