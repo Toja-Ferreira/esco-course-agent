@@ -685,6 +685,10 @@ def test_a_topic_chip_searches_with_the_english_phrase(tmp_path):
     assert asked.startswith(topic["text"]) and f'English phrase "{topic["topic"]}"' in asked
     assert saved(sessions, sid)["chat"][-2]["content"] == topic["text"]     # the teacher saw this
     assert state["topic_names"][topic["topic"]] == "PT " + topic["topic"]
+    # the translation call is timed and logged, once per phrase
+    log = saved(sessions, sid)["topic_translations"]
+    assert [(x["phrases"], x["translated"], x["ok"]) for x in log] == [(1, 1, True), (1, 1, True)]
+    assert all(x["seconds"] >= 0 for x in log)
 
 
 def test_the_english_server_texts_never_say_uc():

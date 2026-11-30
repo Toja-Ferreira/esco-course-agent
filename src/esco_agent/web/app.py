@@ -30,6 +30,7 @@ import functools
 import hashlib
 import hmac
 import json
+import time
 import logging
 import os
 import re
@@ -438,13 +439,23 @@ class Sessions:
         if s["language"] == "en" or not state.get("queries"):
             return {}
         known = s.setdefault("topic_names", {}).setdefault(s["language"], {})
-        missing = [q for q in state["queries"] if q not in known]
+        tried = s.setdefault("topic_names_tried", {}).setdefault(s["language"], [])
+        missing = [q for q in state["queries"] if q not in known and q not in tried]
         if missing and self.translate:
+            tried += missing                 # one attempt per phrase: no call on every turn
+            counter, t0 = usage.start(), time.monotonic()     # its own call: timed and counted
             try:
-                known.update(await self.translate(missing))
+                got = await self.translate(missing)
+                known.update(got)
             except Exception:                # display only: no chip for those topics
+                got = None
                 log.warning("topic translation failed", exc_info=True)
-            else:
+            s["usage"] = usage.add(s.get("usage"), counter)
+            s.setdefault("topic_translations", []).append(
+                {"t": _now(), "language": s["language"], "phrases": len(missing),
+                 "translated": len(got or {}), "ok": got is not None,
+                 "seconds": round(time.monotonic() - t0, 2), **counter})
+            if got is not None:
                 graph = await self.graph()
                 await graph.aupdate_state(self._config(s), {"topic_names": dict(known)},
                                           as_node="first_turn")
@@ -496,6 +507,8 @@ class Sessions:
             "language": s["language"], "course_name": s["course_name"],
             # POF's PT/EN toggle during the session: when, from, to (the session follows it)
             "language_switches": s.get("language_switches", []),
+            # the missed-topic chips' translation calls: phrases, time and tokens
+            "topic_translations": s.get("topic_translations", []),
             "started": s["created"], "finished": s.get("finished"),
             "expected_skills_before": s["expected"],
             # one per field on the start screen (one per line, for older sessions)
