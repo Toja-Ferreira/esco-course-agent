@@ -97,3 +97,31 @@ programming-fundamentals; reranker on the VM's GPU; judge `deepseek-chat` as rec
 VM rerun with the first-come queue (the 90 s run predates it) and (2) the parity tests on
 the VM. If either fails, the study runs on default. Until then the server-wide profile
 stays default.
+
+## VM rerun with the first-come queue (29 Nov 2026)
+
+`results/2026-11-29_vm_first_turn_timing_rerank_fifo.json`: the VM at beaa900, with the
+amended settings (GPU queue first come, first served by turn; 90 s turn limit).
+
+| | result |
+|---|---|
+| single first turn | course_lines_rerank, **36.9 s** |
+| 3 at once, session 1 | fully reranked, 29.7 s |
+| 3 at once, session 2 | fully reranked, 54.1 s |
+| 3 at once, session 3 | on default: estimated 91 s against the 90 s limit (logged) |
+
+- **(d) one first turn ≤ 40 s: passes** (36.9 s).
+- **(e) 2 concurrent first turns both fully reranked: passes** (sessions 1 and 2).
+- A third first turn started at the same moment runs on default, and this is logged; the
+  study staggers start times so that it does not happen. The margin and the 90 s limit are
+  unchanged.
+
+**Verdict under the amended rule: the study runs on course_lines_rerank, pending the parity
+test on the VM.** If it fails, the study runs on default; until then the server-wide profile
+stays default.
+
+The GPU parity test (`test_course_lines_rerank_matches_linker`) ran out of memory on the VM's
+RTX 3080 (10 GB): it put the embeddings on the GPU too. It now uses the production split
+(embeddings on the CPU, only the reranker on the GPU; d18ae4c), same fixture and 0.01
+tolerance. On the laptop: 117 of 123 lines exact, the rest within the tolerance; the
+reranker's peak GPU memory (`torch.cuda.max_memory_allocated`) 8403 MiB.

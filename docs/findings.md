@@ -479,3 +479,17 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   first-come queue and the parity tests on the VM; otherwise default.
 - Files: `results/2026-11-29_vm_first_turn_timing.json`, `..._rerank.json`,
   `..._rerank_budget90.json`.
+
+## 29 Nov 2026 — VM rerun with the first-come queue: (d) and (e) pass
+
+- VM at beaa900, GPU queue first come, first served by turn, 90 s turn limit: single first
+  turn on course_lines_rerank 36.9 s, so **(d) passes**. 3 at once: session 1 fully
+  reranked in 29.7 s, session 2 in 54.1 s, so **(e) passes** (two concurrent first turns
+  both fully reranked). Session 3 ran on default (estimated 91 s against 90), and this is
+  logged; the study staggers start times. Margin and limit unchanged.
+- **Verdict under the amended rule: course_lines_rerank**, pending the parity test on the
+  VM; otherwise default.
+- The GPU parity test ran out of memory on the VM's RTX 3080 (10 GB) with everything on the
+  GPU; it now runs as deployed (embeddings on the CPU, the reranker on the GPU). Laptop: 117
+  of 123 lines exact, the rest within 0.01; reranker peak GPU memory 8403 MiB.
+- File: `results/2026-11-29_vm_first_turn_timing_rerank_fifo.json`.
