@@ -1,10 +1,12 @@
-"""The parity tests' results, written to results/<date>_parity_<hostname>.json.
+"""The parity tests' results, written to results/<date>_parity_<host>.json.
 
-Each test merges its section into the day's file for this machine. A results/ that
+<host> is PARITY_HOST, or the hostname (a container's is random: set PARITY_HOST there).
+Each test merges its section, with its own environment block, into the day's file. A results/ that
 cannot be written only warns: the record must never fail a parity test.
 """
 
 import json
+import os
 import socket
 import warnings
 from datetime import date
@@ -16,7 +18,8 @@ RESULTS = Path(__file__).parent.parent / "results"
 
 
 def path() -> Path:
-    return RESULTS / f"{date.today().isoformat()}_parity_{socket.gethostname()}.json"
+    host = os.environ.get("PARITY_HOST", "").strip() or socket.gethostname()
+    return RESULTS / f"{date.today().isoformat()}_parity_{host}.json"
 
 
 def record(section: str, **fields) -> dict:
@@ -26,8 +29,8 @@ def record(section: str, **fields) -> dict:
         data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     except (OSError, ValueError):
         data = {}
-    data["environment"] = environment()
-    data.setdefault(section, {}).update(fields)
+    # each section keeps the environment it ran in (sections may come from different runs)
+    data.setdefault(section, {}).update(fields, environment=environment())
     try:
         p.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     except OSError as exc:
