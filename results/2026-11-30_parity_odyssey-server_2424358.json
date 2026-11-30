@@ -1,0 +1,96 @@
+{
+ "default": {
+  "query_a": "exact",
+  "exact": 3,
+  "of": 3,
+  "query_b": "exact",
+  "query_c": "exact",
+  "environment": {
+   "esco_version": "2424358",
+   "torch": "2.14.0+cu126",
+   "cuda": "12.6",
+   "gpu": "NVIDIA GeForce RTX 3080",
+   "timestamp": "2026-11-30T15:09:28+00:00"
+  }
+ },
+ "course_lines": {
+  "exact": 123,
+  "of": 123,
+  "differing": [],
+  "environment": {
+   "esco_version": "2424358",
+   "torch": "2.14.0+cu126",
+   "cuda": "12.6",
+   "gpu": "NVIDIA GeForce RTX 3080",
+   "timestamp": "2026-11-30T15:10:07+00:00"
+  }
+ },
+ "course_lines_rerank": {
+  "exact": 119,
+  "of": 123,
+  "tie_tolerance": 0.01,
+  "near_ties": {
+   "maths-and-statistics|3": [
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/e72ce847-f7a9-40b8-ac66-ce291a2121de",
+     "want": "http://data.europa.eu/esco/skill/1f403e44-7a79-4b91-b86a-e406208be161",
+     "gap": 0.00112
+    }
+   ],
+   "plurilingual-intercultural-education|5": [
+    {
+     "rank": 2,
+     "got": "http://data.europa.eu/esco/skill/5de0599a-8fca-4cdd-a72d-f5d21af8eeb3",
+     "want": "http://data.europa.eu/esco/skill/c5449667-9b40-4114-8d74-f51177669984",
+     "gap": 0.00117
+    },
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/c5449667-9b40-4114-8d74-f51177669984",
+     "want": "http://data.europa.eu/esco/skill/5de0599a-8fca-4cdd-a72d-f5d21af8eeb3",
+     "gap": 0.00117
+    }
+   ],
+   "programming-fundamentals|19": [
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+     "want": "http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+     "gap": 0.00361
+    }
+   ],
+   "tourism-economics|7": [
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/f975091a-e5a5-4472-ac17-11680e53e98f",
+     "want": "http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68",
+     "gap": 0.0039
+    }
+   ]
+  },
+  "peak_gpu_mib": {
+   "max_memory_allocated": 8411,
+   "max_memory_reserved": 9098
+  },
+  "split": "embeddings on the CPU, the reranker on the GPU",
+  "environment": {
+   "esco_version": "2424358",
+   "torch": "2.14.0+cu126",
+   "cuda": "12.6",
+   "gpu": "NVIDIA GeForce RTX 3080",
+   "timestamp": "2026-11-30T15:13:10+00:00"
+  }
+ },
+ "default_three_concurrent": {
+  "exact": 3,
+  "of": 3,
+  "environment": {
+   "esco_version": "2424358",
+   "torch": "2.14.0+cu126",
+   "cuda": "12.6",
+   "gpu": "NVIDIA GeForce RTX 3080",
+   "timestamp": "2026-11-30T15:13:11+00:00"
+  }
+ }
+}
