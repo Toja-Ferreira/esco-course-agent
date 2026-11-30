@@ -46,7 +46,7 @@ from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
-from esco_agent import linker_use, llm_calls, usage
+from esco_agent import linker_use, llm_calls, names, usage
 from esco_agent.assistant import MAX_NOTE, insert_text, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
 from esco_agent.grounding import check_reply
 from esco_agent.suggest import course_text
@@ -134,24 +134,6 @@ REASON_WORDS = {
            "not_wanted": "not wanted on the list"}}
 
 
-@functools.cache
-def pt_names() -> dict[str, tuple[str, str]]:
-    """ESCO id -> (Portuguese label, Portuguese description), from the ESCO v1.2.1 data
-    (texts.parquet), for showing in Portuguese sessions. Display only: search, judge
-    and logs keep the English label and the URI. Empty if the data isn't there."""
-    import pandas as pd
-
-    from esco_core.linker import data_dir
-    try:
-        t = pd.read_parquet(data_dir() / "texts.parquet",
-                            columns=["conceptUri", "language", "preferredLabel", "description"])
-    except Exception:
-        return {}
-    t = t[(t["language"] == "pt") & t["preferredLabel"].fillna("").str.strip().astype(bool)]
-    return {u.rsplit("/", 1)[-1]: (lab, d or "")
-            for u, lab, d in zip(t["conceptUri"], t["preferredLabel"], t["description"])}
-
-
 def _english(i: str, label: str) -> str:
     return label
 
@@ -183,17 +165,17 @@ def essential_now(essential: list[dict], known: list[dict], name=_english) -> li
     return sorted(out, key=lambda sk: not sk["on_list"])
 
 
-def panel(state: dict) -> dict:
-    """The skill list and suggested text changes, as the page renders them. In a
-    Portuguese session, ESCO names and descriptions are shown in Portuguese (English
-    where ESCO has none); label_en is the name the conversation uses."""
-    pt = pt_names() if state.get("language") == "pt" else {}
+def panel(state: dict, language: str | None = None) -> dict:
+    """The skill list and suggested text changes, as the page renders them: every ESCO
+    name and description in the session's language (`language`, else the state's), the
+    same names the assistant is given. Search, judge and logs keep the English label."""
+    language = language or state.get("language")
 
     def name(i: str, label: str) -> str:
-        return pt[i][0] if i in pt else label
+        return names.name(i, label, language)
 
     def described(i: str, text: str) -> str:
-        return pt[i][1] if pt.get(i, ("", ""))[1] else text
+        return names.described(i, text, language)
 
     skills, changes_by_no = [], dict(enumerate(state.get("text_changes") or [], 1))
     accepted_changes = {n for n, c in changes_by_no.items() if c["status"] == "accepted"}
@@ -208,7 +190,7 @@ def panel(state: dict) -> dict:
             "change_evidence": from_change,
             "from_change": by_change[1] if by_change and by_change[0] == "target" else None,
             "after_change": by_change[1] if by_change and by_change[0] == "after" else None,
-            "number": n, "label": name(s["id"], s["label"]), "label_en": s["label"],
+            "number": n, "label": name(s["id"], s["label"]),
             "type": s["type"], "status": s["status"],
             "reuse": s.get("reuse", ""), "reject_reason": s.get("reject_reason"),
             "reject_note": s.get("reject_note"), "in_text": s["in_text"], "definition": described(s["id"], s["description"]),
@@ -216,7 +198,7 @@ def panel(state: dict) -> dict:
             "url": ESCO_PAGE + quote(SKILL_URI + s["id"], safe=""),
         })
     skill_no = {s["id"]: n for n, s in enumerate(state.get("known") or [], 1)}
-    changes = [{"number": n, "label": name(c.get("skill_id"), c["label"]), "label_en": c["label"],
+    changes = [{"number": n, "label": name(c.get("skill_id"), c["label"]),
                 "mode": c.get("mode", "show"),
                 "skill_number": skill_no.get(c.get("skill_id")),
                 "edited": bool(c.get("edited_by_teacher")),
@@ -228,7 +210,7 @@ def panel(state: dict) -> dict:
                 "text": c["text"], "verified": c["verified"], "reason": c.get("reason", ""),
                 "status": c["status"]}
                for n, c in enumerate(state.get("text_changes") or [], 1)]
-    occupations = [{"rank": r, "label": name(o["id"], o["label"]), "label_en": o["label"],
+    occupations = [{"rank": r, "label": name(o["id"], o["label"]),
                     "isco_group": o.get("isco_group", ""),
                     "matched_on": [name(m["id"], m["label"]) for m in o.get("top_matching_skills", [])][:4],
                     "url": OCCUPATION_PAGE + quote(OCCUPATION_URI + o["id"], safe=""),
@@ -286,7 +268,8 @@ def presented(label: str, reply: str) -> bool:
                for part in re.split(r"\n+|(?<=[.!?])\s+(?=[A-ZÀ-Ý*\"«-])", reply))
 
 
-def suggestions(state: dict, language: str, asked: set[str] | None = None) -> list[dict]:
+def suggestions(state: dict, language: str, asked: set[str] | None = None,
+                topic_names: dict[str, str] | None = None) -> list[dict]:
     """Next messages worth offering, chosen by rules from the conversation's state
     (no LLM call: instant, free, and the same for every teacher in the same state).
     asked: the teacher's earlier messages, lower-cased, so nothing is offered twice.
@@ -298,10 +281,13 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
         return []
     out = []
 
-    def add(key, text, send=True):
+    def add(key, text, send=True, **extra):
         if (len(out) < MAX_CHIPS and text.strip().lower() not in asked
                 and all(x["text"] != text for x in out)):
-            out.append({"key": key, "text": text, "send": send})
+            out.append({"key": key, "text": text, "send": send, **extra})
+
+    def nm(x) -> str:                    # ESCO names in the session's language
+        return names.name(x.get("id") or x.get("skill_id"), x["label"], language)
 
     changed = {ch["skill_id"] for ch in state.get("text_changes") or []}
     # text is offered only for a skill the last reply presented as relevant to the course
@@ -314,7 +300,7 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
             if ch["status"] == "proposed":
                 add("accept_change", c["accept_change"].format(n=n))
             elif ch.get("mode", "show") == "show" and ch.get("label"):
-                add("teach", c["teach"].format(skill=ch["label"]))
+                add("teach", c["teach"].format(skill=nm(ch)))
             add("reword_change", c["reword_change"].format(n=n), send=False)
             break
     # the latest search found ESCO skills the text doesn't show: offer text for the first
@@ -323,8 +309,8 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
         origin = f"search '{searches[-1]}'"
         for skill in (state.get("offered") or {}).values():
             if (skill.get("origin") == origin and skill["id"] not in changed
-                    and presented(skill["label"], reply)):
-                add("text", c["text"].format(skill=skill["label"]))
+                    and presented(nm(skill), reply)):
+                add("text", c["text"].format(skill=nm(skill)))
                 break
     pending = [n for n, k in enumerate(known, 1) if k["status"] == "pending"]
     accepted = [k for k in known if k["status"] == "accepted"]
@@ -338,12 +324,12 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
     if accepted and not occupations:
         add("jobs", c["jobs"])
     if occupations:
-        add("gap", c["gap"].format(occupation=occupations[0]["label"]))
+        add("gap", c["gap"].format(occupation=nm(occupations[0])))
     # a skill an occupation needs that the text doesn't show: offer a text change
     for skill in (state.get("offered") or {}).values():
         if (skill["origin"].startswith("required by") and skill["id"] not in changed
-                and presented(skill["label"], reply)):
-            add("text", c["text"].format(skill=skill["label"]))
+                and presented(nm(skill), reply)):
+            add("text", c["text"].format(skill=nm(skill)))
             break
     # a topic from the first turn's search phrases that led to no suggestion and hasn't
     # been searched since: often a real miss ("manipulate DNA"). Offered as a search, not
@@ -355,8 +341,11 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None) -> li
               and len(q.split()) <= MAX_TOPIC_WORDS]
     topics.sort(key=lambda q: (q.lower().startswith(GENERIC_START), len(q.split())))
     for q in topics:
-        if c["topic"].format(topic=q).lower() not in asked:
-            add("topic", c["topic"].format(topic=q))
+        # shown in the session's language, searched with the English phrase ("topic");
+        # a Portuguese session without a translation of the phrase gets no chip for it
+        shown = q if language == "en" else (topic_names or {}).get(q)
+        if shown and c["topic"].format(topic=shown).lower() not in asked:
+            add("topic", c["topic"].format(topic=shown), topic=q)
             break
     add("anything", c["anything"], send=False)
     return out
@@ -375,6 +364,8 @@ class Sessions:
         self._day, self._used_today = None, 0
         self._graph_lock = asyncio.Lock()
         self.esco = None     # the MCP tools, once the graph has started
+        # phrases -> {phrase: Portuguese}, for the missed-topic chips (set with the graph)
+        self.translate = None
 
     async def linker_status(self) -> dict:
         """The ESCO server's linker state, for /api/health; never raises."""
@@ -400,13 +391,15 @@ class Sessions:
         from langchain_mcp_adapters.tools import load_mcp_tools
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from esco_agent.assistant import build_assistant, deepseek_models, esco_from_mcp
+        from esco_agent.assistant import (build_assistant, deepseek_models, esco_from_mcp,
+                                          translate_topics)
         from esco_agent.mcp_client import server_config
         try:
             async with MultiServerMCPClient(server_config()).session("esco") as session:
                 model, llm, judge = deepseek_models()
                 self.esco = esco_from_mcp(await load_mcp_tools(session))
                 graph = build_assistant(self.esco, llm, judge, InMemorySaver())
+                self.translate = lambda phrases: translate_topics(judge, phrases)
                 ready.set_result((graph, model))
                 await asyncio.Event().wait()
         except Exception as exc:
@@ -439,6 +432,49 @@ class Sessions:
             return {}
         return (await (await self.graph()).aget_state(self._config(s))).values
 
+    async def _topic_names(self, s: dict, state: dict) -> dict[str, str]:
+        """The first turn's search phrases in the session's language (Portuguese: one
+        translation call, kept in the session and given to the assistant's state)."""
+        if s["language"] == "en" or not state.get("queries"):
+            return {}
+        known = s.setdefault("topic_names", {}).setdefault(s["language"], {})
+        missing = [q for q in state["queries"] if q not in known]
+        if missing and self.translate:
+            try:
+                known.update(await self.translate(missing))
+            except Exception:                # display only: no chip for those topics
+                log.warning("topic translation failed", exc_info=True)
+            else:
+                graph = await self.graph()
+                await graph.aupdate_state(self._config(s), {"topic_names": dict(known)},
+                                          as_node="first_turn")
+        return known
+
+    async def _view(self, s: dict, state: dict) -> dict:
+        """The list and the next-message chips, in the session's language."""
+        if not state:
+            return {**panel({}, s["language"]), "chips": []}
+        return {**panel(state, s["language"]),
+                "chips": suggestions(state, s["language"], self._asked(s),
+                                     await self._topic_names(s, state))}
+
+    async def set_language(self, sid: str, language: str) -> dict:
+        """POF's PT/EN toggle changed: the session follows it at once (list, chips) and
+        the assistant from its next reply. Logged."""
+        s = self.get(sid)
+        if language not in intake.MESSAGES:
+            raise Problem("Unknown language. / Língua desconhecida.")
+        async with s["lock"]:
+            if language != s["language"]:
+                s.setdefault("language_switches", []).append(
+                    {"t": _now(), "from": s["language"], "to": language, "stage": s["stage"],
+                     "turns": s["turns"]})
+                s["language"] = language
+            state = await self._state(s)
+            self.save(s, state or None)
+            return {"session": sid, "language": s["language"], "stage": s["stage"],
+                    **await self._view(s, state)}
+
     @staticmethod
     def _asked(s: dict) -> set[str]:
         return {m["content"].strip().lower() for m in s["chat"]
@@ -458,6 +494,8 @@ class Sessions:
             "saved": _now(), "session": s["id"], "participant": s["participant"],
             "login": s.get("login"), "role": s.get("role"),
             "language": s["language"], "course_name": s["course_name"],
+            # POF's PT/EN toggle during the session: when, from, to (the session follows it)
+            "language_switches": s.get("language_switches", []),
             "started": s["created"], "finished": s.get("finished"),
             "expected_skills_before": s["expected"],
             # one per field on the start screen (one per line, for older sessions)
@@ -532,14 +570,16 @@ class Sessions:
 
     # --- 2. the chat ---
 
-    async def message(self, sid: str, text: str, from_button: str | None = None) -> dict:
+    async def message(self, sid: str, text: str, from_button: str | None = None,
+                      topic: str | None = None) -> dict:
         result = None
-        async for event in self.message_events(sid, text, from_button):
+        async for event in self.message_events(sid, text, from_button, topic):
             if "done" in event:
                 result = event["done"]
         return result
 
-    async def message_events(self, sid: str, text: str, from_button: str | None = None):
+    async def message_events(self, sid: str, text: str, from_button: str | None = None,
+                             topic: str | None = None):
         """Like message(), but yields events while the assistant works:
         {"progress": {...}} when a step starts, {"token": "..."} as the model writes
         its reply, then {"done": result}. The page shows them as they arrive."""
@@ -573,7 +613,7 @@ class Sessions:
                     raise Problem("This session has reached its message limit; press Finish. / "
                                   "Esta sessão atingiu o limite de mensagens; carregue em Terminar.")
                 s["turns"] += 1
-                work = asyncio.create_task(self._converse(s, text))
+                work = asyncio.create_task(self._converse(s, text, topic if from_button == "topic" else None))
             elif retry:
                 work = asyncio.create_task(self._retry_first_turn(s))
             else:
@@ -610,8 +650,7 @@ class Sessions:
                 state = await self._state(s)
                 self.save(s, state)
                 yield {"done": {"stage": s["stage"], "new": s["chat"][start:],
-                                "course_name": s["course_name"], **panel(state),
-                                "chips": suggestions(state, s["language"], self._asked(s))}}
+                                "course_name": s["course_name"], **await self._view(s, state)}}
                 return
             except Exception:
                 self._say(s, "assistant", "⚠ " + ("Ocorreu um erro. Tente novamente."
@@ -619,10 +658,10 @@ class Sessions:
                                                  "Something went wrong. Please try again."))
                 self.save(s, await self._state(s))
                 raise
+            view = await self._view(s, state)
             self.save(s, state)
             yield {"done": {"stage": s["stage"], "new": s["chat"][start:],
-                            "course_name": s["course_name"], **panel(state),
-                            "chips": suggestions(state, s["language"], self._asked(s))}}
+                            "course_name": s["course_name"], **view}}
 
     async def _intake(self, s: dict, text: str) -> dict:
         r = intake.step(s["stage"], text, s["language"])
@@ -662,14 +701,20 @@ class Sessions:
                                                    "attempt": s["thread_n"] + 1})
         return await self._first_turn(s)
 
-    async def _converse(self, s: dict, text: str) -> dict:
+    async def _converse(self, s: dict, text: str, topic: str | None = None) -> dict:
         graph = await self.graph()
-        before = len((await graph.aget_state(self._config(s))).values["messages"])
-        state = await self._run(s, {"messages": [HumanMessage(text)]})
+        values = (await graph.aget_state(self._config(s))).values
+        before = len(values["messages"])
+        # a missed-topic chip shows the topic in the session's language and searches with
+        # the first turn's English phrase
+        if topic and topic in (values.get("queries") or []):
+            text += f'\n[Search ESCO with the English phrase "{topic}".]'
+        # the session's language now (POF's toggle may have changed it since the last turn)
+        state = await self._run(s, {"messages": [HumanMessage(text)], "language": s["language"]})
         replies = [m.content for m in state["messages"][before + 1:]
                    if m.type == "ai" and m.content]
         reply = "\n\n".join(replies) or "…"
-        issues = check_reply(reply, state, earlier=before)
+        issues = check_reply(reply, state, earlier=before, course_name=s.get("course_name"))
         self._say(s, "assistant", reply, **({"grounding_issues": issues} if issues else {}))
         await graph.aupdate_state(self._config(s), {"events": [
             {"t": _now(), "type": "grounding", "ok": not issues, "issues": issues}]},
@@ -778,12 +823,11 @@ class Sessions:
                     ("en", "accepted"): "kept", ("en", "rejected"): "removed"}[(s["language"], status)]
             if reason in REASON_WORDS[s["language"]]:
                 word += f" ({REASON_WORDS[s['language']][reason]}" + (f": {note})" if note else ")")
-            self._say(s, "action", f"{number}. {skill['label']}: {word}",
+            self._say(s, "action", f"{number}. {names.name(skill['id'], skill['label'], s['language'])}: {word}",
                       source=source if source in ("button", "finish") else "button")
             state = (await graph.aget_state(self._config(s))).values
             self.save(s, state)
-            return {"stage": s["stage"], "new": s["chat"][-1:], **panel(state),
-                    "chips": suggestions(state, s["language"], self._asked(s))}
+            return {"stage": s["stage"], "new": s["chat"][-1:], **await self._view(s, state)}
 
     # --- resume (the page was reloaded, e.g. by POF's session dialog) ---
 
@@ -798,7 +842,7 @@ class Sessions:
                    "answered": bool(s.get("answers")),
                    "skills": [], "text_changes": [], "occupations": [], "chips": []}
             if state:
-                out.update(panel(state), chips=suggestions(state, s["language"], self._asked(s)))
+                out.update(await self._view(s, state))
             s.setdefault("resumed", []).append(_now())
             self.save(s, state or None)
             return out
@@ -812,12 +856,12 @@ class Sessions:
             s["stage"] = "finished"
             s["finished"] = s.get("finished") or _now()
             self.save(s, state)
-            accepted = [x for x in panel(state)["skills"] if x["status"] == "accepted"]
+            accepted = [x for x in panel(state, s["language"])["skills"] if x["status"] == "accepted"]
             return {"expected": s["expected"], "skills": accepted,
                     "chat": [m for m in s["chat"] if not m.get("intake")],
                     "course_name": s["course_name"], "questions": questions(s["language"]),
                     "questions_by_language": {lang: questions(lang) for lang in ("pt", "en")},
-                    "text_changes": [c for c in panel(state)["text_changes"]
+                    "text_changes": [c for c in panel(state, s["language"])["text_changes"]
                                      if c["status"] == "accepted"],
                     "sections_after": sections_after(state)}
 
@@ -858,6 +902,12 @@ class MessageIn(BaseModel):
     session: str
     text: str
     from_button: str | None = None
+    topic: str | None = None     # a missed-topic chip: the English search phrase
+
+
+class LanguageIn(BaseModel):
+    session: str
+    language: str
 
 
 class SkillIn(BaseModel):
@@ -1028,14 +1078,14 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
     @app.post("/api/message", dependencies=[Depends(login)])
     async def message(body: MessageIn, user: dict | None = Depends(require_user)):
         check(body.session, user)
-        return await run(sessions.message(body.session, body.text, body.from_button))
+        return await run(sessions.message(body.session, body.text, body.from_button, body.topic))
 
     @app.post("/api/message/stream", dependencies=[Depends(login)])
     async def message_stream(body: MessageIn, user: dict | None = Depends(require_user)):
         """Newline-delimited JSON: {"progress": ...} and {"token": ...} lines, then
         {"done": ...} or {"error": ...}."""
         check(body.session, user)
-        events = sessions.message_events(body.session, body.text, body.from_button)
+        events = sessions.message_events(body.session, body.text, body.from_button, body.topic)
         try:
             first = await events.__anext__()   # input problems surface here, as HTTP 400
         except Problem as e:
@@ -1059,6 +1109,12 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
         check(body.session, user)
         return await run(sessions.decide(body.session, body.number, body.action, body.source,
                                          body.reason, body.note))
+
+    @app.post("/api/language", dependencies=[Depends(login)])
+    async def language(body: LanguageIn, user: dict | None = Depends(require_user)):
+        """POF's PT/EN toggle changed during a session."""
+        check(body.session, user)
+        return await run(sessions.set_language(body.session, body.language))
 
     @app.post("/api/resume", dependencies=[Depends(login)])
     async def resume(body: SessionIn, user: dict | None = Depends(require_user)):

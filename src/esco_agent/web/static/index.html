@@ -230,7 +230,6 @@
   .change .label, .occ .label { font-weight: 600; flex: 1; }
   /* a long name wraps instead of pushing its count or status past the card's edge */
   .skill .label, .change .label, .occ .label { min-width: 0; overflow-wrap: anywhere; }
-  .label small.en { display: block; font-weight: 400; font-size: 12px; color: var(--grey-3); margin-top: 1px; }
   .change .kind { display: block; font-size: 12px; font-weight: 400; color: var(--grey-3); margin-top: 1px; }
   .change .body, .occ .body { padding: 0 14px 12px; font-size: 13.5px; color: var(--grey-2); }
   .change .body .what { color: var(--text); margin: 2px 0 8px; }
@@ -573,6 +572,8 @@ const T = {
     occEssential: (on, all) => `Competências essenciais na ESCO: ${on} de ${all} na lista`, occOnList: "na lista",
     occCloser: "Aproximar a UC desta ocupação", occGapMsg: o => `O que falta para ${o}?`,
     flagged: "⚠ Atenção: esta resposta cita algo que não foi encontrado no texto da unidade curricular nem nos resultados da ESCO. Confirme antes de usar.",
+    flaggedName: names => `⚠ Atenção: esta resposta não usa os nomes ESCO da lista. Na lista: ${names.map(n => `«${n}»`).join(", ")}.`,
+    flaggedPage: "⚠ Atenção: a alteração aceite ainda não está na página da UC: tem de a aplicar lá.",
     recapExpected: "O que escreveu antes de começar", recapList: "A lista que construiu", recapLog: "A conversa",
     formTitle: "Perguntas finais", formLead: "Cerca de 3 minutos. Use a coluna da esquerda para se lembrar da sessão.",
     susTitle: "Utilização", statementsTitle: "Sobre o assistente", openTitle: "Comentários",
@@ -656,6 +657,8 @@ const T = {
     occEssential: (on, all) => `Essential skills in ESCO: ${on} of ${all} on the list`, occOnList: "on the list",
     occCloser: "Bring the UC closer to this occupation", occGapMsg: o => `What is missing for ${o}?`,
     flagged: "⚠ Note: this reply quotes something that wasn't found in the course text or the ESCO results. Check it before relying on it.",
+    flaggedName: names => `⚠ Note: this reply doesn't use the list's ESCO names. On the list: ${names.map(n => `“${n}”`).join(", ")}.`,
+    flaggedPage: "⚠ Note: the accepted change is not on the course page yet: you still have to apply it there.",
     recapExpected: "What you wrote before starting", recapList: "The list you built", recapLog: "The conversation",
     formTitle: "Closing questions", formLead: "About 3 minutes. Use the left column to recall the session.",
     susTitle: "Usability", statementsTitle: "About the assistant", openTitle: "Comments",
@@ -674,7 +677,7 @@ const STEPS = {
           (d.queued ? "\nOutro docente está a usar o assistente: a resposta pode demorar um pouco mais." : ""),
         checking: d => `A verificar ${d.n} competências contra o texto`,
         thinking: "A pensar",
-        find_skills: d => `A pesquisar “${d.topic}” na ESCO e a verificar no texto`,
+        find_skills: d => d.topic ? `A pesquisar “${d.topic}” na ESCO e a verificar no texto` : "A pesquisar na ESCO e a verificar no texto",
         find_occupations: d => d.isco_prefix ? `A procurar ocupações (ISCO ${d.isco_prefix})` : "A procurar ocupações relacionadas com a lista",
         check_occupation_gap: d => `A ver o que falta para “${d.occupation}”`,
         drafting: d => `A redigir texto para “${d.skill}”`,
@@ -687,7 +690,7 @@ const STEPS = {
           (d.queued ? "\nAnother teacher is using the assistant, so this may take a little longer." : ""),
         checking: d => `Checking ${d.n} skills against the text`,
         thinking: "Thinking",
-        find_skills: d => `Searching ESCO for “${d.topic}” and checking it in the text`,
+        find_skills: d => d.topic ? `Searching ESCO for “${d.topic}” and checking it in the text` : "Searching ESCO and checking it in the text",
         find_occupations: d => d.isco_prefix ? `Looking for occupations (ISCO ${d.isco_prefix})` : "Looking for occupations related to the list",
         check_occupation_gap: d => `Checking what is missing for “${d.occupation}”`,
         drafting: d => `Drafting text for “${d.skill}”`,
@@ -731,7 +734,7 @@ if (EMBED) {
   $("embedbar").append($("course-name"), $("help"), $("finish"));
 }
 // Follow POF's light/dark theme and PT/EN choice, now and whenever the teacher changes them.
-// The conversation keeps the language it started in; only the page's own text switches.
+// One language per session: a switch during a session switches it too (setLanguage).
 function followPof() {
   let root = null;
   try { root = window.top.document.documentElement; } catch (e) { return; }   // not on POF's address
@@ -740,7 +743,7 @@ function followPof() {
     let l = null;
     try { l = localStorage.getItem("pof-language"); } catch (e) { /* storage blocked */ }
     l = l || (root.lang || "").slice(0, 2);
-    if ((l === "pt" || l === "en") && l !== lang) { lang = l; applyLang(); }
+    if ((l === "pt" || l === "en") && l !== lang) setLanguage(l);
   };
   sync();
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class", "lang", "data-theme"] });
@@ -802,7 +805,18 @@ function applyLang() {
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   renderChips(); renderPanel(); rerenderReview();
 }
-$("langs").addEventListener("click", e => { if (e.target.dataset.lang && !session) { lang = e.target.dataset.lang; applyLang(); } });
+$("langs").addEventListener("click", e => { if (e.target.dataset.lang) setLanguage(e.target.dataset.lang); });
+// The page switches at once; a session's list and chips come back in the new language,
+// and the assistant answers in it from its next reply (logged by the server).
+async function setLanguage(l) {
+  lang = l; applyLang();
+  if (!session || stage === "finished") return;
+  try {
+    const r = await api("api/language", { session, language: l });
+    if (r.language !== lang) return;               // switched again meanwhile
+    panelState = { ...panelState, ...r }; renderPanel(); renderChips();
+  } catch (e) { /* the page text has switched; the session follows on its next turn */ }
+}
 
 // --- 1. before you start ---
 // The skills the teacher expects, one per field (a free-text box gave run-together text).
@@ -910,7 +924,10 @@ async function tryResume() {
     const r = await api("api/resume", { session: sid });
     if (r.answered) { remember(null); return false; }        // finished and answered: start anew
     session = r.session; stage = r.stage;
-    if (r.language === "pt" || r.language === "en") lang = r.language;   // the session's language, not the default
+    // inside POF the toggle wins: a session started in the other language switches to it;
+    // outside POF (no toggle), the page takes the session's language
+    const switchTo = EMBED && r.language !== lang && r.stage !== "finished" ? lang : null;
+    if (!EMBED && (r.language === "pt" || r.language === "en")) { lang = r.language; applyLang(); }
     if (r.course_name) $("course-name").textContent = r.course_name;
     panelState = r;
     if (stage === "finished") { await showReview(); return true; }
@@ -918,6 +935,7 @@ async function tryResume() {
     r.chat.forEach(m => addMessage(m));
     renderPanel(); renderChips();
     $("chat").scrollTop = $("chat").scrollHeight;
+    if (switchTo) await setLanguage(switchTo);
     toast(t().resumed);
     return true;
   } catch (e) { remember(null); return false; }                // gone (server restarted) or not theirs
@@ -956,8 +974,13 @@ function addMessage(m, animate = false) {
     div.innerHTML = '<div class="bubble"></div>';
     $("chat").appendChild(div); typeInto(div.querySelector(".bubble"), m.content); return;
   } else if (m.role === "assistant" && m.grounding_issues) {
-    // the reply quotes something not in the course, or a skill that doesn't exist
-    div.innerHTML = `<div class="bubble">${md(m.content)}<div class="flag">${esc(t().flagged)}</div></div>`;
+    // the reply quotes something not in the course, names a skill that doesn't exist or
+    // not as the list does, or says an accepted change is on the page: one line per kind
+    const kinds = [...new Set(m.grounding_issues.map(i => i.kind))];
+    const lines = kinds.map(k => k === "name_not_in_session_language"
+        ? t().flaggedName(m.grounding_issues.filter(i => i.kind === k).map(i => i.expected))
+        : k === "says_page_changed" ? t().flaggedPage : t().flagged);
+    div.innerHTML = `<div class="bubble">${md(m.content)}${[...new Set(lines)].map(x => `<div class="flag">${esc(x)}</div>`).join("")}</div>`;
   } else if (m.role === "assistant" && m.interrupted) {
     // a reply the model stopped writing: what was shown is kept, marked
     div.innerHTML = `<div class="bubble">${md(m.content)}<div class="flag">${lang === "pt" ? "Resposta interrompida" : "Reply interrupted"}</div></div>`;
@@ -1055,7 +1078,7 @@ function renderChips() {
     const b = document.createElement("button"); b.className = "chip";
     b.textContent = c.send ? c.text : c.text.trimEnd() + "…";
     b.onclick = () => {
-      chip = { key: c.key, text: c.text };
+      chip = { key: c.key, text: c.text, topic: c.topic };
       $("box").value = c.text; autosize();
       if (c.send) send(); else $("box").focus();
     };
@@ -1072,11 +1095,12 @@ $("send").addEventListener("click", send);
 async function send() {
   const text = $("box").value.trim(); if (!text || busy) return;
   const fromButton = chip && text.startsWith(chip.text.trim()) ? chip.key : null;
+  const topic = fromButton === "topic" ? chip.topic : undefined;   // searched in English
   busy = true; $("send").disabled = true; $("box").value = ""; autosize(); chip = null;
   addMessage({ role: "user", content: text, intake: stage !== "chat" ? stage : undefined });
   typing(true);
   try {
-    const r = await streamMessage({ session, text, from_button: fromButton });
+    const r = await streamMessage({ session, text, from_button: fromButton, topic });
     const wasStreamed = streamed;
     typing(false);
     // a reply already written token by token appears at once; fixed messages are typed out
@@ -1087,11 +1111,6 @@ async function send() {
   busy = false; $("send").disabled = false; $("box").focus();
 }
 
-// In a Portuguese session the panel shows ESCO's Portuguese name; the chat uses the
-// English one, so it goes underneath, small
-function enName(x) {
-  return x.label_en && x.label_en !== x.label ? `<small class="en" lang="en">${esc(x.label_en)}</small>` : "";
-}
 // a skill whose evidence is an accepted text change, not yet on the page
 function changePills(s) {
   const p = [s.from_change ? `<span class="tag pending-page">${esc(t().pillFromChange(s.from_change))}</span>` : "",
@@ -1115,7 +1134,7 @@ function skillCard(s, open) {
         s.reject_note ? `: “${esc(s.reject_note)}”` : ""}${
         s.reject_reason === "not_taught" && s.in_text ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : "";
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
-    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${enName(s)}${changePills(s)}</span>
+    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${changePills(s)}</span>
       ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}</summary>
     <div class="body">
       ${why}
@@ -1182,10 +1201,10 @@ function occCard(o, open) {
   // after "Aproximar a UC desta ocupação": what the course text shows (the judge's check)
   const gap = g ? `${g.in_text.length ? `<p class="h2">${s.occInText}</p><ul>${g.in_text.map(k => `<li><button class="ref" data-n="${k.number}">${k.number}. ${esc(k.label)}</button></li>`).join("")}</ul>` : ""}
       ${g.not_in_text.length ? `<p class="h2">${s.occMissing}</p><ul>${g.not_in_text.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}`
-    : `<div class="actions"><button class="btn small" data-act="occ-gap" data-o="${o.rank}" data-msg="${esc(s.occGapMsg(o.label_en || o.label))}">${s.occCloser}</button></div>`;
+    : `<div class="actions"><button class="btn small" data-act="occ-gap" data-o="${o.rank}" data-msg="${esc(s.occGapMsg(o.label))}">${s.occCloser}</button></div>`;
   const [have, all] = ess.length ? [on, ess.length] : g ? [g.on_list, g.essential] : [null, null];
   return `<details class="occ" data-o="${o.rank}" ${open ? "open" : ""}>
-    <summary><span class="num">${o.rank}.</span><span class="label">${esc(o.label)}${enName(o)}</span>
+    <summary><span class="num">${o.rank}.</span><span class="label">${esc(o.label)}</span>
       ${all ? `<span class="tag ${have === all ? "" : "warn"}">${have}/${all}</span>` : ""}</summary>
     <div class="body">
       ${o.description ? `<p class="desc">${esc(o.description)}</p>` : ""}
@@ -1289,9 +1308,8 @@ function refersTo(node, start, end, id) {
 }
 function linkifyChat() {
   const refs = [];
-  // the conversation uses ESCO's English names; a Portuguese session shows Portuguese ones
-  const add = (x, kind, id) => new Set([x.label_en || x.label, x.label]).forEach(
-    label => label.length >= 4 && refs.push({ label, kind, id }));
+  // the chat and the list use the same names: the session's language
+  const add = (x, kind, id) => x.label.length >= 4 && refs.push({ label: x.label, kind, id });
   for (const sk of panelState.skills || []) add(sk, "n", sk.number);
   for (const o of panelState.occupations || []) add(o, "o", o.rank);
   if (!refs.length) return;
@@ -1535,6 +1553,8 @@ async function submitAnswers(q) {
     }
   } catch (e) { /* no login info: assume off */ }
   $("logout").href = me.logout_url || "auth/logout";
+  // POF's language first: a resumed session follows the toggle, not the page's default
+  if (EMBED) followPof();
   if (me.login_required && (!me.logged_in || !me.allowed)) {
     $("s0").classList.add("on");
     if (me.error) $("login-error").textContent = me.error;
@@ -1544,7 +1564,7 @@ async function submitAnswers(q) {
     if (me.logged_in) { $("email-block").style.display = "none"; $("logout").style.display = ""; }
     if (!(await tryResume())) $("s1").classList.add("on");
   }
-  applyLang(); if (EMBED) followPof(); canStart();
+  applyLang(); canStart();
 })();
 </script>
 </body>

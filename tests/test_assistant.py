@@ -586,3 +586,45 @@ def test_an_accepted_change_is_not_on_the_page_and_the_log_marks_each_skills_sou
     assert sources["debug software"] == "accepted change 1"     # the change was for it
     assert sources["Kali Linux"] == "accepted change 1"         # found in the change's text
     assert sources["computer programming"] == "page text"
+
+
+PT = {"prog": ("programação informática", "As técnicas de desenvolvimento de software."),
+      "test": ("realizar testes unitários de software", ""),
+      "dbg": ("depurar software", "Corrigir erros."), "os": ("sistemas operativos", ""),
+      "dev": ("programador de software", ""), "kali": ("Kali Linux", "")}
+
+
+def test_a_portuguese_session_gives_the_assistant_every_esco_name_in_portuguese(monkeypatch):
+    from esco_agent import names
+    monkeypatch.setattr(names, "pt_names", lambda: PT)
+    agent = gap_then(call("suggest_text_change", skill="depurar software", mode="show"), AIMessage("."))
+    Judge.drafts[:] = [json.dumps({"section": "contents", "text": "Students debug with gdb."})]
+    s0, s1, s2, s3, s4 = run(agent, ["manter 1", "ocupações?", "o que falta?", "já ensina"],
+                             language="pt")
+    # the first answer, the state the model reads and every tool result: Portuguese names
+    first = s0["messages"][-1].content
+    assert "**programação informática**" in first and "computer programming" not in first
+    assert "1. programação informática [knowledge] - definition: As técnicas" in agent.systems[1]
+    assert "computer programming" not in agent.systems[1]
+    assert "1. programação informática" in last_result(s1)["list_now"][0]
+    occ = last_result(s2)["occupations"][0]
+    assert occ["label"] == "programador de software" and occ["matched_on"] == ["programação informática"]
+    gap = last_result(s3)
+    assert gap["occupation"] == "programador de software"
+    assert "depurar software" in gap["not_in_course_text"]
+    # a Portuguese name the model passes back is matched; search, judge and log stay English
+    assert last_result(s4)["target_skill"] == "depurar software"
+    assert s4["text_changes"][0]["label"] == "debug software" and s4["known"][0]["label"] == "computer programming"
+    assert "Skill: debug software" in Judge.prompts[-1]
+    assert "use them exactly as given" in agent.systems[-1] and "European Portuguese" in agent.systems[-1]
+
+
+def test_find_skills_shows_the_topic_in_the_session_language_and_searches_in_english(monkeypatch):
+    from esco_agent import names
+    monkeypatch.setattr(names, "pt_names", lambda: PT)
+    agent = Agent(call("find_skills", topic="operating systems", shown_as="sistemas operativos"),
+                  AIMessage("."))
+    _, s1 = run(agent, ["há algo sobre sistemas operativos?"], language="pt")
+    out = last_result(s1)
+    assert out["topic"] == "sistemas operativos" and out["searched_with"] == "operating systems"
+    assert s1["events"][-1]["topic"] == "operating systems"          # the log keeps English

@@ -131,11 +131,10 @@ def test_the_occupation_button_sends_the_gap_check_and_logs_it(page):
     assert page.locator("#chat .msg.user").last.text_content() == "O que falta para geneticist?"
 
 
-def test_a_portuguese_name_on_the_panel_still_links_the_english_name_in_the_reply(page):
-    show(page, {"skills": [skill(1, "genética", label_en="genetics")]},
-         ["A lista cobre **genetics** (1)."])
-    assert links(page) == [("genetics", "1")]
-    assert "genética" in page.text_content('#panel details.skill[data-n="1"] summary')
+def test_chat_links_match_the_names_shown_in_the_session_language(page):
+    show(page, {"skills": [skill(1, "genética")], "occupations": [{**GENETICIST, "label": "Geneticista"}]},
+         ["A lista cobre **genética** (1) (genetics).\n\n1. **Geneticista** (2131) - genética"])
+    assert links(page) == [("genética", "1"), ("Geneticista", "o1")]   # never "genetics"
 
 
 @pytest.mark.parametrize("width", [1366, 1920, 2560])
@@ -158,16 +157,49 @@ def test_the_chat_keeps_a_reading_width_and_the_list_takes_the_rest(page, width)
     page.set_viewport_size({"width": 1280, "height": 720})
 
 
-def test_a_portuguese_panel_shows_the_english_esco_name_under_the_portuguese_one(page):
-    occ = {**GENETICIST, "label": "Geneticista", "label_en": "geneticist"}
-    show(page, {"skills": [skill(1, "genética", label_en="genetics"),
-                           skill(2, "Haskell", label_en="Haskell")],       # same name: shown once
-                "occupations": [occ]}, [])
-    en = lambda sel: page.locator(f"#panel {sel} summary .label small.en").all_text_contents()
-    assert en('details.skill[data-n="1"]') == ["genetics"]
-    assert page.text_content('#panel details.skill[data-n="1"] summary .label').startswith("genética")
-    assert en('details.skill[data-n="2"]') == []
-    assert en('details.occ[data-o="1"]') == ["geneticist"]
+def test_no_second_language_name_anywhere_on_the_panel(page):
+    occ = {**GENETICIST, "label": "Geneticista"}
+    show(page, {"skills": [skill(1, "genética")], "occupations": [occ]}, [])
+    assert page.locator("#panel small.en").count() == 0
+    assert page.text_content('#panel details.skill[data-n="1"] summary .label') == "genética"
+    assert page.text_content('#panel details.occ[data-o="1"] summary .label') == "Geneticista"
+
+
+def test_the_pof_toggle_switches_a_running_session_at_once(page):
+    show(page, {"skills": [skill(1, "genética")]}, [])
+    page.evaluate("session = 's1'; stage = 'chat'")
+    en = {"session": "s1", "language": "en", "stage": "chat", "chips": [{"key": "jobs", "send": True,
+          "text": "Which occupations does this list relate to?"}],
+          "skills": [skill(1, "genetics")], "text_changes": [], "occupations": []}
+    page.route("**/api/language", lambda route: route.fulfill(json=en))
+    with page.expect_request(lambda r: r.url.endswith("api/language")) as req:
+        page.evaluate("setLanguage('en')")
+    assert req.value.post_data_json == {"session": "s1", "language": "en"}
+    page.wait_for_function("document.querySelector('#chips .chip')?.textContent.startsWith('Which')")
+    assert page.text_content('#panel details.skill[data-n="1"] summary .label') == "genetics"
+    assert page.text_content("#send + *, #keys") is not None and "Enter to send" in page.text_content("#keys")
+    page.unroute("**/api/language")
+    page.evaluate("session = null; lang = 'pt'; applyLang()")
+
+
+def test_a_topic_chip_shows_the_portuguese_topic_and_sends_the_english_phrase(page):
+    show(page, {}, [])
+    page.evaluate("""() => { session = 's1'; stage = 'chat'; panelState.chips = [{ key: 'topic',
+        text: 'Procurar na ESCO: «manipular ADN»', send: true, topic: 'manipulate DNA' }]; renderChips(); }""")
+    page.route("**/api/message/stream", lambda route: route.fulfill(status=503, body="{}"))
+    with page.expect_request(lambda r: r.url.endswith("api/message/stream")) as req:
+        page.locator("#chips .chip").first.click()
+    body = req.value.post_data_json
+    assert body["text"] == "Procurar na ESCO: «manipular ADN»"
+    assert (body["from_button"], body["topic"]) == ("topic", "manipulate DNA")
+    page.unroute("**/api/message/stream")
+    page.evaluate("session = null; busy = false")
+
+
+def test_a_search_step_never_shows_the_english_phrase_without_a_translation(page):
+    assert page.evaluate("STEPS.pt.find_skills({})") == "A pesquisar na ESCO e a verificar no texto"
+    assert page.evaluate("STEPS.pt.find_skills({topic: 'sistemas operativos'})").startswith(
+        "A pesquisar “sistemas operativos”")
 
 
 @pytest.mark.parametrize("lang,slow,queued,plain", [
@@ -218,3 +250,13 @@ def test_finish_lists_each_accepted_change_to_apply_with_its_section_and_text(pa
     assert "Alterações aceites, por aplicar na página da UC" in recap
     assert "Alteração 1 · secção «Contents»" in recap and "THEME VII. Stem cells and pluripotency." in recap
     assert "Da alteração 1 (por aplicar na página)" in recap and "não está no texto" not in recap
+
+
+def test_a_flagged_reply_says_what_is_wrong_for_each_kind(page):
+    show(page, {"skills": [skill(1, "genética")]}, [])
+    page.evaluate("""() => addMessage({ role: "assistant", content: "A lista cobre genetics.",
+        grounding_issues: [{ kind: "name_not_in_session_language", text: "genetics", expected: "genética" },
+                           { kind: "says_page_changed", text: "foi acrescentado" }] })""")
+    flags = page.locator("#chat .msg.assistant").last.locator(".flag").all_text_contents()
+    assert flags == ["⚠ Atenção: esta resposta não usa os nomes ESCO da lista. Na lista: «genética».",
+                     "⚠ Atenção: a alteração aceite ainda não está na página da UC: tem de a aplicar lá."]

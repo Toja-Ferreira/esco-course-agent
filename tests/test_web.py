@@ -1,4 +1,5 @@
 """The web page's API, end to end with the fakes from test_assistant. No data or API key."""
+import asyncio
 
 import json
 
@@ -173,7 +174,7 @@ def test_portuguese_detection():
 
 
 def test_stream_reports_progress_then_the_result(tmp_path):
-    c, _ = client(tmp_path, call("find_skills", topic="Linux"), AIMessage("Encontrei."))
+    c, _ = client(tmp_path, call("find_skills", topic="Linux", shown_as="Linux"), AIMessage("Encontrei."))
     sid = c.post("/api/session", json={"email": "a@b.pt", "language": "pt",
                                        "expected": "programar"}).json()["session"]
 
@@ -207,14 +208,19 @@ def test_suggested_messages_follow_the_conversation():
     state = {"queries": ["identify sources of information on genetics advances",
                          "use pointers", "manipulate DNA", "x"],
              "known": [k("a", "pending"), k("b", "pending")]}
-    texts = [c["text"] for c in suggestions(state, "pt")]
-    # a missed search phrase, as a search: short and specific first; long ones never
-    assert texts == ["Porquê a número 1?", "Manter todas as sugeridas",
-                     "Procurar na ESCO: «manipulate DNA»", "Procurar outro tema na ESCO: "]
-    asked = {"procurar na esco: «manipulate dna»"}
-    assert "Procurar na ESCO: «use pointers»" in [c["text"] for c in suggestions(state, "pt", asked)]
+    pt = {"manipulate DNA": "manipular ADN", "use pointers": "usar apontadores"}
+    chips = suggestions(state, "pt", topic_names=pt)
+    # a missed search phrase, as a search: short and specific first; long ones never. Shown
+    # in the session's language, searched with the English phrase
+    assert [c["text"] for c in chips] == ["Porquê a número 1?", "Manter todas as sugeridas",
+                                          "Procurar na ESCO: «manipular ADN»", "Procurar outro tema na ESCO: "]
+    assert chips[2]["topic"] == "manipulate DNA"
+    assert not any(c["key"] == "topic" for c in suggestions(state, "pt"))   # no translation: no chip
+    assert "Search ESCO for \"manipulate DNA\"" in [c["text"] for c in suggestions(state, "en")]
+    asked = {"procurar na esco: «manipular adn»"}
+    assert "Procurar na ESCO: «usar apontadores»" in [c["text"] for c in suggestions(state, "pt", asked, pt)]
     state["events"] = [{"type": "search", "topic": "Manipulate DNA"}]      # searched since
-    assert not any("manipulate" in c["text"] for c in suggestions(state, "pt"))
+    assert not any("manipul" in c["text"] for c in suggestions(state, "pt", topic_names=pt))
     state["events"] = []
 
     state["known"] = [k("a", "accepted"), k("b", "rejected")]
@@ -554,8 +560,9 @@ def test_no_text_chip_for_a_skill_the_reply_calls_unrelated():
 
 
 def test_portuguese_sessions_show_esco_names_in_portuguese(monkeypatch):
+    from esco_agent import names
     from esco_agent.web import app
-    monkeypatch.setattr(app, "pt_names", lambda: {
+    monkeypatch.setattr(names, "pt_names", lambda: {
         "g": ("genética", "Ciência da hereditariedade."), "occ": ("geneticista", "Investiga genes.")})
     state = {"language": "pt",
              "known": [{"id": "g", "label": "genetics", "type": "knowledge", "status": "accepted",
@@ -566,19 +573,21 @@ def test_portuguese_sessions_show_esco_names_in_portuguese(monkeypatch):
                               "top_matching_skills": [{"id": "g", "label": "genetics"}],
                               "essential": [{"id": "g", "label": "genetics"}]}]}
     p = app.panel(state)
-    assert [(s["label"], s["label_en"], s["definition"]) for s in p["skills"]] == [
-        ("genética", "genetics", "Ciência da hereditariedade."),
-        ("no translation", "no translation", "English only.")]          # falls back to English
+    assert [(s["label"], s["definition"]) for s in p["skills"]] == [
+        ("genética", "Ciência da hereditariedade."),
+        ("no translation", "English only.")]          # falls back to English
+    assert "label_en" not in p["skills"][0]           # no second-language name anywhere
     o = p["occupations"][0]
-    assert (o["label"], o["label_en"], o["description"]) == ("geneticista", "geneticist", "Investiga genes.")
+    assert (o["label"], o["description"]) == ("geneticista", "Investiga genes.")
     assert o["matched_on"] == ["genética"] and o["essential"][0]["label"] == "genética"
     assert app.panel({**state, "language": "en"})["skills"][0]["label"] == "genetics"
+    assert app.panel(state, "en")["skills"][0]["label"] == "genetics"     # the session's language wins
     # display only: the conversation's state is untouched
     assert state["known"][0]["label"] == "genetics"
 
 
 def test_portuguese_esco_names_come_from_the_esco_data():
-    from esco_agent.web.app import pt_names
+    from esco_agent.names import pt_names
     names = pt_names()
     if not names:
         pytest.skip("no ESCO data")
@@ -625,3 +634,54 @@ def test_finish_returns_the_accepted_changes_to_apply(tmp_path):
     r = asyncio.run(sessions.finish(sid))
     assert [(c["number"], c["section"], c["text"]) for c in r["text_changes"]] == [
         (1, "Contents", "THEME VII. Stem cells.")]
+
+
+def test_the_pof_toggle_switches_the_session_language_at_once_and_is_logged(tmp_path, monkeypatch):
+    from esco_agent import names
+    monkeypatch.setattr(names, "pt_names", lambda: {"prog": ("programação informática", "Técnicas.")})
+    agent = Agent(AIMessage("Done."))
+    graph = build_assistant(FAKE_ESCO, agent, Judge(), InMemorySaver())
+    sessions = Sessions(graph=graph, model="fake-model", results_dir=str(tmp_path))
+    c = TestClient(create_app(sessions))
+    sid, r = begin(c, "pt")
+    label = lambda resp: next(k["label"] for k in resp["skills"] if k["number"] == 1)
+    assert label(r) == "programação informática"
+    # the toggle: the list switches at once, and the switch is logged
+    r = c.post("/api/language", json={"session": sid, "language": "en"}).json()
+    assert r["language"] == "en" and label(r) == "computer programming"
+    assert all("Porquê" not in ch["text"] for ch in r["chips"])
+    log = saved(sessions, sid)
+    assert log["language"] == "en"
+    assert [(x["from"], x["to"], x["stage"]) for x in log["language_switches"]] == [("pt", "en", "chat")]
+    # the assistant uses the new language from its next reply
+    c.post("/api/message", json={"session": sid, "text": "ok"})
+    assert "Reply in English" in agent.systems[-1] and "computer programming" in agent.systems[-1]
+    # the same language again: nothing logged
+    c.post("/api/language", json={"session": sid, "language": "en"})
+    assert len(saved(sessions, sid)["language_switches"]) == 1
+    assert c.post("/api/language", json={"session": sid, "language": "fr"}).status_code == 400
+
+
+def test_a_topic_chip_searches_with_the_english_phrase(tmp_path):
+    agent = Agent(AIMessage("Ok."))
+    graph = build_assistant(FAKE_ESCO, agent, Judge(), InMemorySaver())
+    sessions = Sessions(graph=graph, model="fake-model", results_dir=str(tmp_path))
+
+    async def translate(phrases):
+        return {q: "PT " + q for q in phrases}
+    sessions.translate = translate
+    c = TestClient(create_app(sessions))
+    sid, _ = begin(c, "pt")
+    config = sessions._config(sessions.sessions[sid])
+    asyncio.run(graph.aupdate_state(config, {"queries": ["test code", "manipulate DNA"]}, as_node="first_turn"))
+    r = c.post("/api/resume", json={"session": sid}).json()
+    topic = next((ch for ch in r["chips"] if ch["key"] == "topic"), None)
+    assert topic == {"key": "topic", "text": "Procurar na ESCO: «PT manipulate DNA»", "send": True,
+                     "topic": "manipulate DNA"}
+    c.post("/api/message", json={"session": sid, "text": topic["text"], "from_button": "topic",
+                                 "topic": topic["topic"]})
+    state = asyncio.run(graph.aget_state(config)).values
+    asked = state["messages"][-2].content
+    assert asked.startswith(topic["text"]) and f'English phrase "{topic["topic"]}"' in asked
+    assert saved(sessions, sid)["chat"][-2]["content"] == topic["text"]     # the teacher saw this
+    assert state["topic_names"][topic["topic"]] == "PT " + topic["topic"]

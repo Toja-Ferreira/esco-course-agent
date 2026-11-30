@@ -16,7 +16,10 @@ each reply against what the session actually contains:
     citation, and is not checked;
   - every "number N" / "número N" must be a skill that exists;
   - once a text change is accepted, the reply must not say the text was added to the
-    page: accepting records a decision, and the teacher still has to apply it.
+    page: accepting records a decision, and the teacher still has to apply it;
+  - every ESCO skill or occupation name in the reply is the one in the session's
+    language: a name of a skill or occupation of this session in another language
+    (the English label in a Portuguese session) is flagged.
 
 A reply that fails is still shown, marked, and the issue is logged: the
 share of flagged replies is a reported number.
@@ -27,6 +30,8 @@ from __future__ import annotations
 import re
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+
+from esco_agent import names
 
 QUOTE = re.compile(r'"([^"\n]{12,})"|“([^”\n]{12,})”|«([^»\n]{12,})»')
 NUMBER = re.compile(r"\b(?:n[úu]mero|number|n\.?º)\s*(\d{1,3})\b", re.I)
@@ -68,7 +73,46 @@ def haystack(state: dict, earlier: int | None = None) -> str:
     return _norm("\n".join(parts))
 
 
-def check_reply(reply: str, state: dict, earlier: int | None = None) -> list[dict]:
+def _concepts(state: dict) -> list[dict]:
+    """Every ESCO skill and occupation the session has shown or the LLM has been given."""
+    out = list(state.get("known") or []) + list((state.get("offered") or {}).values())
+    for o in state.get("occupations") or []:
+        out += [o, *(o.get("top_matching_skills") or []), *(o.get("essential") or []),
+                *((o.get("gap") or {}).get("essential") or [])]
+    return [c for c in out if isinstance(c, dict) and c.get("label")]
+
+
+def check_names(reply: str, state: dict, language: str | None = None,
+                course_name: str | None = None) -> list[dict]:
+    """ESCO names in the reply that are not in the session's language. Quoted course
+    text is skipped (the course is in English), but a quoted ESCO name is checked; so is
+    the course's own name ("Genetics" is the UC, not the skill)."""
+    language = language or state.get("language") or "en"
+    if course_name and course_name.strip():
+        # as written (case kept): "Genetics" the UC, while the skill is "genetics"
+        reply = reply.replace(course_name.strip(), " ")
+    concepts = _concepts(state)
+    every = {c["label"].casefold() for c in concepts} | {
+        names.name(c.get("id"), c["label"], "pt").casefold() for c in concepts}
+    text = QUOTE.sub(lambda m: m.group(0) if next(g for g in m.groups() if g).strip().casefold() in every
+                     else " ", reply)
+    issues, seen = [], set()
+    for c in concepts:
+        shown = names.name(c.get("id"), c["label"], language)
+        # the right name may contain the other one as a word ("gestão de DevOps")
+        rest = re.sub(re.escape(shown), " ", text, flags=re.I)
+        for other in names.other_names(c.get("id"), c["label"], language):
+            if len(other) < 4 or other.casefold() in seen:
+                continue
+            if re.search(rf"(?<!\w){re.escape(other)}(?!\w)", rest, re.I):
+                seen.add(other.casefold())
+                issues.append({"kind": "name_not_in_session_language", "text": other,
+                               "expected": shown})
+    return issues
+
+
+def check_reply(reply: str, state: dict, earlier: int | None = None,
+                course_name: str | None = None) -> list[dict]:
     """Problems found in one reply, as [{"kind", "text"}]; empty if none."""
     hay = haystack(state, earlier)
     issues = []
@@ -91,4 +135,4 @@ def check_reply(reply: str, state: dict, earlier: int | None = None) -> list[dic
         n = int(m.group(1))
         if not 1 <= n <= n_known:
             issues.append({"kind": "unknown_skill_number", "text": m.group(0)})
-    return issues
+    return issues + check_names(reply, state, course_name=course_name)

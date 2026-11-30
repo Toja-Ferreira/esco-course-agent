@@ -1,6 +1,8 @@
 """Guardrails: course text as data, the live grounding check, scope and the daily cap."""
 
 import asyncio
+import re
+from pathlib import Path
 import json
 import pytest
 
@@ -105,3 +107,51 @@ def test_after_an_accepted_change_a_reply_must_not_say_the_page_changed(reply, f
     assert ("says_page_changed" in kinds) == flagged
     state["text_changes"][0]["status"] = "proposed"          # nothing accepted: not checked
     assert "says_page_changed" not in [i["kind"] for i in check_reply(reply, state)]
+
+
+def _genetics_state():
+    """The genetics acceptance-test session (27 Nov 2026, Portuguese): its skills and the
+    occupations it ranked, with their ESCO ids."""
+    import pandas as pd
+
+    from esco_agent import names
+    from esco_core.linker import data_dir
+    session = Path.home() / "genetics_session.json"
+    if not session.exists() or not names.pt_names():
+        pytest.skip("needs ~/genetics_session.json and the ESCO data")
+    d = json.loads(session.read_text(encoding="utf-8"))
+    a = d["agent"]
+    known = sorted((s for k in ("skills", "rejected", "undecided") for s in a[k]), key=lambda s: s["number"])
+    en = pd.read_parquet(data_dir() / "texts.parquet", columns=["conceptUri", "language", "preferredLabel"])
+    en = dict(zip(*en[en["language"] == "en"][["conceptUri", "preferredLabel"]].T.values))
+    occ = next(e for e in a["events"] if e["type"] == "occupations")["occupations"]
+    state = {"language": "pt",
+             "known": [{"id": s["uri"].rsplit("/", 1)[-1], "label": s["label"]} for s in known],
+             "occupations": [{"id": i, "label": en["http://data.europa.eu/esco/occupation/" + i]}
+                             for i in occ]}
+    replies = [m["content"] for m in d["chat"] if m["role"] == "assistant"]
+    return state, replies, d["course_name"]
+
+
+def test_every_esco_name_in_a_reply_is_in_the_session_language_genetics():
+    from esco_agent.grounding import check_names
+    state, replies, course = _genetics_state()
+    found = {r: check_names(r, state, course_name=course) for r in replies}
+    flagged = [r for r, issues in found.items() if issues]
+    # the session's replies used the English names: every reply that names a skill or an
+    # occupation is caught (6); the greeting and the intake reply name none
+    assert len(flagged) == 6
+    assert all(r.startswith(("Olá!", "Usei objetivos")) for r in replies if r not in flagged)
+    first = next(r for r in replies if r.startswith("Li a unidade curricular"))
+    assert {"text": "genetics", "expected": "genética"} in [
+        {k: i[k] for k in ("text", "expected")} for i in found[first]]
+    gap = next(r for r in replies if r.startswith("Para **geneticist**"))
+    assert {"geneticist", "life sciences"} <= {i["text"] for i in found[gap]}
+    # the course's own name is not a skill name ("Genetics" the UC)
+    assert check_names("Vamos escolher as competências ESCO de **Genetics**.", state, course_name=course) == []
+    # the same replies with the Portuguese names pass
+    for r in flagged:
+        fixed = r
+        for i in sorted(found[r], key=lambda i: -len(i["text"])):
+            fixed = re.sub(re.escape(i["text"]), i["expected"], fixed, flags=re.I)
+        assert check_names(fixed, state, course_name=course) == [], fixed[:80]
