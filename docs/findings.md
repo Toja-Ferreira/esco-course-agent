@@ -483,10 +483,11 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
 ## 29 Nov 2026 — VM rerun with the first-come queue: (d) and (e) pass
 
 - VM at beaa900, GPU queue first come, first served by turn, 90 s turn limit: single first
-  turn on course_lines_rerank 36.9 s, so **(d) passes**. 3 at once: session 1 fully
-  reranked in 29.7 s, session 2 in 54.1 s, so **(e) passes** (two concurrent first turns
-  both fully reranked). Session 3 ran on default (estimated 91 s against 90), and this is
-  logged; the study staggers start times. Margin and limit unchanged.
+  turn on course_lines_rerank 36.9 s, so **(d) passes**. 3 at once, in queue order:
+  programming-fundamentals fully reranked in 29.7 s, maths-and-statistics in 54.1 s (26.1 s
+  waiting for the GPU), so **(e) passes** (two concurrent first turns both fully reranked).
+  The third, industrial-electronics, ran on default (estimated 90.7 s against 90), and this
+  is logged; the study staggers start times. Margin and limit unchanged.
 - **Verdict under the amended rule: course_lines_rerank**, pending the parity test on the
   VM; otherwise default.
 - The GPU parity test ran out of memory on the VM's RTX 3080 (10 GB) with everything on the

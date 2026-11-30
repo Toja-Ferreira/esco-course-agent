@@ -90,8 +90,9 @@ programming-fundamentals; reranker on the VM's GPU; judge `deepseek-chat` as rec
   turn limit 60 → 90 s (an unmeasured choice), GPU queue first come, first served by turn,
   and (e) judged on a rerun with these settings.
 - The first run also shows the fallback on the VM: with the reranker off, rerank sessions
-  ran on default and the app kept working. (One of its turns planned reranking before
-  falling back and searching again; fixed in 5ae017a.)
+  ran on default and the app kept working. (Two of its turns, the single one and
+  programming-fundamentals of the 3 at once, planned reranking before falling back and
+  searching again; fixed in 5ae017a.)
 
 **Verdict under the amended rule: the study runs on course_lines_rerank**, pending (1) a
 VM rerun with the first-come queue (the 90 s run predates it) and (2) the parity tests on
@@ -100,18 +101,21 @@ stays default.
 
 ## VM rerun with the first-come queue (29 Nov 2026)
 
-`results/2026-11-29_vm_first_turn_timing_rerank_fifo.json`: the VM at beaa900, with the
-amended settings (GPU queue first come, first served by turn; 90 s turn limit).
+`results/2026-11-29_vm_first_turn_timing_rerank_fifo.json`: the VM at beaa900 (as reported;
+the file does not record the commit), with the amended settings (GPU queue first come, first
+served by turn; 90 s turn limit, `linker_status_start.limits.rerank_turn_budget_s`). The 3 at
+once are listed in queue order (`turns[0].queued_phrases`: 0, 21, 41).
 
-| | result |
-|---|---|
-| single first turn | course_lines_rerank, **36.9 s** |
-| 3 at once, session 1 | fully reranked, 29.7 s |
-| 3 at once, session 2 | fully reranked, 54.1 s |
-| 3 at once, session 3 | on default: estimated 91 s against the 90 s limit (logged) |
+| first turn | version | time | reranker calls ok / timeout / turn limit | estimate (limit 90 s) |
+|---|---|---|---|---|
+| single (industrial-electronics) | course_lines_rerank | **36.9 s** | 22 / 0 / 0 | 30.1 s |
+| 3 at once, 1st in queue (programming-fundamentals) | course_lines_rerank | 29.7 s | 21 / 0 / 0 | 30.2 s |
+| 3 at once, 2nd in queue (maths-and-statistics; waited 26.1 s for the GPU) | course_lines_rerank | 54.1 s | 20 / 0 / 0 | 59.1 s |
+| 3 at once, 3rd in queue (industrial-electronics) | default | 8.2 s | 0 / 0 / 0 | 90.7 s > 90 s (logged: "estimated 91 s to rerank 22 phrases behind 41 queued") |
 
 - **(d) one first turn ≤ 40 s: passes** (36.9 s).
-- **(e) 2 concurrent first turns both fully reranked: passes** (sessions 1 and 2).
+- **(e) 2 concurrent first turns both fully reranked: passes** (programming-fundamentals and
+  maths-and-statistics).
 - A third first turn started at the same moment runs on default, and this is logged; the
   study staggers start times so that it does not happen. The margin and the 90 s limit are
   unchanged.
