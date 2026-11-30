@@ -302,3 +302,9 @@ def test_kept_suggested_and_removed_read_without_colour(page, lang, kept, remove
     widths = page.evaluate("""() => { const c = getComputedStyle(document.querySelector('#panel details.skill.accepted'));
         return [c.borderLeftWidth, c.borderRightWidth]; }""")
     assert widths[0] == widths[1] == "1px"
+
+
+def test_the_help_dialog_and_the_toast_have_no_accent_bar(page):
+    widths = page.evaluate("""() => ['.dialog', '.toast'].map(sel => { const c = getComputedStyle(document.querySelector(sel));
+        return [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth]; })""")
+    assert all(len(set(w)) == 1 and w[0] == "1px" for w in widths)
