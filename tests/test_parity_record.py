@@ -42,3 +42,14 @@ def test_nothing_written_without_parity_write(tmp_path, monkeypatch):
     parity_record.record("default", query_a="exact")
     assert parity_record.record("default", exact=1)["query_a"] == "exact"   # still merged
     assert list(tmp_path.iterdir()) == []
+
+
+def test_old_top_level_environment_is_dropped(tmp_path, monkeypatch):
+    monkeypatch.setenv("PARITY_WRITE", "1")
+    monkeypatch.setattr(parity_record, "RESULTS", tmp_path)
+    parity_record.path().write_text(json.dumps({"environment": {"esco_version": "ba6211c"},
+                                                "default": {"exact": 3}}))
+    parity_record.record("course_lines", exact=123)
+    data = json.loads(parity_record.path().read_text())
+    assert "environment" not in data
+    assert data["default"] == {"exact": 3} and data["course_lines"]["exact"] == 123

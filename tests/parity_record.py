@@ -35,6 +35,7 @@ def record(section: str, **fields) -> dict:
         data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     except (OSError, ValueError):
         data = {}
+    data.pop("environment", None)   # a file from before per-section environments
     # each section keeps the environment it ran in (sections may come from different runs)
     data.setdefault(section, {}).update(fields, environment=environment())
     try:
