@@ -82,7 +82,7 @@ class LinkerRuntime:
         self.counters: Counter = Counter()
         self.call_timeout = _env_float("LINKER_RERANK_CALL_TIMEOUT_S", 10.0)
         self.device = os.environ.get("LINKER_RERANK_DEVICE") or "cuda:0"
-        self.min_free_mib = _env_float("LINKER_RERANK_MIN_FREE_MIB", 8704.0)
+        self.min_free_mib = _env_float("LINKER_RERANK_MIN_FREE_MIB", 9400.0)   # VM peak reserved 9098 MiB (results/2026-11-30_parity_odyssey-server.json) + margin
         self.rerank_times: deque = deque(maxlen=50)   # measured scoring time per call (s)
         self.cpu = ThreadPoolExecutor(1, thread_name_prefix="linker-cpu")
         self.gpu = ThreadPoolExecutor(1, thread_name_prefix="linker-gpu")   # the GPU queue

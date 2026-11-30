@@ -11,7 +11,7 @@ What the three profiles need:
 |---|---|---|
 | `default` | what runs today | today's (CPU) image |
 | `course_lines` | the names index (312 MB) in `data/` | today's (CPU) image |
-| `course_lines_rerank` | the names index, Qwen3-Reranker-4B (7.6 GB), a GPU with ≥ 8.5 GB free | the CUDA image (`TORCH_VARIANT`) and GPU 0 |
+| `course_lines_rerank` | the names index, Qwen3-Reranker-4B (7.6 GB), a GPU with ≥ 9,400 MiB free | the CUDA image (`TORCH_VARIANT`) and GPU 0 |
 
 If anything for a profile is missing at startup, the app logs it, turns that profile
 off and falls back to `default`; `GET /esco/api/health` says what runs and why
@@ -61,7 +61,8 @@ nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=c
 - **GPU 0 is free now**, at deploy time, not only today: GPU 0 is
   `GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e`; its `memory.used` should be near 0 and
   no process should be listed on that UUID. The app refuses to load the reranker
-  with less than 8,704 MiB free (`LINKER_RERANK_MIN_FREE_MIB`), but check anyway.
+  with less than 9,400 MiB free (`LINKER_RERANK_MIN_FREE_MIB`: the VM's peak reserved
+  9,098 MiB plus margin, `results/2026-11-30_parity_odyssey-server.json`), but check anyway.
 - **GPU 1 / Ollama stays untouched:** note GPU 1's UUID and its processes now; after
   each step below, the same processes must still be on GPU 1 and nothing of ours on
   it (the container only ever sees GPU 0, by UUID).
@@ -174,7 +175,7 @@ match exactly, `course_lines_rerank` within the 0.01 tie tolerance on ≥ 90% ex
 `LINKER_PROFILE=default`, `LINKER_TESTER_ROLES=` (empty: nobody overrides),
 `LINKER_RERANK_CALL_TIMEOUT_S=10`, `LINKER_RERANK_TURN_BUDGET_S=90`,
 `LINKER_RERANK_ALL_OR_NOTHING=1`, `LINKER_RERANK_EST_MARGIN=1.25`,
-`LINKER_RERANK_MIN_FREE_MIB=8704`, `LINKER_RERANK_WARMUP=1`, `LINKER_EMBED_DEVICE=cpu`.
+`LINKER_RERANK_MIN_FREE_MIB=9400` (from `results/2026-11-30_parity_odyssey-server.json`), `LINKER_RERANK_WARMUP=1`, `LINKER_EMBED_DEVICE=cpu`.
 
 ## 6. Timing run on the VM, before the server-wide linker is chosen
 
