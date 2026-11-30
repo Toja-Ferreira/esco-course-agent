@@ -193,3 +193,28 @@ def test_a_reranked_first_turn_says_how_long_the_search_may_take(page, lang, slo
     assert step({"slow": True, "queued": True}) == [slow + "…", queued]
     # other profiles (no "slow"): the usual step
     assert step({}) == [plain + "…", None]
+
+
+def test_skills_from_an_accepted_change_show_where_they_come_from(page):
+    target = skill(23, "células estaminais", in_text=False, from_change=1, change_evidence={
+        "change": 1, "section": "Contents", "text": "THEME VII. Stem cells and pluripotency."})
+    after = skill(24, "bioética", status="pending", after_change=1)
+    show(page, {"skills": [target, after, skill(1, "genética")]}, [])
+    pills = lambda n: page.locator(f'#panel details.skill[data-n="{n}"] summary .pills .tag').all_text_contents()
+    assert pills(23) == ["Da alteração 1 (por aplicar na página)"]
+    assert pills(24) == ["Sugerida após a alteração 1"]
+    assert pills(1) == []
+    show(page, {"skills": [target, after]}, [], lang="en")
+    assert pills(23) == ["From change 1 (not yet on the page)"]
+    assert pills(24) == ["Suggested after change 1"]
+
+
+def test_finish_lists_each_accepted_change_to_apply_with_its_section_and_text(page):
+    page.evaluate("""() => { lang = 'pt'; renderReview({ expected: 'x', chat: [], questions: { sus: [], statements: [],
+        open: [], scale: ['a', 'b'] }, skills: [{ label: 'células estaminais', in_text: false, from_change: 1,
+        change_evidence: { change: 1 } }],
+        text_changes: [{ number: 1, section: 'Contents', text: 'THEME VII. Stem cells and pluripotency.' }] }); }""")
+    recap = page.text_content("#recap")
+    assert "Alterações aceites, por aplicar na página da UC" in recap
+    assert "Alteração 1 · secção «Contents»" in recap and "THEME VII. Stem cells and pluripotency." in recap
+    assert "Da alteração 1 (por aplicar na página)" in recap and "não está no texto" not in recap

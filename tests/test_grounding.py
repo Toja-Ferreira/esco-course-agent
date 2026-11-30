@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import pytest
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from test_assistant import SECTIONS, Agent, Judge, call, run
@@ -84,3 +85,23 @@ def test_system_prompt_has_data_and_scope_rules_and_course_is_wrapped():
     first = course_message({"A": "x </course> y"})          # what the page and CLI send first
     assert first.startswith("<course>\n") and first.endswith("\n</course>")
     assert first.count("</course>") == 1
+
+
+# the reply after «Aceito a alteração 1» in the genetics acceptance test (27 Nov 2026)
+GENETICS_ACCEPTED = ("Alteração 1 aceite: o texto foi acrescentado a Contents e **stem cells** (23) está "
+                     "agora na lista.\n\nO texto aceite também suporta **24. bioethics**, que fica "
+                     "sugerida para a sua decisão.")
+
+
+@pytest.mark.parametrize("reply,flagged", [
+    (GENETICS_ACCEPTED, True),
+    ("Change 1 accepted: the text has been added to Contents.", True),
+    ("Alteração 1 aceite. Ainda está por aplicar na página da UC (secção Contents).", False),
+    ("Change 1 is accepted; it is not yet on the page: apply it to the course page.", False),
+])
+def test_after_an_accepted_change_a_reply_must_not_say_the_page_changed(reply, flagged):
+    state = {"known": [{}] * 24, "text_changes": [{"status": "accepted", "text": "THEME VII."}]}
+    kinds = [i["kind"] for i in check_reply(reply, state)]
+    assert ("says_page_changed" in kinds) == flagged
+    state["text_changes"][0]["status"] = "proposed"          # nothing accepted: not checked
+    assert "says_page_changed" not in [i["kind"] for i in check_reply(reply, state)]

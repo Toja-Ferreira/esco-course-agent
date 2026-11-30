@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import operator
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -239,6 +240,9 @@ teaching it".
 - When the teacher accepts, rejects or rewords a suggested text, call decide_text_change. \
 If its result lists also_supported, say in one line that the accepted text also \
 supports those skills, now suggested with their numbers, for the teacher to decide.
+- Accepting a text change records the teacher's decision here; it does not change the \
+UC page. Say the change was accepted and still has to be applied to the UC page. Never \
+say the text was added to the page or that the page now shows it.
 - Quote the course word for word, in whole sentences.
 - Be brief. After changing the list, say in one line what it now holds.
 
@@ -455,10 +459,34 @@ def transcript(messages: list) -> list[dict]:
     return out
 
 
+def change_source(skill: dict, accepted_changes: set[int]) -> tuple[str, int] | None:
+    """("target", N): the skill an accepted text change N was written for; ("after", N):
+    found in change N's text by the re-check after it was accepted; None otherwise."""
+    if skill.get("text_change") in accepted_changes:
+        return "target", skill["text_change"]
+    m = re.fullmatch(r"accepted text change (\d+)", skill.get("origin") or "")
+    if m and int(m.group(1)) in accepted_changes:
+        return "after", int(m.group(1))
+    return None
+
+
+def skill_source(skill: dict, accepted_changes: set[int]) -> str:
+    """Where the list's evidence for a skill is: the page text, an accepted text change
+    (not applied to the page yet), or nowhere."""
+    by_change = change_source(skill, accepted_changes)
+    if by_change:
+        return f"accepted change {by_change[1]}"
+    return "page text" if skill.get("in_text") else "not in text"
+
+
 def export(state: dict) -> dict:
     """The final list, the log and the whole conversation, for saving."""
+    accepted_changes = {n for n, c in enumerate(state.get("text_changes") or [], 1)
+                        if c["status"] == "accepted"}
+
     def out(n, s):
         return {"number": n, "uri": SKILL_URI + s["id"], "label": s["label"],
+                "source": skill_source(s, accepted_changes),
                 "type": s["type"], "reuse": s.get("reuse", ""),
                 "in_text": s["in_text"], "evidence": s["evidence"],
                 "origin": s["origin"], "text_change": s.get("text_change"),
@@ -961,6 +989,10 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         events += recheck_events
         out = {"change": change, "status": c["status"], "text": c["text"],
                "check_passed": c["verified"], "list_now": _on_list(w)}
+        if decision == "accept":
+            out["page"] = ("NOT changed: the accepted text is not on the UC page yet. Tell the "
+                           "teacher it was accepted and still has to be applied to the UC page "
+                           f"(section {c['section']}); never say it was added to the page.")
         if also:
             out["also_supported"] = also
             out["note"] = ("the accepted text also supports these skills; they are now "

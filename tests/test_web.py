@@ -583,3 +583,45 @@ def test_portuguese_esco_names_come_from_the_esco_data():
     if not names:
         pytest.skip("no ESCO data")
     assert names["54b2c5ea-4475-4bf5-a433-b0dc5442e691"][0] == "genética"
+
+
+def test_skills_from_an_accepted_change_get_their_pills_and_finish_lists_the_change():
+    from esco_agent.web.app import panel
+    stem = {"id": "s", "label": "stem cells", "type": "knowledge", "status": "accepted",
+            "in_text": False, "description": "", "evidence": [], "origin": "required by 'g'",
+            "text_change": 1}
+    found = {"id": "p", "label": "pluripotency", "type": "knowledge", "status": "pending",
+             "in_text": True, "description": "", "origin": "accepted text change 1",
+             "evidence": [{"section": "Contents (accepted change 1)", "text": "THEME VII."}]}
+    page = {"id": "g", "label": "genetics", "type": "knowledge", "status": "accepted",
+            "in_text": True, "description": "", "origin": "search 'x'",
+            "evidence": [{"section": "Objectives", "text": "Genetics."}]}
+    change = {"skill_id": "s", "label": "stem cells", "section": "Contents",
+              "text": "THEME VII. Stem cells and pluripotency.", "verified": True,
+              "status": "accepted"}
+    state = {"known": [stem, found, page], "text_changes": [change], "sections": {"Contents": "THEME I."}}
+    skills = panel(state)["skills"]
+    assert [(k["from_change"], k["after_change"]) for k in skills] == [(1, None), (None, 1), (None, None)]
+    state["text_changes"] = [{**change, "status": "proposed"}]     # not accepted: no pills
+    assert [(k["from_change"], k["after_change"]) for k in panel(state)["skills"]] == [(None, None)] * 3
+
+
+def test_finish_returns_the_accepted_changes_to_apply(tmp_path):
+    import asyncio
+    from esco_agent.web.app import Sessions
+
+    class Graph:
+        async def aget_state(self, config):
+            class S:
+                values = {"known": [], "sections": {"Contents": "THEME I."}, "text_changes": [
+                    {"skill_id": "s", "label": "stem cells", "section": "Contents",
+                     "text": "THEME VII. Stem cells.", "verified": True, "status": "accepted"},
+                    {"skill_id": "b", "label": "bioethics", "section": "Contents",
+                     "text": "Bioethics.", "verified": True, "status": "rejected"}]}
+            return S()
+    sessions = Sessions(Graph(), results_dir=str(tmp_path))
+    sid = sessions.create("a@ua.pt", "pt", "genetics, DNA", course_name="Genetics")["session"]
+    sessions.get(sid)["started"] = True
+    r = asyncio.run(sessions.finish(sid))
+    assert [(c["number"], c["section"], c["text"]) for c in r["text_changes"]] == [
+        (1, "Contents", "THEME VII. Stem cells.")]

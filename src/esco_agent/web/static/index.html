@@ -208,6 +208,11 @@
   .skill .label { font-weight: 600; flex: 1; }
   .tag { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
   .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  /* where a skill's evidence comes from, when it is not the page: a line of its own under the name */
+  .label .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; font-weight: 500; }
+  .tag.pending-page { background: var(--lime-soft); color: var(--text); border: 1px solid var(--lime); }
+  .tag.after-change { background: transparent; color: var(--grey-2); border: 1px solid var(--line); }
+  .recap-change .h { margin: 12px 0 4px; font-weight: 600; }
   .skill .body { padding: 0 12px 12px 40px; font-size: 13.5px; color: var(--grey-2); }
   .skill .body p { margin: 6px 0; }
   .skill .quote { border-left: 3px solid var(--lime); padding-left: 8px; margin: 6px 0; color: var(--text); }
@@ -523,6 +528,8 @@ const T = {
     list: "Lista de competências", readDefinition: "Antes de decidir, leia a definição ESCO: o nome da competência, sozinho, pode enganar.", listEmpty: "Ainda vazia. Diga ao assistente quais quer manter, ou use os botões abaixo.",
     pending: "Sugeridas, por decidir", rejected: "Removidas", changes: "Alterações de texto sugeridas",
     keep: "Manter", remove: "Remover", notInText: "não está no texto", fromChange: n => `alteração ${n} aceite`,
+    pillFromChange: n => `Da alteração ${n} (por aplicar na página)`, pillAfterChange: n => `Sugerida após a alteração ${n}`,
+    recapChanges: "Alterações aceites, por aplicar na página da UC", recapChange: (n, sec) => `Alteração ${n} · secção «${sec}»`,
     definition: "Definição ESCO", evidence: "No seu texto", esco: "Ver na ESCO ↗",
     noEvidence: "O texto da unidade curricular não mostra esta competência.",
     passed: "verificação passou", failed: "verificação falhou",
@@ -604,6 +611,8 @@ const T = {
     list: "Skill list", readDefinition: "Before deciding, read the ESCO definition: a skill's name alone can mislead.", listEmpty: "Empty so far. Tell the assistant which skills to keep, or use the buttons below.",
     pending: "Suggested, not decided", rejected: "Removed", changes: "Suggested text changes",
     keep: "Keep", remove: "Remove", notInText: "not in the text", fromChange: n => `accepted text change ${n}`,
+    pillFromChange: n => `From change ${n} (not yet on the page)`, pillAfterChange: n => `Suggested after change ${n}`,
+    recapChanges: "Accepted changes, still to apply to the course page", recapChange: (n, sec) => `Change ${n} · section “${sec}”`,
     definition: "ESCO definition", evidence: "In your text", esco: "View on ESCO ↗",
     noEvidence: "The course text doesn't show this skill.",
     passed: "check passed", failed: "check failed",
@@ -1083,6 +1092,12 @@ async function send() {
 function enName(x) {
   return x.label_en && x.label_en !== x.label ? `<small class="en" lang="en">${esc(x.label_en)}</small>` : "";
 }
+// a skill whose evidence is an accepted text change, not yet on the page
+function changePills(s) {
+  const p = [s.from_change ? `<span class="tag pending-page">${esc(t().pillFromChange(s.from_change))}</span>` : "",
+             s.after_change ? `<span class="tag after-change">${esc(t().pillAfterChange(s.after_change))}</span>` : ""].join("");
+  return p ? `<span class="pills">${p}</span>` : "";
+}
 function skillCard(s, open) {
   const c = !s.in_text && s.change_evidence;
   const ev = s.in_text
@@ -1100,7 +1115,7 @@ function skillCard(s, open) {
         s.reject_note ? `: “${esc(s.reject_note)}”` : ""}${
         s.reject_reason === "not_taught" && s.in_text ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : "";
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
-    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${enName(s)}</span>
+    <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${enName(s)}${changePills(s)}</span>
       ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}</summary>
     <div class="body">
       ${why}
@@ -1449,7 +1464,10 @@ function renderReview(r) {
   $("recap").innerHTML = `
     <h2>${s.recapExpected}</h2><div class="pre">${esc(r.expected)}</div>
     <h2>${s.recapList} <span class="count">${r.skills.length}</span></h2>
-    <ol>${r.skills.map(k => `<li>${esc(k.label)}${k.in_text ? "" : ` <span class="tag warn">${s.notInText}</span>`}</li>`).join("")}</ol>
+    <ol>${r.skills.map(k => `<li>${esc(k.label)}${k.in_text || k.change_evidence ? "" : ` <span class="tag warn">${s.notInText}</span>`}${changePills(k)}</li>`).join("")}</ol>
+    ${(r.text_changes || []).length ? `<h2 id="recap-changes">${s.recapChanges} <span class="count">${r.text_changes.length}</span></h2>
+      ${r.text_changes.map(c => `<div class="recap-change" data-c="${c.number}"><p class="h">${esc(s.recapChange(c.number, c.section))}</p>
+        <div class="pre">${esc(c.text)}</div></div>`).join("")}` : ""}
     <h2>${s.recapLog}</h2>
     <div class="log">${r.chat.filter(m => m.role !== "action").map(m => `<p><strong>${m.role === "user" ? s.you : s.assistant}:</strong> ${md(m.content)}</p>`).join("")}</div>`;
   const scale = `<div class="hint">1 = ${esc(q.scale[0])} · 5 = ${esc(q.scale[1])}</div>`;

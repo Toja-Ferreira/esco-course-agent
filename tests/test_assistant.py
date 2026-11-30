@@ -564,3 +564,25 @@ def test_the_gap_check_judges_like_the_first_turn():
         {"section": "Contents", "text": "the Linux command line"}]
     # cited no sentence, even after the validator's retry: under "the text doesn't show"
     assert gap["not_in_course_text"] == ["debug software"]
+
+
+def test_an_accepted_change_is_not_on_the_page_and_the_log_marks_each_skills_source():
+    Judge.drafts[:] = [json.dumps({"section": "contents",
+                                   "text": "Students debug their programs with gdb on Linux."})]
+    Judge.COVERED = {**Judge.COVERED, "Kali Linux": [1]}
+    try:
+        agent = gap_then(call("suggest_text_change", skill="debug software", mode="show"),
+                         AIMessage("Suggestion."),
+                         call("decide_text_change", change=1, decision="accept"), AIMessage("Done."))
+        *_, s5 = run(agent, ["keep 1", "jobs?", "gap?", "it already covers debugging", "ok"])
+    finally:
+        Judge.COVERED = {k: v for k, v in Judge.COVERED.items() if k != "Kali Linux"}
+    # (a) the result tells the model the page was not changed
+    assert last_result(s5)["page"].startswith("NOT changed") and "Contents" in last_result(s5)["page"]
+    assert "does not change the UC page" in agent.systems[-1]
+    # (e) the log: each listed skill's source
+    saved = export(s5)
+    sources = {k["label"]: k["source"] for k in saved["skills"] + saved["undecided"]}
+    assert sources["debug software"] == "accepted change 1"     # the change was for it
+    assert sources["Kali Linux"] == "accepted change 1"         # found in the change's text
+    assert sources["computer programming"] == "page text"

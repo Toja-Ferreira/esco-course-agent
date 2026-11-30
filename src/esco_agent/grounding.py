@@ -14,7 +14,9 @@ each reply against what the session actually contains:
   - a quoted question ("Ask 'what is missing for 1?'") or command with skill
     numbers ("say 'keep 1, 2, 6 and 9'") is a suggestion to the teacher, not a
     citation, and is not checked;
-  - every "number N" / "número N" must be a skill that exists.
+  - every "number N" / "número N" must be a skill that exists;
+  - once a text change is accepted, the reply must not say the text was added to the
+    page: accepting records a decision, and the teacher still has to apply it.
 
 A reply that fails is still shown, marked, and the issue is logged: the
 share of flagged replies is a reported number.
@@ -29,6 +31,16 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 QUOTE = re.compile(r'"([^"\n]{12,})"|“([^”\n]{12,})”|«([^»\n]{12,})»')
 NUMBER = re.compile(r"\b(?:n[úu]mero|number|n\.?º)\s*(\d{1,3})\b", re.I)
 MIN_WORDS = 4
+# "the text was added to Contents", "o texto foi acrescentado", "já está na página"
+PAGE_CHANGED = re.compile(
+    r"\b(?:foi|foram|está|estão|fica|ficou)\s+(?:agora\s+)?(?:acrescentad|adicionad|inserid|incluíd)[oa]s?\b"
+    r"|\b(?:acrescentei|adicionei|inseri)\b|já\s+(?:está|consta)\s+na\s+página"
+    r"|\b(?:has|have|was|were|is|are)\s+(?:now\s+|been\s+)*(?:added|inserted|included)\s+(?:to|in|into)\b"
+    r"|\bI(?:'ve| have)?\s+added\b|\bis\s+now\s+on\s+the\s+page", re.I)
+# ...unless it says the change still has to be applied
+STILL_TO_APPLY = re.compile(r"por aplicar|ainda (?:tem|precisa|há) de ser aplicad|aplicar (?:na|à) página"
+                            r"|not (?:yet )?(?:on|applied to) the page|still (?:has|needs) to be applied"
+                            r"|apply it to the (?:UC |course )?page", re.I)
 COMMAND = re.compile(r"\s*(?:[^\W\d_]+\s+){1,2}\d[\d\s,;e&-]*(?:and\s+\d+\s*)?[.!]?\s*", re.I)
 
 
@@ -70,6 +82,10 @@ def check_reply(reply: str, state: dict, earlier: int | None = None) -> list[dic
         missing = [p for p in pieces if _norm(p) not in hay]
         if missing:
             issues.append({"kind": "quote_not_found", "text": quote[:200]})
+    accepted = any(c.get("status") == "accepted" for c in state.get("text_changes") or [])
+    unquoted = QUOTE.sub(" ", reply)
+    if accepted and PAGE_CHANGED.search(unquoted) and not STILL_TO_APPLY.search(unquoted):
+        issues.append({"kind": "says_page_changed", "text": PAGE_CHANGED.search(unquoted).group(0)})
     n_known = len(state.get("known") or [])
     for m in NUMBER.finditer(reply):
         n = int(m.group(1))

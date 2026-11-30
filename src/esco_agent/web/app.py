@@ -47,7 +47,7 @@ from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
 from esco_agent import linker_use, llm_calls, usage
-from esco_agent.assistant import MAX_NOTE, insert_text, split_at, REJECT_REASONS, SKILL_URI, _now, course_message, export
+from esco_agent.assistant import MAX_NOTE, insert_text, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
 from esco_agent.grounding import check_reply
 from esco_agent.suggest import course_text
 from esco_core import linker_settings
@@ -196,13 +196,18 @@ def panel(state: dict) -> dict:
         return pt[i][1] if pt.get(i, ("", ""))[1] else text
 
     skills, changes_by_no = [], dict(enumerate(state.get("text_changes") or [], 1))
+    accepted_changes = {n for n, c in changes_by_no.items() if c["status"] == "accepted"}
     for n, s in enumerate(state.get("known") or [], 1):
+        # its evidence is an accepted change, not applied to the page yet (pills on the card)
+        by_change = change_source(s, accepted_changes)
         # not on the page yet, but an accepted text change that passed its check shows it
         c = changes_by_no.get(s.get("text_change"))
         from_change = ({"change": s["text_change"], "section": c["section"], "text": c["text"]}
                        if c and c["status"] == "accepted" and c["verified"] else None)
         skills.append({
             "change_evidence": from_change,
+            "from_change": by_change[1] if by_change and by_change[0] == "target" else None,
+            "after_change": by_change[1] if by_change and by_change[0] == "after" else None,
             "number": n, "label": name(s["id"], s["label"]), "label_en": s["label"],
             "type": s["type"], "status": s["status"],
             "reuse": s.get("reuse", ""), "reject_reason": s.get("reject_reason"),
