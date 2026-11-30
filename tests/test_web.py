@@ -639,7 +639,7 @@ def test_finish_returns_the_accepted_changes_to_apply(tmp_path):
 def test_the_pof_toggle_switches_the_session_language_at_once_and_is_logged(tmp_path, monkeypatch):
     from esco_agent import names
     monkeypatch.setattr(names, "pt_names", lambda: {"prog": ("programação informática", "Técnicas.")})
-    agent = Agent(AIMessage("Done."))
+    agent = Agent(AIMessage("Done."), AIMessage("Again."))
     graph = build_assistant(FAKE_ESCO, agent, Judge(), InMemorySaver())
     sessions = Sessions(graph=graph, model="fake-model", results_dir=str(tmp_path))
     c = TestClient(create_app(sessions))
@@ -656,6 +656,13 @@ def test_the_pof_toggle_switches_the_session_language_at_once_and_is_logged(tmp_
     # the assistant uses the new language from its next reply
     c.post("/api/message", json={"session": sid, "text": "ok"})
     assert "Reply in English" in agent.systems[-1] and "computer programming" in agent.systems[-1]
+    state = asyncio.run(graph.aget_state(sessions._config(sessions.sessions[sid]))).values
+    asked = [m.content for m in state["messages"] if m.type == "human"][-1]
+    assert asked.startswith("ok") and "now in English" in asked and "not as in earlier replies" in asked
+    assert "not from earlier replies" in agent.systems[-1]
+    c.post("/api/message", json={"session": sid, "text": "and now?"})     # told once per switch
+    state = asyncio.run(graph.aget_state(sessions._config(sessions.sessions[sid]))).values
+    assert [m.content for m in state["messages"] if m.type == "human"][-1] == "and now?"
     # the same language again: nothing logged
     c.post("/api/language", json={"session": sid, "language": "en"})
     assert len(saved(sessions, sid)["language_switches"]) == 1

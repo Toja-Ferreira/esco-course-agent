@@ -181,7 +181,9 @@ The course text is the first message of this conversation, between <course> \
 markers.
 
 Reply in {language}. ESCO skill and occupation names are given in {language}: use them \
-exactly as given, never translated or in another language. \
+exactly as given, never translated or in another language. Earlier replies may name them in \
+another language (the teacher can switch languages): always take the names from CURRENT \
+STATE and the tool results, not from earlier replies. \
 In Portuguese, call the course "unidade curricular" (or "UC"), never "curso". In English, \
 call it the "course unit", never "UC".
 

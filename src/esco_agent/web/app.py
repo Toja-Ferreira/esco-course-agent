@@ -352,6 +352,9 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
     return out
 
 
+LANGUAGE_NAMES = {"en": "English", "pt": "European Portuguese"}
+
+
 # --- sessions -----------------------------------------------------------------
 
 class Sessions:
@@ -725,7 +728,12 @@ class Sessions:
             text += (f'\n[Search ESCO with the English phrase "{topic}"' +
                      (f' (shown_as "{shown}"); with the teacher, call the topic «{shown}», never '
                       f'by the English phrase.]' if shown and shown != topic else '.]'))
-        # the session's language now (POF's toggle may have changed it since the last turn)
+        # the session's language now (POF's toggle may have changed it since the last turn);
+        # the first turn after a switch says so, since earlier replies use the other names
+        if s.get("language_switches") and s.get("told_language", s["language_switches"][0]["from"]) != s["language"]:
+            text += (f"\n[The conversation is now in {LANGUAGE_NAMES[s['language']]}: reply in it, with the "
+                     "ESCO names exactly as in CURRENT STATE, not as in earlier replies.]")
+        s["told_language"] = s["language"]
         state = await self._run(s, {"messages": [HumanMessage(text)], "language": s["language"]})
         replies = [m.content for m in state["messages"][before + 1:]
                    if m.type == "ai" and m.content]
