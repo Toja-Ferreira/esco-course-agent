@@ -308,3 +308,45 @@ def test_the_help_dialog_and_the_toast_have_no_accent_bar(page):
     widths = page.evaluate("""() => ['.dialog', '.toast'].map(sel => { const c = getComputedStyle(document.querySelector(sel));
         return [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth]; })""")
     assert all(len(set(w)) == 1 and w[0] == "1px" for w in widths)
+
+
+def test_resuming_inside_pof_the_toggle_wins_over_the_sessions_language():
+    """The page in a frame of a same-origin POF page set to EN; the stored session is
+    Portuguese: on resume the session switches to English (and the list comes back in it)."""
+    import json as _json
+    saved_key = __import__("re").search(r'const SAVED = "([^"]+)"', PAGE.read_text(encoding="utf-8")).group(1)
+    resume = {"session": "s1", "language": "pt", "stage": "chat", "course_name": "Genetics",
+              "answered": False, "chat": [{"role": "assistant", "content": "Olá."}],
+              "skills": [skill(1, "genética")], "text_changes": [], "occupations": [], "chips": []}
+    english = {**resume, "language": "en", "skills": [skill(1, "genetics")]}
+    calls = []
+
+    def route(r):
+        url = r.request.url
+        if url.endswith("/pof/"):
+            return r.fulfill(content_type="text/html", body=(
+                f"<script>localStorage.setItem('pof-language', 'en'); localStorage.setItem('{saved_key}', 's1');"
+                "</script><iframe src='/esco/?embed=1' style='width:1300px;height:800px'></iframe>"))
+        if "/esco/api/" in url:
+            calls.append((url.rsplit("/", 1)[1], r.request.post_data_json))
+            body = {"resume": resume, "language": english}.get(url.rsplit("/", 1)[1])
+            return r.fulfill(json=body) if body else r.fulfill(status=503, body="{}")
+        return r.fulfill(body=PAGE.read_text(encoding="utf-8"), content_type="text/html")
+
+    pw = sync_api.sync_playwright().start()
+    try:
+        browser = pw.chromium.launch()
+    except Exception as exc:
+        pw.stop()
+        pytest.skip(f"Chromium not available: {exc}")
+    try:
+        pg = browser.new_page()
+        pg.route("http://pof.test/**", route)
+        pg.goto("http://pof.test/pof/")
+        frame = pg.frame_locator("iframe")
+        frame.locator('#panel details.skill[data-n="1"] summary .label').get_by_text("genetics").wait_for()
+        assert ("language", {"session": "s1", "language": "en"}) in calls
+        assert frame.locator("#keys").text_content().startswith("Enter to send")
+    finally:
+        browser.close()
+        pw.stop()
