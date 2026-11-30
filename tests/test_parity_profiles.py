@@ -10,6 +10,8 @@ same way (tests/test_linker.py, class Profiles):
     between candidates whose reranker scores are within 0.01 (fp16 scores move
     with which pairs share a batch).
 
+Each test writes its result to results/<date>_parity_<hostname>.json (parity_record).
+
 Needs the real data (ESCO_DATA_DIR, with the names index for course_lines) and
 the models; skipped otherwise. The reranker test is marked gpu and skips
 without CUDA, so the default suite runs anywhere.
@@ -19,6 +21,7 @@ import json
 from pathlib import Path
 
 import pytest
+from parity_record import record
 
 from esco_core.linker import EMBEDDINGS_FILE, NAMES_FILE, SkillLinker, data_dir
 from esco_core.retrieval import clean
@@ -49,6 +52,8 @@ def test_course_lines_matches_linker(linker, fixture):
     linker.load_names()
     diff = [k for k, text in fixture["lines"].items()
             if top3(linker, text, "course_lines") != fixture["course_lines"][k]]
+    record("course_lines", exact=len(fixture["lines"]) - len(diff), of=len(fixture["lines"]),
+           differing=diff)
     assert diff == [], f"{len(diff)} of {len(fixture['lines'])} lines differ: {diff[:5]}"
 
 
@@ -79,7 +84,7 @@ def test_course_lines_rerank_matches_linker(fixture):
         L.load_reranker(device="cuda")
     except OSError as exc:   # weights not in the local cache
         pytest.skip(f"reranker weights not available locally: {exc}")
-    exact = 0
+    exact, near_ties, too_far = 0, {}, []
     for k, text in fixture["lines"].items():
         got, want = top3(L, text, "course_lines_rerank"), fixture["course_lines_rerank"][k]
         if got == want:
@@ -87,10 +92,19 @@ def test_course_lines_rerank_matches_linker(fixture):
             continue
         q = clean(text)
         score = dict(zip(got + want, L.cross.score_pairs([(q, L.cross_text[u]) for u in got + want])))
-        for r, (a, b) in enumerate(zip(got, want), 1):
-            assert abs(score[a] - score[b]) < TIE, f"{k} rank {r}: {a} vs {b}"
+        gaps = [(r, a, b, abs(score[a] - score[b])) for r, (a, b) in enumerate(zip(got, want), 1) if a != b]
+        near_ties[k] = [{"rank": r, "got": a, "want": b, "gap": round(g, 5)} for r, a, b, g in gaps]
+        too_far += [f"{k} rank {r}: {a} vs {b} (gap {g:.4f})" for r, a, b, g in gaps if g >= TIE]
+    mib = 2**20
+    record("course_lines_rerank", exact=exact, of=len(fixture["lines"]), tie_tolerance=TIE,
+           near_ties=near_ties,
+           peak_gpu_mib={"max_memory_allocated": round(torch.cuda.max_memory_allocated() / mib),
+                         "max_memory_reserved": round(torch.cuda.max_memory_reserved() / mib)},
+           split="embeddings on the CPU, the reranker on the GPU")
     print(f"\ncourse_lines_rerank: {exact} of {len(fixture['lines'])} lines exact; reranker peak "
-          f"GPU memory {torch.cuda.max_memory_allocated() / 2**20:.0f} MiB")
+          f"GPU memory {torch.cuda.max_memory_allocated() / mib:.0f} MiB allocated, "
+          f"{torch.cuda.max_memory_reserved() / mib:.0f} MiB reserved")
+    assert not too_far, too_far
     assert exact >= 0.9 * len(fixture["lines"]), f"only {exact} of {len(fixture['lines'])} exact"
 
 
@@ -115,7 +129,11 @@ def test_default_is_identical_under_three_concurrent_calls(linker, monkeypatch):
         outs = await asyncio.gather(*(server.link_text(QUERIES[k], k=len(expected[k])) for k in keys))
         return dict(zip(keys, outs))
 
-    for key, out in asyncio.run(go()).items():
+    outs = asyncio.run(go())
+    same = [k for k, out in outs.items()
+            if [s["id"] for s in out["skills"]] == [u.rsplit("/", 1)[1] for u, _ in expected[k]]]
+    record("default_three_concurrent", exact=len(same), of=len(outs))
+    for key, out in outs.items():
         assert out["linker"]["profile"] == "default"
         got = [("http://data.europa.eu/esco/skill/" + s["id"], s["score"]) for s in out["skills"]]
         assert [u for u, _ in got] == [u for u, _ in expected[key]], key
