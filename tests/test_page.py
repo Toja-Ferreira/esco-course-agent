@@ -269,3 +269,13 @@ def test_a_flagged_reply_says_what_is_wrong_for_each_kind(page):
     flags = page.locator("#chat .msg.assistant").last.locator(".flag").all_text_contents()
     assert flags == ["⚠ Atenção: esta resposta não usa os nomes ESCO da lista. Na lista: «genética».",
                      "⚠ Atenção: a alteração aceite ainda não está na página da UC: tem de a aplicar lá."]
+
+
+def test_the_english_interface_never_says_uc(page):
+    import re
+    texts = page.evaluate("""() => { const out = [];
+        const walk = v => typeof v === 'string' ? out.push(v) : typeof v === 'function' ? out.push(String((() => { try { return v(1, 'S', 'A'); } catch (e) { return v(['X']); } })()))
+            : v && typeof v === 'object' ? Object.values(v).forEach(walk) : null;
+        walk(T.en); walk(STEPS.en); return out; }""")
+    assert not [x for x in texts if re.search(r"\bUC\b", x)]
+    assert "Bring the course unit closer to this occupation" in texts

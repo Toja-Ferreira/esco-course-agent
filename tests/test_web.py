@@ -685,3 +685,24 @@ def test_a_topic_chip_searches_with_the_english_phrase(tmp_path):
     assert asked.startswith(topic["text"]) and f'English phrase "{topic["topic"]}"' in asked
     assert saved(sessions, sid)["chat"][-2]["content"] == topic["text"]     # the teacher saw this
     assert state["topic_names"][topic["topic"]] == "PT " + topic["topic"]
+
+
+def test_the_english_server_texts_never_say_uc():
+    import re
+
+    from esco_agent.assistant import TEXT
+    from esco_agent.web.app import CHIPS, RETRY_FIRST_TURN
+    from esco_agent.web.questionnaire import questions
+
+    def strings(v):
+        if isinstance(v, str):
+            yield v
+        elif isinstance(v, dict):
+            for x in v.values():
+                yield from strings(x)
+        elif isinstance(v, (list, tuple)):
+            for x in v:
+                yield from strings(x)
+    english = [*strings(intake.MESSAGES["en"]), *strings(CHIPS["en"]), *strings(TEXT["en"]),
+               RETRY_FIRST_TURN["en"], *strings(questions("en"))]
+    assert english and not [x for x in english if re.search(r"\bUC\b", x)]

@@ -579,7 +579,7 @@ def test_an_accepted_change_is_not_on_the_page_and_the_log_marks_each_skills_sou
         Judge.COVERED = {k: v for k, v in Judge.COVERED.items() if k != "Kali Linux"}
     # (a) the result tells the model the page was not changed
     assert last_result(s5)["page"].startswith("NOT changed") and "Contents" in last_result(s5)["page"]
-    assert "does not change the UC page" in agent.systems[-1]
+    assert "does not change the course unit" in agent.systems[-1]
     # (e) the log: each listed skill's source
     saved = export(s5)
     sources = {k["label"]: k["source"] for k in saved["skills"] + saved["undecided"]}

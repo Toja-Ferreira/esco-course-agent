@@ -45,7 +45,7 @@ PAGE_CHANGED = re.compile(
 # ...unless it says the change still has to be applied
 STILL_TO_APPLY = re.compile(r"por aplicar|ainda (?:tem|precisa|há) de ser aplicad|aplicar (?:na|à) página"
                             r"|not (?:yet )?(?:on|applied to) the page|still (?:has|needs) to be applied"
-                            r"|apply it to the (?:UC |course )?page", re.I)
+                            r"|apply it to the (?:UC |course unit's |course )?page", re.I)
 COMMAND = re.compile(r"\s*(?:[^\W\d_]+\s+){1,2}\d[\d\s,;e&-]*(?:and\s+\d+\s*)?[.!]?\s*", re.I)
 
 
