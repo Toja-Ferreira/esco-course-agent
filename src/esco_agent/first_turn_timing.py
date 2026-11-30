@@ -40,9 +40,12 @@ async def run(courses: list[str], profiles: list[str]) -> dict:
     from esco_agent.mcp_client import server_config
     from esco_agent.suggest import load_sections
 
+    from esco_core.run_info import environment
+
     sections = {Path(c).stem: load_sections(c) for c in courses}
     names = list(sections)
-    out = {"courses": names, "runs": []}
+    # ESCO_VERSION (the commit), torch, CUDA, GPU name, and when it ran
+    out = {"environment": environment(), "courses": names, "runs": []}
     async with MultiServerMCPClient(server_config()).session("esco") as session:
         model, llm, judge = deepseek_models()
         esco = esco_from_mcp(await load_mcp_tools(session))
