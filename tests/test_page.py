@@ -139,11 +139,22 @@ def test_a_portuguese_name_on_the_panel_still_links_the_english_name_in_the_repl
 
 
 @pytest.mark.parametrize("width", [1366, 1920, 2560])
-def test_the_list_panel_takes_40_percent_of_the_width_up_to_900_px(page, width):
+def test_the_chat_keeps_a_reading_width_and_the_list_takes_the_rest(page, width):
     page.set_viewport_size({"width": width, "height": 900})
-    show(page, GENETICS, [])
-    panel = page.evaluate("document.getElementById('panel').getBoundingClientRect().width")
-    assert panel == pytest.approx(min(0.4 * width, 900), abs=1)
+    many = {**GENETICS, "occupations": [{**GENETICIST, "rank": r, "label": "a very long occupation name " * 3}
+                                        for r in (1, 2, 3)]}
+    show(page, many, ["A lista cobre **genetics** (1)."])
+    box = page.evaluate("""() => { const r = id => document.getElementById(id).getBoundingClientRect();
+        const p = r('panel'), cols = getComputedStyle(document.querySelector('#panel .cards')).gridTemplateColumns;
+        const over = [...document.querySelectorAll('#panel *')].some(e => e.getBoundingClientRect().right > p.right + 1);
+        return { chat: r('chat').left, chatW: document.querySelector('.chatcol').getBoundingClientRect().width,
+                 panelL: p.left, panelR: p.right, cols: cols.split(' ').length, over,
+                 page: document.documentElement.scrollWidth }; }""")
+    assert box["chat"] == 48 and box["chatW"] == 780                 # full width, 48 px sides
+    assert box["panelL"] - (48 + 780) == pytest.approx(44, abs=1)    # the gap
+    assert box["panelR"] == pytest.approx(width - 48, abs=1)          # the list takes the rest
+    assert box["cols"] == (2 if box["panelR"] - box["panelL"] > 1100 else 1)
+    assert not box["over"] and box["page"] <= width                  # nothing overflows
     page.set_viewport_size({"width": 1280, "height": 720})
 
 
