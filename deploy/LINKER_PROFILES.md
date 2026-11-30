@@ -139,23 +139,8 @@ passing, then in the container: `python -c "import torch; print(torch.__version_
 
 ### 4b. docker compose (a separate override file, so the default compose file stays as it is)
 
-`docker-compose.gpu.yml` (to create on the VM, or add to the repo when you decide):
-```yaml
-services:
-  esco-assistant:
-    build:
-      args:
-        TORCH_VARIANT: cu126            # the variant from step 1
-    environment:
-      LINKER_RERANK_DEVICE: "cuda:0"    # the container sees only GPU 0, as cuda:0
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              device_ids: ["GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e"]   # GPU 0 by UUID, never by index
-              capabilities: [gpu]
-```
+`docker-compose.gpu.yml`, in the repo: TORCH_VARIANT cu126, `LINKER_RERANK_DEVICE=cuda:0`, and
+GPU 0 only, by UUID (`GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e`), never by index.
 Start with both files: `docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build`
 (guard first). The default stays `LINKER_PROFILE=default` in `.env`.
 
@@ -240,7 +225,7 @@ runs on `course_lines_rerank`. The checklist uses what the VM runs established:
 - **gcc and libc6-dev:** the GPU build installs them, because Triton needs a C compiler
   (19ef3a0). Without them the reranker does not load
   (`results/2026-11-29_vm_first_turn_timing.json`).
-- **Files on the VM, relative to `<base-dir>/esco-course-agent`:**
+- **Files on the VM, relative to `/mnt/nvme2tb/2026/esco-course-agent`:**
   - the names index: `data/embeddinggemma_en_names_ffda2e52f1f3.npy`;
   - the reranker: `hf-cache/hub/models--Qwen--Qwen3-Reranker-4B`, snapshot `22e68366...`,
     mounted at `/hf`;
@@ -251,7 +236,7 @@ runs on `course_lines_rerank`. The checklist uses what the VM runs established:
   second). A third first turn started at the same moment runs on default
   (`..._rerank_fifo.json`).
 
-Every `[ ]` is one step. Do them in order, on the VM, in `<base-dir>/esco-course-agent`.
+Every `[ ]` is one step. Do them in order, on the VM, in `/mnt/nvme2tb/2026/esco-course-agent`.
 
 **Before**
 - [ ] `git pull` on the branch to deploy (master once the merge is pushed).
@@ -270,9 +255,10 @@ Every `[ ]` is one step. Do them in order, on the VM, in `<base-dir>/esco-course
 - [ ] `df -h .`: a few GB free for the CUDA image.
 
 **Configuration**
-- [ ] `docker-compose.gpu.yml` (step 4b) has `TORCH_VARIANT: cu126`,
-  `LINKER_RERANK_DEVICE: "cuda:0"` and `device_ids: ["GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e"]`.
-  Use the one from the VM runs if it is still there, or create it from step 4b.
+- [ ] `docker-compose.gpu.yml` comes from the repo (`git status` shows it unmodified): it has
+  `TORCH_VARIANT: cu126`, `LINKER_RERANK_DEVICE: "cuda:0"` and
+  `device_ids: ["GPU-3c7da74f-8ff9-7c5c-2a15-bbd01fc1262e"]`. If an older copy from the VM
+  runs is there as an untracked file, `git pull` refuses to overwrite it: move it away first.
 - [ ] `.env`:
   ```
   LINKER_PROFILE=course_lines_rerank
@@ -305,16 +291,18 @@ Every `[ ]` is one step. Do them in order, on the VM, in `<base-dir>/esco-course
   - `linker.rerank_mean_s` is set, about 1.1 s (the warm-up).
 - [ ] `nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory --format=csv`: ours on GPU 0
   only, and GPU 1's processes as noted before.
-- [ ] Parity in the running image (the reranker loads a second copy, so this needs about
-  9.4 GB free on GPU 0 beside the app's: run it **before** the step above or with the app
-  stopped, `docker compose stop`, guard first):
+- [ ] Parity in the built image, with the app stopped (the test loads its own copy of the
+  reranker, and GPU 0 holds only one). Guard first, then:
   ```bash
+  sudo docker compose -f docker-compose.yml -f docker-compose.gpu.yml stop
   sudo docker compose -f docker-compose.yml -f docker-compose.gpu.yml run --rm --no-deps \
-      -e PARITY_HOST=odyssey-server -v "$PWD/tests:/app/tests:ro" esco-assistant \
+      -e PARITY_WRITE=1 -e PARITY_HOST=odyssey-server -v "$PWD/tests:/app/tests:ro" esco-assistant \
       python -m pytest -q tests/test_parity.py tests/test_parity_profiles.py
+  sudo docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
   ```
   All 8 pass. `results/<date>_parity_odyssey-server.json` shows course_lines_rerank
-  exact ≥ 111 of 123 (119 on 30 Nov). Copy that file back and commit it.
+  exact ≥ 111 of 123 (119 on 30 Nov). Copy that file back and commit it. Repeat the
+  health check above after the restart.
 - [ ] One real first turn on a dev course, logged in as yourself:
   - the "may take up to a minute and a half" step shows;
   - the session file's `linker.turns[0].turn_profile` is `course_lines_rerank`;
