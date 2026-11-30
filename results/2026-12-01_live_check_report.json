@@ -1,0 +1,408 @@
+{
+ "note": "Live check with DeepSeek on the laptop (test sessions on the genetics page, not study data); per-step wall times, replies and grounding issues.",
+ "pt": {
+  "session_file": "results/2026-12-01_live_check_session_pt.json",
+  "steps": [
+   {
+    "step": "first turn",
+    "sent": "Genetics\nObjectives\nThis course consists in a general introduction to modern genetics.\n\nThe specific objectives of the course are:\n\n- To get acquainted to fundamental concepts in genetics\n\n- To understand cellular and molecular processes involved in transmission of genetic traits\n\n- To use and applicate tools for genetic analysis\n\n- To manipulate DNA and to analyze nucleotide sequences\n\nLearning Outcomes\nAt the end of this course, the student must be able to:\n\n- To understand and use basic concepts in classical and molecular genetics.\n\n- To check the mains sources of information concerning recent advances in genetics of different organisms\n\n- To plan activities and procedures to manipulate DNA.\n\n- To execute analytical procedures in genetics.\n\n- To interpret experimental results.\n\n- To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\n\n- To work on a team and to communicate with others about relevant topics in genetics.\n\nRequisites\nBasic knowledge in Biology\n\nAssessment\nThe Final Evaluation model will be applied to the Theoretical and Theoretical-Practical components, and the Discrete Evaluation model to the Practical component.\n\nThe theoretical component (including theoretical-practical) will be evaluated through a final exam.\n\nThe practical component will be evaluated through 1 practical test (PT) and 5 practical mini-questionnaires (PMQ), focusing on the protocols. The practical test will have a maximum duration of 45 minutes and will be held in the last practical class. The PMQ will take 5 minutes to complete, and will be answered at the beginning of each practical class; each MQP will have a quote of 4 values.\n\n \n\nFinal Score (FS): FG = 0.6 x TS + 0.4 x PS\n\nTheoretical Score (TS) = Exam\n\nPractical Score (PS) = 0.5 x PMQ + 0.5 x Practical Test\n\nTeaching methods\nTheoretical and theoretical-practical classes at a distance; practical classes mostly in person.\n\nTeaching-learning activities: the theoretical classes involve lectures, with the support of audiovisual means, and teaching-by-peer activities based on questions or challenges; in theoretical-practical classes, exercises that complement the theoretical classes will be carried out; in practical classes, laboratory activities will be carried out to apply theoretical concepts and to develop skills in the execution of molecular genetic techniques; autonomous study, will be supported by class presentations, Scitable, books, other web resources and learning questions\n\nASSESSMENT\n\nThe Final Evaluation model will be applied to the Theoretical and Theoretical-Practical components, and the Discrete Evaluation model to the Practical component.\n\nThe theoretical component (including theoretical-practical) will be evaluated through a final exam.\n\nThe practical component will be evaluated through 1 practical test (PT) and 5 practical mini-questionnaires (PMQ), focusing on the protocols. The practical test will have a maximum duration of 45 minutes and will be held in the last practical class. The PMQ will take 5 minutes to complete, and will be answered at the beginning of each practical class; each MQP will have a quote of 4 values.\n\n Final Score (FS): FG = 0.6 x TS + 0.4 x PS\n\nTheoretical Score (TS) = Exam\n\nPractical Score (PS) = 0.5 x PMQ + 0.5 x Practical Test\n\nContents\nTHEORETICAL CONTENTS\n\nTHEME I: Analysis of genetic transmission\n\nTHEME II. DNA and phenotype\n\nTHEME III. Nature of the genetic alteration\n\nTHEME IV. From genes to cellular processes\n\nTHEME V. Particularities of the prokaryotic genome\n\nTHEME VI. Evolutionary genetics\n\nPRACTICAL CONTENT\n\nTHEME I. Extraction of genomic DNA and plasmid DNA\n\nTHEME II. DNA Quantification and Digestion\n\nTHEME III. DNA amplification by PCR\n\nTHEME IV. Agarose gel electrophoresis\n\nTOPIC V. Mutagenesis - Ames Test\n\nAbbreviated bibliography\nPalladino, M.A., Spencer, C.A., Cummings, M.R., Klug, W.S., (2015) Concepts of Genetics (Global Edition). Pearson Education Limited\nRecommended bibliography\nDigital texts:\n\nScitable by Nature Education – Genetics. http://www.nature.com/scitable/topic/genetics-5\nMiko, I. & LeJeune, L., eds. Essentials of Genetics. Cambridge, MA: NPG Education, 2009. http://www.nature.com/scitable/ebooks/essentials-of-genetics-8.\nBooks:\n\nGriffiths, A.J.F., Doebley, J., Carroll, S.B., Wessler, S.R. (2011) Introduction to Genetic Analysis. W.H. Freeman & Co Ltd. ISBN: 9781429276344\nPalladino, M.A., Spencer, C.A., Cummings, M.R., Klug, W.S., (2015) Concepts of Genetics (Global Edition). Pearson Education Limited\nCorreia, A., S. Mendo. Genética: Manual de Práticas e Teórico-Práticas. Universidade de Aveiro, Aveiro.\nBook Chapters:\n\nLima, N., A. Correia. Genética Clássica Aplicada. In: Lima, N., Mota, M. (eds) Biotecnologia, p 109-14. 2003. Lidel, Lisboa.",
+    "seconds": 19.9,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "Usei objetivos, resultados de aprendizagem e conteúdos da página (deixei de fora requisitos, avaliação, métodos de ensino e bibliografia, que não descrevem competências). A ler a unidade curricular e a procurar competências…",
+      "issues": []
+     },
+     {
+      "content": "Li a unidade curricular (Objectives, Learning outcomes, Contents) e encontrei 6 competências ESCO que o texto suporta:\n\n1. **genética** - \"This course consists in a general introduction to modern genetics.\" (Objectives) | \"To get acquainted to fundamental concepts in genetics\" (Objectives)\n2. **biologia molecular** - \"To understand cellular and molecular processes involved in transmission of genetic traits\" (Objectives) | \"DNA and phenotype\" (Contents)\n3. **analisar os dados laboratoriais experimentais** - \"To interpret experimental results.\" (Learning outcomes)\n4. **seguir o código de deontologia das práticas biomédicas** - \"To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\" (Learning outcomes)\n5. **biologia evolutiva** - \"Evolutionary genetics\" (Contents)\n6. **trabalhar bem em equipa** - \"To work on a team and to communicate with others about relevant topics in genetics.\" (Learning outcomes)\n\nDiga-me quais quer manter (por exemplo \"manter 1, 2 e 4\") ou use os botões Manter / Remover na lista, pergunte \"porquê a número 3?\", ou pergunte \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Porquê a número 1?",
+     "Manter todas as sugeridas",
+     "Procurar na ESCO: «manipular DNA»",
+     "Procurar outro tema na ESCO: "
+    ]
+   },
+   {
+    "step": "remove with a reason",
+    "sent": "Mantenha a 1 e a 2. Remova a número 3: o texto não diz isso.",
+    "seconds": 2.1,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "Feito. A lista tem agora: 1. genética e 2. biologia molecular. A número 3 foi removida (o texto não diz isso).\n\nFicaram por decidir as sugestões 4 (seguir o código de deontologia das práticas biomédicas), 5 (biologia evolutiva) e 6 (trabalhar bem em equipa). Quer mantê-las ou removê-las?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "Que ocupações estão relacionadas com esta lista?",
+     "Procurar na ESCO: «manipular DNA»",
+     "Procurar outro tema na ESCO: "
+    ]
+   },
+   {
+    "step": "occupations",
+    "sent": "Que ocupações estão relacionadas com esta lista?",
+    "seconds": 2.3,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "Com base nas competências da lista (genética e biologia molecular), as ocupações ESCO mais relacionadas são:\n\n1. Bioquímico/Bioquímica\n2. Professor de Biologia/Professora de Biologia\n3. Engenheiro biomédico/Engenheira biomédica\n4. Técnico de bioquímica/Técnica de bioquímica\n5. Geneticista\n6. Professor de Biologia do ensino secundário/Professora de Biologia do ensino secundário\n7. Engenheiro biológico/Engenheira biológica\n8. Técnico de bacteriologia/Técnica de bacteriologia\n\nQuer ver o que uma destas ocupações exige e que a unidade curricular ainda não cobre? Diga o número.",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "O que falta para Bioquímico/Bioquímica?",
+     "Procurar na ESCO: «manipular DNA»",
+     "Procurar outro tema na ESCO: "
+    ]
+   },
+   {
+    "step": "gap check",
+    "sent": "O que falta para Bioquímico/Bioquímica?",
+    "seconds": 5.3,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "Para **Bioquímico/Bioquímica** (54 competências essenciais), a lista tem apenas 2: genética e biologia molecular.\n\n**O texto já mostra, mas não está na lista** (pode adicionar):\n7. ciências da vida\n8. realizar testes em laboratório\n9. demonstrar conhecimentos especializados numa determinada disciplina\n10. realizar investigações científicas\n11. literatura científica\n12. aplicar métodos científicos\n13. técnicas de laboratório\n14. aplicar princípios éticos e de integridade científica nas atividades de investigação\n15. pensar de forma abstrata\n16. metodologia da investigação científica\n17. sintetizar informações\n18. comunicar descobertas científicas\n\n**O texto não mostra** (exemplos): química analítica, química biológica, biologia, biotecnologia, farmacologia, aplicar os procedimentos de segurança em laboratório, calibrar o equipamento do laboratório, gerir dados de investigação, redigir textos científicos ou académicos e documentação técnica.\n\nQuer adicionar algumas das 7–18? E quer que a unidade curricular passe a cobrir alguma das que faltam (por exemplo, segurança em laboratório)?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "Sugere texto para cobrir «redigir textos científicos ou académicos e documentação técnica»",
+     "Procurar na ESCO: «manipular DNA»",
+     "Procurar outro tema na ESCO: "
+    ]
+   },
+   {
+    "step": "text change",
+    "sent": "Sugere texto para cobrir «redigir textos científicos ou académicos e documentação técnica»",
+    "seconds": 5.8,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "**SUGESTÃO DE ALTERAÇÃO À UNIDADE CURRICULAR** — para passar a cobrir «redigir textos científicos ou académicos e documentação técnica».\n\nO que acrescentar à unidade curricular (secção Contents):\n- Leitura orientada e análise crítica de um artigo de investigação primária em genética, identificando hipótese, métodos, resultados e conclusões\n- Trabalhos de escrita estruturada: redação de um pequeno relatório de laboratório (introdução, métodos, resultados, discussão) com base nas sessões práticas\n- Workshop de revisão por pares e edição: troca de rascunhos, dar e receber feedback, e revisão dos textos quanto a clareza e rigor\n- Introdução às convenções de escrita científica: estrutura de artigos de investigação, citação e referências, e uso de terminologia adequada\n\nTexto proposto para a página (Contents, no fim):\n> \"THEME VI. Scientific writing in genetics - drafting laboratory reports and short research texts, with practice in structuring arguments, citing sources and revising drafts through peer review.\"\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Aceita, rejeita ou quer reformular?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Aceito a alteração 1",
+     "Quero reescrever a alteração 1: ",
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "Procurar na ESCO: «manipular DNA»"
+    ]
+   },
+   {
+    "step": "accept the change",
+    "sent": "Aceito a alteração 1",
+    "seconds": 3.6,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular (secção Contents) — não está lá.\n\nO texto aceite também suporta a competência 20. redigir publicações científicas, agora sugerida (por decidir).\n\nA lista tem: 1. genética, 2. biologia molecular e 19. redigir textos científicos ou académicos e documentação técnica.",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "Sugere texto para cobrir «biologia»",
+     "Procurar na ESCO: «manipular DNA»",
+     "Procurar outro tema na ESCO: "
+    ]
+   },
+   {
+    "step": "missed-topic chip",
+    "sent": "Procurar na ESCO: «manipular DNA»",
+    "seconds": 3.7,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "Sobre «manipular DNA», a ESCO tem uma competência que o texto suporta:\n\n21. **engenharia genética** — \"Manipulação do material genético de um organismo utilizando métodos que introduzem ADN novo no genoma ou que removem material hereditário do genoma.\"\nEvidência: \"To manipulate DNA and to analyze nucleotide sequences\" (Objectives) | \"To plan activities and procedures to manipulate DNA.\" (Learning outcomes)\n\nOs outros resultados da pesquisa não têm relação com a unidade curricular (manipular marionetas, manusear plástico, metal, vime, velas em embarcações).\n\nQuer adicionar a 21 à lista?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "Procurar na ESCO: «quantificar DNA»",
+     "Procurar outro tema na ESCO: "
+    ]
+   },
+   {
+    "step": "switch language",
+    "to": "en",
+    "seconds": 0.0,
+    "list_names": [
+     "genetics",
+     "molecular biology",
+     "analyse experimental laboratory data",
+     "follow code of ethics for biomedical practices",
+     "evolutionary biology",
+     "work in teams",
+     "life sciences",
+     "perform laboratory tests"
+    ],
+    "chips": [
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "What is missing for biochemist?",
+     "Search ESCO for \"quantify DNA\"",
+     "Search ESCO for another topic: "
+    ]
+   },
+   {
+    "step": "after the switch",
+    "sent": "What is on the list now?",
+    "seconds": 1.2,
+    "language": "en",
+    "replies": [
+     {
+      "content": "The list now holds:\n\n1. genetics\n2. molecular biology\n19. draft scientific or academic papers and technical documentation (not in the course text)\n\nStill undecided (suggested): 4. follow code of ethics for biomedical practices, 5. evolutionary biology, 6. work in teams, 20. write scientific publications.\n\nNot on the list yet: 21. genetic engineering, which the course text supports.",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "What is missing for biochemist?",
+     "Suggest text to cover \"biology\"",
+     "Search ESCO for \"quantify DNA\""
+    ]
+   }
+  ],
+  "topic_translations": [
+   {
+    "t": "2026-11-30T23:50:40+00:00",
+    "language": "pt",
+    "phrases": 25,
+    "translated": 25,
+    "ok": true,
+    "seconds": 1.48,
+    "calls": 1,
+    "input_tokens": 241,
+    "output_tokens": 237,
+    "cached_input_tokens": 0
+   }
+  ],
+  "usage": {
+   "calls": 24,
+   "input_tokens": 95768,
+   "output_tokens": 5015,
+   "cached_input_tokens": 49536
+  },
+  "first_turn_log": []
+ },
+ "en": {
+  "session_file": "results/2026-12-01_live_check_session_en.json",
+  "steps": [
+   {
+    "step": "first turn",
+    "sent": "Genetics\nObjectives\nThis course consists in a general introduction to modern genetics.\n\nThe specific objectives of the course are:\n\n- To get acquainted to fundamental concepts in genetics\n\n- To understand cellular and molecular processes involved in transmission of genetic traits\n\n- To use and applicate tools for genetic analysis\n\n- To manipulate DNA and to analyze nucleotide sequences\n\nLearning Outcomes\nAt the end of this course, the student must be able to:\n\n- To understand and use basic concepts in classical and molecular genetics.\n\n- To check the mains sources of information concerning recent advances in genetics of different organisms\n\n- To plan activities and procedures to manipulate DNA.\n\n- To execute analytical procedures in genetics.\n\n- To interpret experimental results.\n\n- To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\n\n- To work on a team and to communicate with others about relevant topics in genetics.\n\nRequisites\nBasic knowledge in Biology\n\nAssessment\nThe Final Evaluation model will be applied to the Theoretical and Theoretical-Practical components, and the Discrete Evaluation model to the Practical component.\n\nThe theoretical component (including theoretical-practical) will be evaluated through a final exam.\n\nThe practical component will be evaluated through 1 practical test (PT) and 5 practical mini-questionnaires (PMQ), focusing on the protocols. The practical test will have a maximum duration of 45 minutes and will be held in the last practical class. The PMQ will take 5 minutes to complete, and will be answered at the beginning of each practical class; each MQP will have a quote of 4 values.\n\n \n\nFinal Score (FS): FG = 0.6 x TS + 0.4 x PS\n\nTheoretical Score (TS) = Exam\n\nPractical Score (PS) = 0.5 x PMQ + 0.5 x Practical Test\n\nTeaching methods\nTheoretical and theoretical-practical classes at a distance; practical classes mostly in person.\n\nTeaching-learning activities: the theoretical classes involve lectures, with the support of audiovisual means, and teaching-by-peer activities based on questions or challenges; in theoretical-practical classes, exercises that complement the theoretical classes will be carried out; in practical classes, laboratory activities will be carried out to apply theoretical concepts and to develop skills in the execution of molecular genetic techniques; autonomous study, will be supported by class presentations, Scitable, books, other web resources and learning questions\n\nASSESSMENT\n\nThe Final Evaluation model will be applied to the Theoretical and Theoretical-Practical components, and the Discrete Evaluation model to the Practical component.\n\nThe theoretical component (including theoretical-practical) will be evaluated through a final exam.\n\nThe practical component will be evaluated through 1 practical test (PT) and 5 practical mini-questionnaires (PMQ), focusing on the protocols. The practical test will have a maximum duration of 45 minutes and will be held in the last practical class. The PMQ will take 5 minutes to complete, and will be answered at the beginning of each practical class; each MQP will have a quote of 4 values.\n\n Final Score (FS): FG = 0.6 x TS + 0.4 x PS\n\nTheoretical Score (TS) = Exam\n\nPractical Score (PS) = 0.5 x PMQ + 0.5 x Practical Test\n\nContents\nTHEORETICAL CONTENTS\n\nTHEME I: Analysis of genetic transmission\n\nTHEME II. DNA and phenotype\n\nTHEME III. Nature of the genetic alteration\n\nTHEME IV. From genes to cellular processes\n\nTHEME V. Particularities of the prokaryotic genome\n\nTHEME VI. Evolutionary genetics\n\nPRACTICAL CONTENT\n\nTHEME I. Extraction of genomic DNA and plasmid DNA\n\nTHEME II. DNA Quantification and Digestion\n\nTHEME III. DNA amplification by PCR\n\nTHEME IV. Agarose gel electrophoresis\n\nTOPIC V. Mutagenesis - Ames Test\n\nAbbreviated bibliography\nPalladino, M.A., Spencer, C.A., Cummings, M.R., Klug, W.S., (2015) Concepts of Genetics (Global Edition). Pearson Education Limited\nRecommended bibliography\nDigital texts:\n\nScitable by Nature Education – Genetics. http://www.nature.com/scitable/topic/genetics-5\nMiko, I. & LeJeune, L., eds. Essentials of Genetics. Cambridge, MA: NPG Education, 2009. http://www.nature.com/scitable/ebooks/essentials-of-genetics-8.\nBooks:\n\nGriffiths, A.J.F., Doebley, J., Carroll, S.B., Wessler, S.R. (2011) Introduction to Genetic Analysis. W.H. Freeman & Co Ltd. ISBN: 9781429276344\nPalladino, M.A., Spencer, C.A., Cummings, M.R., Klug, W.S., (2015) Concepts of Genetics (Global Edition). Pearson Education Limited\nCorreia, A., S. Mendo. Genética: Manual de Práticas e Teórico-Práticas. Universidade de Aveiro, Aveiro.\nBook Chapters:\n\nLima, N., A. Correia. Genética Clássica Aplicada. In: Lima, N., Mota, M. (eds) Biotecnologia, p 109-14. 2003. Lidel, Lisboa.",
+    "seconds": 7.4,
+    "language": "en",
+    "replies": [
+     {
+      "content": "I used objectives, learning outcomes and contents from the page (I left out requisites, assessment, teaching methods and bibliography, which don't describe skills). Reading the course and looking for skills…",
+      "issues": []
+     },
+     {
+      "content": "I read the course (Objectives, Learning outcomes, Contents) and found 5 ESCO skills that the text supports:\n\n1. **genetics** - \"This course consists in a general introduction to modern genetics.\" (Objectives) | \"To get acquainted to fundamental concepts in genetics\" (Objectives)\n2. **molecular biology** - \"To understand cellular and molecular processes involved in transmission of genetic traits\" (Objectives) | \"DNA and phenotype\" (Contents)\n3. **analyse experimental laboratory data** - \"To interpret experimental results.\" (Learning outcomes)\n4. **follow code of ethics for biomedical practices** - \"To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\" (Learning outcomes)\n5. **work in teams** - \"To work on a team and to communicate with others about relevant topics in genetics.\" (Learning outcomes)\n\nTell me which to keep (for example \"keep 1, 2 and 4\") or use the Keep / Remove buttons in the list, ask \"why number 3?\", or ask \"anything on …?\" for a topic you expected to see.",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Why number 1?",
+     "Keep all the suggested ones",
+     "Search ESCO for \"manipulate DNA\"",
+     "Search ESCO for another topic: "
+    ]
+   },
+   {
+    "step": "remove with a reason",
+    "sent": "Keep 1 and 2. Remove number 3: the text doesn't really say it.",
+    "seconds": 1.9,
+    "language": "en",
+    "replies": [
+     {
+      "content": "Done. The list now holds genetics and molecular biology; number 3 is rejected as not really in the text.\n\nNumbers 4 (follow code of ethics for biomedical practices) and 5 (work in teams) are still undecided — keep or remove them?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "Which occupations does this list relate to?",
+     "Search ESCO for \"manipulate DNA\"",
+     "Search ESCO for another topic: "
+    ]
+   },
+   {
+    "step": "occupations",
+    "sent": "Which occupations does this list relate to?",
+    "seconds": 2.2,
+    "language": "en",
+    "replies": [
+     {
+      "content": "Based on the two skills on the list (genetics, molecular biology), the course relates to:\n\n1. biochemist\n2. biology lecturer\n3. biomedical engineer\n4. biochemistry technician\n5. geneticist\n6. biology teacher secondary school\n7. bioengineer\n8. bacteriology technician\n\nWant to see what one of these occupations needs that the course doesn't cover yet?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "What is missing for biochemist?",
+     "Search ESCO for \"manipulate DNA\"",
+     "Search ESCO for another topic: "
+    ]
+   },
+   {
+    "step": "gap check",
+    "sent": "What is missing for biochemist?",
+    "seconds": 5.2,
+    "language": "en",
+    "replies": [
+     {
+      "content": "For biochemist (54 essential skills), the course text already shows 13 that aren't on the list yet:\n\n- 6. life sciences\n- 7. perform laboratory tests\n- 8. interact professionally in research and professional environments\n- 9. demonstrate disciplinary expertise\n- 10. perform scientific research\n- 11. scientific literature\n- 12. apply scientific methods\n- 13. laboratory techniques\n- 14. apply research ethics and scientific integrity principles in research activities\n- 15. think abstractly\n- 16. scientific research methodology\n- 17. synthesise information\n- 18. communicate with a non-scientific audience\n\nAnd these biochemist skills are not shown in the course text at all, e.g.: apply safety procedures in laboratory, maintain laboratory equipment, calibrate laboratory equipment, manage research data, write scientific publications, biotechnology, biology, analytical chemistry, biological chemistry, research design, perform project management.\n\nWant to add some of 6–18 to the list, or have the course start covering one of the missing ones?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "Suggest text to cover \"manage research data\"",
+     "Search ESCO for \"manipulate DNA\"",
+     "Search ESCO for another topic: "
+    ]
+   },
+   {
+    "step": "text change",
+    "sent": "Suggest text to cover \"manage research data\"",
+    "seconds": 5.1,
+    "language": "en",
+    "replies": [
+     {
+      "content": "**SUGGESTED CHANGE TO THE COURSE** — this is a change so the course starts teaching \"manage research data\"; the course text doesn't show it today.\n\nWhat to add to the course (Contents, at the end):\n- Introduction to research data management principles in genetics: data types, metadata, and open data\n- Practice documenting and storing experimental data (DNA extraction, quantification, PCR, electrophoresis, Ames test) in a structured database with metadata\n- Re-use of public genetic and sequence data: retrieving, citing and analysing data from open repositories\n\nProposed page text (Contents):\n\"TOPIC VI. Research data management - organize, document and store experimental data from the practical sessions in a structured database with metadata, and retrieve and re-use genetic data from open repositories following open data principles.\"\n\nThe check passed. I can't judge whether this fits the course's hours or ECTS — that's your decision. Accept it, reword it, or drop it?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "I accept text change 1",
+     "I want to reword text change 1: ",
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "Search ESCO for \"manipulate DNA\""
+    ]
+   },
+   {
+    "step": "accept the change",
+    "sent": "I accept text change 1",
+    "seconds": 3.5,
+    "language": "en",
+    "replies": [
+     {
+      "content": "Accepted. The change still has to be applied to the course unit's page (section Contents) — it isn't there yet.\n\nThe accepted text also supports these skills, now suggested with their numbers for you to decide: 20. manage findable accessible interoperable and reusable data, 21. manage data, information and digital content, 22. use databases, 23. manage content metadata.\n\nThe list now holds genetics, molecular biology and manage research data.",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "Suggest text to cover \"biology\"",
+     "Search ESCO for \"manipulate DNA\"",
+     "Search ESCO for another topic: "
+    ]
+   },
+   {
+    "step": "missed-topic chip",
+    "sent": "Search ESCO for \"manipulate DNA\"",
+    "seconds": 2.8,
+    "language": "en",
+    "replies": [
+     {
+      "content": "One skill matches the course text:\n\n24. **genetic engineering** — \"Manipulation of the genetic material of an organism using methods that insert new DNA into or remove heritable material from the genome.\"\nEvidence: \"To manipulate DNA and to analyze nucleotide sequences\" (Objectives) | \"To plan activities and procedures to manipulate DNA.\" (Learning outcomes)\n\nThe other results (manipulate puppets, plastic, metal, wicker material, sails on vessels) don't fit. Keep number 24?",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Suggest text to cover \"manipulate puppets\"",
+     "Why number 4?",
+     "Keep all the suggested ones",
+     "Search ESCO for \"quantify DNA\"",
+     "Search ESCO for another topic: "
+    ]
+   },
+   {
+    "step": "switch language",
+    "to": "pt",
+    "seconds": 1.7,
+    "list_names": [
+     "genética",
+     "biologia molecular",
+     "analisar os dados laboratoriais experimentais",
+     "seguir o código de deontologia das práticas biomédicas",
+     "trabalhar bem em equipa",
+     "ciências da vida",
+     "realizar testes em laboratório",
+     "interagir profissionalmente em contextos de investigação e profissionais"
+    ],
+    "chips": [
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "O que falta para Bioquímico/Bioquímica?",
+     "Procurar na ESCO: «quantificar DNA»",
+     "Procurar outro tema na ESCO: "
+    ]
+   },
+   {
+    "step": "after the switch",
+    "sent": "O que está na lista agora?",
+    "seconds": 2.0,
+    "language": "pt",
+    "replies": [
+     {
+      "content": "A lista tem agora:\n\n1. genética\n2. biologia molecular\n19. gerir dados de investigação (não consta no texto)\n\nAlém disso, há sugestões por decidir: 4. seguir o código de deontologia das práticas biomédicas, 5. trabalhar bem em equipa, 6. ciências da vida, 7. realizar testes em laboratório, 8. interagir profissionalmente em contextos de investigação e profissionais, 9. demonstrar conhecimentos especializados numa determinada disciplina, 10. realizar investigações científicas, 11. literatura científica, 12. aplicar métodos científicos, 13. técnicas de laboratório, 14. aplicar princípios éticos e de integridade científica nas atividades de investigação, 15. pensar de forma abstrata, 16. metodologia da investigação científica, 17. sintetizar informações, 18. comunicar descobertas científicas, 20. gerir dados acessíveis e fáceis de encontrar, interoperáveis e reutilizáveis, 21. gerir dados, informações e conteúdos digitais, 22. utilizar bases de dados, 23. gerir metadados de conteúdos e 24. engenharia genética.",
+      "issues": []
+     }
+    ],
+    "chips": [
+     "Porquê a número 4?",
+     "Manter todas as sugeridas",
+     "O que falta para Bioquímico/Bioquímica?",
+     "Sugere texto para cobrir «biologia»",
+     "Procurar na ESCO: «quantificar DNA»"
+    ]
+   }
+  ],
+  "topic_translations": [
+   {
+    "t": "2026-11-30T23:51:36+00:00",
+    "language": "pt",
+    "phrases": 25,
+    "translated": 25,
+    "ok": true,
+    "seconds": 1.65,
+    "calls": 1,
+    "input_tokens": 240,
+    "output_tokens": 238,
+    "cached_input_tokens": 0
+   }
+  ],
+  "usage": {
+   "calls": 24,
+   "input_tokens": 89766,
+   "output_tokens": 4804,
+   "cached_input_tokens": 48512
+  },
+  "first_turn_log": []
+ }
+}

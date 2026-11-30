@@ -1,0 +1,1612 @@
+{
+  "saved": "2026-11-30T23:51:04+00:00",
+  "session": "49115c1c37514656afa9fd36d64a33fc",
+  "participant": "2eace4d228676f46",
+  "login": "typed",
+  "role": null,
+  "language": "en",
+  "course_name": "Genetics",
+  "language_switches": [
+    {
+      "t": "2026-11-30T23:51:03+00:00",
+      "from": "pt",
+      "to": "en",
+      "stage": "chat",
+      "turns": 6
+    }
+  ],
+  "topic_translations": [
+    {
+      "t": "2026-11-30T23:50:40+00:00",
+      "language": "pt",
+      "phrases": 25,
+      "translated": 25,
+      "ok": true,
+      "seconds": 1.48,
+      "calls": 1,
+      "input_tokens": 241,
+      "output_tokens": 237,
+      "cached_input_tokens": 0
+    }
+  ],
+  "started": "2026-11-30T23:50:17+00:00",
+  "finished": null,
+  "expected_skills_before": "genética\nbiologia molecular\nmanipular ADN",
+  "expected_skills_list": [
+    "genética",
+    "biologia molecular",
+    "manipular ADN"
+  ],
+  "model": "deepseek-flash",
+  "app_version": {
+    "commit": "679834c",
+    "code": "ec70a19f212e"
+  },
+  "esco_familiarity": null,
+  "usage": {
+    "calls": 24,
+    "input_tokens": 95768,
+    "output_tokens": 5015,
+    "cached_input_tokens": 49536
+  },
+  "llm_timeouts": {
+    "count": 0,
+    "gave_up": 0,
+    "interrupted": 0,
+    "calls": []
+  },
+  "first_turn": [],
+  "linker": {
+    "requested": "default",
+    "profile": "default",
+    "chosen_by": "server",
+    "override_refused": null,
+    "active": "default",
+    "fallback_reason": null,
+    "degraded": false,
+    "calls": 28,
+    "calls_with_fallback": 0,
+    "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+    },
+    "turns": [],
+    "call_log": [
+      {
+        "t": "2026-11-30T23:50:32+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:32+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:33+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:33+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:33+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:33+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:33+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:33+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:33+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:34+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:34+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:34+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:34+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:34+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:34+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:34+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:35+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:35+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:35+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:35+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:35+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:35+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:35+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:36+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:36+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:36+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:50:56+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-11-30T23:51:00+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      }
+    ]
+  },
+  "ui": [],
+  "chat": [
+    {
+      "role": "assistant",
+      "content": "Olá! Vamos escolher as competências ESCO de **Genetics**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+      "t": "2026-11-30T23:50:17+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Genetics\nObjectives\nThis course consists in a general introduction to modern genetics.\n\nThe specific objectives of the course are:\n\n- To get acquainted to fundamental concepts in genetics\n\n- To understand cellular and molecular processes involved in transmission of genetic traits\n\n- To use and applicate tools for genetic analysis\n\n- To manipulate DNA and to analyze nucleotide sequences\n\nLearning Outcomes\nAt the end of this course, the student must be able to:\n\n- To understand and use basic concepts in classical and molecular genetics.\n\n- To check the mains sources of information concerning recent advances in genetics of different organisms\n\n- To plan activities and procedures to manipulate DNA.\n\n- To execute analytical procedures in genetics.\n\n- To interpret experimental results.\n\n- To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\n\n- To work on a team and to communicate with others about relevant topics in genetics.\n\nRequisites\nBasic knowledge in Biology\n\nAssessment\nThe Final Evaluation model will be applied to the Theoretical and Theoretical-Practical components, and the Discrete Evaluation model to the Practical component.\n\nThe theoretical component (including theoretical-practical) will be evaluated through a final exam.\n\nThe practical component will be evaluated through 1 practical test (PT) and 5 practical mini-questionnaires (PMQ), focusing on the protocols. The practical test will have a maximum duration of 45 minutes and will be held in the last practical class. The PMQ will take 5 minutes to complete, and will be answered at the beginning of each practical class; each MQP will have a quote of 4 values.\n\n \n\nFinal Score (FS): FG = 0.6 x TS + 0.4 x PS\n\nTheoretical Score (TS) = Exam\n\nPractical Score (PS) = 0.5 x PMQ + 0.5 x Practical Test\n\nTeaching methods\nTheoretical and theoretical-practical classes at a distance; practical classes mostly in person.\n\nTeaching-learning activities: the theoretical classes involve lectures, with the support of audiovisual means, and teaching-by-peer activities based on questions or challenges; in theoretical-practical classes, exercises that complement the theoretical classes will be carried out; in practical classes, laboratory activities will be carried out to apply theoretical concepts and to develop skills in the execution of molecular genetic techniques; autonomous study, will be supported by class presentations, Scitable, books, other web resources and learning questions\n\nASSESSMENT\n\nThe Final Evaluation model will be applied to the Theoretical and Theoretical-Practical components, and the Discrete Evaluation model to the Practical component.\n\nThe theoretical component (including theoretical-practical) will be evaluated through a final exam.\n\nThe practical component will be evaluated through 1 practical test (PT) and 5 practical mini-questionnaires (PMQ), focusing on the protocols. The practical test will have a maximum duration of 45 minutes and will be held in the last practical class. The PMQ will take 5 minutes to complete, and will be answered at the beginning of each practical class; each MQP will have a quote of 4 values.\n\n Final Score (FS): FG = 0.6 x TS + 0.4 x PS\n\nTheoretical Score (TS) = Exam\n\nPractical Score (PS) = 0.5 x PMQ + 0.5 x Practical Test\n\nContents\nTHEORETICAL CONTENTS\n\nTHEME I: Analysis of genetic transmission\n\nTHEME II. DNA and phenotype\n\nTHEME III. Nature of the genetic alteration\n\nTHEME IV. From genes to cellular processes\n\nTHEME V. Particularities of the prokaryotic genome\n\nTHEME VI. Evolutionary genetics\n\nPRACTICAL CONTENT\n\nTHEME I. Extraction of genomic DNA and plasmid DNA\n\nTHEME II. DNA Quantification and Digestion\n\nTHEME III. DNA amplification by PCR\n\nTHEME IV. Agarose gel electrophoresis\n\nTOPIC V. Mutagenesis - Ames Test\n\nAbbreviated bibliography\nPalladino, M.A., Spencer, C.A., Cummings, M.R., Klug, W.S., (2015) Concepts of Genetics (Global Edition). Pearson Education Limited\nRecommended bibliography\nDigital texts:\n\nScitable by Nature Education – Genetics. http://www.nature.com/scitable/topic/genetics-5\nMiko, I. & LeJeune, L., eds. Essentials of Genetics. Cambridge, MA: NPG Education, 2009. http://www.nature.com/scitable/ebooks/essentials-of-genetics-8.\nBooks:\n\nGriffiths, A.J.F., Doebley, J., Carroll, S.B., Wessler, S.R. (2011) Introduction to Genetic Analysis. W.H. Freeman & Co Ltd. ISBN: 9781429276344\nPalladino, M.A., Spencer, C.A., Cummings, M.R., Klug, W.S., (2015) Concepts of Genetics (Global Edition). Pearson Education Limited\nCorreia, A., S. Mendo. Genética: Manual de Práticas e Teórico-Práticas. Universidade de Aveiro, Aveiro.\nBook Chapters:\n\nLima, N., A. Correia. Genética Clássica Aplicada. In: Lima, N., Mota, M. (eds) Biotecnologia, p 109-14. 2003. Lidel, Lisboa.",
+      "t": "2026-11-30T23:50:17+00:00",
+      "intake": "outcomes"
+    },
+    {
+      "role": "assistant",
+      "content": "Usei objetivos, resultados de aprendizagem e conteúdos da página (deixei de fora requisitos, avaliação, métodos de ensino e bibliografia, que não descrevem competências). A ler a unidade curricular e a procurar competências…",
+      "t": "2026-11-30T23:50:17+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Li a unidade curricular (Objectives, Learning outcomes, Contents) e encontrei 6 competências ESCO que o texto suporta:\n\n1. **genética** - \"This course consists in a general introduction to modern genetics.\" (Objectives) | \"To get acquainted to fundamental concepts in genetics\" (Objectives)\n2. **biologia molecular** - \"To understand cellular and molecular processes involved in transmission of genetic traits\" (Objectives) | \"DNA and phenotype\" (Contents)\n3. **analisar os dados laboratoriais experimentais** - \"To interpret experimental results.\" (Learning outcomes)\n4. **seguir o código de deontologia das práticas biomédicas** - \"To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\" (Learning outcomes)\n5. **biologia evolutiva** - \"Evolutionary genetics\" (Contents)\n6. **trabalhar bem em equipa** - \"To work on a team and to communicate with others about relevant topics in genetics.\" (Learning outcomes)\n\nDiga-me quais quer manter (por exemplo \"manter 1, 2 e 4\") ou use os botões Manter / Remover na lista, pergunte \"porquê a número 3?\", ou pergunte \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+      "t": "2026-11-30T23:50:38+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Mantenha a 1 e a 2. Remova a número 3: o texto não diz isso.",
+      "t": "2026-11-30T23:50:40+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Feito. A lista tem agora: 1. genética e 2. biologia molecular. A número 3 foi removida (o texto não diz isso).\n\nFicaram por decidir as sugestões 4 (seguir o código de deontologia das práticas biomédicas), 5 (biologia evolutiva) e 6 (trabalhar bem em equipa). Quer mantê-las ou removê-las?",
+      "t": "2026-11-30T23:50:42+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Que ocupações estão relacionadas com esta lista?",
+      "t": "2026-11-30T23:50:42+00:00",
+      "from_button": "jobs"
+    },
+    {
+      "role": "assistant",
+      "content": "Com base nas competências da lista (genética e biologia molecular), as ocupações ESCO mais relacionadas são:\n\n1. Bioquímico/Bioquímica\n2. Professor de Biologia/Professora de Biologia\n3. Engenheiro biomédico/Engenheira biomédica\n4. Técnico de bioquímica/Técnica de bioquímica\n5. Geneticista\n6. Professor de Biologia do ensino secundário/Professora de Biologia do ensino secundário\n7. Engenheiro biológico/Engenheira biológica\n8. Técnico de bacteriologia/Técnica de bacteriologia\n\nQuer ver o que uma destas ocupações exige e que a unidade curricular ainda não cobre? Diga o número.",
+      "t": "2026-11-30T23:50:44+00:00"
+    },
+    {
+      "role": "user",
+      "content": "O que falta para Bioquímico/Bioquímica?",
+      "t": "2026-11-30T23:50:44+00:00",
+      "from_button": "gap"
+    },
+    {
+      "role": "assistant",
+      "content": "Para **Bioquímico/Bioquímica** (54 competências essenciais), a lista tem apenas 2: genética e biologia molecular.\n\n**O texto já mostra, mas não está na lista** (pode adicionar):\n7. ciências da vida\n8. realizar testes em laboratório\n9. demonstrar conhecimentos especializados numa determinada disciplina\n10. realizar investigações científicas\n11. literatura científica\n12. aplicar métodos científicos\n13. técnicas de laboratório\n14. aplicar princípios éticos e de integridade científica nas atividades de investigação\n15. pensar de forma abstrata\n16. metodologia da investigação científica\n17. sintetizar informações\n18. comunicar descobertas científicas\n\n**O texto não mostra** (exemplos): química analítica, química biológica, biologia, biotecnologia, farmacologia, aplicar os procedimentos de segurança em laboratório, calibrar o equipamento do laboratório, gerir dados de investigação, redigir textos científicos ou académicos e documentação técnica.\n\nQuer adicionar algumas das 7–18? E quer que a unidade curricular passe a cobrir alguma das que faltam (por exemplo, segurança em laboratório)?",
+      "t": "2026-11-30T23:50:49+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Sugere texto para cobrir «redigir textos científicos ou académicos e documentação técnica»",
+      "t": "2026-11-30T23:50:49+00:00",
+      "from_button": "text"
+    },
+    {
+      "role": "assistant",
+      "content": "**SUGESTÃO DE ALTERAÇÃO À UNIDADE CURRICULAR** — para passar a cobrir «redigir textos científicos ou académicos e documentação técnica».\n\nO que acrescentar à unidade curricular (secção Contents):\n- Leitura orientada e análise crítica de um artigo de investigação primária em genética, identificando hipótese, métodos, resultados e conclusões\n- Trabalhos de escrita estruturada: redação de um pequeno relatório de laboratório (introdução, métodos, resultados, discussão) com base nas sessões práticas\n- Workshop de revisão por pares e edição: troca de rascunhos, dar e receber feedback, e revisão dos textos quanto a clareza e rigor\n- Introdução às convenções de escrita científica: estrutura de artigos de investigação, citação e referências, e uso de terminologia adequada\n\nTexto proposto para a página (Contents, no fim):\n> \"THEME VI. Scientific writing in genetics - drafting laboratory reports and short research texts, with practice in structuring arguments, citing sources and revising drafts through peer review.\"\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Aceita, rejeita ou quer reformular?",
+      "t": "2026-11-30T23:50:55+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Aceito a alteração 1",
+      "t": "2026-11-30T23:50:55+00:00",
+      "from_button": "accept_change"
+    },
+    {
+      "role": "assistant",
+      "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular (secção Contents) — não está lá.\n\nO texto aceite também suporta a competência 20. redigir publicações científicas, agora sugerida (por decidir).\n\nA lista tem: 1. genética, 2. biologia molecular e 19. redigir textos científicos ou académicos e documentação técnica.",
+      "t": "2026-11-30T23:50:59+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Procurar na ESCO: «manipular DNA»",
+      "t": "2026-11-30T23:50:59+00:00",
+      "from_button": "topic"
+    },
+    {
+      "role": "assistant",
+      "content": "Sobre «manipular DNA», a ESCO tem uma competência que o texto suporta:\n\n21. **engenharia genética** — \"Manipulação do material genético de um organismo utilizando métodos que introduzem ADN novo no genoma ou que removem material hereditário do genoma.\"\nEvidência: \"To manipulate DNA and to analyze nucleotide sequences\" (Objectives) | \"To plan activities and procedures to manipulate DNA.\" (Learning outcomes)\n\nOs outros resultados da pesquisa não têm relação com a unidade curricular (manipular marionetas, manusear plástico, metal, vime, velas em embarcações).\n\nQuer adicionar a 21 à lista?",
+      "t": "2026-11-30T23:51:02+00:00"
+    },
+    {
+      "role": "user",
+      "content": "What is on the list now?",
+      "t": "2026-11-30T23:51:03+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "The list now holds:\n\n1. genetics\n2. molecular biology\n19. draft scientific or academic papers and technical documentation (not in the course text)\n\nStill undecided (suggested): 4. follow code of ethics for biomedical practices, 5. evolutionary biology, 6. work in teams, 20. write scientific publications.\n\nNot on the list yet: 21. genetic engineering, which the course text supports.",
+      "t": "2026-11-30T23:51:04+00:00"
+    }
+  ],
+  "resumed": [],
+  "answers": null,
+  "agent": {
+    "language": "en",
+    "course": {
+      "Objectives": "This course consists in a general introduction to modern genetics.\n\nThe specific objectives of the course are:\n\n- To get acquainted to fundamental concepts in genetics\n\n- To understand cellular and molecular processes involved in transmission of genetic traits\n\n- To use and applicate tools for genetic analysis\n\n- To manipulate DNA and to analyze nucleotide sequences",
+      "Learning outcomes": "At the end of this course, the student must be able to:\n\n- To understand and use basic concepts in classical and molecular genetics.\n\n- To check the mains sources of information concerning recent advances in genetics of different organisms\n\n- To plan activities and procedures to manipulate DNA.\n\n- To execute analytical procedures in genetics.\n\n- To interpret experimental results.\n\n- To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\n\n- To work on a team and to communicate with others about relevant topics in genetics.",
+      "Contents": "THEORETICAL CONTENTS\n\nTHEME I: Analysis of genetic transmission\n\nTHEME II. DNA and phenotype\n\nTHEME III. Nature of the genetic alteration\n\nTHEME IV. From genes to cellular processes\n\nTHEME V. Particularities of the prokaryotic genome\n\nTHEME VI. Evolutionary genetics\n\nPRACTICAL CONTENT\n\nTHEME I. Extraction of genomic DNA and plasmid DNA\n\nTHEME II. DNA Quantification and Digestion\n\nTHEME III. DNA amplification by PCR\n\nTHEME IV. Agarose gel electrophoresis\n\nTOPIC V. Mutagenesis - Ames Test"
+    },
+    "skills": [
+      {
+        "number": 1,
+        "uri": "http://data.europa.eu/esco/skill/54b2c5ea-4475-4bf5-a433-b0dc5442e691",
+        "label": "genetics",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 1,
+            "section": "Objectives",
+            "text": "This course consists in a general introduction to modern genetics."
+          },
+          {
+            "sentence": 3,
+            "section": "Objectives",
+            "text": "To get acquainted to fundamental concepts in genetics"
+          },
+          {
+            "sentence": 8,
+            "section": "Learning outcomes",
+            "text": "To understand and use basic concepts in classical and molecular genetics."
+          },
+          {
+            "sentence": 16,
+            "section": "Contents",
+            "text": "THEME I: Analysis of genetic transmission"
+          },
+          {
+            "sentence": 26,
+            "section": "Contents",
+            "text": "Evolutionary genetics"
+          }
+        ],
+        "origin": "search 'understand fundamental concepts in genetics'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 2,
+        "uri": "http://data.europa.eu/esco/skill/8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+        "label": "molecular biology",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 4,
+            "section": "Objectives",
+            "text": "To understand cellular and molecular processes involved in transmission of genetic traits"
+          },
+          {
+            "sentence": 18,
+            "section": "Contents",
+            "text": "DNA and phenotype"
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "From genes to cellular processes"
+          }
+        ],
+        "origin": "search 'understand cellular and molecular processes in genetic trait transmission'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 19,
+        "uri": "http://data.europa.eu/esco/skill/00b9a3aa-7070-4bb5-8020-f228a97cf42f",
+        "label": "draft scientific or academic papers and technical documentation",
+        "source": "accepted change 1",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": false,
+        "evidence": [],
+        "origin": "required by 'biochemist'",
+        "text_change": 1,
+        "reject_reason": null,
+        "reject_note": null
+      }
+    ],
+    "rejected": [
+      {
+        "number": 3,
+        "uri": "http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+        "label": "analyse experimental laboratory data",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 12,
+            "section": "Learning outcomes",
+            "text": "To interpret experimental results."
+          }
+        ],
+        "origin": "search 'interpret experimental results'",
+        "text_change": null,
+        "reject_reason": "not_in_text",
+        "reject_note": null
+      }
+    ],
+    "undecided": [
+      {
+        "number": 4,
+        "uri": "http://data.europa.eu/esco/skill/e94712c3-6135-4f2d-a169-8b1b0760a741",
+        "label": "follow code of ethics for biomedical practices",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "occupation-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 13,
+            "section": "Learning outcomes",
+            "text": "To act with responsibility and ethical sense in what concerns the use of knowledge in genetics."
+          }
+        ],
+        "origin": "search 'act ethically in use of genetic knowledge'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 5,
+        "uri": "http://data.europa.eu/esco/skill/74b89bd4-3490-401b-8be0-f1324f062793",
+        "label": "evolutionary biology",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 26,
+            "section": "Contents",
+            "text": "Evolutionary genetics"
+          }
+        ],
+        "origin": "search 'evolutionary genetics'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 6,
+        "uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+        "label": "work in teams",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "transversal",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 14,
+            "section": "Learning outcomes",
+            "text": "To work on a team and to communicate with others about relevant topics in genetics."
+          }
+        ],
+        "origin": "search 'work in a team'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 7,
+        "uri": "http://data.europa.eu/esco/skill/055192dc-f16c-4855-835d-19cac6ff20aa",
+        "label": "life sciences",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 1,
+            "section": "Objectives",
+            "text": "This course consists in a general introduction to modern genetics."
+          },
+          {
+            "sentence": 3,
+            "section": "Objectives",
+            "text": "To get acquainted to fundamental concepts in genetics"
+          },
+          {
+            "sentence": 4,
+            "section": "Objectives",
+            "text": "To understand cellular and molecular processes involved in transmission of genetic traits"
+          },
+          {
+            "sentence": 8,
+            "section": "Learning outcomes",
+            "text": "To understand and use basic concepts in classical and molecular genetics."
+          },
+          {
+            "sentence": 18,
+            "section": "Contents",
+            "text": "DNA and phenotype"
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "From genes to cellular processes"
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 8,
+        "uri": "http://data.europa.eu/esco/skill/0b917c3e-e49f-40d9-8f95-3bc8e9c06fd2",
+        "label": "perform laboratory tests",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 11,
+            "section": "Learning outcomes",
+            "text": "To execute analytical procedures in genetics."
+          },
+          {
+            "sentence": 29,
+            "section": "Contents",
+            "text": "Extraction of genomic DNA and plasmid DNA"
+          },
+          {
+            "sentence": 30,
+            "section": "Contents",
+            "text": "DNA Quantification and Digestion"
+          },
+          {
+            "sentence": 31,
+            "section": "Contents",
+            "text": "DNA amplification by PCR"
+          },
+          {
+            "sentence": 32,
+            "section": "Contents",
+            "text": "Agarose gel electrophoresis"
+          },
+          {
+            "sentence": 34,
+            "section": "Contents",
+            "text": "Mutagenesis - Ames Test"
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 9,
+        "uri": "http://data.europa.eu/esco/skill/4134622c-c3fb-4a41-beb6-6d58ba5107db",
+        "label": "demonstrate disciplinary expertise",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 3,
+            "section": "Objectives",
+            "text": "To get acquainted to fundamental concepts in genetics"
+          },
+          {
+            "sentence": 4,
+            "section": "Objectives",
+            "text": "To understand cellular and molecular processes involved in transmission of genetic traits"
+          },
+          {
+            "sentence": 8,
+            "section": "Learning outcomes",
+            "text": "To understand and use basic concepts in classical and molecular genetics."
+          },
+          {
+            "sentence": 13,
+            "section": "Learning outcomes",
+            "text": "To act with responsibility and ethical sense in what concerns the use of knowledge in genetics."
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 10,
+        "uri": "http://data.europa.eu/esco/skill/4fabca9a-7435-4f33-b1da-3cdb00340fdc",
+        "label": "perform scientific research",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 10,
+            "section": "Learning outcomes",
+            "text": "To plan activities and procedures to manipulate DNA."
+          },
+          {
+            "sentence": 11,
+            "section": "Learning outcomes",
+            "text": "To execute analytical procedures in genetics."
+          },
+          {
+            "sentence": 12,
+            "section": "Learning outcomes",
+            "text": "To interpret experimental results."
+          },
+          {
+            "sentence": 29,
+            "section": "Contents",
+            "text": "Extraction of genomic DNA and plasmid DNA"
+          },
+          {
+            "sentence": 30,
+            "section": "Contents",
+            "text": "DNA Quantification and Digestion"
+          },
+          {
+            "sentence": 31,
+            "section": "Contents",
+            "text": "DNA amplification by PCR"
+          },
+          {
+            "sentence": 32,
+            "section": "Contents",
+            "text": "Agarose gel electrophoresis"
+          },
+          {
+            "sentence": 34,
+            "section": "Contents",
+            "text": "Mutagenesis - Ames Test"
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 11,
+        "uri": "http://data.europa.eu/esco/skill/74e49482-75e8-4637-bdb1-fff868d02f7a",
+        "label": "scientific literature",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 9,
+            "section": "Learning outcomes",
+            "text": "To check the mains sources of information concerning recent advances in genetics of different organisms"
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 12,
+        "uri": "http://data.europa.eu/esco/skill/7a34b3d9-bd3b-4f4e-a0f6-f97439901cb7",
+        "label": "apply scientific methods",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 10,
+            "section": "Learning outcomes",
+            "text": "To plan activities and procedures to manipulate DNA."
+          },
+          {
+            "sentence": 11,
+            "section": "Learning outcomes",
+            "text": "To execute analytical procedures in genetics."
+          },
+          {
+            "sentence": 12,
+            "section": "Learning outcomes",
+            "text": "To interpret experimental results."
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 13,
+        "uri": "http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+        "label": "laboratory techniques",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 29,
+            "section": "Contents",
+            "text": "Extraction of genomic DNA and plasmid DNA"
+          },
+          {
+            "sentence": 30,
+            "section": "Contents",
+            "text": "DNA Quantification and Digestion"
+          },
+          {
+            "sentence": 31,
+            "section": "Contents",
+            "text": "DNA amplification by PCR"
+          },
+          {
+            "sentence": 32,
+            "section": "Contents",
+            "text": "Agarose gel electrophoresis"
+          },
+          {
+            "sentence": 34,
+            "section": "Contents",
+            "text": "Mutagenesis - Ames Test"
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 14,
+        "uri": "http://data.europa.eu/esco/skill/833289fa-3646-4010-9d9e-93ba8c9ef2d8",
+        "label": "apply research ethics and scientific integrity principles in research activities",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 13,
+            "section": "Learning outcomes",
+            "text": "To act with responsibility and ethical sense in what concerns the use of knowledge in genetics."
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 15,
+        "uri": "http://data.europa.eu/esco/skill/9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+        "label": "think abstractly",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 3,
+            "section": "Objectives",
+            "text": "To get acquainted to fundamental concepts in genetics"
+          },
+          {
+            "sentence": 4,
+            "section": "Objectives",
+            "text": "To understand cellular and molecular processes involved in transmission of genetic traits"
+          },
+          {
+            "sentence": 8,
+            "section": "Learning outcomes",
+            "text": "To understand and use basic concepts in classical and molecular genetics."
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 16,
+        "uri": "http://data.europa.eu/esco/skill/ed3f3dba-3a35-4ed5-b113-67f4d10ef4c8",
+        "label": "scientific research methodology",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 10,
+            "section": "Learning outcomes",
+            "text": "To plan activities and procedures to manipulate DNA."
+          },
+          {
+            "sentence": 11,
+            "section": "Learning outcomes",
+            "text": "To execute analytical procedures in genetics."
+          },
+          {
+            "sentence": 12,
+            "section": "Learning outcomes",
+            "text": "To interpret experimental results."
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 17,
+        "uri": "http://data.europa.eu/esco/skill/f715be1d-5fc4-49d3-82a5-0b8090d12849",
+        "label": "synthesise information",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 9,
+            "section": "Learning outcomes",
+            "text": "To check the mains sources of information concerning recent advances in genetics of different organisms"
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 18,
+        "uri": "http://data.europa.eu/esco/skill/ff64e9fc-36dd-4035-872a-83aa41dc1ad9",
+        "label": "communicate with a non-scientific audience",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 14,
+            "section": "Learning outcomes",
+            "text": "To work on a team and to communicate with others about relevant topics in genetics."
+          }
+        ],
+        "origin": "required by 'biochemist'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 20,
+        "uri": "http://data.europa.eu/esco/skill/c3c2420c-ce9a-4371-8eed-1db479c3a562",
+        "label": "write scientific publications",
+        "source": "accepted change 1",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Contents (accepted change 1)",
+            "text": "Scientific writing in genetics - drafting laboratory reports and short research texts, with practice in structuring arguments, citing sources and revising drafts through peer review."
+          }
+        ],
+        "origin": "accepted text change 1",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 21,
+        "uri": "http://data.europa.eu/esco/skill/e3423f86-0e6b-4bec-a354-1d21fe8597b6",
+        "label": "genetic engineering",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 6,
+            "section": "Objectives",
+            "text": "To manipulate DNA and to analyze nucleotide sequences"
+          },
+          {
+            "sentence": 10,
+            "section": "Learning outcomes",
+            "text": "To plan activities and procedures to manipulate DNA."
+          },
+          {
+            "sentence": 29,
+            "section": "Contents",
+            "text": "Extraction of genomic DNA and plasmid DNA"
+          },
+          {
+            "sentence": 30,
+            "section": "Contents",
+            "text": "DNA Quantification and Digestion"
+          },
+          {
+            "sentence": 31,
+            "section": "Contents",
+            "text": "DNA amplification by PCR"
+          }
+        ],
+        "origin": "search 'manipulate DNA'",
+        "text_change": null,
+        "reject_reason": null,
+        "reject_note": null
+      }
+    ],
+    "text_changes": [
+      {
+        "number": 1,
+        "skill_id": "00b9a3aa-7070-4bb5-8020-f228a97cf42f",
+        "label": "draft scientific or academic papers and technical documentation",
+        "mode": "teach",
+        "add_to_course": [
+          "Guided reading and critical analysis of a primary research article in genetics, identifying hypothesis, methods, results and conclusions",
+          "Structured writing assignments: drafting a short laboratory report (introduction, methods, results, discussion) based on the practical sessions",
+          "Peer review and editing workshop: exchanging drafts, giving and receiving feedback, and revising texts for clarity and accuracy",
+          "Introduction to scientific writing conventions: structure of research papers, citation and referencing, and use of appropriate terminology"
+        ],
+        "section": "Contents",
+        "text": "THEME VI. Scientific writing in genetics - drafting laboratory reports and short research texts, with practice in structuring arguments, citing sources and revising drafts through peer review.",
+        "after": "",
+        "tried_description": false,
+        "description_reason": "",
+        "verified": true,
+        "reason": "",
+        "attempts": 1,
+        "edited_by_teacher": false,
+        "definition": "Draft and edit scientific, academic or technical texts on different subjects.",
+        "status": "accepted"
+      }
+    ],
+    "events": [
+      {
+        "t": "2026-11-30T23:50:38+00:00",
+        "type": "suggested",
+        "queries": [
+          "understand fundamental concepts in genetics",
+          "understand cellular and molecular processes in genetic trait transmission",
+          "use tools for genetic analysis",
+          "manipulate DNA",
+          "analyze nucleotide sequences",
+          "understand classical genetics concepts",
+          "understand molecular genetics concepts",
+          "identify sources of information on genetics advances",
+          "plan DNA manipulation procedures",
+          "execute analytical procedures in genetics",
+          "interpret experimental results",
+          "act ethically in use of genetic knowledge",
+          "work in a team",
+          "communicate about genetics topics",
+          "extract genomic DNA",
+          "extract plasmid DNA",
+          "quantify DNA",
+          "digest DNA",
+          "amplify DNA by PCR",
+          "perform agarose gel electrophoresis",
+          "perform Ames test for mutagenesis",
+          "evolutionary genetics",
+          "prokaryotic genome particularities",
+          "nature of genetic alteration",
+          "genes to cellular processes"
+        ],
+        "n_candidates": 75,
+        "skills": [
+          "54b2c5ea-4475-4bf5-a433-b0dc5442e691",
+          "8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+          "aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+          "e94712c3-6135-4f2d-a169-8b1b0760a741",
+          "74b89bd4-3490-401b-8be0-f1324f062793",
+          "60c78287-22eb-4103-9c8c-28deaa460da0"
+        ],
+        "judge_rejected": [
+          "e3423f86-0e6b-4bec-a354-1d21fe8597b6",
+          "8d81e661-00de-4bbb-9582-920bce0018c9",
+          "9fb9f552-917f-4d26-acfb-bbe6d1005b90",
+          "235a6894-16ad-42f4-a16a-d0da28e7448c",
+          "283091c1-0d31-475d-94f7-030459aafcff",
+          "e135f4ad-2eed-448c-8f39-beb44238177c",
+          "fd4abe0c-4c20-424d-b8b7-b2e6c2ceb344",
+          "af7a7ae3-b803-4448-b0b0-a5a5af26e5a1",
+          "d6ed2572-96be-483f-863b-d8a3c19255ea",
+          "b9aa41a9-636f-49a8-ac9f-24fc18de07c2",
+          "e06f9eaa-004e-4999-a75c-36ed1fdc0a5b",
+          "50431cf0-3b03-40fe-82aa-0b3a55ff7f9b",
+          "a5ba32c2-ae96-4601-b171-dcc84ea20657",
+          "f2af6651-a600-4324-bd90-b22cbcd67068",
+          "069dd599-cc57-451f-b7c4-b93d01faa2e8",
+          "35ce6e9f-ec73-4617-8f4d-bd6b241c7d90",
+          "4b1dc06f-a000-4cd7-9523-3bb24e628f7e",
+          "1aef21e0-ed3a-4c1b-9f78-39892d47828b",
+          "337e06b0-29e3-47bf-95a3-19bd84b311de",
+          "6c237701-1e50-4700-894b-25394349c57f",
+          "334da06a-c45c-47eb-86c9-222267135e94",
+          "fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0",
+          "abcbe25b-a900-4eae-aac8-503d91f262c7",
+          "8e216316-5701-4891-aca1-0cc206c8428d",
+          "973e711f-5c7a-43b2-9ac7-3ab95505aa00",
+          "1528547a-3524-4355-90c1-3428e2798419",
+          "b229114a-01d3-46f3-95db-d71230ea085a",
+          "080b0153-36ae-43f6-b3c3-c1fe6fd8f1de",
+          "043f3cba-7827-4a1f-9a87-7775ca01ec9d",
+          "89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+          "d59d023b-8f28-4e67-9a41-aa36320e6c69",
+          "c544a9f3-5945-4b54-afed-de0697852817",
+          "269ea7d1-9909-47cb-b4d9-f63fc7f4a302",
+          "8f113113-aa20-48f7-8da1-ac0051505d03",
+          "75e48971-3242-4ea5-a1ba-4deec48ad41c",
+          "d1545021-b9df-4f55-b544-b1b27587e0fc",
+          "4fa2d6ba-4fff-4f21-bddd-4a54ae840955",
+          "146a1971-1ff0-4ed6-99f3-d6d0dbcc4c95",
+          "76dc6263-a4dc-4123-9aea-25b1fead6edd",
+          "7abd0821-f3ba-4946-a79a-310edb85471f",
+          "c0abb7b1-d8ee-4544-830b-97a6d288b604",
+          "87d3fd84-0f94-43bc-a2da-48722c7a575f",
+          "bf9bb36d-a682-4d91-9bbd-ba8016c13514",
+          "4da883cc-056d-4661-8970-da4bbcc1f9e0",
+          "8794f8b6-8217-4e1e-91c8-ae1345bb4f7e",
+          "3c35dfa4-6dae-45a5-ae0a-f6a45923a95f",
+          "773e217c-8b21-4d8c-b384-68752a2243a9",
+          "56d88178-99d4-400d-9415-d700ce6a29f3",
+          "6360a934-cc87-4954-9656-b32db20592e3",
+          "8e54b014-4f36-4859-8584-0020919dc6a8",
+          "0227a4f4-f979-4e5a-bd11-93744f339246",
+          "92f73327-7606-4046-8aa8-4b447e35f142",
+          "0e81fcff-2fb5-4c87-afc2-49b5e5d9db50",
+          "3be9e2fe-d793-4f35-91ed-61fbc55ae7db",
+          "f0ff6f10-cbb4-44c0-acd5-ed17046b1396",
+          "442f1140-fc9e-4652-b6d8-28cccc288a13",
+          "ecf2deca-8e91-4dd3-8315-a8b69d621492",
+          "a10b4a9e-e42b-4151-829a-657b7d0f5f7b",
+          "83e2e8e7-e32c-4ad6-8c04-60726a60a899",
+          "b5a1fc87-c9f2-41f4-a1ae-28e023715592",
+          "123ea020-9f87-495f-b8c3-15133646392b",
+          "bbd57056-80e0-45bb-a2c1-658ed99a1251",
+          "7961413f-61d0-4722-9cd9-20a050a29899",
+          "5beedc50-d136-4240-9bad-db55dc0ab571",
+          "23236dce-adc6-47bc-91e2-6701a93ece58",
+          "3a5a1ed3-255d-4118-820a-4496bf078964",
+          "24513b22-fed9-4f28-9c37-8b4d198b42b6",
+          "a0cd5d35-a1f4-48bf-b78f-11faf4f1935f",
+          "8b85dc08-df56-49b4-a1dd-69c48ac557dc"
+        ],
+        "first_attempt_valid": true
+      },
+      {
+        "t": "2026-11-30T23:50:41+00:00",
+        "type": "accepted",
+        "skill": "54b2c5ea-4475-4bf5-a433-b0dc5442e691",
+        "was": "pending",
+        "in_text": true
+      },
+      {
+        "t": "2026-11-30T23:50:41+00:00",
+        "type": "accepted",
+        "skill": "8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+        "was": "pending",
+        "in_text": true
+      },
+      {
+        "t": "2026-11-30T23:50:41+00:00",
+        "type": "rejected",
+        "skill": "aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+        "was": "pending",
+        "in_text": true,
+        "reason": "not_in_text"
+      },
+      {
+        "t": "2026-11-30T23:50:42+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-11-30T23:50:43+00:00",
+        "type": "occupations",
+        "isco_prefix": null,
+        "from_skills": [
+          "54b2c5ea-4475-4bf5-a433-b0dc5442e691",
+          "8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9"
+        ],
+        "occupations": [
+          "6df6c5cb-c1a2-42c8-acd0-1ee5563c36c1",
+          "5fdfa822-c1ba-477e-87cc-3d742e59310d",
+          "01ffb917-98dc-48c1-91ad-93c4104e791d",
+          "95324a4a-a5ea-4d89-8ede-4422ccb46a28",
+          "6140be85-2d45-44b2-b0ba-412aadcead1e",
+          "8d315e32-73f6-463d-a335-c200e0bac97d",
+          "f9433fdb-dde1-46cf-9e91-b49d243946a7",
+          "f3b99acc-b212-45cf-bb4f-7b83cc6f0d71"
+        ]
+      },
+      {
+        "t": "2026-11-30T23:50:44+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-11-30T23:50:47+00:00",
+        "type": "gap",
+        "occupation": "6df6c5cb-c1a2-42c8-acd0-1ee5563c36c1",
+        "essential": 54,
+        "on_list": 2,
+        "in_text_not_on_list": [
+          "055192dc-f16c-4855-835d-19cac6ff20aa",
+          "0b917c3e-e49f-40d9-8f95-3bc8e9c06fd2",
+          "4134622c-c3fb-4a41-beb6-6d58ba5107db",
+          "4fabca9a-7435-4f33-b1da-3cdb00340fdc",
+          "74e49482-75e8-4637-bdb1-fff868d02f7a",
+          "7a34b3d9-bd3b-4f4e-a0f6-f97439901cb7",
+          "8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+          "833289fa-3646-4010-9d9e-93ba8c9ef2d8",
+          "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+          "ed3f3dba-3a35-4ed5-b113-67f4d10ef4c8",
+          "f715be1d-5fc4-49d3-82a5-0b8090d12849",
+          "ff64e9fc-36dd-4035-872a-83aa41dc1ad9"
+        ],
+        "not_in_text": [
+          "00b9a3aa-7070-4bb5-8020-f228a97cf42f",
+          "08b04e53-ed25-41a2-9f90-0b9cd939ba3d",
+          "1b61166d-0495-4f16-aff0-f564d3a8afb3",
+          "1d4b74b0-1a48-48ec-a3cd-26cca0c212a3",
+          "20a8fe89-d4eb-4698-8521-8881c13377e0",
+          "2b1e2927-3542-48da-9063-02925e7562c1",
+          "2b34764d-637c-48f5-aa70-31e15c965db6",
+          "2de4572a-4724-4f76-afc2-72a568a264ac",
+          "3529d640-5d49-45fe-8ede-491e9c8e0447",
+          "39aa5571-45ce-4ba3-a280-f6870ef0075f",
+          "39f67488-cfd3-4370-8d7e-da98163102d9",
+          "4d39b27a-b34f-4c89-8d46-df844d42f728",
+          "4f5c1208-62fd-4e5a-a51e-306c06947e11",
+          "50f8b1de-747c-4967-9732-3db89c365261",
+          "518dc04d-092d-4fa1-bd82-88b7a9278ef7",
+          "5f0082ab-2131-49b5-94d6-a1821daf57d6",
+          "60c544c9-0815-479c-bcec-93c7891815ea",
+          "61bef658-d7f9-4759-b1b0-0f9cb3bc581a",
+          "6f571969-3640-4774-a9bc-fd2ef583fdec",
+          "7032c696-4cd3-41f7-84ae-1d9c5c18baaa",
+          "7159e587-c7cb-4ec0-a662-03e1dee2cccb",
+          "7b663720-0834-4291-bad3-96b4e48f80a1",
+          "82fadde2-45cc-4734-bace-dadafdeaa41f",
+          "872a1632-f1db-4feb-bb27-0a6a359b7591",
+          "9433da85-70fa-4a25-8f96-71fa59dd1989",
+          "979cf728-896f-4f2c-8fa8-2698ca0d4930",
+          "988f4ac3-a37c-4b0a-a40f-4e0e56b5919e",
+          "9ce18534-9fa6-49af-9521-42c1e10fe07c",
+          "9fc400ac-8ed2-4aff-915f-aa4f2609ec7b",
+          "a584a638-a2c0-4b3c-bdf3-a64f87225be9",
+          "a8d24a95-47b3-4f88-92e7-06600bcd3612",
+          "acbb31e0-7cfb-4987-a9a7-4df119e0b83b",
+          "c3c2420c-ce9a-4371-8eed-1db479c3a562",
+          "cc61f9e5-d4fc-470e-8606-1ce865ff8386",
+          "cd50d616-1f8b-481e-983f-68d2674ff82d",
+          "cd5efa8c-e44d-4cbc-91c6-796018dbed68",
+          "d663e407-33c6-4397-b40e-dced5ebe20b5",
+          "da930e2f-6047-4616-a598-bba8ecef3039",
+          "f7b071bf-4882-4cfc-ae0a-7e0e0ab94c61",
+          "fa642fc3-5cc5-41cf-8926-6617a8b976a7"
+        ],
+        "first_attempt_valid": true
+      },
+      {
+        "t": "2026-11-30T23:50:49+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-11-30T23:50:53+00:00",
+        "type": "text_change_proposed",
+        "change": 1,
+        "mode": "teach",
+        "skill": "00b9a3aa-7070-4bb5-8020-f228a97cf42f",
+        "verified": true,
+        "attempts": 1,
+        "tried_description": false
+      },
+      {
+        "t": "2026-11-30T23:50:55+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-11-30T23:50:56+00:00",
+        "type": "text_change_accepted",
+        "change": 1,
+        "skill": "00b9a3aa-7070-4bb5-8020-f228a97cf42f",
+        "verified": true,
+        "edited_by_teacher": false
+      },
+      {
+        "t": "2026-11-30T23:50:56+00:00",
+        "type": "accepted",
+        "skill": "00b9a3aa-7070-4bb5-8020-f228a97cf42f",
+        "was": "offered",
+        "in_text": false,
+        "via_text_change": 1
+      },
+      {
+        "t": "2026-11-30T23:50:58+00:00",
+        "type": "text_change_recheck",
+        "change": 1,
+        "candidates": [
+          "c3c2420c-ce9a-4371-8eed-1db479c3a562",
+          "283091c1-0d31-475d-94f7-030459aafcff",
+          "235a6894-16ad-42f4-a16a-d0da28e7448c",
+          "9fb9f552-917f-4d26-acfb-bbe6d1005b90",
+          "9b9662e0-100a-4314-9bdc-8146a7105c3d",
+          "8d81e661-00de-4bbb-9582-920bce0018c9",
+          "e3423f86-0e6b-4bec-a354-1d21fe8597b6",
+          "0ee7b0d6-db98-4785-9948-f2ef415d155a"
+        ],
+        "added": [
+          "c3c2420c-ce9a-4371-8eed-1db479c3a562"
+        ]
+      },
+      {
+        "t": "2026-11-30T23:50:59+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-11-30T23:51:01+00:00",
+        "type": "search",
+        "topic": "manipulate DNA",
+        "supported": [
+          "e3423f86-0e6b-4bec-a354-1d21fe8597b6"
+        ],
+        "not_in_text": [
+          "4b1dc06f-a000-4cd7-9523-3bb24e628f7e",
+          "1aef21e0-ed3a-4c1b-9f78-39892d47828b",
+          "337e06b0-29e3-47bf-95a3-19bd84b311de",
+          "6c237701-1e50-4700-894b-25394349c57f",
+          "334da06a-c45c-47eb-86c9-222267135e94",
+          "652b3110-1659-4b7d-bae9-ddb0e5e1f139",
+          "4f10a6e3-1323-4a37-8670-387493d1cce5"
+        ],
+        "already_known": []
+      },
+      {
+        "t": "2026-11-30T23:51:02+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-11-30T23:51:04+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      }
+    ],
+    "transcript": [
+      {
+        "role": "human",
+        "content": "<course>\nObjectives\nThis course consists in a general introduction to modern genetics.\n\nThe specific objectives of the course are:\n\n- To get acquainted to fundamental concepts in genetics\n\n- To understand cellular and molecular processes involved in transmission of genetic traits\n\n- To use and applicate tools for genetic analysis\n\n- To manipulate DNA and to analyze nucleotide sequences\n\nLearning outcomes\nAt the end of this course, the student must be able to:\n\n- To understand and use basic concepts in classical and molecular genetics.\n\n- To check the mains sources of information concerning recent advances in genetics of different organisms\n\n- To plan activities and procedures to manipulate DNA.\n\n- To execute analytical procedures in genetics.\n\n- To interpret experimental results.\n\n- To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\n\n- To work on a team and to communicate with others about relevant topics in genetics.\n\nContents\nTHEORETICAL CONTENTS\n\nTHEME I: Analysis of genetic transmission\n\nTHEME II. DNA and phenotype\n\nTHEME III. Nature of the genetic alteration\n\nTHEME IV. From genes to cellular processes\n\nTHEME V. Particularities of the prokaryotic genome\n\nTHEME VI. Evolutionary genetics\n\nPRACTICAL CONTENT\n\nTHEME I. Extraction of genomic DNA and plasmid DNA\n\nTHEME II. DNA Quantification and Digestion\n\nTHEME III. DNA amplification by PCR\n\nTHEME IV. Agarose gel electrophoresis\n\nTOPIC V. Mutagenesis - Ames Test\n</course>"
+      },
+      {
+        "role": "ai",
+        "content": "Li a unidade curricular (Objectives, Learning outcomes, Contents) e encontrei 6 competências ESCO que o texto suporta:\n\n1. **genética** - \"This course consists in a general introduction to modern genetics.\" (Objectives) | \"To get acquainted to fundamental concepts in genetics\" (Objectives)\n2. **biologia molecular** - \"To understand cellular and molecular processes involved in transmission of genetic traits\" (Objectives) | \"DNA and phenotype\" (Contents)\n3. **analisar os dados laboratoriais experimentais** - \"To interpret experimental results.\" (Learning outcomes)\n4. **seguir o código de deontologia das práticas biomédicas** - \"To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\" (Learning outcomes)\n5. **biologia evolutiva** - \"Evolutionary genetics\" (Contents)\n6. **trabalhar bem em equipa** - \"To work on a team and to communicate with others about relevant topics in genetics.\" (Learning outcomes)\n\nDiga-me quais quer manter (por exemplo \"manter 1, 2 e 4\") ou use os botões Manter / Remover na lista, pergunte \"porquê a número 3?\", ou pergunte \"há alguma coisa sobre …?\" para um tema que esperava ver."
+      },
+      {
+        "role": "human",
+        "content": "Mantenha a 1 e a 2. Remova a número 3: o texto não diz isso."
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "update_skill_list",
+            "args": {
+              "accept": [
+                1,
+                2
+              ],
+              "reject": [
+                3
+              ],
+              "reject_reason": "not_in_text"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"list_now\": [\"1. genética\", \"2. biologia molecular\"]}",
+        "tool": "update_skill_list"
+      },
+      {
+        "role": "ai",
+        "content": "Feito. A lista tem agora: 1. genética e 2. biologia molecular. A número 3 foi removida (o texto não diz isso).\n\nFicaram por decidir as sugestões 4 (seguir o código de deontologia das práticas biomédicas), 5 (biologia evolutiva) e 6 (trabalhar bem em equipa). Quer mantê-las ou removê-las?"
+      },
+      {
+        "role": "human",
+        "content": "Que ocupações estão relacionadas com esta lista?"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "find_occupations",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"ranked_from\": \"the 2 skills on the list\", \"occupations\": [{\"rank\": 1, \"label\": \"Bioquímico/Bioquímica\", \"isco_group\": \"2131\", \"score\": 0.218, \"matched_on\": [\"genética\", \"biologia molecular\"]}, {\"rank\": 2, \"label\": \"Professor de Biologia/Professora de Biologia\", \"isco_group\": \"2310\", \"score\": 0.217, \"matched_on\": [\"genética\", \"biologia molecular\"]}, {\"rank\": 3, \"label\": \"Engenheiro biomédico/Engenheira biomédica\", \"isco_group\": \"2149\", \"score\": 0.169, \"matched_on\": [\"genética\"]}, {\"rank\": 4, \"label\": \"Técnico de bioquímica/Técnica de bioquímica\", \"isco_group\": \"3141\", \"score\": 0.164, \"matched_on\": [\"genética\"]}, {\"rank\": 5, \"label\": \"Geneticista\", \"isco_group\": \"2131\", \"score\": 0.161, \"matched_on\": [\"genética\", \"biologia molecular\"]}, {\"rank\": 6, \"label\": \"Professor de Biologia do ensino secundário/Professora de Biologia do ensino secundário\", \"isco_group\": \"2330\", \"score\": 0.15, \"matched_on\": [\"genética\", \"biologia molecular\"]}, {\"rank\": 7, \"label\": \"Engenheiro biológico/Engenheira biológica\", \"isco_group\": \"2149\", \"score\": 0.144, \"matched_on\": [\"genética\"]}, {\"rank\": 8, \"label\": \"Técnico de bacteriologia/Técnica de bacteriologia\", \"isco_group\": \"3141\", \"score\": 0.142, \"matched_on\": [\"biologia molecular\"]}]}",
+        "tool": "find_occupations"
+      },
+      {
+        "role": "ai",
+        "content": "Com base nas competências da lista (genética e biologia molecular), as ocupações ESCO mais relacionadas são:\n\n1. Bioquímico/Bioquímica\n2. Professor de Biologia/Professora de Biologia\n3. Engenheiro biomédico/Engenheira biomédica\n4. Técnico de bioquímica/Técnica de bioquímica\n5. Geneticista\n6. Professor de Biologia do ensino secundário/Professora de Biologia do ensino secundário\n7. Engenheiro biológico/Engenheira biológica\n8. Técnico de bacteriologia/Técnica de bacteriologia\n\nQuer ver o que uma destas ocupações exige e que a unidade curricular ainda não cobre? Diga o número."
+      },
+      {
+        "role": "human",
+        "content": "O que falta para Bioquímico/Bioquímica?"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "check_occupation_gap",
+            "args": {
+              "occupation": 1
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"occupation\": \"Bioquímico/Bioquímica\", \"essential_skills\": 54, \"on_the_list\": [\"1. genética\", \"2. biologia molecular\"], \"in_course_text_but_not_on_list\": [{\"number\": 7, \"label\": \"ciências da vida\", \"evidence\": [{\"section\": \"Objectives\", \"text\": \"This course consists in a general introduction to modern genetics.\"}, {\"section\": \"Objectives\", \"text\": \"To get acquainted to fundamental concepts in genetics\"}]}, {\"number\": 8, \"label\": \"realizar testes em laboratório\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To execute analytical procedures in genetics.\"}, {\"section\": \"Contents\", \"text\": \"Extraction of genomic DNA and plasmid DNA\"}]}, {\"number\": 9, \"label\": \"demonstrar conhecimentos especializados numa determinada disciplina\", \"evidence\": [{\"section\": \"Objectives\", \"text\": \"To get acquainted to fundamental concepts in genetics\"}, {\"section\": \"Objectives\", \"text\": \"To understand cellular and molecular processes involved in transmission of genetic traits\"}]}, {\"number\": 10, \"label\": \"realizar investigações científicas\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To plan activities and procedures to manipulate DNA.\"}, {\"section\": \"Learning outcomes\", \"text\": \"To execute analytical procedures in genetics.\"}]}, {\"number\": 11, \"label\": \"literatura científica\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To check the mains sources of information concerning recent advances in genetics of different organisms\"}]}, {\"number\": 12, \"label\": \"aplicar métodos científicos\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To plan activities and procedures to manipulate DNA.\"}, {\"section\": \"Learning outcomes\", \"text\": \"To execute analytical procedures in genetics.\"}]}, {\"number\": 13, \"label\": \"técnicas de laboratório\", \"evidence\": [{\"section\": \"Contents\", \"text\": \"Extraction of genomic DNA and plasmid DNA\"}, {\"section\": \"Contents\", \"text\": \"DNA Quantification and Digestion\"}]}, {\"number\": 14, \"label\": \"aplicar princípios éticos e de integridade científica nas atividades de investigação\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\"}]}, {\"number\": 15, \"label\": \"pensar de forma abstrata\", \"evidence\": [{\"section\": \"Objectives\", \"text\": \"To get acquainted to fundamental concepts in genetics\"}, {\"section\": \"Objectives\", \"text\": \"To understand cellular and molecular processes involved in transmission of genetic traits\"}]}, {\"number\": 16, \"label\": \"metodologia da investigação científica\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To plan activities and procedures to manipulate DNA.\"}, {\"section\": \"Learning outcomes\", \"text\": \"To execute analytical procedures in genetics.\"}]}, {\"number\": 17, \"label\": \"sintetizar informações\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To check the mains sources of information concerning recent advances in genetics of different organisms\"}]}, {\"number\": 18, \"label\": \"comunicar descobertas científicas\", \"evidence\": [{\"section\": \"Learning outcomes\", \"text\": \"To work on a team and to communicate with others about relevant topics in genetics.\"}]}], \"not_in_course_text\": [\"redigir textos científicos ou académicos e documentação técnica\", \"gerir dados de investigação\", \"química analítica\", \"química biológica\", \"interagir profissionalmente em contextos de investigação e profissionais\", \"divulgar os resultados à comunidade científica\", \"programar software de código-fonte aberto\", \"falar várias línguas\", \"efetuar a manutenção de equipamento de laboratório\", \"analisar substâncias químicas\", \"avaliar atividades de investigação\", \"gerir os conhecimentos para maximizar o impacto das políticas\", \"gerir dados acessíveis e fáceis de encontrar, interoperáveis e reutilizáveis\", \"realizar experiências químicas\", \"gerir direitos de propriedade intelectual\", \"solicitar financiamento para investigação\", \"farmacologia\", \"biotecnologia\", \"aplicar os procedimentos de segurança em laboratório\", \"doenças infeciosas\", \"conceção de pesquisas\", \"oxidação\", \"calibrar o equipamento do laboratório\", \"promover a inovação aberta na investigação\", \"biologia\", \"publicar investigações académicas\", \"promover a transferência de conhecimentos\", \"espetroscopia\", \"investigação multidisciplinar\", \"orientar pessoas\", \"gerir o desenvolvimento profissional pessoal\", \"química farmacêutica\", \"redigir publicações científicas\", \"desenvolver uma rede profissional com investigadores e cientistas\", \"integrar a dimensão do género na investigação\", \"gerir projetos\", \"química computacional\", \"gerir publicações em acesso aberto\", \"realizar atividades de investigação em várias disciplinas\", \"promover a participação do público na investigação\"]}",
+        "tool": "check_occupation_gap"
+      },
+      {
+        "role": "ai",
+        "content": "Para **Bioquímico/Bioquímica** (54 competências essenciais), a lista tem apenas 2: genética e biologia molecular.\n\n**O texto já mostra, mas não está na lista** (pode adicionar):\n7. ciências da vida\n8. realizar testes em laboratório\n9. demonstrar conhecimentos especializados numa determinada disciplina\n10. realizar investigações científicas\n11. literatura científica\n12. aplicar métodos científicos\n13. técnicas de laboratório\n14. aplicar princípios éticos e de integridade científica nas atividades de investigação\n15. pensar de forma abstrata\n16. metodologia da investigação científica\n17. sintetizar informações\n18. comunicar descobertas científicas\n\n**O texto não mostra** (exemplos): química analítica, química biológica, biologia, biotecnologia, farmacologia, aplicar os procedimentos de segurança em laboratório, calibrar o equipamento do laboratório, gerir dados de investigação, redigir textos científicos ou académicos e documentação técnica.\n\nQuer adicionar algumas das 7–18? E quer que a unidade curricular passe a cobrir alguma das que faltam (por exemplo, segurança em laboratório)?"
+      },
+      {
+        "role": "human",
+        "content": "Sugere texto para cobrir «redigir textos científicos ou académicos e documentação técnica»"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "suggest_text_change",
+            "args": {
+              "skill": "redigir textos científicos ou académicos e documentação técnica",
+              "mode": "teach"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"change\": 1, \"mode\": \"teach\", \"target_skill\": \"redigir textos científicos ou académicos e documentação técnica\", \"add_to_course\": [\"Guided reading and critical analysis of a primary research article in genetics, identifying hypothesis, methods, results and conclusions\", \"Structured writing assignments: drafting a short laboratory report (introduction, methods, results, discussion) based on the practical sessions\", \"Peer review and editing workshop: exchanging drafts, giving and receiving feedback, and revising texts for clarity and accuracy\", \"Introduction to scientific writing conventions: structure of research papers, citation and referencing, and use of appropriate terminology\"], \"add_to_section\": \"Contents\", \"placed\": \"at the end\", \"check_passed\": true, \"status\": \"proposed\", \"suggested_text\": \"THEME VI. Scientific writing in genetics - drafting laboratory reports and short research texts, with practice in structuring arguments, citing sources and revising drafts through peer review.\", \"check\": \"with this text added, the judge finds the skill in the course and cites the new text\"}",
+        "tool": "suggest_text_change"
+      },
+      {
+        "role": "ai",
+        "content": "**SUGESTÃO DE ALTERAÇÃO À UNIDADE CURRICULAR** — para passar a cobrir «redigir textos científicos ou académicos e documentação técnica».\n\nO que acrescentar à unidade curricular (secção Contents):\n- Leitura orientada e análise crítica de um artigo de investigação primária em genética, identificando hipótese, métodos, resultados e conclusões\n- Trabalhos de escrita estruturada: redação de um pequeno relatório de laboratório (introdução, métodos, resultados, discussão) com base nas sessões práticas\n- Workshop de revisão por pares e edição: troca de rascunhos, dar e receber feedback, e revisão dos textos quanto a clareza e rigor\n- Introdução às convenções de escrita científica: estrutura de artigos de investigação, citação e referências, e uso de terminologia adequada\n\nTexto proposto para a página (Contents, no fim):\n> \"THEME VI. Scientific writing in genetics - drafting laboratory reports and short research texts, with practice in structuring arguments, citing sources and revising drafts through peer review.\"\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Aceita, rejeita ou quer reformular?"
+      },
+      {
+        "role": "human",
+        "content": "Aceito a alteração 1"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "decide_text_change",
+            "args": {
+              "change": 1,
+              "decision": "accept"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"change\": 1, \"status\": \"accepted\", \"text\": \"THEME VI. Scientific writing in genetics - drafting laboratory reports and short research texts, with practice in structuring arguments, citing sources and revising drafts through peer review.\", \"check_passed\": true, \"list_now\": [\"1. genética\", \"2. biologia molecular\", \"19. redigir textos científicos ou académicos e documentação técnica (NOT IN TEXT)\"], \"page\": \"NOT changed: the accepted text is not on the course unit's page yet. Tell the teacher it was accepted and still has to be applied to that page (section Contents); never say it was added to the page.\", \"also_supported\": [{\"number\": 20, \"label\": \"redigir publicações científicas\"}], \"note\": \"the accepted text also supports these skills; they are now suggested (undecided). Tell the teacher in one line, with numbers.\"}",
+        "tool": "decide_text_change"
+      },
+      {
+        "role": "ai",
+        "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular (secção Contents) — não está lá.\n\nO texto aceite também suporta a competência 20. redigir publicações científicas, agora sugerida (por decidir).\n\nA lista tem: 1. genética, 2. biologia molecular e 19. redigir textos científicos ou académicos e documentação técnica."
+      },
+      {
+        "role": "human",
+        "content": "Procurar na ESCO: «manipular DNA»\n[Search ESCO with the English phrase \"manipulate DNA\" (shown_as \"manipular DNA\"); with the teacher, call the topic «manipular DNA», never by the English phrase.]"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "find_skills",
+            "args": {
+              "topic": "manipulate DNA",
+              "shown_as": "manipular DNA"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"topic\": \"manipular DNA\", \"searched_with\": \"manipulate DNA\", \"supported_by_course_text\": [{\"number\": 21, \"label\": \"engenharia genética\", \"definition\": \"Manipulação do material genético de um organismo utilizando métodos que introduzem ADN novo no genoma ou que removem material hereditário do genoma.\", \"evidence\": [{\"section\": \"Objectives\", \"text\": \"To manipulate DNA and to analyze nucleotide sequences\"}, {\"section\": \"Learning outcomes\", \"text\": \"To plan activities and procedures to manipulate DNA.\"}]}], \"not_in_course_text\": [{\"label\": \"manipular marionetas\", \"definition\": \"Manipular marionetas através da utilização de fios, varetas, eletrónica ou manualmente, colocando as mãos no interior…\"}, {\"label\": \"manusear plástico\", \"definition\": \"Manipular as propriedades, a forma e o tamanho do plástico.\"}, {\"label\": \"manusear metal\", \"definition\": \"Manipular as propriedades, a forma e o tamanho do metal.\"}, {\"label\": \"manusear vime\", \"definition\": \"Manipular as propriedades, a forma e a dimensão de diferentes tipos de materiais de entrançar tradicionais, tais como…\"}, {\"label\": \"manipular velas em embarcações-\", \"definition\": \"Manipular velas, utilizando cordas ou outros instrumentos, a fim de controlar a direção e a velocidade da embarcação.\"}], \"already_known\": []}",
+        "tool": "find_skills"
+      },
+      {
+        "role": "ai",
+        "content": "Sobre «manipular DNA», a ESCO tem uma competência que o texto suporta:\n\n21. **engenharia genética** — \"Manipulação do material genético de um organismo utilizando métodos que introduzem ADN novo no genoma ou que removem material hereditário do genoma.\"\nEvidência: \"To manipulate DNA and to analyze nucleotide sequences\" (Objectives) | \"To plan activities and procedures to manipulate DNA.\" (Learning outcomes)\n\nOs outros resultados da pesquisa não têm relação com a unidade curricular (manipular marionetas, manusear plástico, metal, vime, velas em embarcações).\n\nQuer adicionar a 21 à lista?"
+      },
+      {
+        "role": "human",
+        "content": "What is on the list now?\n[The conversation is now in English: reply in it, with the ESCO names exactly as in CURRENT STATE, not as in earlier replies.]"
+      },
+      {
+        "role": "ai",
+        "content": "The list now holds:\n\n1. genetics\n2. molecular biology\n19. draft scientific or academic papers and technical documentation (not in the course text)\n\nStill undecided (suggested): 4. follow code of ethics for biomedical practices, 5. evolutionary biology, 6. work in teams, 20. write scientific publications.\n\nNot on the list yet: 21. genetic engineering, which the course text supports."
+      }
+    ]
+  }
+}
