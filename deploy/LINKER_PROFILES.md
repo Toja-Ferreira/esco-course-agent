@@ -1,4 +1,4 @@
-# Linker profiles on the VM: deployment plan (not applied)
+# Linker profiles on the VM: deployment plan (step 9 applied on 30 Nov 2026)
 
 Written on 27 Nov 2026 for branch `linker-profiles`; step 9 (30 Nov) is the production checklist for the study. Steps 1–8 were written before anything ran on the
 VM or against the running container. Every fact about the VM below is a **check for
@@ -215,6 +215,24 @@ deployed agent ran with 4 from 53fb1c6 until then. Deploying this branch therefo
 changes the deployed agent from 4 to 6 candidates per phrase, whatever the linker profile.
 
 ## 9. Production checklist: the study on course_lines_rerank
+
+**Deployed on 30 Nov 2026.** Production runs 2424358 on `course_lines_rerank`, with the
+GPU override (`docker-compose.gpu.yml`). The checks, as reported from the VM:
+- **Health:** the profile is active and `unavailable` is `{}`.
+- **Limits:** 90 s turn, 10 s call, 9400 MiB minimum free.
+- **Warm-up:** 1.10 s.
+- **GPU 0:** 8,820 MiB in use.
+- **Parity in the production image:** `results/2026-11-30_parity_odyssey-server_2424358.json`
+  (15:09–15:13). default 3 of 3, and 3 of 3 with three calls at once; course_lines 123 of
+  123; course_lines_rerank 119 of 123, with 4 near-ties (gaps 0.0011–0.0039). Peak memory
+  8411 MiB allocated, 9098 MiB reserved.
+
+> **Every restart or rebuild must use both compose files:**
+> `sudo GIT_COMMIT=$(git rev-parse --short HEAD) docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build`
+> (or `... -f docker-compose.yml -f docker-compose.gpu.yml up -d` without rebuilding).
+> A plain `docker compose up -d` starts the container without the GPU. The reranker then
+> fails to load, and course_lines_rerank falls back to default. The app keeps working, so
+> nothing looks wrong except `/api/health` and the sessions marked `degraded`.
 
 The decision (`results/2026-11-27_linker_decision_report.md`, 30 Nov) is made: the study
 runs on `course_lines_rerank`. The checklist uses what the VM runs established:

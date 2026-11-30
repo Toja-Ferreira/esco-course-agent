@@ -509,3 +509,17 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
 - Reranker peak GPU memory on the VM: 8411 MiB allocated, 9098 MiB reserved (laptop: 8403 /
   9112). `LINKER_RERANK_MIN_FREE_MIB` raised from 8704 to 9400.
 - **Final verdict under the amended rule: the study runs on course_lines_rerank.**
+
+## 30 Nov 2026 — production deployment on course_lines_rerank
+
+- Production runs 2424358 on `course_lines_rerank`, with the GPU override
+  (`docker-compose.gpu.yml`: GPU 0 by UUID, cu126). Health, as reported from the VM: the
+  profile is active, nothing unavailable, limits 90 s / 10 s / 9400 MiB, warm-up 1.10 s,
+  and 8,820 MiB in use on GPU 0.
+- Parity in the production image (`results/2026-11-30_parity_odyssey-server_2424358.json`,
+  15:09–15:13): default 3/3, and 3/3 with three calls at once; course_lines 123/123;
+  course_lines_rerank 119/123, with 4 near-ties (gaps 0.0011–0.0039). Peak memory 8411 MiB
+  allocated, 9098 MiB reserved.
+- Every restart must use both compose files. A plain `docker compose up -d` starts without
+  the GPU: the reranker does not load, the study's sessions run on default (logged as
+  `degraded`), and the app keeps working.

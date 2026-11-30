@@ -121,6 +121,14 @@ be linked to each other.
 
 ## Later
 
+> **The linker runs on the GPU (since 30 Nov 2026; `deploy/LINKER_PROFILES.md`, step 9).**
+> Every restart, update or rebuild must use both compose files:
+> `sudo GIT_COMMIT=$(git rev-parse --short HEAD) docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build`
+> A plain `docker compose up -d` (or `up -d --build`) starts the container without the
+> GPU. The reranker then fails to load, and the study's linker (course_lines_rerank) falls
+> back to default without stopping the app. Check `/api/health` after every restart.
+> Apply the same two `-f` options to the update, stop and restart commands below.
+
 - Update: `git pull && GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build`.
   If docker runs through sudo, put the variable after it, since sudo drops the
   environment: `sudo GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build`.
