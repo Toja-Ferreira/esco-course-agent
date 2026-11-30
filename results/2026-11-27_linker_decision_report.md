@@ -129,3 +129,26 @@ RTX 3080 (10 GB): it put the embeddings on the GPU too. It now uses the producti
 (embeddings on the CPU, only the reranker on the GPU; d18ae4c), same fixture and 0.01
 tolerance. On the laptop: 117 of 123 lines exact, the rest within the tolerance; the
 reranker's peak GPU memory (`torch.cuda.max_memory_allocated`) 8403 MiB.
+
+## Parity on the VM and final verdict (30 Nov 2026)
+
+`results/2026-11-30_parity_odyssey-server.json` (`environment`: esco_version ba6211c, torch
+2.14.0+cu126, CUDA 12.6, NVIDIA GeForce RTX 3080; 8 passed, as reported: the file records
+the counts, not the pytest outcome):
+
+| test (section of the file) | exact |
+|---|---|
+| default (`default`) | 3 of 3 queries |
+| default, three calls at once (`default_three_concurrent`) | 3 of 3 |
+| course_lines (`course_lines`) | 123 of 123 lines |
+| course_lines_rerank (`course_lines_rerank`) | **119 of 123 lines** (needs ≥ 90%) |
+
+- The 4 other rerank lines differ only by near-ties, all within the 0.01 tolerance
+  (`course_lines_rerank.near_ties`): maths-and-statistics|3 rank 3, gap 0.00112;
+  plurilingual-intercultural-education|5 ranks 2–3 swapped, 0.00117;
+  programming-fundamentals|19 rank 3, 0.00361; tourism-economics|7 rank 3, 0.0039.
+- Reranker peak GPU memory (`course_lines_rerank.peak_gpu_mib`), embeddings on the CPU:
+  8411 MiB allocated, 9098 MiB reserved. The startup check `LINKER_RERANK_MIN_FREE_MIB` is
+  raised to 9400 from this.
+
+**The parity condition passes. Final verdict: the study runs on course_lines_rerank.**

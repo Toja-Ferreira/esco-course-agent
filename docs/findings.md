@@ -494,3 +494,14 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   GPU; it now runs as deployed (embeddings on the CPU, the reranker on the GPU). Laptop: 117
   of 123 lines exact, the rest within 0.01; reranker peak GPU memory 8403 MiB.
 - File: `results/2026-11-29_vm_first_turn_timing_rerank_fifo.json`.
+
+## 30 Nov 2026 — parity on the VM: the study runs on course_lines_rerank
+
+- `results/2026-11-30_parity_odyssey-server.json` (RTX 3080, torch 2.14.0+cu126, at
+  ba6211c): default 3 of 3 exact, default under three concurrent calls 3 of 3,
+  course_lines 123 of 123, **course_lines_rerank 119 of 123** (embeddings on the CPU, the
+  reranker on the GPU); the other 4 lines are near-ties with gaps 0.0011–0.0039, within
+  0.01. 8 passed (as reported).
+- Reranker peak GPU memory on the VM: 8411 MiB allocated, 9098 MiB reserved (laptop: 8403 /
+  9112). `LINKER_RERANK_MIN_FREE_MIB` raised from 8704 to 9400.
+- **Final verdict under the amended rule: the study runs on course_lines_rerank.**
