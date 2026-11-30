@@ -1,0 +1,103 @@
+{
+ "environment": {
+  "esco_version": "adaf393f774a6d0657f637907791bc75ff49ea9c",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "timestamp": "2026-11-30T12:17:27+00:00"
+ },
+ "default": {
+  "query_a": "exact",
+  "exact": 3,
+  "of": 3,
+  "query_b": "exact",
+  "query_c": "exact"
+ },
+ "course_lines": {
+  "exact": 123,
+  "of": 123,
+  "differing": []
+ },
+ "course_lines_rerank": {
+  "exact": 117,
+  "of": 123,
+  "tie_tolerance": 0.01,
+  "near_ties": {
+   "molecular-cell-biology-labs|2": [
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+     "want": "http://data.europa.eu/esco/skill/50f8b1de-747c-4967-9732-3db89c365261",
+     "gap": 0.00261
+    }
+   ],
+   "molecular-cell-biology-labs|12": [
+    {
+     "rank": 2,
+     "got": "http://data.europa.eu/esco/skill/b957fa5e-2efe-44ab-ac14-13371e7554d2",
+     "want": "http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+     "gap": 0.00154
+    },
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+     "want": "http://data.europa.eu/esco/skill/b957fa5e-2efe-44ab-ac14-13371e7554d2",
+     "gap": 0.00154
+    }
+   ],
+   "plurilingual-intercultural-education|5": [
+    {
+     "rank": 2,
+     "got": "http://data.europa.eu/esco/skill/5de0599a-8fca-4cdd-a72d-f5d21af8eeb3",
+     "want": "http://data.europa.eu/esco/skill/c5449667-9b40-4114-8d74-f51177669984",
+     "gap": 0.00117
+    },
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/c5449667-9b40-4114-8d74-f51177669984",
+     "want": "http://data.europa.eu/esco/skill/5de0599a-8fca-4cdd-a72d-f5d21af8eeb3",
+     "gap": 0.00117
+    }
+   ],
+   "programming-fundamentals|18": [
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+     "want": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "gap": 0.00387
+    }
+   ],
+   "programming-fundamentals|23": [
+    {
+     "rank": 1,
+     "got": "http://data.europa.eu/esco/skill/b105ec9b-0857-41d6-8d07-a83e58b73d90",
+     "want": "http://data.europa.eu/esco/skill/83b33952-3872-46ec-9a2e-b28f91303a7e",
+     "gap": 0.00385
+    },
+    {
+     "rank": 2,
+     "got": "http://data.europa.eu/esco/skill/83b33952-3872-46ec-9a2e-b28f91303a7e",
+     "want": "http://data.europa.eu/esco/skill/b105ec9b-0857-41d6-8d07-a83e58b73d90",
+     "gap": 0.00385
+    }
+   ],
+   "tourism-economics|7": [
+    {
+     "rank": 3,
+     "got": "http://data.europa.eu/esco/skill/f975091a-e5a5-4472-ac17-11680e53e98f",
+     "want": "http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68",
+     "gap": 0.0039
+    }
+   ]
+  },
+  "peak_gpu_mib": {
+   "max_memory_allocated": 8403,
+   "max_memory_reserved": 9112
+  },
+  "split": "embeddings on the CPU, the reranker on the GPU"
+ },
+ "default_three_concurrent": {
+  "exact": 3,
+  "of": 3
+ }
+}
