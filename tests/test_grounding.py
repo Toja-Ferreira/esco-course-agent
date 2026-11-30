@@ -155,3 +155,15 @@ def test_every_esco_name_in_a_reply_is_in_the_session_language_genetics():
         for i in sorted(found[r], key=lambda i: -len(i["text"])):
             fixed = re.sub(re.escape(i["text"]), i["expected"], fixed, flags=re.I)
         assert check_names(fixed, state, course_name=course) == [], fixed[:80]
+
+
+def test_a_name_inside_a_longer_wrong_name_is_not_a_second_finding(monkeypatch):
+    from esco_agent import names
+    from esco_agent.grounding import check_names
+    monkeypatch.setattr(names, "pt_names", lambda: {"mb": ("biologia molecular", ""), "b": ("biologia", "")})
+    state = {"language": "en", "known": [{"id": "mb", "label": "molecular biology"}, {"id": "b", "label": "biology"}]}
+    # the live check of 1 Dec: an English reply with the Portuguese names
+    assert [i["expected"] for i in check_names("The list: biologia molecular.", state)] == ["molecular biology"]
+    assert [i["expected"] for i in check_names("biologia molecular and biologia", state)] == [
+        "molecular biology", "biology"]
+    assert check_names("The list: molecular biology, biology.", state) == []

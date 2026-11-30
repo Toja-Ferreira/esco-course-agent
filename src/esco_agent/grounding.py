@@ -96,18 +96,23 @@ def check_names(reply: str, state: dict, language: str | None = None,
         names.name(c.get("id"), c["label"], "pt").casefold() for c in concepts}
     text = QUOTE.sub(lambda m: m.group(0) if next(g for g in m.groups() if g).strip().casefold() in every
                      else " ", reply)
-    issues, seen = [], set()
+    # every (name in another language, the right name), longest first: a match uses up its
+    # text, so "biologia" inside "biologia molecular" is not a second finding
+    pairs = {}
     for c in concepts:
         shown = names.name(c.get("id"), c["label"], language)
+        for other in names.other_names(c.get("id"), c["label"], language):
+            pairs.setdefault(other.casefold(), (other, shown))
+    issues = []
+    for other, shown in sorted(pairs.values(), key=lambda p: -len(p[0])):
+        if len(other) < 4:
+            continue
         # the right name may contain the other one as a word ("gestão de DevOps")
         rest = re.sub(re.escape(shown), " ", text, flags=re.I)
-        for other in names.other_names(c.get("id"), c["label"], language):
-            if len(other) < 4 or other.casefold() in seen:
-                continue
-            if re.search(rf"(?<!\w){re.escape(other)}(?!\w)", rest, re.I):
-                seen.add(other.casefold())
-                issues.append({"kind": "name_not_in_session_language", "text": other,
-                               "expected": shown})
+        found = rf"(?<!\w){re.escape(other)}(?!\w)"
+        if re.search(found, rest, re.I):
+            issues.append({"kind": "name_not_in_session_language", "text": other, "expected": shown})
+            text = re.sub(found, " ", text, flags=re.I)
     return issues
 
 
