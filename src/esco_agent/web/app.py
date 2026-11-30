@@ -721,7 +721,10 @@ class Sessions:
         # a missed-topic chip shows the topic in the session's language and searches with
         # the first turn's English phrase
         if topic and topic in (values.get("queries") or []):
-            text += f'\n[Search ESCO with the English phrase "{topic}".]'
+            shown = (values.get("topic_names") or {}).get(topic)
+            text += (f'\n[Search ESCO with the English phrase "{topic}"' +
+                     (f' (shown_as "{shown}"); with the teacher, call the topic «{shown}», never '
+                      f'by the English phrase.]' if shown and shown != topic else '.]'))
         # the session's language now (POF's toggle may have changed it since the last turn)
         state = await self._run(s, {"messages": [HumanMessage(text)], "language": s["language"]})
         replies = [m.content for m in state["messages"][before + 1:]

@@ -683,6 +683,7 @@ def test_a_topic_chip_searches_with_the_english_phrase(tmp_path):
     state = asyncio.run(graph.aget_state(config)).values
     asked = state["messages"][-2].content
     assert asked.startswith(topic["text"]) and f'English phrase "{topic["topic"]}"' in asked
+    assert '«PT manipulate DNA», never by the English phrase' in asked
     assert saved(sessions, sid)["chat"][-2]["content"] == topic["text"]     # the teacher saw this
     assert state["topic_names"][topic["topic"]] == "PT " + topic["topic"]
     # the translation call is timed and logged, once per phrase
