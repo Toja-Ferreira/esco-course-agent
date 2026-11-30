@@ -149,11 +149,20 @@ def test_the_chat_keeps_a_reading_width_and_the_list_takes_the_rest(page, width)
         return { chat: r('chat').left, chatW: document.querySelector('.chatcol').getBoundingClientRect().width,
                  panelL: p.left, panelR: p.right, cols: cols.split(' ').length, over,
                  page: document.documentElement.scrollWidth }; }""")
-    assert box["chat"] == 48 and box["chatW"] == 780                 # full width, 48 px sides
-    assert box["panelL"] - (48 + 780) == pytest.approx(44, abs=1)    # the gap
+    inner = width - 96
+    chat_w = min(max(520, 0.52 * inner), 780)
+    assert box["chat"] == 48 and box["chatW"] == pytest.approx(chat_w, abs=1)   # 48 px sides
+    assert box["panelL"] - (48 + box["chatW"]) == pytest.approx(44, abs=1)       # the gap
     assert box["panelR"] == pytest.approx(width - 48, abs=1)          # the list takes the rest
-    assert box["cols"] == (2 if box["panelR"] - box["panelL"] > 1100 else 1)
+    assert box["panelR"] - box["panelL"] >= 440
+    assert box["cols"] == (2 if box["panelR"] - box["panelL"] >= 880 else 1)
     assert not box["over"] and box["page"] <= width                  # nothing overflows
+    if box["cols"] == 2:      # a card keeps its own height, at the top of its row
+        page.evaluate("document.querySelector('#panel .occ').open = true")
+        tops = page.evaluate("""() => [...document.querySelectorAll('#panel .cards')].pop().children""" 
+                             """ && [...[...document.querySelectorAll('#panel .cards')].pop().children]"""
+                             """.slice(0, 2).map(e => [e.getBoundingClientRect().top, e.getBoundingClientRect().height])""")
+        assert tops[0][0] == tops[1][0] and tops[0][1] > tops[1][1]
     page.set_viewport_size({"width": 1280, "height": 720})
 
 

@@ -96,9 +96,10 @@
   /* --- screen 2 --- */
   /* The chat screen fills the window: the chat scrolls, the list stays in view. */
   body.chatting { overflow: hidden; }
-  /* the whole width, 48 px at the sides: the chat at a reading width (780 px), the list
-     takes the rest, a gap between them (the chat's scrollbar stays in its own column) */
-  .work { display: grid; grid-template-columns: minmax(0, 780px) minmax(360px, 1fr); column-gap: 44px;
+  /* the whole width, 48 px at the sides: the chat at a reading width (520-780 px, so the
+     list keeps about 440 px or more at 1366), the list takes the rest, a gap between them
+     (the chat's scrollbar stays in its own column) */
+  .work { display: grid; grid-template-columns: clamp(520px, 52%, 780px) minmax(0, 1fr); column-gap: 44px;
           padding: 0 var(--gr, 48px) 0 var(--gl, 48px); height: calc(100vh - 60px); overflow: hidden; }
   .chatcol { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
   .chat { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 16px 8px 0; scroll-behavior: smooth; }
@@ -181,7 +182,8 @@
   .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 8px; }
   .cards > details { margin-bottom: 0; }
   .cards > .subhead { grid-column: 1 / -1; margin: 6px 0 0; }
-  @container (min-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  /* two columns from 880 px; a card keeps its own height, at the top of its row */
+  @container (min-width: 880px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
   aside h2 { font-size: 15px; margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
   aside h2:first-child { margin-top: 0; }
   .count { background: var(--lime); color: var(--black); border-radius: 999px; padding: 0 9px; font-size: 13px; }
