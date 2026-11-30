@@ -5,7 +5,8 @@ Reference: tests/fixtures/course_lines_top3.json from esco-skill-linker @
 of each profile on the 123 dev course lines. The linker's tests check it the
 same way (tests/test_linker.py, class Profiles):
   - course_lines: exact on every line;
-  - course_lines_rerank: exact on at least 90% of lines; elsewhere only swaps
+  - course_lines_rerank (embeddings on the CPU, the reranker on the GPU, as deployed):
+    exact on at least 90% of lines; elsewhere only swaps
     between candidates whose reranker scores are within 0.01 (fp16 scores move
     with which pairs share a batch).
 
@@ -70,7 +71,10 @@ def test_course_lines_rerank_matches_linker(fixture):
         pytest.skip("Qwen3-Reranker-4B needs a GPU")
     if not (data_dir() / EMBEDDINGS_FILE).exists():
         pytest.skip(f"no data in {data_dir()}")
-    L = SkillLinker(device="cuda")   # the linker's fixture was made with everything on the GPU
+    # the production split (server.py, LINKER_EMBED_DEVICE=cpu): embeddings on the CPU,
+    # only the reranker on the GPU. All on the GPU runs out of memory on a 10 GB card.
+    L = SkillLinker(device="cpu")
+    torch.cuda.reset_peak_memory_stats()
     try:
         L.load_reranker(device="cuda")
     except OSError as exc:   # weights not in the local cache
@@ -85,6 +89,8 @@ def test_course_lines_rerank_matches_linker(fixture):
         score = dict(zip(got + want, L.cross.score_pairs([(q, L.cross_text[u]) for u in got + want])))
         for r, (a, b) in enumerate(zip(got, want), 1):
             assert abs(score[a] - score[b]) < TIE, f"{k} rank {r}: {a} vs {b}"
+    print(f"\ncourse_lines_rerank: {exact} of {len(fixture['lines'])} lines exact; reranker peak "
+          f"GPU memory {torch.cuda.max_memory_allocated() / 2**20:.0f} MiB")
     assert exact >= 0.9 * len(fixture["lines"]), f"only {exact} of {len(fixture['lines'])} exact"
 
 
