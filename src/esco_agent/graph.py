@@ -91,6 +91,29 @@ def format_first_answer(linked: dict, occ: dict) -> str:
     return "\n".join(lines)
 
 
+# What the LLM sees of the MCP server: its three ESCO tools as they were before the
+# linker profiles. linker_status (for /api/health) and link_text's profile and
+# rerank_budget_s (set by the agent's code, never by the model) are left out.
+LLM_TOOLS = ("link_text", "search_occupations", "get_occupation_skills")
+HIDDEN_ARGS = {"link_text": ("profile", "rerank_budget_s")}
+
+
+def llm_tools(mcp_tools: list) -> list:
+    out = []
+    for t in mcp_tools:
+        if t.name not in LLM_TOOLS:
+            continue
+        hidden = HIDDEN_ARGS.get(t.name)
+        if hidden and isinstance(t.args_schema, dict):
+            schema = dict(t.args_schema)
+            schema["properties"] = {k: v for k, v in schema.get("properties", {}).items()
+                                    if k not in hidden}
+            schema["required"] = [r for r in schema.get("required", []) if r not in hidden]
+            t = t.model_copy(update={"args_schema": schema})
+        out.append(t)
+    return out
+
+
 def build_graph(mcp_tools: list, llm, coverage_llm, checkpointer=None):
     """mcp_tools: tools from load_mcp_tools on ONE persistent session.
     llm: chat model for the follow-up loop. coverage_llm: chat model bound to
@@ -126,7 +149,7 @@ def build_graph(mcp_tools: list, llm, coverage_llm, checkpointer=None):
             out[jd.verdict].append(entry)
         return json.dumps(out, ensure_ascii=False)
 
-    tools = [*mcp_tools, check_coverage]
+    tools = [*llm_tools(mcp_tools), check_coverage]
     llm_with_tools = llm.bind_tools(tools)
 
     async def first_turn(state: AgentState):

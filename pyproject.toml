@@ -16,3 +16,4 @@ esco_agent = ["web/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["gpu: needs a CUDA GPU and the reranker weights; skips cleanly without them"]

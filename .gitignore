@@ -9,3 +9,8 @@ results/.salt
 courses/
 *:Zone.Identifier
 demo/out/
+# linker profiles: model weights and indexes are copied in, never committed
+hf-cache/
+models/
+*.npy
+*.safetensors

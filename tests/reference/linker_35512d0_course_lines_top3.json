@@ -1,0 +1,1362 @@
+{
+"source": "data/courses/eval/variants_top3.json (experiment 18 pool); course_lines = 'bm25 0.2, names 0.4'",
+"lines": {
+"industrial-electronics|0": "Using instrumentation and measurement equipment.",
+"industrial-electronics|1": "Recognize the basic principles of electronics.",
+"industrial-electronics|2": "Perform accurate measurements with appropriate laboratory instruments.",
+"industrial-electronics|3": "Learn the fundamental concepts of electronics.",
+"industrial-electronics|4": "Know the passive and active components for electronic circuits.",
+"industrial-electronics|5": "Building electronic circuits.",
+"industrial-electronics|6": "Acquire skills to design electronic circuits.",
+"industrial-electronics|7": "Undertake analysis and testing of electronic circuits.",
+"industrial-electronics|8": "1 - Basic concepts of electronics;",
+"industrial-electronics|9": "2 - Ohm's Law;",
+"industrial-electronics|10": "Association of resistors in series and parallel;",
+"industrial-electronics|11": "3 - The power voltage and current, voltmeter, ammeter and ohmmeter.",
+"industrial-electronics|12": "4 - Node and mesh laws.",
+"industrial-electronics|13": "5 - Voltage divider, current divider.",
+"industrial-electronics|14": "6 - Concept of Power and Energy, Joule's Law.",
+"industrial-electronics|15": "7 - nodal analysis, mesh analysis.",
+"industrial-electronics|16": "8 - Introduction to alternate current, frequency and period;",
+"industrial-electronics|17": "9 - The function generator and the oscilloscope.",
+"industrial-electronics|18": "10 - The condenser and coil;",
+"industrial-electronics|19": "Its association in series and parallel.",
+"industrial-electronics|20": "12 - Semiconductors;",
+"industrial-electronics|21": "diode and the transistor.",
+"industrial-electronics|22": "14 - Introduction to power supplies.",
+"industrial-electronics|23": "15 - Operational Amplifiers.",
+"maths-and-statistics|0": "The curricular unit aims to work on basic concepts in specific areas of mathematics, namely Calculus and Probability and Statistics.",
+"maths-and-statistics|1": "Mathematically formulate simple problems arising from the performance of multiple functions in the management area.",
+"maths-and-statistics|2": "Solve simple problems using such arithmetic and geometric progressions.",
+"maths-and-statistics|3": "Graphically interpret real functions of real variable.",
+"maths-and-statistics|4": "Apply the functions in modeling real hypotheses.",
+"maths-and-statistics|5": "Collect, organize and define a set of data through exploratory data analysis techniques.",
+"maths-and-statistics|6": "Determine punctual and interval indicators of population parameters.",
+"maths-and-statistics|7": "Use software as a tool for data analysis.",
+"maths-and-statistics|8": "Application in the resolution of financial problems.",
+"maths-and-statistics|9": "2. Successions of Real Numbers.",
+"maths-and-statistics|10": "Properties and arithmetic and geometric progressions.",
+"maths-and-statistics|11": "3. Functions of Real Variable.",
+"maths-and-statistics|12": "Polynomial and rational functions.",
+"maths-and-statistics|13": "Logarithmic and exponential functions.",
+"maths-and-statistics|14": "4. Organization and Description of Data. / Types of variables and scales of measures",
+"maths-and-statistics|15": "5. Variables and Probability Distributions.",
+"maths-and-statistics|16": "Distribution and parameters of a random variable.",
+"maths-and-statistics|17": "The central limit theorem.",
+"maths-and-statistics|18": "6. Point and Interval Estimation.",
+"maths-and-statistics|19": "The confidence intervals and level of confidence.",
+"maths-and-statistics|20": "Interval estimates for the mean, variance and proportions.",
+"molecular-cell-biology-labs|0": "01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.",
+"molecular-cell-biology-labs|1": "02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.",
+"molecular-cell-biology-labs|2": "03. Identify, prevent and discuss sources of error in experimental procedures.",
+"molecular-cell-biology-labs|3": "04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.",
+"molecular-cell-biology-labs|4": "06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.",
+"molecular-cell-biology-labs|5": "05. Organise a clear, complete and traceable laboratory notebook.",
+"molecular-cell-biology-labs|6": "O7. Produce a structured scientific report for the dissemination of experimental results.",
+"molecular-cell-biology-labs|7": "C1. Review of basic concepts in cell and molecular biology (O1).",
+"molecular-cell-biology-labs|8": "C2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6).",
+"molecular-cell-biology-labs|9": "C3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).",
+"molecular-cell-biology-labs|10": "C4. Extraction of proteins from biological material (O2, O3, O4).",
+"molecular-cell-biology-labs|11": "C5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).",
+"molecular-cell-biology-labs|12": "C6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).",
+"molecular-cell-biology-labs|13": "C7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).",
+"molecular-cell-biology-labs|14": "C8. Conventional PCR and RT-PCR:",
+"molecular-cell-biology-labs|15": "experimental design, execution and interpretation;",
+"molecular-cell-biology-labs|16": "genotypic typing by PCR-RFLP \u2014 principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4).",
+"molecular-cell-biology-labs|17": "C9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4).",
+"plurilingual-intercultural-education|0": "- Understand linguistic and cultural diversity of today's world and the importance of preserving it;",
+"plurilingual-intercultural-education|1": "- Be aware of the role of languages and language learning in personal and social development;",
+"plurilingual-intercultural-education|2": "- Learn about different approaches to language education;",
+"plurilingual-intercultural-education|3": "- Mobilise strategies for developing plurilingual and intercultural competence;",
+"plurilingual-intercultural-education|4": "- Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;",
+"plurilingual-intercultural-education|5": "- Discuss the educational implications of different types of language policies;",
+"plurilingual-intercultural-education|6": "- Create and develop a taste for other languages and cultures as forms of communication and expression;",
+"plurilingual-intercultural-education|7": "- Debate different issues related to plurilingual and intercultural education;",
+"plurilingual-intercultural-education|8": "- Demonstrate the ability to work autonomously and as part of a team;",
+"plurilingual-intercultural-education|9": "- Recognise the importance of languages and cultures in the lifelong learning process.",
+"plurilingual-intercultural-education|10": "The speaker and his/her languages: linguistic biographies and tools for recording experiences of contact with other languages and cultures.",
+"plurilingual-intercultural-education|11": "The world of languages and the languages of the world.",
+"plurilingual-intercultural-education|12": "Linguistic vitality and education for sustainable development.",
+"plurilingual-intercultural-education|13": "Language policies and the aims of plurilingual and intercultural education.",
+"plurilingual-intercultural-education|14": "Plural approaches and language teaching in the first years of school.",
+"programming-fundamentals|0": "\u2022 Autonomously analyzes and processes programming concepts, models and techniques;",
+"programming-fundamentals|1": "\u2022 Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;",
+"programming-fundamentals|2": "\u2022 Knows the syntax, lexicon and semantics of the JAVA programming language;",
+"programming-fundamentals|3": "\u2022 Differentiates data types as well as their specific uses;",
+"programming-fundamentals|4": "\u2022 Knows and uses selection and repetition structures, adapting them to specific programming situations;",
+"programming-fundamentals|5": "\u2022 Works in group, articulating tasks whenever necessary;",
+"programming-fundamentals|6": "\u2022 Knows and knows how to use web page markup language HTML;",
+"programming-fundamentals|7": "\u2022 Identifies the current languages and technologies appropriate for web application development;",
+"programming-fundamentals|8": "\u2022 Recognizes and knows how to use the style language CSS, client language JavaScript, server lanaguages PHP and ASP.NET",
+"programming-fundamentals|9": "\u2022 Is able to develop a responsive web application of medium complexity",
+"programming-fundamentals|10": "1. Introduction to Algorithm",
+"programming-fundamentals|11": "1.2. Data Structures Representation",
+"programming-fundamentals|12": "1.3. Sequential, conditional, and cyclic instructions",
+"programming-fundamentals|13": "1.4. How to code an algorithm",
+"programming-fundamentals|14": "2. World Wide Web",
+"programming-fundamentals|15": "2.1. W3C Browsers and Standards",
+"programming-fundamentals|16": "3. Introduction to Web Programming",
+"programming-fundamentals|17": "3.1. HyperText Markup Language (HTML)",
+"programming-fundamentals|18": "3.2. Cascading Style Sheets (CSS)",
+"programming-fundamentals|19": "3.3. Web programming languages",
+"programming-fundamentals|20": "3.4. Responsive web application development frameworks",
+"programming-fundamentals|21": "4. Web Application Development",
+"programming-fundamentals|22": "4.1. Front-End Development",
+"programming-fundamentals|23": "4.2. Back-Office Development",
+"programming-fundamentals|24": "4.3. Storage layer",
+"tourism-economics|0": "Introdu\u00e7\u00e3o \u00e0 Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism. More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism.",
+"tourism-economics|1": "It is intended to provide students with basic competences that makes them more qualified to deal professionally with the new challenges and demands that tourism sector faces.",
+"tourism-economics|2": "\u2022 Understand various concepts relevant in the context of tourism.",
+"tourism-economics|3": "\u2022 Apply the key concepts and techniques of economics to the analysis of the tourism market.",
+"tourism-economics|4": "\u2022 Identifify and interpret a set of indicators related to tourism economics.",
+"tourism-economics|5": "\u2022 Recognize tourism as one of the key sectors of development in all countries and a major source of income, jobs and wealth creation.",
+"tourism-economics|6": "\u2022 Understand how tourism can contribute to the Sustainable Development Goals.",
+"tourism-economics|7": "\u2022 Recognize the importance of innovation in tourism.",
+"tourism-economics|8": "1. Basic principles of economic analysis",
+"tourism-economics|9": "2. Theoretical framework and conceptualization of tourism.",
+"tourism-economics|10": "3. Evolution of tourism in Portugal and at international level.",
+"tourism-economics|11": "4. Tourist motivations",
+"tourism-economics|12": "5. The tourism market",
+"tourism-economics|13": "5.1 Economic analysis of tourism demand and supply",
+"tourism-economics|14": "5.2 The price mechanism",
+"tourism-economics|15": "5.3 Market structures",
+"tourism-economics|16": "5.4 Governmental interventation",
+"tourism-economics|17": "6. Tourism Satellite Account.",
+"tourism-economics|18": "7. The economic impact of tourism.",
+"tourism-economics|19": "8. Other topics of tourism economics- sustainability and innovation in tourism."
+},
+"course_lines": {
+"industrial-electronics|0": [
+"http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+"http://data.europa.eu/esco/skill/aec4c9bf-9c44-4f9d-99f1-70011cebe1a8",
+"http://data.europa.eu/esco/skill/42c25baf-ccb3-47d9-a872-bb2ceb615538"
+],
+"industrial-electronics|1": [
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+"http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4",
+"http://data.europa.eu/esco/skill/ee1417ac-4e9a-4102-b89a-528ab4ffba13"
+],
+"industrial-electronics|2": [
+"http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+"http://data.europa.eu/esco/skill/42c25baf-ccb3-47d9-a872-bb2ceb615538",
+"http://data.europa.eu/esco/skill/82fadde2-45cc-4734-bace-dadafdeaa41f"
+],
+"industrial-electronics|3": [
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+"http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4",
+"http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08"
+],
+"industrial-electronics|4": [
+"http://data.europa.eu/esco/skill/8a2f841c-fe35-46c0-90bd-51858a88a83b",
+"http://data.europa.eu/esco/skill/6a2bc03b-e30d-429b-9549-5784cb92ae2f",
+"http://data.europa.eu/esco/skill/2b9f4584-da2e-44e2-a2fb-4dd4fc64c1a2"
+],
+"industrial-electronics|5": [
+"http://data.europa.eu/esco/skill/4ed385bf-3e87-476a-9f06-08c2e801133a",
+"http://data.europa.eu/esco/skill/f9b52e2d-56a7-48ca-b04d-2fc6436fcd4f",
+"http://data.europa.eu/esco/skill/aec13d38-b54b-425a-90c5-b0daac6f0776"
+],
+"industrial-electronics|6": [
+"http://data.europa.eu/esco/skill/9ba355be-f119-42b6-a7d6-52f6ce2e4a3f",
+"http://data.europa.eu/esco/skill/feb717ff-fba6-4a91-aa10-ee11cf2da6b4",
+"http://data.europa.eu/esco/skill/77bf865e-6360-424f-9d77-ce03918c7dcf"
+],
+"industrial-electronics|7": [
+"http://data.europa.eu/esco/skill/2847f2cd-36e2-42f2-91bc-ede7aacdfaaf",
+"http://data.europa.eu/esco/skill/0e9e3a56-3b26-4fa5-91df-6d9bfbea4259",
+"http://data.europa.eu/esco/skill/baf501a8-f0fe-4ad7-9b69-8e920fa1a87b"
+],
+"industrial-electronics|8": [
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+"http://data.europa.eu/esco/skill/ee1417ac-4e9a-4102-b89a-528ab4ffba13",
+"http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08"
+],
+"industrial-electronics|9": [
+"http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+"http://data.europa.eu/esco/skill/57869946-cec2-4121-981c-84c9846c58d0",
+"http://data.europa.eu/esco/skill/c4d86aca-6c99-4881-84ec-19ac6ab7e87d"
+],
+"industrial-electronics|10": [
+"http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568",
+"http://data.europa.eu/esco/skill/4ed385bf-3e87-476a-9f06-08c2e801133a",
+"http://data.europa.eu/esco/skill/e73708c4-3a14-4ba6-a570-bbe8e0d00093"
+],
+"industrial-electronics|11": [
+"http://data.europa.eu/esco/skill/a9b68e58-766a-403d-b5fe-955b57bdad1b",
+"http://data.europa.eu/esco/skill/270de514-3206-4cf9-b122-0f148ab06fa1",
+"http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c"
+],
+"industrial-electronics|12": [
+"http://data.europa.eu/esco/skill/a429bbd6-2952-4bad-b1b7-5a7a89abbed6",
+"http://data.europa.eu/esco/skill/19d82e9c-2801-4a83-8f81-c6ac4b0c02be",
+"http://data.europa.eu/esco/skill/a3ff9653-a07e-428b-9ae8-1af2f864cae8"
+],
+"industrial-electronics|13": [
+"http://data.europa.eu/esco/skill/56a13f47-ad7c-451f-81cf-e550107abc03",
+"http://data.europa.eu/esco/skill/57869946-cec2-4121-981c-84c9846c58d0",
+"http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c"
+],
+"industrial-electronics|14": [
+"http://data.europa.eu/esco/skill/27db7f61-085f-481c-8e74-1c97b7649d90",
+"http://data.europa.eu/esco/skill/1e38f5be-bb7d-42c5-8301-c16cf400f8ee",
+"http://data.europa.eu/esco/skill/692ace70-7f97-4214-92bd-88f7637d8a44"
+],
+"industrial-electronics|15": [
+"http://data.europa.eu/esco/skill/19d82e9c-2801-4a83-8f81-c6ac4b0c02be",
+"http://data.europa.eu/esco/skill/a429bbd6-2952-4bad-b1b7-5a7a89abbed6",
+"http://data.europa.eu/esco/skill/fdeabe51-1d92-4770-acfe-eff9769b3d4f"
+],
+"industrial-electronics|16": [
+"http://data.europa.eu/esco/skill/1fea0bc2-a6fa-4fe8-b36f-7a3194f8ed1c",
+"http://data.europa.eu/esco/skill/57869946-cec2-4121-981c-84c9846c58d0",
+"http://data.europa.eu/esco/skill/56a13f47-ad7c-451f-81cf-e550107abc03"
+],
+"industrial-electronics|17": [
+"http://data.europa.eu/esco/skill/8682024b-2c8b-4de4-8cd7-23ea6169da57",
+"http://data.europa.eu/esco/skill/f7a4fb1d-d951-4c4c-8643-3212c0958f71",
+"http://data.europa.eu/esco/skill/942edf03-a450-4261-b65c-9b447fdddc51"
+],
+"industrial-electronics|18": [
+"http://data.europa.eu/esco/skill/aba2e61d-ef78-45bd-a9bc-392a718d4877",
+"http://data.europa.eu/esco/skill/b112ead8-6245-49bb-879f-07b1388a1c9b",
+"http://data.europa.eu/esco/skill/8f8fbcd8-d29b-43c4-a27b-8035b91f6ded"
+],
+"industrial-electronics|19": [
+"http://data.europa.eu/esco/skill/e73708c4-3a14-4ba6-a570-bbe8e0d00093",
+"http://data.europa.eu/esco/skill/a0b91437-6b10-4668-ac09-47e3981b3dc7",
+"http://data.europa.eu/esco/skill/25b291b5-8245-4d9d-b391-86a8a31d7109"
+],
+"industrial-electronics|20": [
+"http://data.europa.eu/esco/skill/e5e17773-3a63-40c5-99e4-10e036cf7b99",
+"http://data.europa.eu/esco/skill/0d6ad185-dc2c-46e7-b7f7-a01681c9fddb",
+"http://data.europa.eu/esco/skill/d2adf974-7868-4ede-bc48-9f88824ab250"
+],
+"industrial-electronics|21": [
+"http://data.europa.eu/esco/skill/6d12ac9b-5ec0-49b9-bd70-5a19352585cb",
+"http://data.europa.eu/esco/skill/bf4b6b71-3025-4129-babc-0e275804e058",
+"http://data.europa.eu/esco/skill/e5e17773-3a63-40c5-99e4-10e036cf7b99"
+],
+"industrial-electronics|22": [
+"http://data.europa.eu/esco/skill/86ff9a65-66eb-4c8f-93d8-22e0a467fc08",
+"http://data.europa.eu/esco/skill/f8b05146-5ffc-44a9-846b-63e3ad1fe187",
+"http://data.europa.eu/esco/skill/95b60442-3f03-47e3-8312-c7ea1e7528c3"
+],
+"industrial-electronics|23": [
+"http://data.europa.eu/esco/skill/f0ff6f10-cbb4-44c0-acd5-ed17046b1396",
+"http://data.europa.eu/esco/skill/cbeb1221-10ed-4676-a2a1-576718977001",
+"http://data.europa.eu/esco/skill/0256f6b0-f4a9-4c5e-9cfd-96d58a2a70fe"
+],
+"maths-and-statistics|0": [
+"http://data.europa.eu/esco/skill/1c8cf387-396b-4311-af1f-87f404bb1aa1",
+"http://data.europa.eu/esco/skill/264c14a5-d025-4916-a378-0a85f16adb3f",
+"http://data.europa.eu/esco/skill/edff6d20-660d-4d33-b412-9a5b664a14be"
+],
+"maths-and-statistics|1": [
+"http://data.europa.eu/esco/skill/78e5e436-d8e2-46ce-9940-7c8f7fd915e8",
+"http://data.europa.eu/esco/skill/03b9b491-fc9b-4868-914a-bf7cd47b5041",
+"http://data.europa.eu/esco/skill/4ccc18f0-1c17-4a02-88aa-52f06ede7195"
+],
+"maths-and-statistics|2": [
+"http://data.europa.eu/esco/skill/adc6dc11-3376-467b-96c5-9b0a21edc869",
+"http://data.europa.eu/esco/skill/db77825e-0f3e-47d0-abdb-356794484272",
+"http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186"
+],
+"maths-and-statistics|3": [
+"http://data.europa.eu/esco/skill/ea99e1f2-ad03-4bb3-8960-1227fc76bb2a",
+"http://data.europa.eu/esco/skill/8fb72af6-c2a9-4b12-aaf0-f5dbd4a9db9e",
+"http://data.europa.eu/esco/skill/dfce2aba-783e-4e17-9c17-e74aca505ec2"
+],
+"maths-and-statistics|4": [
+"http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22",
+"http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8",
+"http://data.europa.eu/esco/skill/c71e5209-dfb8-456d-a1ad-5ac657a92812"
+],
+"maths-and-statistics|5": [
+"http://data.europa.eu/esco/skill/1b70a55d-b8a4-49fc-96c6-15ab4cff2522",
+"http://data.europa.eu/esco/skill/0d6714c6-720e-4985-9791-5ab85d28da79",
+"http://data.europa.eu/esco/skill/a89a94fb-c417-49b4-a9a9-9a22e0f12697"
+],
+"maths-and-statistics|6": [
+"http://data.europa.eu/esco/skill/27910071-8dcd-40e5-9b58-7db56e9d6d2c",
+"http://data.europa.eu/esco/skill/a06907da-7037-45ef-846c-4b684c9b6f91",
+"http://data.europa.eu/esco/skill/0815979a-6506-47e2-951c-912414c98cbc"
+],
+"maths-and-statistics|7": [
+"http://data.europa.eu/esco/skill/c95c29fe-3971-46b7-80e9-1f7e75ba99b3",
+"http://data.europa.eu/esco/skill/ad59afe4-6f8a-4bc4-acfd-0f228277508a",
+"http://data.europa.eu/esco/skill/5d3798b0-d3a3-45ef-9df2-8b8756d4d79c"
+],
+"maths-and-statistics|8": [
+"http://data.europa.eu/esco/skill/f70b5f39-b8b6-407b-8c08-64fd65db79e9",
+"http://data.europa.eu/esco/skill/79c36c91-28a5-44b7-ab9b-7093b2d4b21e",
+"http://data.europa.eu/esco/skill/30d49832-84bd-4d97-9441-aef97a76a8d0"
+],
+"maths-and-statistics|9": [
+"http://data.europa.eu/esco/skill/fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0",
+"http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738",
+"http://data.europa.eu/esco/skill/6fc6f757-6baa-49fe-9a82-6ba6a52f2e13"
+],
+"maths-and-statistics|10": [
+"http://data.europa.eu/esco/skill/21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+"http://data.europa.eu/esco/skill/9cec5105-febf-4748-b2f6-067b304660eb",
+"http://data.europa.eu/esco/skill/fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0"
+],
+"maths-and-statistics|11": [
+"http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738",
+"http://data.europa.eu/esco/skill/5e80353d-53ed-4e64-a5ff-0e3ec52156fa",
+"http://data.europa.eu/esco/skill/6360a934-cc87-4954-9656-b32db20592e3"
+],
+"maths-and-statistics|12": [
+"http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+"http://data.europa.eu/esco/skill/8b0f73ff-d36b-4196-bb83-464c3a6ef07d",
+"http://data.europa.eu/esco/skill/870ac739-6eb1-42ed-8c3e-82af7c9e71d0"
+],
+"maths-and-statistics|13": [
+"http://data.europa.eu/esco/skill/5e80353d-53ed-4e64-a5ff-0e3ec52156fa",
+"http://data.europa.eu/esco/skill/8e91c9b3-45de-4db2-91df-138d10031cf0",
+"http://data.europa.eu/esco/skill/6f993130-082b-4732-b62f-52cdf2096ad9"
+],
+"maths-and-statistics|14": [
+"http://data.europa.eu/esco/skill/f2d57f41-43b4-4f5b-8100-3df5c21eda50",
+"http://data.europa.eu/esco/skill/e72ce847-f7a9-40b8-ac66-ce291a2121de",
+"http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9"
+],
+"maths-and-statistics|15": [
+"http://data.europa.eu/esco/skill/b758675a-b03b-4e4b-897c-57ca14b1a3d0",
+"http://data.europa.eu/esco/skill/1dabb413-18e8-48ed-a963-44978e67ad32",
+"http://data.europa.eu/esco/skill/978657cb-f84f-4ddd-a1c0-36bf7b3b8682"
+],
+"maths-and-statistics|16": [
+"http://data.europa.eu/esco/skill/b758675a-b03b-4e4b-897c-57ca14b1a3d0",
+"http://data.europa.eu/esco/skill/978657cb-f84f-4ddd-a1c0-36bf7b3b8682",
+"http://data.europa.eu/esco/skill/9b9dc550-351e-4dde-ac2b-7bd411e80e23"
+],
+"maths-and-statistics|17": [
+"http://data.europa.eu/esco/skill/b758675a-b03b-4e4b-897c-57ca14b1a3d0",
+"http://data.europa.eu/esco/skill/ebbecf54-a116-4fad-9d57-629179fd9403",
+"http://data.europa.eu/esco/skill/2daed3cc-2246-421f-beef-b7ed8eb8b4d5"
+],
+"maths-and-statistics|18": [
+"http://data.europa.eu/esco/skill/e207163b-7963-4c3e-9494-7a4bb000211b",
+"http://data.europa.eu/esco/skill/8ce60e03-6513-4530-84c4-feeacefcae85",
+"http://data.europa.eu/esco/skill/56c59e98-f133-48ad-9d01-f357a8e2c218"
+],
+"maths-and-statistics|19": [
+"http://data.europa.eu/esco/skill/669b75d8-671c-4a1c-8e0b-6466c513c27d",
+"http://data.europa.eu/esco/skill/a0cad388-3c4c-4786-b238-fc39f8c495af",
+"http://data.europa.eu/esco/skill/b74fd765-e1ae-4f56-a188-45cd782bca01"
+],
+"maths-and-statistics|20": [
+"http://data.europa.eu/esco/skill/bcadc519-00f4-43bc-9373-054f4ac717cb",
+"http://data.europa.eu/esco/skill/1dabb413-18e8-48ed-a963-44978e67ad32",
+"http://data.europa.eu/esco/skill/146eccdc-c52a-4d61-9406-3af617caa7d6"
+],
+"molecular-cell-biology-labs|0": [
+"http://data.europa.eu/esco/skill/80220259-7c78-46e1-abb6-1ddb4af68e7a",
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131",
+"http://data.europa.eu/esco/skill/a9a52adf-0bf3-4dee-aec3-4fdeb950538e"
+],
+"molecular-cell-biology-labs|1": [
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131",
+"http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+"http://data.europa.eu/esco/skill/6f571969-3640-4774-a9bc-fd2ef583fdec"
+],
+"molecular-cell-biology-labs|2": [
+"http://data.europa.eu/esco/skill/6f571969-3640-4774-a9bc-fd2ef583fdec",
+"http://data.europa.eu/esco/skill/89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+"http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8"
+],
+"molecular-cell-biology-labs|3": [
+"http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+"http://data.europa.eu/esco/skill/89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+"http://data.europa.eu/esco/skill/9b9662e0-100a-4314-9bdc-8146a7105c3d"
+],
+"molecular-cell-biology-labs|4": [
+"http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+"http://data.europa.eu/esco/skill/9359cabf-2521-4f8c-9abc-107f2aa70329",
+"http://data.europa.eu/esco/skill/d59d023b-8f28-4e67-9a41-aa36320e6c69"
+],
+"molecular-cell-biology-labs|5": [
+"http://data.europa.eu/esco/skill/9359cabf-2521-4f8c-9abc-107f2aa70329",
+"http://data.europa.eu/esco/skill/6b29b77f-7265-4dae-8309-78077f99ab60",
+"http://data.europa.eu/esco/skill/26a79a26-7e70-4727-bf1b-eb79febe388a"
+],
+"molecular-cell-biology-labs|6": [
+"http://data.europa.eu/esco/skill/99fc129e-360c-4174-9553-5c666a64a395",
+"http://data.europa.eu/esco/skill/2b1e2927-3542-48da-9063-02925e7562c1",
+"http://data.europa.eu/esco/skill/9b9662e0-100a-4314-9bdc-8146a7105c3d"
+],
+"molecular-cell-biology-labs|7": [
+"http://data.europa.eu/esco/skill/8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+"http://data.europa.eu/esco/skill/66b1758e-0999-44f9-87ab-bf22c8b92b37",
+"http://data.europa.eu/esco/skill/9433da85-70fa-4a25-8f96-71fa59dd1989"
+],
+"molecular-cell-biology-labs|8": [
+"http://data.europa.eu/esco/skill/e0e86af6-ecb7-446b-acdd-d70cf2e7daad",
+"http://data.europa.eu/esco/skill/1618ee1c-6753-456e-a171-3d7e5f75404a",
+"http://data.europa.eu/esco/skill/585593ef-d0a3-47a2-82da-14f26d75d83e"
+],
+"molecular-cell-biology-labs|9": [
+"http://data.europa.eu/esco/skill/99fc129e-360c-4174-9553-5c666a64a395",
+"http://data.europa.eu/esco/skill/c544a9f3-5945-4b54-afed-de0697852817",
+"http://data.europa.eu/esco/skill/d05d0dc5-95f6-4287-8884-f54fcfea5178"
+],
+"molecular-cell-biology-labs|10": [
+"http://data.europa.eu/esco/skill/b46b3e55-4a2b-4cb1-977f-87ce3cc2db2c",
+"http://data.europa.eu/esco/skill/a0cd5d35-a1f4-48bf-b78f-11faf4f1935f",
+"http://data.europa.eu/esco/skill/435b5eca-32b3-42c4-8826-a52c74e39a4d"
+],
+"molecular-cell-biology-labs|11": [
+"http://data.europa.eu/esco/skill/1f6579b0-11e6-4eb2-82d0-5f2d27cc11d6",
+"http://data.europa.eu/esco/skill/b46b3e55-4a2b-4cb1-977f-87ce3cc2db2c",
+"http://data.europa.eu/esco/skill/0449bf39-a288-4ecc-823a-3d194be5e932"
+],
+"molecular-cell-biology-labs|12": [
+"http://data.europa.eu/esco/skill/eaeb2b76-c095-4bad-89da-0ead3c10db59",
+"http://data.europa.eu/esco/skill/46a5e3ea-e276-4d84-a289-bd1187ac8cb1",
+"http://data.europa.eu/esco/skill/1d58c862-1100-438a-bea7-34e0c2a36055"
+],
+"molecular-cell-biology-labs|13": [
+"http://data.europa.eu/esco/skill/ecf2deca-8e91-4dd3-8315-a8b69d621492",
+"http://data.europa.eu/esco/skill/eaeb2b76-c095-4bad-89da-0ead3c10db59",
+"http://data.europa.eu/esco/skill/c3fb1757-a529-4336-8898-4e96cd99f95f"
+],
+"molecular-cell-biology-labs|14": [
+"http://data.europa.eu/esco/skill/3be9e2fe-d793-4f35-91ed-61fbc55ae7db",
+"http://data.europa.eu/esco/skill/f8c1295e-6666-4c47-aa1d-4b6936b464d0",
+"http://data.europa.eu/esco/skill/78bac337-ed76-45b6-bd7f-621841c997c4"
+],
+"molecular-cell-biology-labs|15": [
+"http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+"http://data.europa.eu/esco/skill/89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+"http://data.europa.eu/esco/skill/50f8b1de-747c-4967-9732-3db89c365261"
+],
+"molecular-cell-biology-labs|16": [
+"http://data.europa.eu/esco/skill/f2af6651-a600-4324-bd90-b22cbcd67068",
+"http://data.europa.eu/esco/skill/af7a7ae3-b803-4448-b0b0-a5a5af26e5a1",
+"http://data.europa.eu/esco/skill/3be9e2fe-d793-4f35-91ed-61fbc55ae7db"
+],
+"molecular-cell-biology-labs|17": [
+"http://data.europa.eu/esco/skill/66b1758e-0999-44f9-87ab-bf22c8b92b37",
+"http://data.europa.eu/esco/skill/41ef4b15-1c8c-488e-9abc-6731d8011312",
+"http://data.europa.eu/esco/skill/b5207591-6db2-4ace-af66-c79ad5176fe0"
+],
+"plurilingual-intercultural-education|0": [
+"http://data.europa.eu/esco/skill/5ca953f7-541d-4f67-bc55-7721348366cf",
+"http://data.europa.eu/esco/skill/98a999db-72d5-4657-a0b0-2f850afd4368",
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7"
+],
+"plurilingual-intercultural-education|1": [
+"http://data.europa.eu/esco/skill/77734d97-4376-4336-85a0-43f63c0eb399",
+"http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+"http://data.europa.eu/esco/skill/8e09fe66-2649-4179-81ef-91fefa3ceee8"
+],
+"plurilingual-intercultural-education|2": [
+"http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69",
+"http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f",
+"http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776"
+],
+"plurilingual-intercultural-education|3": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/77786157-8482-4c8c-82c6-999b85073c4d",
+"http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8"
+],
+"plurilingual-intercultural-education|4": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/77786157-8482-4c8c-82c6-999b85073c4d",
+"http://data.europa.eu/esco/skill/47101792-be87-41a4-b64f-713fbcea8277"
+],
+"plurilingual-intercultural-education|5": [
+"http://data.europa.eu/esco/skill/5de0599a-8fca-4cdd-a72d-f5d21af8eeb3",
+"http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f",
+"http://data.europa.eu/esco/skill/57beaad1-7c5e-4b17-a35f-31f49e1d7378"
+],
+"plurilingual-intercultural-education|6": [
+"http://data.europa.eu/esco/skill/c683335e-b862-44a5-9d37-fc85b39cf022",
+"http://data.europa.eu/esco/skill/98a999db-72d5-4657-a0b0-2f850afd4368",
+"http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac"
+],
+"plurilingual-intercultural-education|7": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/77786157-8482-4c8c-82c6-999b85073c4d",
+"http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8"
+],
+"plurilingual-intercultural-education|8": [
+"http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730",
+"http://data.europa.eu/esco/skill/e97733e8-5bf1-4c21-93c4-8bebbdabc394",
+"http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0"
+],
+"plurilingual-intercultural-education|9": [
+"http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+"http://data.europa.eu/esco/skill/47101792-be87-41a4-b64f-713fbcea8277",
+"http://data.europa.eu/esco/skill/5ca953f7-541d-4f67-bc55-7721348366cf"
+],
+"plurilingual-intercultural-education|10": [
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7",
+"http://data.europa.eu/esco/skill/7af90d6c-6f13-41f3-aca2-ef7d3e137f7c",
+"http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776"
+],
+"plurilingual-intercultural-education|11": [
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7",
+"http://data.europa.eu/esco/skill/810df100-e85a-4c13-b619-34030a75ecc2",
+"http://data.europa.eu/esco/skill/ddd9a8ce-4b07-4dba-b458-b0ac40bd3c8f"
+],
+"plurilingual-intercultural-education|12": [
+"http://data.europa.eu/esco/skill/7feca0cc-f0b3-470d-ba03-48c0f7cff286",
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7",
+"http://data.europa.eu/esco/skill/6bb0026e-3c7f-4b97-88bc-4da7d956b090"
+],
+"plurilingual-intercultural-education|13": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/77786157-8482-4c8c-82c6-999b85073c4d",
+"http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8"
+],
+"plurilingual-intercultural-education|14": [
+"http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69",
+"http://data.europa.eu/esco/skill/74bb0643-a15f-48ea-b12c-d98bf49cb317",
+"http://data.europa.eu/esco/skill/383955b1-9059-47e4-9028-67bb2fdb6be6"
+],
+"programming-fundamentals|0": [
+"http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+"http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730",
+"http://data.europa.eu/esco/skill/58d7a289-dafd-4363-833f-d1dc4140885e"
+],
+"programming-fundamentals|1": [
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+"http://data.europa.eu/esco/skill/2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+"http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410"
+],
+"programming-fundamentals|2": [
+"http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",
+"http://data.europa.eu/esco/skill/7a86907d-1fd5-4e8f-b0f1-f366a14f6f6d",
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164"
+],
+"programming-fundamentals|3": [
+"http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+"http://data.europa.eu/esco/skill/7234e847-451d-499a-9c7b-0050a4e758d6",
+"http://data.europa.eu/esco/skill/fd6ab598-d7b1-4cef-9e54-e8f1a725881c"
+],
+"programming-fundamentals|4": [
+"http://data.europa.eu/esco/skill/2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+"http://data.europa.eu/esco/skill/7d10fcb2-b368-48ab-996b-7c9fafcf68ed"
+],
+"programming-fundamentals|5": [
+"http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+"http://data.europa.eu/esco/skill/fc511e12-fe90-40a0-bec8-227abb5e4255",
+"http://data.europa.eu/esco/skill/dc0e2b6b-1932-437d-b251-b808ebb09979"
+],
+"programming-fundamentals|6": [
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/d15ce60f-ddab-41ce-ba56-398451b77b60"
+],
+"programming-fundamentals|7": [
+"http://data.europa.eu/esco/skill/902fb91c-3113-4004-9b4f-79aa86b638b7",
+"http://data.europa.eu/esco/skill/8c88d336-c249-4537-b26e-d679a85c4b9b",
+"http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e"
+],
+"programming-fundamentals|8": [
+"http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+"http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+"http://data.europa.eu/esco/skill/56a7f561-1d55-43c9-9cd7-36a0a9bc6c50"
+],
+"programming-fundamentals|9": [
+"http://data.europa.eu/esco/skill/6ad40ca3-dc34-4442-b23f-0b1b28936f56",
+"http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+"http://data.europa.eu/esco/skill/96eb286a-58b7-45ff-a916-5578d0b79b8c"
+],
+"programming-fundamentals|10": [
+"http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+"http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+"http://data.europa.eu/esco/skill/04f1b938-d4d4-4cb1-a863-982af76b9d93"
+],
+"programming-fundamentals|11": [
+"http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+"http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+"http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8"
+],
+"programming-fundamentals|12": [
+"http://data.europa.eu/esco/skill/d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+"http://data.europa.eu/esco/skill/fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0",
+"http://data.europa.eu/esco/skill/b18aa3d0-4f04-4b25-b983-21bf9ffb6ef6"
+],
+"programming-fundamentals|13": [
+"http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+"http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410",
+"http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333"
+],
+"programming-fundamentals|14": [
+"http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e",
+"http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",
+"http://data.europa.eu/esco/skill/ba93b71b-c433-4a01-8246-ed2daa85a9a2"
+],
+"programming-fundamentals|15": [
+"http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e",
+"http://data.europa.eu/esco/skill/dc298fac-7ab4-4feb-9b43-33d947d7703e",
+"http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033"
+],
+"programming-fundamentals|16": [
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",
+"http://data.europa.eu/esco/skill/dcdd5ddf-82a6-4ac3-8edc-d4b23cae9a88"
+],
+"programming-fundamentals|17": [
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/4350c38d-0fe9-4ca7-bab9-40ed7f72b04f"
+],
+"programming-fundamentals|18": [
+"http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+"http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+"http://data.europa.eu/esco/skill/8785ccda-6f9f-4cf3-9033-fda10653d0be"
+],
+"programming-fundamentals|19": [
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/495ce586-09d7-4cec-83d7-2821be6590c4",
+"http://data.europa.eu/esco/skill/5ef0c719-5bcb-49f8-b8eb-824388225333"
+],
+"programming-fundamentals|20": [
+"http://data.europa.eu/esco/skill/8c88d336-c249-4537-b26e-d679a85c4b9b",
+"http://data.europa.eu/esco/skill/9b9de2a4-d8af-4a7b-933a-a8334ae60067",
+"http://data.europa.eu/esco/skill/6ad40ca3-dc34-4442-b23f-0b1b28936f56"
+],
+"programming-fundamentals|21": [
+"http://data.europa.eu/esco/skill/902fb91c-3113-4004-9b4f-79aa86b638b7",
+"http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+],
+"programming-fundamentals|22": [
+"http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+"http://data.europa.eu/esco/skill/b0096dc5-2e2d-4bc1-8172-05bf486c3968",
+"http://data.europa.eu/esco/skill/7d5ff73e-7bea-436d-974f-3a51ce24a138"
+],
+"programming-fundamentals|23": [
+"http://data.europa.eu/esco/skill/77e7cb08-2c6f-42ab-881b-b34b2318acbe",
+"http://data.europa.eu/esco/skill/71dde84c-0058-4c52-a556-523369333db8",
+"http://data.europa.eu/esco/skill/9c0ac2f1-6ed5-4413-9831-e8e3f8b0d695"
+],
+"programming-fundamentals|24": [
+"http://data.europa.eu/esco/skill/a7f0fbe0-c546-4f30-8e41-34a58c64567e",
+"http://data.europa.eu/esco/skill/26532713-d18f-4e5c-8365-1f57e00f8422",
+"http://data.europa.eu/esco/skill/022dc430-872a-473a-9cf4-fed4895e58ad"
+],
+"tourism-economics|0": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/eb44d926-143f-4921-8150-4e537434b904",
+"http://data.europa.eu/esco/skill/8318ca1f-117e-4a21-a07a-5d7515a21035"
+],
+"tourism-economics|1": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/8318ca1f-117e-4a21-a07a-5d7515a21035",
+"http://data.europa.eu/esco/skill/7feca0cc-f0b3-470d-ba03-48c0f7cff286"
+],
+"tourism-economics|2": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/350c932d-f9b3-4adb-a5cc-cd5cff4a1912",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376"
+],
+"tourism-economics|3": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/c0f624dd-080d-4577-b300-2e7cfcfaa6bf",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0"
+],
+"tourism-economics|4": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/c0f624dd-080d-4577-b300-2e7cfcfaa6bf",
+"http://data.europa.eu/esco/skill/d800d4d8-df1c-4b41-99fe-88dd0f982e9c"
+],
+"tourism-economics|5": [
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/ae62a626-040b-4cea-8853-8fd7e269e1d1"
+],
+"tourism-economics|6": [
+"http://data.europa.eu/esco/skill/7feca0cc-f0b3-470d-ba03-48c0f7cff286",
+"http://data.europa.eu/esco/skill/8318ca1f-117e-4a21-a07a-5d7515a21035",
+"http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271"
+],
+"tourism-economics|7": [
+"http://data.europa.eu/esco/skill/6a8e9cfe-b337-406b-8549-7db7cdc93c96",
+"http://data.europa.eu/esco/skill/ae62a626-040b-4cea-8853-8fd7e269e1d1",
+"http://data.europa.eu/esco/skill/f975091a-e5a5-4472-ac17-11680e53e98f"
+],
+"tourism-economics|8": [
+"http://data.europa.eu/esco/skill/eb44d926-143f-4921-8150-4e537434b904",
+"http://data.europa.eu/esco/skill/88af9294-b697-4687-ae19-aefbb6234dfa",
+"http://data.europa.eu/esco/skill/fcb2b5f4-3a64-42f2-987a-073bea986104"
+],
+"tourism-economics|9": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/c0f624dd-080d-4577-b300-2e7cfcfaa6bf"
+],
+"tourism-economics|10": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/ae62a626-040b-4cea-8853-8fd7e269e1d1",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0"
+],
+"tourism-economics|11": [
+"http://data.europa.eu/esco/skill/350c932d-f9b3-4adb-a5cc-cd5cff4a1912",
+"http://data.europa.eu/esco/skill/b3eb90eb-73d0-43b9-b000-47f3f0f34563",
+"http://data.europa.eu/esco/skill/c9885d0c-afac-48a1-88b4-3c3482192947"
+],
+"tourism-economics|12": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/c0f624dd-080d-4577-b300-2e7cfcfaa6bf",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0"
+],
+"tourism-economics|13": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/bc8db683-947d-456b-ba8a-be711b777fda",
+"http://data.europa.eu/esco/skill/ad89f303-4ba6-4868-b0ca-b2ad341240ab"
+],
+"tourism-economics|14": [
+"http://data.europa.eu/esco/skill/183134a2-3f8e-4a38-9e81-35c2bec0272b",
+"http://data.europa.eu/esco/skill/1c460d2d-90c6-4fc9-ad49-febb6e15605a",
+"http://data.europa.eu/esco/skill/2fb2d647-05c1-4e6f-9d4f-62e813db2954"
+],
+"tourism-economics|15": [
+"http://data.europa.eu/esco/skill/ee96ef27-0d69-4ca8-ae48-4e88c1f3e15c",
+"http://data.europa.eu/esco/skill/b011c8b4-76e1-4bbc-8bb9-1d205e7b618a",
+"http://data.europa.eu/esco/skill/8770350e-746f-4adb-9556-18ca68104be6"
+],
+"tourism-economics|16": [
+"http://data.europa.eu/esco/skill/1b1cf435-46ba-4471-afda-5029b36b3862",
+"http://data.europa.eu/esco/skill/f78d5c04-a440-4068-90c2-fab03409a911",
+"http://data.europa.eu/esco/skill/5c003e77-867f-4213-b7e9-0a4671362646"
+],
+"tourism-economics|17": [
+"http://data.europa.eu/esco/skill/bc8db683-947d-456b-ba8a-be711b777fda",
+"http://data.europa.eu/esco/skill/c0f624dd-080d-4577-b300-2e7cfcfaa6bf",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376"
+],
+"tourism-economics|18": [
+"http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271"
+],
+"tourism-economics|19": [
+"http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271",
+"http://data.europa.eu/esco/skill/7feca0cc-f0b3-470d-ba03-48c0f7cff286",
+"http://data.europa.eu/esco/skill/6c2182f9-9068-42e8-8855-31252d62fbb0"
+]
+},
+"course_lines_rerank": {
+"industrial-electronics|0": [
+"http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+"http://data.europa.eu/esco/skill/aec4c9bf-9c44-4f9d-99f1-70011cebe1a8",
+"http://data.europa.eu/esco/skill/cb1a2fbf-242d-4a4e-a466-588378f124c1"
+],
+"industrial-electronics|1": [
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+"http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4",
+"http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e"
+],
+"industrial-electronics|2": [
+"http://data.europa.eu/esco/skill/70bc4cfe-16c8-4433-a873-15ea8620453e",
+"http://data.europa.eu/esco/skill/b92758d4-4591-4df1-9ceb-f907aa71ebd9",
+"http://data.europa.eu/esco/skill/cb1a2fbf-242d-4a4e-a466-588378f124c1"
+],
+"industrial-electronics|3": [
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+"http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4",
+"http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08"
+],
+"industrial-electronics|4": [
+"http://data.europa.eu/esco/skill/8a2f841c-fe35-46c0-90bd-51858a88a83b",
+"http://data.europa.eu/esco/skill/95c35c3a-035f-47c2-90cf-7e934d20fc08",
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627"
+],
+"industrial-electronics|5": [
+"http://data.europa.eu/esco/skill/4ed385bf-3e87-476a-9f06-08c2e801133a",
+"http://data.europa.eu/esco/skill/f9b52e2d-56a7-48ca-b04d-2fc6436fcd4f",
+"http://data.europa.eu/esco/skill/415cb0c2-e169-4f99-ba3e-d1c433b75368"
+],
+"industrial-electronics|6": [
+"http://data.europa.eu/esco/skill/9ba355be-f119-42b6-a7d6-52f6ce2e4a3f",
+"http://data.europa.eu/esco/skill/6d12ac9b-5ec0-49b9-bd70-5a19352585cb",
+"http://data.europa.eu/esco/skill/77bf865e-6360-424f-9d77-ce03918c7dcf"
+],
+"industrial-electronics|7": [
+"http://data.europa.eu/esco/skill/baf501a8-f0fe-4ad7-9b69-8e920fa1a87b",
+"http://data.europa.eu/esco/skill/0de6bca4-f3aa-452a-8e10-d355b2c1bfc4",
+"http://data.europa.eu/esco/skill/0e9e3a56-3b26-4fa5-91df-6d9bfbea4259"
+],
+"industrial-electronics|8": [
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+"http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568",
+"http://data.europa.eu/esco/skill/7c455b13-bc86-40bc-bedb-4f7c35e685b4"
+],
+"industrial-electronics|9": [
+"http://data.europa.eu/esco/skill/c4d86aca-6c99-4881-84ec-19ac6ab7e87d",
+"http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e",
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627"
+],
+"industrial-electronics|10": [
+"http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568",
+"http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e",
+"http://data.europa.eu/esco/skill/fe96f581-4905-4282-819c-922c68bda989"
+],
+"industrial-electronics|11": [
+"http://data.europa.eu/esco/skill/270de514-3206-4cf9-b122-0f148ab06fa1",
+"http://data.europa.eu/esco/skill/429f440f-9dc4-48d3-80ae-e58fce165cca",
+"http://data.europa.eu/esco/skill/3f6dc31c-ceef-4e93-9d8a-b4b862cf9b51"
+],
+"industrial-electronics|12": [
+"http://data.europa.eu/esco/skill/2964011e-f828-4c6c-b98b-51e984d66365",
+"http://data.europa.eu/esco/skill/2164e860-7f20-48bc-b98c-5d9f8a561550",
+"http://data.europa.eu/esco/skill/f6424ebb-8401-446b-9f7e-10d7c854da02"
+],
+"industrial-electronics|13": [
+"http://data.europa.eu/esco/skill/02c71cde-f513-43da-8952-0974763c7568",
+"http://data.europa.eu/esco/skill/ee1417ac-4e9a-4102-b89a-528ab4ffba13",
+"http://data.europa.eu/esco/skill/9a25b5b8-8b41-4dcd-8bd7-0034542836a2"
+],
+"industrial-electronics|14": [
+"http://data.europa.eu/esco/skill/51729032-56d3-4092-9dd8-23d6cbd97511",
+"http://data.europa.eu/esco/skill/1e38f5be-bb7d-42c5-8301-c16cf400f8ee",
+"http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e"
+],
+"industrial-electronics|15": [
+"http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c",
+"http://data.europa.eu/esco/skill/4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+"http://data.europa.eu/esco/skill/3c6fe585-7d12-4315-b579-e30c042088ce"
+],
+"industrial-electronics|16": [
+"http://data.europa.eu/esco/skill/c4d86aca-6c99-4881-84ec-19ac6ab7e87d",
+"http://data.europa.eu/esco/skill/c8ac1986-38fa-43b2-89dc-50a4beeb420e",
+"http://data.europa.eu/esco/skill/3e40c7d0-0e36-4b33-bc33-0aa87eda0561"
+],
+"industrial-electronics|17": [
+"http://data.europa.eu/esco/skill/8682024b-2c8b-4de4-8cd7-23ea6169da57",
+"http://data.europa.eu/esco/skill/2847f2cd-36e2-42f2-91bc-ede7aacdfaaf",
+"http://data.europa.eu/esco/skill/5d71a91f-cc72-4b66-b6e3-d75ecc05e235"
+],
+"industrial-electronics|18": [
+"http://data.europa.eu/esco/skill/aba2e61d-ef78-45bd-a9bc-392a718d4877",
+"http://data.europa.eu/esco/skill/b112ead8-6245-49bb-879f-07b1388a1c9b",
+"http://data.europa.eu/esco/skill/8687dc15-34f7-48cc-8c76-2e7b45fccfc9"
+],
+"industrial-electronics|19": [
+"http://data.europa.eu/esco/skill/90d04cf8-dcc1-45cf-93e1-a2eba80aed6f",
+"http://data.europa.eu/esco/skill/4ed385bf-3e87-476a-9f06-08c2e801133a",
+"http://data.europa.eu/esco/skill/e72ce847-f7a9-40b8-ac66-ce291a2121de"
+],
+"industrial-electronics|20": [
+"http://data.europa.eu/esco/skill/e5e17773-3a63-40c5-99e4-10e036cf7b99",
+"http://data.europa.eu/esco/skill/d2adf974-7868-4ede-bc48-9f88824ab250",
+"http://data.europa.eu/esco/skill/80d8e893-44ef-442a-a796-f1660acd570e"
+],
+"industrial-electronics|21": [
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627",
+"http://data.europa.eu/esco/skill/8a2f841c-fe35-46c0-90bd-51858a88a83b",
+"http://data.europa.eu/esco/skill/e5e17773-3a63-40c5-99e4-10e036cf7b99"
+],
+"industrial-electronics|22": [
+"http://data.europa.eu/esco/skill/86ff9a65-66eb-4c8f-93d8-22e0a467fc08",
+"http://data.europa.eu/esco/skill/1177a1e9-213a-477b-b57c-364368c68b95",
+"http://data.europa.eu/esco/skill/557d1221-0235-4a48-ada5-8fca73443627"
+],
+"industrial-electronics|23": [
+"http://data.europa.eu/esco/skill/ee1417ac-4e9a-4102-b89a-528ab4ffba13",
+"http://data.europa.eu/esco/skill/8a2f841c-fe35-46c0-90bd-51858a88a83b",
+"http://data.europa.eu/esco/skill/cbeb1221-10ed-4676-a2a1-576718977001"
+],
+"maths-and-statistics|0": [
+"http://data.europa.eu/esco/skill/6fc6f757-6baa-49fe-9a82-6ba6a52f2e13",
+"http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c",
+"http://data.europa.eu/esco/skill/c9f4efcd-e16a-4515-a0cb-60c6c479853d"
+],
+"maths-and-statistics|1": [
+"http://data.europa.eu/esco/skill/03b9b491-fc9b-4868-914a-bf7cd47b5041",
+"http://data.europa.eu/esco/skill/adc6dc11-3376-467b-96c5-9b0a21edc869",
+"http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186"
+],
+"maths-and-statistics|2": [
+"http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186",
+"http://data.europa.eu/esco/skill/5dd01a1e-7ba0-4b7f-a76c-ed811c12bfde",
+"http://data.europa.eu/esco/skill/71a6ac5f-f220-4bdc-95b7-b1b2e640fec5"
+],
+"maths-and-statistics|3": [
+"http://data.europa.eu/esco/skill/6fc6f757-6baa-49fe-9a82-6ba6a52f2e13",
+"http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+"http://data.europa.eu/esco/skill/1f403e44-7a79-4b91-b86a-e406208be161"
+],
+"maths-and-statistics|4": [
+"http://data.europa.eu/esco/skill/0760bfac-9a03-427a-ad84-ccd33a2f2ae8",
+"http://data.europa.eu/esco/skill/68ef0e4d-5542-4e64-84f4-752cce5a3c22",
+"http://data.europa.eu/esco/skill/4d3f3068-9b6a-4f33-bfa5-a7b298bfd303"
+],
+"maths-and-statistics|5": [
+"http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+"http://data.europa.eu/esco/skill/4a193795-fa63-414e-9f2e-bfdb3924571e",
+"http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5"
+],
+"maths-and-statistics|6": [
+"http://data.europa.eu/esco/skill/c94dd931-f568-48e2-9a1c-922f1ce21f67",
+"http://data.europa.eu/esco/skill/06670261-ea6b-4b52-a915-c7d4ff837f74",
+"http://data.europa.eu/esco/skill/5b6fb4d6-582e-4187-9f17-f6e582f8714f"
+],
+"maths-and-statistics|7": [
+"http://data.europa.eu/esco/skill/c95c29fe-3971-46b7-80e9-1f7e75ba99b3",
+"http://data.europa.eu/esco/skill/2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+"http://data.europa.eu/esco/skill/5354a726-ee64-4f34-90f8-8436f9f374b8"
+],
+"maths-and-statistics|8": [
+"http://data.europa.eu/esco/skill/79c36c91-28a5-44b7-ab9b-7093b2d4b21e",
+"http://data.europa.eu/esco/skill/f70b5f39-b8b6-407b-8c08-64fd65db79e9",
+"http://data.europa.eu/esco/skill/adc6dc11-3376-467b-96c5-9b0a21edc869"
+],
+"maths-and-statistics|9": [
+"http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+"http://data.europa.eu/esco/skill/fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0",
+"http://data.europa.eu/esco/skill/e72ce847-f7a9-40b8-ac66-ce291a2121de"
+],
+"maths-and-statistics|10": [
+"http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+"http://data.europa.eu/esco/skill/fce09eac-0b2d-4a50-bdcd-9dff4edfd9d0",
+"http://data.europa.eu/esco/skill/71a6ac5f-f220-4bdc-95b7-b1b2e640fec5"
+],
+"maths-and-statistics|11": [
+"http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+"http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186",
+"http://data.europa.eu/esco/skill/a5826fe3-8df6-4fa8-adad-b7116864588f"
+],
+"maths-and-statistics|12": [
+"http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+"http://data.europa.eu/esco/skill/71a6ac5f-f220-4bdc-95b7-b1b2e640fec5",
+"http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c"
+],
+"maths-and-statistics|13": [
+"http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
+"http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c",
+"http://data.europa.eu/esco/skill/c9f4efcd-e16a-4515-a0cb-60c6c479853d"
+],
+"maths-and-statistics|14": [
+"http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+"http://data.europa.eu/esco/skill/57231a22-4da7-49c8-97b8-75672feadf1e",
+"http://data.europa.eu/esco/skill/6360a934-cc87-4954-9656-b32db20592e3"
+],
+"maths-and-statistics|15": [
+"http://data.europa.eu/esco/skill/b758675a-b03b-4e4b-897c-57ca14b1a3d0",
+"http://data.europa.eu/esco/skill/1dabb413-18e8-48ed-a963-44978e67ad32",
+"http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"
+],
+"maths-and-statistics|16": [
+"http://data.europa.eu/esco/skill/b758675a-b03b-4e4b-897c-57ca14b1a3d0",
+"http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+"http://data.europa.eu/esco/skill/6360a934-cc87-4954-9656-b32db20592e3"
+],
+"maths-and-statistics|17": [
+"http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+"http://data.europa.eu/esco/skill/b758675a-b03b-4e4b-897c-57ca14b1a3d0",
+"http://data.europa.eu/esco/skill/4a193795-fa63-414e-9f2e-bfdb3924571e"
+],
+"maths-and-statistics|18": [
+"http://data.europa.eu/esco/skill/4d3f3068-9b6a-4f33-bfa5-a7b298bfd303",
+"http://data.europa.eu/esco/skill/06670261-ea6b-4b52-a915-c7d4ff837f74",
+"http://data.europa.eu/esco/skill/b74fd765-e1ae-4f56-a188-45cd782bca01"
+],
+"maths-and-statistics|19": [
+"http://data.europa.eu/esco/skill/b74fd765-e1ae-4f56-a188-45cd782bca01",
+"http://data.europa.eu/esco/skill/4d3f3068-9b6a-4f33-bfa5-a7b298bfd303",
+"http://data.europa.eu/esco/skill/6360a934-cc87-4954-9656-b32db20592e3"
+],
+"maths-and-statistics|20": [
+"http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+"http://data.europa.eu/esco/skill/4d3f3068-9b6a-4f33-bfa5-a7b298bfd303",
+"http://data.europa.eu/esco/skill/a261c61a-29b8-4b6a-a283-e5a7d5077352"
+],
+"molecular-cell-biology-labs|0": [
+"http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131",
+"http://data.europa.eu/esco/skill/055192dc-f16c-4855-835d-19cac6ff20aa"
+],
+"molecular-cell-biology-labs|1": [
+"http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+"http://data.europa.eu/esco/skill/6f571969-3640-4774-a9bc-fd2ef583fdec",
+"http://data.europa.eu/esco/skill/0b917c3e-e49f-40d9-8f95-3bc8e9c06fd2"
+],
+"molecular-cell-biology-labs|2": [
+"http://data.europa.eu/esco/skill/6f571969-3640-4774-a9bc-fd2ef583fdec",
+"http://data.europa.eu/esco/skill/82fadde2-45cc-4734-bace-dadafdeaa41f",
+"http://data.europa.eu/esco/skill/50f8b1de-747c-4967-9732-3db89c365261"
+],
+"molecular-cell-biology-labs|3": [
+"http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+"http://data.europa.eu/esco/skill/d05d0dc5-95f6-4287-8884-f54fcfea5178",
+"http://data.europa.eu/esco/skill/36ff57b0-637d-4a83-a0e8-d14f86f9f078"
+],
+"molecular-cell-biology-labs|4": [
+"http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+"http://data.europa.eu/esco/skill/4fea6307-bdc0-423d-ad63-c61755c14522",
+"http://data.europa.eu/esco/skill/9fb9f552-917f-4d26-acfb-bbe6d1005b90"
+],
+"molecular-cell-biology-labs|5": [
+"http://data.europa.eu/esco/skill/6b29b77f-7265-4dae-8309-78077f99ab60",
+"http://data.europa.eu/esco/skill/7837ef5c-2c81-4a89-8227-b4d4f1f7331e",
+"http://data.europa.eu/esco/skill/3aeab77e-daa2-4851-95fc-d236c3b5718e"
+],
+"molecular-cell-biology-labs|6": [
+"http://data.europa.eu/esco/skill/2b1e2927-3542-48da-9063-02925e7562c1",
+"http://data.europa.eu/esco/skill/99fc129e-360c-4174-9553-5c666a64a395",
+"http://data.europa.eu/esco/skill/c544a9f3-5945-4b54-afed-de0697852817"
+],
+"molecular-cell-biology-labs|7": [
+"http://data.europa.eu/esco/skill/055192dc-f16c-4855-835d-19cac6ff20aa",
+"http://data.europa.eu/esco/skill/8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+"http://data.europa.eu/esco/skill/35ce6e9f-ec73-4617-8f4d-bd6b241c7d90"
+],
+"molecular-cell-biology-labs|8": [
+"http://data.europa.eu/esco/skill/6b29b77f-7265-4dae-8309-78077f99ab60",
+"http://data.europa.eu/esco/skill/1618ee1c-6753-456e-a171-3d7e5f75404a",
+"http://data.europa.eu/esco/skill/3aeab77e-daa2-4851-95fc-d236c3b5718e"
+],
+"molecular-cell-biology-labs|9": [
+"http://data.europa.eu/esco/skill/99fc129e-360c-4174-9553-5c666a64a395",
+"http://data.europa.eu/esco/skill/c544a9f3-5945-4b54-afed-de0697852817",
+"http://data.europa.eu/esco/skill/c3c2420c-ce9a-4371-8eed-1db479c3a562"
+],
+"molecular-cell-biology-labs|10": [
+"http://data.europa.eu/esco/skill/a0cd5d35-a1f4-48bf-b78f-11faf4f1935f",
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131",
+"http://data.europa.eu/esco/skill/09cb71d5-08e2-4d71-b05e-a5310c4b118a"
+],
+"molecular-cell-biology-labs|11": [
+"http://data.europa.eu/esco/skill/a9a52adf-0bf3-4dee-aec3-4fdeb950538e",
+"http://data.europa.eu/esco/skill/cd4b9e72-a18d-44bd-b227-14bbdd162dc1",
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131"
+],
+"molecular-cell-biology-labs|12": [
+"http://data.europa.eu/esco/skill/1b61166d-0495-4f16-aff0-f564d3a8afb3",
+"http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+"http://data.europa.eu/esco/skill/b957fa5e-2efe-44ab-ac14-13371e7554d2"
+],
+"molecular-cell-biology-labs|13": [
+"http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131",
+"http://data.europa.eu/esco/skill/ecf2deca-8e91-4dd3-8315-a8b69d621492"
+],
+"molecular-cell-biology-labs|14": [
+"http://data.europa.eu/esco/skill/3be9e2fe-d793-4f35-91ed-61fbc55ae7db",
+"http://data.europa.eu/esco/skill/c3108ed8-de97-41fc-9ff7-8c028e662734",
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131"
+],
+"molecular-cell-biology-labs|15": [
+"http://data.europa.eu/esco/skill/19bf4fdc-c0aa-40c5-b531-35ed408067a8",
+"http://data.europa.eu/esco/skill/8316979b-df5a-4dc7-98ef-61ec6a10df84",
+"http://data.europa.eu/esco/skill/ed3f3dba-3a35-4ed5-b113-67f4d10ef4c8"
+],
+"molecular-cell-biology-labs|16": [
+"http://data.europa.eu/esco/skill/841ec8d9-ff33-4e76-af59-27ace79c2932",
+"http://data.europa.eu/esco/skill/604671e1-89a6-42a0-a3a2-075e52899131",
+"http://data.europa.eu/esco/skill/46d64d3c-22d6-4186-b2a7-9765e6585eae"
+],
+"molecular-cell-biology-labs|17": [
+"http://data.europa.eu/esco/skill/06bf61f2-9df5-489d-8268-49fd8e3c34d3",
+"http://data.europa.eu/esco/skill/055192dc-f16c-4855-835d-19cac6ff20aa",
+"http://data.europa.eu/esco/skill/70bc4cfe-16c8-4433-a873-15ea8620453e"
+],
+"plurilingual-intercultural-education|0": [
+"http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+"http://data.europa.eu/esco/skill/5ca953f7-541d-4f67-bc55-7721348366cf",
+"http://data.europa.eu/esco/skill/4b5d4fe3-4280-47c0-b1d2-ab08ace85557"
+],
+"plurilingual-intercultural-education|1": [
+"http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+"http://data.europa.eu/esco/skill/4b5d4fe3-4280-47c0-b1d2-ab08ace85557",
+"http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac"
+],
+"plurilingual-intercultural-education|2": [
+"http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69",
+"http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f",
+"http://data.europa.eu/esco/skill/b8df1689-6763-437d-bfca-fe03d43f36c3"
+],
+"plurilingual-intercultural-education|3": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+"http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac"
+],
+"plurilingual-intercultural-education|4": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/b2a9587a-49a4-4384-b134-0d394be806e3",
+"http://data.europa.eu/esco/skill/59eb177a-2f30-4943-8b30-5f87dd51a80d"
+],
+"plurilingual-intercultural-education|5": [
+"http://data.europa.eu/esco/skill/d0b85dca-a0b7-48be-a873-d011c49e32c7",
+"http://data.europa.eu/esco/skill/c5449667-9b40-4114-8d74-f51177669984",
+"http://data.europa.eu/esco/skill/5de0599a-8fca-4cdd-a72d-f5d21af8eeb3"
+],
+"plurilingual-intercultural-education|6": [
+"http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac",
+"http://data.europa.eu/esco/skill/56e30a60-0a87-4631-85ea-c69bc8bd0519",
+"http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8"
+],
+"plurilingual-intercultural-education|7": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac",
+"http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8"
+],
+"plurilingual-intercultural-education|8": [
+"http://data.europa.eu/esco/skill/daea23cb-c46e-4dc7-b0ac-882ecff74f40",
+"http://data.europa.eu/esco/skill/e97733e8-5bf1-4c21-93c4-8bebbdabc394",
+"http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730"
+],
+"plurilingual-intercultural-education|9": [
+"http://data.europa.eu/esco/skill/9bf266a6-188b-4d17-a22f-2f266d76832b",
+"http://data.europa.eu/esco/skill/253f889e-a10d-442a-849d-614969793776",
+"http://data.europa.eu/esco/skill/4b5d4fe3-4280-47c0-b1d2-ab08ace85557"
+],
+"plurilingual-intercultural-education|10": [
+"http://data.europa.eu/esco/skill/7af90d6c-6f13-41f3-aca2-ef7d3e137f7c",
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7",
+"http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac"
+],
+"plurilingual-intercultural-education|11": [
+"http://data.europa.eu/esco/skill/810df100-e85a-4c13-b619-34030a75ecc2",
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7",
+"http://data.europa.eu/esco/skill/2de4572a-4724-4f76-afc2-72a568a264ac"
+],
+"plurilingual-intercultural-education|12": [
+"http://data.europa.eu/esco/skill/c76ea1b8-25a3-4084-a684-dcf10b7c880c",
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7",
+"http://data.europa.eu/esco/skill/7af90d6c-6f13-41f3-aca2-ef7d3e137f7c"
+],
+"plurilingual-intercultural-education|13": [
+"http://data.europa.eu/esco/skill/e3ef4981-2cba-4b34-b273-728c3a33d04f",
+"http://data.europa.eu/esco/skill/d0b85dca-a0b7-48be-a873-d011c49e32c7",
+"http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f"
+],
+"plurilingual-intercultural-education|14": [
+"http://data.europa.eu/esco/skill/a9ead737-a7cd-4046-adea-1ff7326db09f",
+"http://data.europa.eu/esco/skill/89a1fa04-5a83-4c56-9b25-48ef48cdbc69",
+"http://data.europa.eu/esco/skill/b2a9587a-49a4-4384-b134-0d394be806e3"
+],
+"programming-fundamentals|0": [
+"http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730",
+"http://data.europa.eu/esco/skill/fd311456-d8d2-43ca-b6be-a66bbff90302",
+"http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97"
+],
+"programming-fundamentals|1": [
+"http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+"http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164"
+],
+"programming-fundamentals|2": [
+"http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+"http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",
+"http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d"
+],
+"programming-fundamentals|3": [
+"http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339",
+"http://data.europa.eu/esco/skill/629685b8-5f9e-4522-8cff-b3e2c4ec625a",
+"http://data.europa.eu/esco/skill/93aaf65c-5aad-4e6f-a7ba-ce9bf7c0e6e6"
+],
+"programming-fundamentals|4": [
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+"http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+"http://data.europa.eu/esco/skill/7b5cce4d-c7fe-4119-b48f-70aa05391787"
+],
+"programming-fundamentals|5": [
+"http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+"http://data.europa.eu/esco/skill/54936e0e-2e1c-4b04-b73d-720b85a3f907",
+"http://data.europa.eu/esco/skill/284e28fc-7218-4ebc-a4bc-406f95f26d8e"
+],
+"programming-fundamentals|6": [
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+"http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+],
+"programming-fundamentals|7": [
+"http://data.europa.eu/esco/skill/7a17d7ce-01a2-4746-bbcc-22ffe22fa16e",
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/310da5da-517c-4496-a673-92001098a2b7"
+],
+"programming-fundamentals|8": [
+"http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+"http://data.europa.eu/esco/skill/56a7f561-1d55-43c9-9cd7-36a0a9bc6c50",
+"http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794"
+],
+"programming-fundamentals|9": [
+"http://data.europa.eu/esco/skill/6ad40ca3-dc34-4442-b23f-0b1b28936f56",
+"http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"
+],
+"programming-fundamentals|10": [
+"http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+"http://data.europa.eu/esco/skill/7b5cce4d-c7fe-4119-b48f-70aa05391787"
+],
+"programming-fundamentals|11": [
+"http://data.europa.eu/esco/skill/fecf8a0d-62c4-4e71-9b03-0f4fc2ad7bf5",
+"http://data.europa.eu/esco/skill/906323f4-00c4-4c3b-ab5a-8af77be3456e",
+"http://data.europa.eu/esco/skill/03ff0d53-573a-47a0-a0ad-1995815a4339"
+],
+"programming-fundamentals|12": [
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+"http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+"http://data.europa.eu/esco/skill/d1a2b81b-a3b5-4e4c-958f-e361254c295e"
+],
+"programming-fundamentals|13": [
+"http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+"http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+"http://data.europa.eu/esco/skill/7482a123-e801-48de-9733-262125671410"
+],
+"programming-fundamentals|14": [
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+"http://data.europa.eu/esco/skill/ba93b71b-c433-4a01-8246-ed2daa85a9a2",
+"http://data.europa.eu/esco/skill/4bf59dde-8a03-483f-976a-45764f1e6d6f"
+],
+"programming-fundamentals|15": [
+"http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e",
+"http://data.europa.eu/esco/skill/3e23db60-0c3d-498a-a6ac-ffbed0ecb033",
+"http://data.europa.eu/esco/skill/b63ba4e4-ebf4-4e17-b0d6-662244022a4f"
+],
+"programming-fundamentals|16": [
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+"http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96"
+],
+"programming-fundamentals|17": [
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+"http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+"http://data.europa.eu/esco/skill/8696aff0-18c0-4ba6-a4d0-9a21861b3e5e"
+],
+"programming-fundamentals|18": [
+"http://data.europa.eu/esco/skill/c2999f0c-eb37-4cdf-b9b0-82107b628794",
+"http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"
+],
+"programming-fundamentals|19": [
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+"http://data.europa.eu/esco/skill/e8d9ce55-7bc3-4f09-8412-0a393d4b5b96"
+],
+"programming-fundamentals|20": [
+"http://data.europa.eu/esco/skill/6ad40ca3-dc34-4442-b23f-0b1b28936f56",
+"http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+"http://data.europa.eu/esco/skill/24c200e5-be20-4370-a137-ab53797f3a17"
+],
+"programming-fundamentals|21": [
+"http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
+"http://data.europa.eu/esco/skill/b0096dc5-2e2d-4bc1-8172-05bf486c3968",
+"http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb"
+],
+"programming-fundamentals|22": [
+"http://data.europa.eu/esco/skill/c4b1f326-224a-420a-b8b3-814a8f13b6cb",
+"http://data.europa.eu/esco/skill/fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+"http://data.europa.eu/esco/skill/b0096dc5-2e2d-4bc1-8172-05bf486c3968"
+],
+"programming-fundamentals|23": [
+"http://data.europa.eu/esco/skill/83b33952-3872-46ec-9a2e-b28f91303a7e",
+"http://data.europa.eu/esco/skill/b105ec9b-0857-41d6-8d07-a83e58b73d90",
+"http://data.europa.eu/esco/skill/f9670490-8aa4-4540-b121-d440a8294aab"
+],
+"programming-fundamentals|24": [
+"http://data.europa.eu/esco/skill/f39ea734-faef-48a7-9544-14e691aed6ab",
+"http://data.europa.eu/esco/skill/a7f0fbe0-c546-4f30-8e41-34a58c64567e",
+"http://data.europa.eu/esco/skill/611ed16b-99bf-4840-9cab-f55d1d286e0a"
+],
+"tourism-economics|0": [
+"http://data.europa.eu/esco/skill/d1910ad7-0c87-4f38-8a41-7c193e5dc16d",
+"http://data.europa.eu/esco/skill/7cacd304-996d-47d1-88ef-4ddb9ce102bd",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5"
+],
+"tourism-economics|1": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/6a8e9cfe-b337-406b-8549-7db7cdc93c96",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0"
+],
+"tourism-economics|2": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0",
+"http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646"
+],
+"tourism-economics|3": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5"
+],
+"tourism-economics|4": [
+"http://data.europa.eu/esco/skill/ceb175c2-fcf3-400e-833a-0a7b25131be7",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376"
+],
+"tourism-economics|5": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0",
+"http://data.europa.eu/esco/skill/c0f624dd-080d-4577-b300-2e7cfcfaa6bf"
+],
+"tourism-economics|6": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/dda745dd-b8d6-45d8-8c74-e05495ce90f5",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0"
+],
+"tourism-economics|7": [
+"http://data.europa.eu/esco/skill/7f70572d-f0c1-4039-9954-b57dc69981f6",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68"
+],
+"tourism-economics|8": [
+"http://data.europa.eu/esco/skill/eb44d926-143f-4921-8150-4e537434b904",
+"http://data.europa.eu/esco/skill/f2a34d6b-131a-4b8f-a110-898b9c91d18f",
+"http://data.europa.eu/esco/skill/d41262ae-eca1-4ede-89a8-46d2d99a7a31"
+],
+"tourism-economics|9": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0",
+"http://data.europa.eu/esco/skill/f79b4e88-864f-4d59-ae1c-077af72a76dd"
+],
+"tourism-economics|10": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/fa64c52c-08cf-4074-bc9b-a93075802166",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0"
+],
+"tourism-economics|11": [
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/f79b4e88-864f-4d59-ae1c-077af72a76dd",
+"http://data.europa.eu/esco/skill/b68c0c01-9b21-45b3-b645-d1dc0be50017"
+],
+"tourism-economics|12": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/f7a3f589-d863-4fc4-b7ab-06fd5e741fc0",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5"
+],
+"tourism-economics|13": [
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/ceb175c2-fcf3-400e-833a-0a7b25131be7",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5"
+],
+"tourism-economics|14": [
+"http://data.europa.eu/esco/skill/eb44d926-143f-4921-8150-4e537434b904",
+"http://data.europa.eu/esco/skill/d5111703-c344-484d-bef1-9565a278166a",
+"http://data.europa.eu/esco/skill/1c460d2d-90c6-4fc9-ad49-febb6e15605a"
+],
+"tourism-economics|15": [
+"http://data.europa.eu/esco/skill/bf40aa7c-1e99-40bb-a718-1e1492aaf00f",
+"http://data.europa.eu/esco/skill/88af9294-b697-4687-ae19-aefbb6234dfa",
+"http://data.europa.eu/esco/skill/b011c8b4-76e1-4bbc-8bb9-1d205e7b618a"
+],
+"tourism-economics|16": [
+"http://data.europa.eu/esco/skill/387ee646-0aaa-4161-ab3b-cde87ec09fdf",
+"http://data.europa.eu/esco/skill/2be699a7-416a-4f32-967c-4edc65027b71",
+"http://data.europa.eu/esco/skill/0761f325-13e7-49f4-a41a-ec64ba4e7b9d"
+],
+"tourism-economics|17": [
+"http://data.europa.eu/esco/skill/ceb175c2-fcf3-400e-833a-0a7b25131be7",
+"http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376"
+],
+"tourism-economics|18": [
+"http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646",
+"http://data.europa.eu/esco/skill/6ee0f29a-2be7-4dd1-bee3-6ee2a3539376",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5"
+],
+"tourism-economics|19": [
+"http://data.europa.eu/esco/skill/7cefbd03-d544-4184-a9b4-caa1eea2a646",
+"http://data.europa.eu/esco/skill/5b22f5a1-edf3-4476-8487-ed4ab344edc5",
+"http://data.europa.eu/esco/skill/e0475631-c151-4413-829c-cb5c76b83271"
+]
+}
+}

@@ -46,10 +46,11 @@ from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
-from esco_agent import llm_calls, usage
+from esco_agent import linker_use, llm_calls, usage
 from esco_agent.assistant import MAX_NOTE, insert_text, split_at, REJECT_REASONS, SKILL_URI, _now, course_message, export
 from esco_agent.grounding import check_reply
 from esco_agent.suggest import course_text
+from esco_core import linker_settings
 
 log = logging.getLogger("esco_agent.web")
 from esco_agent.web import auth, intake, pof_auth
@@ -368,6 +369,17 @@ class Sessions:
         self.sessions: dict[str, dict] = {}
         self._day, self._used_today = None, 0
         self._graph_lock = asyncio.Lock()
+        self.esco = None     # the MCP tools, once the graph has started
+
+    async def linker_status(self) -> dict:
+        """The ESCO server's linker state, for /api/health; never raises."""
+        try:
+            await asyncio.wait_for(self.graph(), 120)
+            if self.esco is None or self.esco.linker_status is None:
+                return {"available": False}
+            return await asyncio.wait_for(self.esco.linker_status(), 10)
+        except Exception as exc:
+            return {"error": f"{type(exc).__name__}: {exc}"[:300]}
 
     # The MCP server connection lives in a task of its own for the life of the process.
     async def graph(self):
@@ -388,8 +400,8 @@ class Sessions:
         try:
             async with MultiServerMCPClient(server_config()).session("esco") as session:
                 model, llm, judge = deepseek_models()
-                graph = build_assistant(esco_from_mcp(await load_mcp_tools(session)),
-                                        llm, judge, InMemorySaver())
+                self.esco = esco_from_mcp(await load_mcp_tools(session))
+                graph = build_assistant(self.esco, llm, judge, InMemorySaver())
                 ready.set_result((graph, model))
                 await asyncio.Event().wait()
         except Exception as exc:
@@ -453,6 +465,9 @@ class Sessions:
             "llm_timeouts": llm_calls.summary(s.get("llm_timeouts", [])),
             # the first turn's attempts: gave up (which call), retry (the teacher's button), ok
             "first_turn": s.get("first_turn_log", []),
+            # linker profile: requested, chosen by (server / tester override), what ran,
+            # fallbacks; "degraded" marks sessions to drop or separate in the analysis
+            "linker": linker_use.summary(s["linker"], s.get("linker_calls", []), s.get("linker_turns", [])),
             "ui": s.get("ui", []),            # cards the teacher opened, with times
             "chat": s["chat"],            # what the teacher saw, with button use marked
             "resumed": s.get("resumed", []),   # times the page was reloaded and picked up again
@@ -468,7 +483,7 @@ class Sessions:
 
     def create(self, email: str, language: str, expected: str, verified: bool = False,
                login_kind: str = "ua", role: str | None = None, course_name: str = "",
-               esco_familiarity: str | None = None) -> dict:
+               esco_familiarity: str | None = None, linker: str | None = None) -> dict:
         """email: from a login (verified=True; login_kind "ua" or "pof"), or typed
         (local development). With course_name (asked on the first screen) the chat starts
         at the learning outcomes; without it, the chat asks for the name first."""
@@ -489,12 +504,18 @@ class Sessions:
         stage = "outcomes" if course_name else "name"
         sid = uuid.uuid4().hex
         participant = hash_email(email, self.salt)
+        # role: from POF's backend (verified login) only; None for any other login
+        choice = linker_settings.choose(linker, role if verified and login_kind == "pof" else None)
+        if choice["override_refused"]:
+            log.warning("session %s: ?linker=%s ignored (%s)", sid[:6], linker,
+                        choice["override_refused"])
         s = {"id": sid, "participant": participant, "login": login_kind if verified else "typed",
              "role": role, "esco_familiarity": esco_familiarity or None,
              "language": language,
              "expected": expected[:5000], "stage": stage, "course_name": course_name or None,
              "sections": {}, "started": False, "turns": 0, "chat": [],
              "created": _now(), "lock": asyncio.Lock(),
+             "linker": choice, "linker_calls": [], "linker_turns": [],
              "path": self.dir / f"{datetime.now():%Y-%m-%d_%H%M%S}_{participant}_{sid[:6]}.json"}
         self.sessions[sid] = s
         hello = (intake.MESSAGES[language]["hello_named"].format(name=course_name) if course_name
@@ -668,11 +689,14 @@ class Sessions:
         report = s.get("progress") or (lambda _: None)
         turn = usage.start()                # every LLM call of this turn adds to it
         timeouts = llm_calls.start()        # and every timed-out call
+        calls = linker_use.start(s["linker"]["profile"])   # and every linker call
         try:
             return await self._stream(s, graph, graph_input, report)
         finally:
             s["usage"] = usage.add(s.get("usage"), turn)
             s.setdefault("llm_timeouts", []).extend(timeouts)
+            s["linker_calls"].extend(calls)
+            s["linker_turns"].extend(linker_use.turns())
 
     async def _stream(self, s: dict, graph, graph_input: dict, report) -> dict:
         async for mode, chunk in graph.astream(graph_input, self._config(s),
@@ -815,6 +839,7 @@ class StartIn(BaseModel):
     expected: str
     course_name: str = ""
     esco_familiarity: str | None = None
+    linker: str | None = None    # ?linker=<profile>: honoured only for LINKER_TESTER_ROLES
 
 
 class UiIn(BaseModel):
@@ -962,6 +987,11 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
         except Problem as e:
             raise HTTPException(400, str(e)) from None
 
+    @app.get("/api/health", dependencies=[Depends(login)])
+    async def health():
+        """The linker profile that runs and why (fallbacks), with fallback counts."""
+        return {"app_version": VERSION, "linker": await sessions.linker_status()}
+
     @app.get("/", response_class=HTMLResponse, dependencies=[Depends(login)])
     async def page():
         return (STATIC / "index.html").read_text(encoding="utf-8")
@@ -971,9 +1001,9 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
         if user:       # the login provides the email; nothing typed is used
             return await sync(sessions.create, user["email"], body.language, body.expected, True,
                               "pof" if pof else "ua", user.get("role"), body.course_name,
-                              body.esco_familiarity)
+                              body.esco_familiarity, body.linker)
         return await sync(sessions.create, body.email, body.language, body.expected,
-                          False, "ua", None, body.course_name, body.esco_familiarity)
+                          False, "ua", None, body.course_name, body.esco_familiarity, body.linker)
 
     @app.post("/api/ui", dependencies=[Depends(login)])
     async def ui_event(body: UiIn, user: dict | None = Depends(require_user)):

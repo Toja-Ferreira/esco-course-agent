@@ -1,0 +1,100 @@
+{
+ "link_text": {
+  "description": "Find the ESCO skills a text describes, best match first.\n\n    Use on a course description (or any passage of it). Returns up to k skills\n    with id, label, type (\"skill/competence\" or \"knowledge\") and a relevance\n    score in [0, 1]. Scores rank skills within one call; they are not\n    probabilities and are not comparable across calls.\n    include_descriptions adds ESCO's definition of each skill; use it when a\n    label alone is ambiguous (\"types of strings\" is about musical instruments).\n    ",
+  "args_schema": {
+   "properties": {
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "k": {
+     "default": 20,
+     "title": "K",
+     "type": "integer"
+    },
+    "include_descriptions": {
+     "default": false,
+     "title": "Include Descriptions",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "title": "link_textArguments",
+   "type": "object"
+  }
+ },
+ "search_occupations": {
+  "description": "Rank ESCO occupations by how well they match a set of ESCO skills.\n\n    skill_ids: ids from link_text or get_occupation_skills.\n    weights:   optional, one per skill id (e.g. link_text's scores); default 1.0.\n               Pass link_text's scores to reproduce an earlier ranking.\n    isco_prefix: optional ISCO-08 code prefix to restrict the sector, e.g.\n               \"25\" ICT professionals, \"35\" ICT technicians, \"2\" all\n               professionals, \"3\" technicians and associate professionals,\n               \"1\" managers, \"7\" craft and related trades workers.\n    k:         how many occupations to return.\n\n    Each occupation comes with a score in [0, 1] and the skills that contributed\n    most to it, with whether the occupation lists that skill as essential or\n    optional. Use those to explain why an occupation matched.\n    ",
+  "args_schema": {
+   "properties": {
+    "skill_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Skill Ids",
+     "type": "array"
+    },
+    "weights": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Weights"
+    },
+    "isco_prefix": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Isco Prefix"
+    },
+    "k": {
+     "default": 10,
+     "title": "K",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "skill_ids"
+   ],
+   "title": "search_occupationsArguments",
+   "type": "object"
+  }
+ },
+ "get_occupation_skills": {
+  "description": "List what one ESCO occupation requires: its essential and optional skills.\n\n    occupation_id: an id from search_occupations. To find which essential\n    skills a course is missing, compare the essential list here with the\n    skills link_text found in the course.\n    include_descriptions adds ESCO's definition of each skill, as in link_text.\n    ",
+  "args_schema": {
+   "properties": {
+    "occupation_id": {
+     "title": "Occupation Id",
+     "type": "string"
+    },
+    "include_descriptions": {
+     "default": false,
+     "title": "Include Descriptions",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "occupation_id"
+   ],
+   "title": "get_occupation_skillsArguments",
+   "type": "object"
+  }
+ }
+}

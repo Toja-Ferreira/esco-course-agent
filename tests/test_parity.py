@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 import pytest
+from parity_record import record
 
 from esco_core.linker import EMBEDDINGS_FILE, SkillLinker, data_dir
 from esco_core.retrieval import clean
@@ -42,6 +43,10 @@ def test_matches_linker(linker, key):
 
     got_uris = [u for u, _ in got]
     exp_uris = [u for u, _ in expected]
+    exact = got_uris == exp_uris and all(abs(s - e) <= SCORE_TOL for (_, s), (_, e) in zip(got, expected))
+    sec = record("default", **{f"query_{key}": "exact" if exact else "differs"})
+    record("default", exact=sum(v == "exact" for k, v in sec.items() if k.startswith("query_")),
+           of=len(QUERIES))
     assert got_uris == exp_uris, "ranking differs from the linker"
 
     for rank, ((u, s), (_, e)) in enumerate(zip(got, expected), start=1):

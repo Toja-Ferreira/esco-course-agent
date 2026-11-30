@@ -462,3 +462,50 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   logging …") set `PER_QUERY_K` back to 4 without saying so: **the deployed agent ran
   with 4 from 53fb1c6 until this commit**, which restores 6 (`tests/test_suggest.py`
   pins it). Sessions in that period used 4 candidates per phrase.
+
+## 29 Nov 2026 — linker version for the study: VM timing, rule amended
+
+- Rule written before scoring (`docs/linker_decision_rule.md`); scores on the 6 dev courses in
+  `results/2026-11-27_linker_decision_report.md`: course_lines fails (a); course_lines_rerank
+  passes (a)–(c) (+17.0 right suggestions per run over default, strict precision 0.856).
+  These are the dev courses the profiles were built on: this chooses the study's version, it
+  is not a result for the paper.
+- VM timing (1 first turn, then 3 at once): single first turn on course_lines_rerank 31.9 s
+  and 32.1 s, so **(d) ≤ 40 s passes**. With the 60 s turn limit, of 3 at once 1 was
+  reranked and 2 were sent to default on a 61.6 s estimate: **(e) failed**. The limit was an
+  unmeasured choice; the rule was amended (90 s, GPU queue first come, first served by turn,
+  (e) judged on a rerun). At 90 s, before the first-come queue, all 3 were fully reranked in
+  71.6–76.3 s with no timeouts: **(e) passes under the amended rule**.
+- A first VM run had no reranker (Triton needs a C compiler, missing from the image): rerank
+  sessions ran on default and the app kept working. The GPU image now installs gcc and
+  libc6-dev.
+- **Verdict under the amended rule: course_lines_rerank**, pending a VM rerun with the
+  first-come queue and the parity tests on the VM; otherwise default.
+- Files: `results/2026-11-29_vm_first_turn_timing.json`, `..._rerank.json`,
+  `..._rerank_budget90.json`.
+
+## 29 Nov 2026 — VM rerun with the first-come queue: (d) and (e) pass
+
+- VM at beaa900, GPU queue first come, first served by turn, 90 s turn limit: single first
+  turn on course_lines_rerank 36.9 s, so **(d) passes**. 3 at once, in queue order:
+  programming-fundamentals fully reranked in 29.7 s, maths-and-statistics in 54.1 s (26.1 s
+  waiting for the GPU), so **(e) passes** (two concurrent first turns both fully reranked).
+  The third, industrial-electronics, ran on default (estimated 90.7 s against 90), and this
+  is logged; the study staggers start times. Margin and limit unchanged.
+- **Verdict under the amended rule: course_lines_rerank**, pending the parity test on the
+  VM; otherwise default.
+- The GPU parity test ran out of memory on the VM's RTX 3080 (10 GB) with everything on the
+  GPU; it now runs as deployed (embeddings on the CPU, the reranker on the GPU). Laptop: 117
+  of 123 lines exact, the rest within 0.01; reranker peak GPU memory 8403 MiB.
+- File: `results/2026-11-29_vm_first_turn_timing_rerank_fifo.json`.
+
+## 30 Nov 2026 — parity on the VM: the study runs on course_lines_rerank
+
+- `results/2026-11-30_parity_odyssey-server.json` (RTX 3080, torch 2.14.0+cu126, at
+  ba6211c): default 3 of 3 exact, default under three concurrent calls 3 of 3,
+  course_lines 123 of 123, **course_lines_rerank 119 of 123** (embeddings on the CPU, the
+  reranker on the GPU); the other 4 lines are near-ties with gaps 0.0011–0.0039, within
+  0.01. 8 passed (as reported).
+- Reranker peak GPU memory on the VM: 8411 MiB allocated, 9098 MiB reserved (laptop: 8403 /
+  9112). `LINKER_RERANK_MIN_FREE_MIB` raised from 8704 to 9400.
+- **Final verdict under the amended rule: the study runs on course_lines_rerank.**

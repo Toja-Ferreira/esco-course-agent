@@ -157,3 +157,28 @@ def test_a_portuguese_panel_shows_the_english_esco_name_under_the_portuguese_one
     assert page.text_content('#panel details.skill[data-n="1"] summary .label').startswith("genética")
     assert en('details.skill[data-n="2"]') == []
     assert en('details.occ[data-o="1"]') == ["geneticist"]
+
+
+@pytest.mark.parametrize("lang,slow,queued,plain", [
+    ("pt", "A procurar competências na ESCO (pode demorar até um minuto e meio)",
+     "Outro docente está a usar o assistente: a resposta pode demorar um pouco mais.",
+     "A pesquisar na ESCO (20 pesquisas)"),
+    ("en", "Searching ESCO skills (may take up to a minute and a half)",
+     "Another teacher is using the assistant, so this may take a little longer.",
+     "Searching ESCO (20 searches)"),
+])
+def test_a_reranked_first_turn_says_how_long_the_search_may_take(page, lang, slow, queued, plain):
+    show(page, {}, [], lang=lang)
+    def step(detail):
+        return page.evaluate("""(d) => {
+            steps = []; typing(true);
+            showStep({ stage: "reading" }); showStep({ stage: "searching", n: 20, ...d });
+            const li = document.querySelector(".msg.typing .steps li:last-child");
+            const out = [li.querySelector(":scope > span:not(.ic)").firstChild.textContent,
+                         li.querySelector(".note")?.textContent || null];
+            typing(false); return out; }""", detail)
+    assert step({"slow": True}) == [slow + "…", None]
+    # another session's phrases are queued ahead: a note under the step
+    assert step({"slow": True, "queued": True}) == [slow + "…", queued]
+    # other profiles (no "slow"): the usual step
+    assert step({}) == [plain + "…", None]

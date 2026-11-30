@@ -63,7 +63,7 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from esco_agent import llm_calls, usage
+from esco_agent import linker_use, llm_calls, usage
 from esco_agent.coverage import split_sentences
 from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
                                 propose_queries, suggest_skills)
@@ -82,6 +82,7 @@ class Esco:
     link: Callable[[str, int], Awaitable[list[dict]]]            # text, k -> skills (with descriptions)
     search_occupations: Callable[[list[str], str | None, int], Awaitable[list[dict]]]
     get_occupation_skills: Callable[[str], Awaitable[dict]]
+    linker_status: Callable[[], Awaitable[dict]] | None = None   # for the health endpoint
 
 
 def _fn(name: str, description: str, properties: dict, required: list[str] | None = None) -> dict:
@@ -482,8 +483,30 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         sections = state["sections"]
         progress("reading")
         queries = await propose_queries(judge_llm, sections)
-        progress("searching", n=len(queries))
-        candidates = await gather_candidates(esco.link, sections, queries)
+        # rerank turns: the whole text on course_lines; all phrases reranked, or the
+        # whole turn on default (estimate from measured reranker times, or a fallback
+        # during the searches: then they all run again on default)
+        if linker_use.profile() == linker_use.RERANK and esco.linker_status is not None:
+            try:
+                linker_use.seed(await esco.linker_status())
+            except Exception:
+                pass
+        plan = linker_use.plan_rerank_turn(len(queries), whole_text=course_text(sections))
+        # a turn that will be reranked takes longer: the page says so (slow), and that
+        # another teacher's phrases are ahead of it in the GPU queue (queued)
+        reranked = linker_use.profile() == linker_use.RERANK
+        progress("searching", n=len(queries), **({"slow": True} if reranked else {}),
+                 **({"queued": True} if reranked and plan and plan["queued_phrases"] else {}))
+        linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
+        try:
+            async with linker_use.gpu_turn():      # first come, first served by turn
+                candidates = await gather_candidates(esco.link, sections, queries)
+            if linker_use.redo_on_default():
+                linker_use.set_budget(None)
+                candidates = await gather_candidates(esco.link, sections, queries)
+        finally:
+            linker_use.set_budget(None)
+            linker_use.end_turn()
         progress("checking", n=len(candidates))
         result = await suggest_skills(candidates, judge_llm, sections)
         known = []
@@ -1002,8 +1025,14 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
     mcp = {t.name: t for t in mcp_tools}
 
     async def link(text, k):
-        return parse_tool_result(await mcp["link_text"].ainvoke(
-            {"text": text, "k": k, "include_descriptions": True}))["skills"]
+        call = {"text": text, "k": k, "include_descriptions": True}
+        if linker_use.profile_for(text):
+            call["profile"] = linker_use.profile_for(text)
+        if linker_use.budget() is not None:
+            call["rerank_budget_s"] = linker_use.budget()
+        result = parse_tool_result(await mcp["link_text"].ainvoke(call))
+        linker_use.record(result.get("linker"))
+        return result["skills"]
 
     async def search_occupations(skill_ids, isco_prefix, k):
         call = {"skill_ids": skill_ids, "k": k}
@@ -1015,7 +1044,11 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
         return parse_tool_result(await mcp["get_occupation_skills"].ainvoke(
             {"occupation_id": occupation_id, "include_descriptions": True}))
 
-    return Esco(link, search_occupations, get_occupation_skills)
+    async def linker_status():
+        return parse_tool_result(await mcp["linker_status"].ainvoke({}))
+
+    return Esco(link, search_occupations, get_occupation_skills,
+                linker_status if "linker_status" in mcp else None)
 
 
 def deepseek_models():
