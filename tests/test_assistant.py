@@ -111,11 +111,11 @@ def call(name, **args):
     return AIMessage("", tool_calls=[{"name": name, "args": args, "id": name, "type": "tool_call"}])
 
 
-def run(agent, turns, language="en", judge=None):
+def run(agent, turns, language="en", judge=None, course_name="Programming in C"):
     async def go():
         graph = build_assistant(FAKE_ESCO, agent, judge or Judge(), InMemorySaver())
         cfg = {"configurable": {"thread_id": "t"}}
-        state = await graph.ainvoke({"sections": SECTIONS, "language": language,
+        state = await graph.ainvoke({"sections": SECTIONS, "language": language, "course_name": course_name,
                                      "messages": [HumanMessage("course")]}, cfg)
         states = [state]
         for q in turns:
@@ -693,3 +693,48 @@ def test_first_turn_skills_keep_every_phrase_that_found_them():
     s0, = run(Agent(), [])
     assert all(k["found_by"] and "whole text" not in k["found_by"] for k in s0["known"]
                if k["origin"] != "the whole course text")
+
+
+def judged_with(monkeypatch) -> list:
+    """(the function that called the judge, the course name it gave) for every judge call."""
+    import sys
+
+    from esco_agent import assistant
+    calls, real = [], assistant.suggest_skills
+
+    async def spy(*a, **kw):
+        calls.append((sys._getframe(1).f_code.co_name, kw.get("course_name")))
+        return await real(*a, **kw)
+    monkeypatch.setattr(assistant, "suggest_skills", spy)
+    return calls
+
+
+def test_the_judge_gets_the_course_name_in_all_four_places(monkeypatch):
+    calls = judged_with(monkeypatch)
+    Judge.drafts[:] = [json.dumps({"section": "contents",
+                                   "text": "Students debug their programs with gdb on Linux."})]
+    Judge.COVERED = {**Judge.COVERED, "Kali Linux": [1]}
+    try:
+        agent = gap_then(call("suggest_text_change", skill="debug software", mode="show"), AIMessage("."),
+                         call("decide_text_change", change=1, decision="accept"), AIMessage("."),
+                         call("find_skills", topic="operating systems"), AIMessage("."))
+        run(agent, ["keep 1", "jobs?", "gap?", "it covers debugging", "ok", "anything on OS?"],
+            course_name="Programação em C")
+    finally:
+        Judge.COVERED = {k: v for k, v in Judge.COVERED.items() if k != "Kali Linux"}
+    where = {f for f, _ in calls}
+    # first turn, gap check, the text change's check, the re-check after accepting, search
+    assert {"first_turn", "check_occupation_gap", "_verify", "_also_supported", "find_skills"} <= where
+    assert all(name == "Programação em C" for _, name in calls), calls
+
+
+def test_the_judges_prompt_carries_the_course_name(monkeypatch):
+    prompts = []
+
+    class Recording(Judge):
+        async def ainvoke(self, messages):
+            if "For EVERY" in messages[0][1]:
+                prompts.append(messages[0][1])
+            return await super().ainvoke(messages)
+    run(Agent(), [], judge=Recording(), course_name="Programação em C")
+    assert prompts and all("\nCourse: Programação em C\n" in p for p in prompts)

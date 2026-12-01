@@ -715,6 +715,7 @@ class Sessions:
         s["started"] = True
         s["in_first_turn"] = True
         state = await self._run(s, {"sections": s["sections"], "language": s["language"],
+                                    "course_name": s["course_name"] or "",
                                     "messages": [HumanMessage(course_message(s["sections"]))]})
         s.pop("in_first_turn", None)
         if s.get("first_turn_log"):

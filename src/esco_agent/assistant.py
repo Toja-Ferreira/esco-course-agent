@@ -385,6 +385,7 @@ Reply with JSON only: {{"reason": "..."}}"""
 
 class AssistantState(MessagesState):
     sections: dict                      # section name -> text
+    course_name: str                    # the UC's name (the session's), given to the judge
     language: str                       # "en" or "pt"
     known: list[dict]                   # numbered skills; number = index + 1
     offered: dict                       # id -> skill found but not in the text (unnumbered)
@@ -570,7 +571,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             linker_use.set_budget(None)
             linker_use.end_turn()
         progress("checking", n=len(candidates))
-        result = await suggest_skills(candidates, judge_llm, sections)
+        result = await suggest_skills(candidates, judge_llm, sections,
+                                      course_name=state.get("course_name") or "")
         known = []
         # generic (transversal) skills after the course-specific ones; the order sets
         # the numbers, so the list and the first answer agree
@@ -691,7 +693,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                     "status": known[number[h["id"]] - 1]["status"]}
                    for h in hits if h["id"] in number]
         new = [h for h in hits if h["id"] not in number and h["id"] not in offered]
-        result = await suggest_skills(new, judge_llm, w["sections"]) if new else {
+        result = await suggest_skills(new, judge_llm, w["sections"], course_name=w["course_name"]) if new else {
             "suggested": [], "rejected": [], "unverified": []}
         supported = []
         for s in result["suggested"]:
@@ -771,7 +773,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         if to_judge:
             # the first turn's judge and rule: ESCO definitions, numbered sentences, and a
             # skill counts as shown only with a cited sentence (otherwise: not in the text)
-            res = await suggest_skills(to_judge, judge_llm, w["sections"])
+            res = await suggest_skills(to_judge, judge_llm, w["sections"], course_name=w["course_name"])
             first_ok = res["first_attempt_valid"]
             origin = f"required by '{occ['label']}'"
             for skill in res["suggested"]:
@@ -818,13 +820,13 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         return by_name.get(name.strip().casefold()) if isinstance(name, str) else None
 
     async def _verify(sections: Sections, skill: dict, section: str, text: str,
-                      after: str | None = None) -> tuple[bool, str]:
+                      after: str | None = None, course_name: str = "") -> tuple[bool, str]:
         """Add the text to its section and ask the judge about the skill again.
         Passes only if the skill is found and the new text is among the evidence.
         On failure, also asks the judge for the reason, in one sentence."""
         revised = {**sections, section: insert_text(sections[section], text, after)}
         new = set(split_sentences(text))
-        result = await suggest_skills([skill], judge_llm, revised)
+        result = await suggest_skills([skill], judge_llm, revised, course_name=course_name)
         if any(e["text"] in new for s in result["suggested"] for e in s["evidence"]):
             return True, ""
         reply = await llm_calls.call(judge_llm, [("user", WHY_PROMPT.format(
@@ -905,7 +907,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 placed = after if after and head != sections[section_name].rstrip() else ""
                 draft, add = (section_name, text, placed), items
                 progress("verifying", skill=nm(w, target))
-                verified, reason = await _verify(sections, target, *draft)
+                verified, reason = await _verify(sections, target, *draft, course_name=w["course_name"])
                 if not verified:
                     feedback = (f"\nYour previous draft was: \"{text}\". A checker found that, even "
                                 f"with it added, the course does not show the skill. Its reason: "
@@ -990,7 +992,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         if not cands:
             return [], []
         where = f"{c['section']} (accepted change {change})"
-        result = await suggest_skills(cands, judge_llm, {where: c["text"]})
+        result = await suggest_skills(cands, judge_llm, {where: c["text"]}, course_name=w["course_name"])
         added = []
         for s in result["suggested"]:
             w["offered"].pop(s["id"], None)
@@ -1022,7 +1024,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 raise ToolProblem(f"the text is over {MAX_CHANGE_CHARS} characters")
             if text != c["text"]:
                 progress("verifying", skill=nm(w, c))
-                ok, why = await _verify(w["sections"], skill, c["section"], text, c.get("after"))
+                ok, why = await _verify(w["sections"], skill, c["section"], text, c.get("after"),
+                                        course_name=w["course_name"])
                 c.update(text=text, edited_by_teacher=True, verified=ok, reason=why)
         c["status"] = "accepted" if decision == "accept" else "rejected"
         events = [{"t": _now(), "type": f"text_change_{c['status']}", "change": change,
@@ -1078,6 +1081,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
              "occupations": list(state.get("occupations") or []),
              "text_changes": [dict(c) for c in state.get("text_changes") or []],
              "sections": state["sections"], "language": state.get("language") or "en",
+             "course_name": state.get("course_name") or "",
              "topic_names": state.get("topic_names") or {}}
         messages, events = [], []
         for call in state["messages"][-1].tool_calls:

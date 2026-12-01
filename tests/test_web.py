@@ -779,3 +779,11 @@ def test_the_session_file_stores_the_phrases_that_found_each_first_turn_skill(tm
     log = saved(sessions, sid)["agent"]
     first = [k for k in log["undecided"] + log["skills"] if k["origin"].startswith("search '")]
     assert first and all(k["found_by"] and k["origin"] == f"search '{k['found_by'][0]}'" for k in first)
+
+
+def test_the_sessions_course_name_reaches_the_judge(tmp_path):
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)                       # the intake asks the name: "Programação"
+    s = sessions.sessions[sid]
+    state = asyncio.run(sessions._graph.aget_state(sessions._config(s))).values
+    assert s["course_name"] == "Programação" and state["course_name"] == "Programação"

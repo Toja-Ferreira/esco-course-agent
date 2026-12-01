@@ -48,7 +48,24 @@ def test_invalid_judgement_is_unverified_not_suggested():
 
 
 def test_prompt_formats():
-    SUGGEST_PROMPT.format(sentences="1. x", skills="1. y", occupation="")
+    from esco_agent.suggest import with_course_name
+    text = with_course_name("Compilers {2026}").format(sentences="1. x", skills="1. y", occupation="")
+    assert "Course: Compilers {2026}" in text
+    assert "Course: (no name given)" in with_course_name("").format(sentences="", skills="", occupation="")
+
+
+def test_the_judge_prompt_is_the_one_the_rule_adopted():
+    """docs/judge_prompt_rule.md adopted this text (scored in 5262f9b). A later edit fails
+    here until a new rule says otherwise."""
+    import sys
+    from pathlib import Path
+    root = Path(__file__).parent.parent
+    adopted = (root / "tests/reference/judge_prompt_5262f9b.txt").read_text(encoding="utf-8")
+    assert SUGGEST_PROMPT == adopted
+    # and it is the experiment's new prompt, as tested
+    sys.path.insert(0, str(root / "eval"))
+    import judge_prompt
+    assert judge_prompt.new_prompt("\x00").replace("\x00", "{course_name}") == adopted
 
 
 def test_repeated_paragraphs_are_judged_once():

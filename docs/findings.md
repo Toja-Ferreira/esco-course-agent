@@ -523,3 +523,38 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
 - Every restart must use both compose files. A plain `docker compose up -d` starts without
   the GPU: the reranker does not load, the study's sessions run on default (logged as
   `degraded`), and the app keeps working.
+
+## 1 Dec 2026 — judge prompt for the study: course name and two rules, adopted
+
+- Why: in the Compiladores session (`~/compiladores_session.json`, 0aa6c3c,
+  course_lines_rerank) the first turn kept 2 of 73 candidates. The judge dropped
+  "algorithms" and "computer programming", which the page plainly shows, when its batch
+  of 30 held close near-misses, and it kept "teach X" skills for courses that teach X.
+  Smaller batches did not pass their rule (`docs/judge_batch_rule.md`,
+  `results/2026-12-01_judge_batch_scores.json`): batch 30 is kept.
+- Change: the judge (`SUGGEST_PROMPT`, used by the first turn, search, gap check, the
+  text-change check and the re-check) now gets the course's name and two rules: a
+  "teach X" skill is supported only if the course trains its students to teach; a
+  general skill is supported when the cited sentences show a specific instance of it.
+  Rule written before the run: `docs/judge_prompt_rule.md` (98d927d).
+- Dev replay (6 dev courses, course_lines_rerank, k=6, batch 30, the same candidates, 3
+  runs, all suggestions labelled by the author): right per run **102.7 → 117.3**, wrong
+  per run **4.33 → 4.00**, strict precision **0.853 → 0.852** [0.794, 0.911] (needs ≥
+  0.833), lenient 0.964 → 0.971. The 5 teaching skills labelled right in
+  plurilingual-intercultural-education are kept in 3 of 3 runs with both prompts. The
+  current prompt's own spread on the same candidates (6 runs, with the 1 Dec batch-30
+  runs): 100–106 right, 4–5 wrong per run, so the gain in right suggestions is well
+  outside it, and the changes in wrong and precision are within it. Every criterion
+  passes: adopted.
+- The dev runs gave the judge course names made from the file names ("Tourism
+  Economics", "Plurilingual Intercultural Education"); production gives the UC's real
+  name, as the teacher typed it.
+- Compiladores (reported separately, doesn't decide; author's labels): the current prompt
+  keeps utilise regular expressions (right) and think abstractly (borderline) in 3 of 3
+  runs; the new one adds algorithms (right) and computer programming (borderline), in 3 of
+  3 runs.
+- These are the dev courses the profiles were built on: choosing the study's version, not
+  a result for the paper.
+- Files: `results/2026-12-01_judge_prompt_runs.json`, `..._judge_prompt_scores.json`,
+  `..._judge_prompt_unlabelled.csv` (labels), `..._judge_batch_candidates.json`;
+  `eval/judge_prompt.py`, `eval/score_judge_prompt.py`.
