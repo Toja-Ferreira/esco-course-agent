@@ -687,3 +687,9 @@ def test_rejecting_an_accepted_change_takes_back_its_evidence():
     assert target["in_text"] and target["evidence"][0]["section"] == "Contents (accepted change 1)"
     after = s6["known"][3]
     assert after["text_change"] is None and not after["in_text"] and after["evidence"] == []
+
+
+def test_first_turn_skills_keep_every_phrase_that_found_them():
+    s0, = run(Agent(), [])
+    assert all(k["found_by"] and "whole text" not in k["found_by"] for k in s0["known"]
+               if k["origin"] != "the whole course text")

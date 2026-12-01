@@ -269,6 +269,20 @@ def presented(label: str, reply: str) -> bool:
                for part in re.split(r"\n+|(?<=[.!?])\s+(?=[A-ZÀ-Ý*\"«-])", reply))
 
 
+def covered_by_list(topic: str, accepted: list[dict]) -> bool:
+    """A topic a skill on the list already covers: one of the phrases that found it, or
+    every word of the topic in its (English) name ("regular expressions" and "utilise
+    regular expressions")."""
+    words = [w for w in re.findall(r"\w+", topic.casefold()) if len(w) > 2]
+    for k in accepted:
+        if topic in (k.get("found_by") or []) or k.get("origin") == f"search '{topic}'":
+            return True
+        label = set(re.findall(r"\w+", k["label"].casefold()))
+        if words and all(w in label for w in words):
+            return True
+    return False
+
+
 def suggestions(state: dict, language: str, asked: set[str] | None = None,
                 topic_names: dict[str, str] | None = None) -> list[dict]:
     """Next messages worth offering, chosen by rules from the conversation's state
@@ -339,7 +353,7 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
     searched = {e["topic"].lower() for e in state.get("events") or [] if e.get("type") == "search"}
     topics = [q for q in state.get("queries") or []
               if f"search '{q}'" not in found_by and q.lower() not in searched
-              and len(q.split()) <= MAX_TOPIC_WORDS]
+              and len(q.split()) <= MAX_TOPIC_WORDS and not covered_by_list(q, accepted)]
     topics.sort(key=lambda q: (q.lower().startswith(GENERIC_START), len(q.split())))
     for q in topics:
         # shown in the session's language, searched with the English phrase ("topic");

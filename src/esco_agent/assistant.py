@@ -417,7 +417,9 @@ def _entry(skill: dict, origin: str, in_text: bool, status: str = "pending") -> 
             "reuse": skill.get("reuse", ""),       # ESCO reuse level ("transversal" = generic)
             "description": skill.get("description", ""),
             "evidence": skill.get("evidence", []), "in_text": in_text,
-            "origin": origin, "status": status}
+            "origin": origin, "status": status,
+            # every search phrase that found it (first turn), for the missed-topic chips
+            "found_by": [q for q in skill.get("found_by", []) if q != "whole text"]}
 
 
 def _evidence_text(skill: dict, limit: int = 160) -> str:

@@ -731,3 +731,19 @@ def test_a_reply_with_names_in_another_language_is_logged_but_not_marked_as_ungr
     assert [i["kind"] for i in reply["grounding_issues"]] == ["name_not_in_session_language"]
     events = saved(sessions, sid)["agent"]["events"]
     assert [e["issues"][0]["expected"] for e in events if e["type"] == "grounding"] == ["programação informática"]
+
+
+def test_no_missed_topic_chip_for_a_topic_a_skill_on_the_list_covers():
+    from esco_agent.web.app import suggestions
+    # the Compiladores session (1 Dec 2026): "regular expressions" was offered with
+    # "utilise regular expressions" on the list
+    regex = {"id": "re", "label": "utilise regular expressions", "status": "accepted",
+             "origin": "search 'work with regular languages'",
+             "found_by": ["work with regular languages", "finite automata"]}
+    state = {"queries": ["work with regular languages", "regular expressions", "finite automata",
+                         "context free grammars"], "known": [regex]}
+    topics = [c["topic"] for c in suggestions(state, "en") if c["key"] == "topic"]
+    assert topics == ["context free grammars"]
+    # only skills on the list count: an undecided one does not hide the topic
+    state["known"] = [{**regex, "status": "pending"}]
+    assert [c["topic"] for c in suggestions(state, "en") if c["key"] == "topic"] == ["regular expressions"]
