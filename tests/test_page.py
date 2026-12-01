@@ -261,20 +261,28 @@ def test_finish_lists_each_accepted_change_to_apply_with_its_section_and_text(pa
     assert "Da alteração 1 (por aplicar na página)" in recap and "não está no texto" not in recap
 
 
-@pytest.mark.parametrize("issues,note", [
-    ([{"kind": "quote_not_found", "text": "Students build robots."}], True),
-    ([{"kind": "unknown_skill_number", "text": "number 40"}], True),
-    ([{"kind": "name_not_in_session_language", "text": "genetics", "expected": "genética"}], False),
-    ([{"kind": "says_page_changed", "text": "foi acrescentado"}], False),
-    ([{"kind": "name_not_in_session_language", "text": "genetics", "expected": "genética"},
-      {"kind": "quote_not_found", "text": "Students build robots."}], True),
+NAME = {"kind": "name_not_in_session_language", "text": "genetics", "expected": "genética"}
+QUOTE = {"kind": "quote_not_found", "text": "Students build robots."}
+PAGE_SAID = {"kind": "says_page_changed", "text": "foi acrescentado"}
+
+
+@pytest.mark.parametrize("issues,notes", [
+    ([QUOTE], ["flagged"]),
+    ([{"kind": "unknown_skill_number", "text": "number 40"}], ["flagged"]),
+    ([PAGE_SAID], ["flaggedPage"]),                      # a factual error the teacher can act on
+    ([NAME], []),                                        # names in another language: logged only
+    ([NAME, QUOTE], ["flagged"]),
+    ([NAME, PAGE_SAID, QUOTE], ["flaggedPage", "flagged"]),
 ])
-def test_only_grounding_problems_show_the_teacher_a_note(page, issues, note):
+def test_the_teacher_sees_a_note_for_grounding_problems_and_a_change_said_to_be_on_the_page(page, issues, notes):
     show(page, {"skills": [skill(1, "genética")]}, [])
     page.evaluate("(issues) => addMessage({ role: 'assistant', content: 'A lista cobre genetics.', grounding_issues: issues })",
                   issues)
     flags = page.locator("#chat .msg.assistant").last.locator(".flag").all_text_contents()
-    assert flags == ([page.evaluate("T.pt.flagged")] if note else [])
+    expected = [page.evaluate(f"T.pt.{k}") for k in notes]
+    assert sorted(flags) == sorted(expected)
+    if "flaggedPage" in notes:
+        assert "ainda não está na página da UC" in page.evaluate("T.pt.flaggedPage")
 
 
 def test_the_english_interface_never_says_uc(page):

@@ -581,6 +581,7 @@ const T = {
     occEssential: (on, all) => `Competências essenciais na ESCO: ${on} de ${all} na lista`, occOnList: "na lista",
     occCloser: "Aproximar a UC desta ocupação", occGapMsg: o => `O que falta para ${o}?`,
     flagged: "⚠ Atenção: esta resposta cita algo que não foi encontrado no texto da unidade curricular nem nos resultados da ESCO. Confirme antes de usar.",
+    flaggedPage: "⚠ Atenção: a alteração aceite ainda não está na página da UC: tem de a aplicar lá.",
     recapExpected: "O que escreveu antes de começar", recapList: "A lista que construiu", recapLog: "A conversa",
     formTitle: "Perguntas finais", formLead: "Cerca de 3 minutos. Use a coluna da esquerda para se lembrar da sessão.",
     susTitle: "Utilização", statementsTitle: "Sobre o assistente", openTitle: "Comentários",
@@ -664,6 +665,7 @@ const T = {
     occEssential: (on, all) => `Essential skills in ESCO: ${on} of ${all} on the list`, occOnList: "on the list",
     occCloser: "Bring the course unit closer to this occupation", occGapMsg: o => `What is missing for ${o}?`,
     flagged: "⚠ Note: this reply quotes something that wasn't found in the course text or the ESCO results. Check it before relying on it.",
+    flaggedPage: "⚠ Note: the accepted change is not on the course unit's page yet: you still have to apply it there.",
     recapExpected: "What you wrote before starting", recapList: "The list you built", recapLog: "The conversation",
     formTitle: "Closing questions", formLead: "About 3 minutes. Use the left column to recall the session.",
     susTitle: "Usability", statementsTitle: "About the assistant", openTitle: "Comments",
@@ -960,10 +962,10 @@ function typeInto(el, text) {
     if (i < text.length) requestAnimationFrame(frame); else { el.classList.remove("caret"); linkifyChat(); }
   })();
 }
-// Only grounding problems get a note the teacher sees (a quote not found, a skill number
-// that doesn't exist); the other checks (names in another language, "added to the page")
-// are logged for the analysis, not shown.
-const SHOWN_ISSUES = new Set(["quote_not_found", "unknown_skill_number"]);
+// Notes the teacher sees: grounding problems (a quote not found, a skill number that
+// doesn't exist) and a reply saying an accepted change is on the page (a factual error
+// they could act on). Names in another language are logged for the analysis, not shown.
+const SHOWN_ISSUES = new Set(["quote_not_found", "unknown_skill_number", "says_page_changed"]);
 function shownIssues(m) { return (m.grounding_issues || []).filter(i => SHOWN_ISSUES.has(i.kind)); }
 function addMessage(m, animate = false) {
   const div = document.createElement("div");
@@ -984,8 +986,9 @@ function addMessage(m, animate = false) {
     div.innerHTML = '<div class="bubble"></div>';
     $("chat").appendChild(div); typeInto(div.querySelector(".bubble"), m.content); return;
   } else if (m.role === "assistant" && shownIssues(m).length) {
-    // the reply quotes something not in the course or a skill number that doesn't exist
-    div.innerHTML = `<div class="bubble">${md(m.content)}<div class="flag">${esc(t().flagged)}</div></div>`;
+    // one note per kind: not grounded (a quote or skill number), or "on the page" when it isn't
+    const notes = [...new Set(shownIssues(m).map(i => i.kind === "says_page_changed" ? t().flaggedPage : t().flagged))];
+    div.innerHTML = `<div class="bubble">${md(m.content)}${notes.map(x => `<div class="flag">${esc(x)}</div>`).join("")}</div>`;
   } else if (m.role === "assistant" && m.interrupted) {
     // a reply the model stopped writing: what was shown is kept, marked
     div.innerHTML = `<div class="bubble">${md(m.content)}<div class="flag">${lang === "pt" ? "Resposta interrompida" : "Reply interrupted"}</div></div>`;
