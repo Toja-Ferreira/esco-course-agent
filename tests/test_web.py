@@ -718,3 +718,16 @@ def test_the_english_server_texts_never_say_uc():
     english = [*strings(intake.MESSAGES["en"]), *strings(CHIPS["en"]), *strings(TEXT["en"]),
                RETRY_FIRST_TURN["en"], *strings(questions("en"))]
     assert english and not [x for x in english if re.search(r"\bUC\b", x)]
+
+
+def test_a_reply_with_names_in_another_language_is_logged_but_not_marked_as_ungrounded(tmp_path, monkeypatch):
+    from esco_agent import names
+    monkeypatch.setattr(names, "pt_names", lambda: {"prog": ("programação informática", "")})
+    c, sessions = client(tmp_path, AIMessage("A lista tem computer programming (1)."))
+    sid, _ = begin(c, "pt")
+    r = c.post("/api/message", json={"session": sid, "text": "o que está na lista?"}).json()
+    reply = r["new"][-1]
+    # logged with the reply and as a grounding event, for the analysis
+    assert [i["kind"] for i in reply["grounding_issues"]] == ["name_not_in_session_language"]
+    events = saved(sessions, sid)["agent"]["events"]
+    assert [e["issues"][0]["expected"] for e in events if e["type"] == "grounding"] == ["programação informática"]

@@ -261,14 +261,20 @@ def test_finish_lists_each_accepted_change_to_apply_with_its_section_and_text(pa
     assert "Da alteração 1 (por aplicar na página)" in recap and "não está no texto" not in recap
 
 
-def test_a_flagged_reply_says_what_is_wrong_for_each_kind(page):
+@pytest.mark.parametrize("issues,note", [
+    ([{"kind": "quote_not_found", "text": "Students build robots."}], True),
+    ([{"kind": "unknown_skill_number", "text": "number 40"}], True),
+    ([{"kind": "name_not_in_session_language", "text": "genetics", "expected": "genética"}], False),
+    ([{"kind": "says_page_changed", "text": "foi acrescentado"}], False),
+    ([{"kind": "name_not_in_session_language", "text": "genetics", "expected": "genética"},
+      {"kind": "quote_not_found", "text": "Students build robots."}], True),
+])
+def test_only_grounding_problems_show_the_teacher_a_note(page, issues, note):
     show(page, {"skills": [skill(1, "genética")]}, [])
-    page.evaluate("""() => addMessage({ role: "assistant", content: "A lista cobre genetics.",
-        grounding_issues: [{ kind: "name_not_in_session_language", text: "genetics", expected: "genética" },
-                           { kind: "says_page_changed", text: "foi acrescentado" }] })""")
+    page.evaluate("(issues) => addMessage({ role: 'assistant', content: 'A lista cobre genetics.', grounding_issues: issues })",
+                  issues)
     flags = page.locator("#chat .msg.assistant").last.locator(".flag").all_text_contents()
-    assert flags == ["⚠ Atenção: esta resposta não usa os nomes ESCO da lista. Na lista: «genética».",
-                     "⚠ Atenção: a alteração aceite ainda não está na página da UC: tem de a aplicar lá."]
+    assert flags == ([page.evaluate("T.pt.flagged")] if note else [])
 
 
 def test_the_english_interface_never_says_uc(page):
