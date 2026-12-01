@@ -1,0 +1,230 @@
+{
+ "prices": {
+  "cached_input": 0.006,
+  "input": 0.3,
+  "output": 1.2,
+  "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+ },
+ "labels": [
+  "2026-11-26_labels_human.csv",
+  "2026-11-27_replay_new_unlabelled_v3.csv",
+  "2026-12-01_judge_batch_unlabelled.csv"
+ ],
+ "sizes": {
+  "30": {
+   "per_run": [
+    {
+     "right": 106,
+     "borderline": 13,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 106,
+     "borderline": 12,
+     "wrong": 5,
+     "unlabelled": 0
+    },
+    {
+     "right": 103,
+     "borderline": 12,
+     "wrong": 5,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 105,
+   "wrong_per_run": 4.666666666666667,
+   "precision_strict": 0.861,
+   "precision_strict_ci95": [
+    0.77,
+    0.933
+   ],
+   "precision_lenient": 0.962,
+   "first_turn_s_mean": 31.5,
+   "first_turn_s_max": 34.8,
+   "judge_calls_per_run": 17.0,
+   "judge_cost_per_session_usd": 0.002135,
+   "compiladores": [
+    [
+     "utilise regular expressions",
+     "think abstractly"
+    ],
+    [
+     "utilise regular expressions",
+     "think abstractly"
+    ],
+    [
+     "utilise regular expressions",
+     "think abstractly"
+    ]
+   ]
+  },
+  "10": {
+   "per_run": [
+    {
+     "right": 106,
+     "borderline": 19,
+     "wrong": 2,
+     "unlabelled": 0
+    },
+    {
+     "right": 108,
+     "borderline": 19,
+     "wrong": 2,
+     "unlabelled": 0
+    },
+    {
+     "right": 107,
+     "borderline": 19,
+     "wrong": 2,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 107,
+   "wrong_per_run": 2,
+   "precision_strict": 0.836,
+   "precision_strict_ci95": [
+    0.793,
+    0.872
+   ],
+   "precision_lenient": 0.984,
+   "first_turn_s_mean": 30.3,
+   "first_turn_s_max": 33.0,
+   "judge_calls_per_run": 49.0,
+   "judge_cost_per_session_usd": 0.002817,
+   "compiladores": [
+    [
+     "utilise regular expressions",
+     "algorithms",
+     "think abstractly"
+    ],
+    [
+     "utilise regular expressions",
+     "algorithms"
+    ],
+    [
+     "utilise regular expressions",
+     "algorithms"
+    ]
+   ],
+   "criteria": {
+    "right_gain": {
+     "value": 2,
+     "needs": ">= +5",
+     "pass": false
+    },
+    "precision": {
+     "value": 0.836,
+     "needs": ">= 0.831",
+     "pass": true
+    },
+    "wrong_gain": {
+     "value": -2.67,
+     "needs": "<= +1",
+     "pass": true
+    },
+    "slower_s": {
+     "value": -1.2,
+     "needs": "<= 15",
+     "pass": true
+    },
+    "cost_x": {
+     "value": 1.32,
+     "needs": "<= 3",
+     "pass": true
+    }
+   },
+   "passes": false
+  },
+  "1": {
+   "per_run": [
+    {
+     "right": 119,
+     "borderline": 26,
+     "wrong": 5,
+     "unlabelled": 0
+    },
+    {
+     "right": 121,
+     "borderline": 30,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 121,
+     "borderline": 29,
+     "wrong": 4,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 120.33333333333333,
+   "wrong_per_run": 4.333333333333333,
+   "precision_strict": 0.786,
+   "precision_strict_ci95": [
+    0.735,
+    0.834
+   ],
+   "precision_lenient": 0.972,
+   "first_turn_s_mean": 30.2,
+   "first_turn_s_max": 33.8,
+   "judge_calls_per_run": 463.0,
+   "judge_cost_per_session_usd": 0.008626,
+   "compiladores": [
+    [
+     "utilise regular expressions",
+     "teach computer science",
+     "computer programming",
+     "algorithms",
+     "use software libraries",
+     "think abstractly"
+    ],
+    [
+     "utilise regular expressions",
+     "teach computer science",
+     "computer programming",
+     "algorithms",
+     "use software libraries",
+     "think abstractly"
+    ],
+    [
+     "utilise regular expressions",
+     "teach computer science",
+     "computer programming",
+     "algorithms",
+     "use automatic programming",
+     "use software libraries",
+     "think abstractly"
+    ]
+   ],
+   "criteria": {
+    "right_gain": {
+     "value": 15.33,
+     "needs": ">= +5",
+     "pass": true
+    },
+    "precision": {
+     "value": 0.786,
+     "needs": ">= 0.831",
+     "pass": false
+    },
+    "wrong_gain": {
+     "value": -0.33,
+     "needs": "<= +1",
+     "pass": true
+    },
+    "slower_s": {
+     "value": -1.3,
+     "needs": "<= 15",
+     "pass": true
+    },
+    "cost_x": {
+     "value": 4.04,
+     "needs": "<= 3",
+     "pass": false
+    }
+   },
+   "passes": false
+  }
+ },
+ "verdict": "keep batch 30: no other size passes every criterion"
+}
