@@ -289,6 +289,22 @@ def split_at(section_text: str, after: str | None) -> tuple[str, str]:
     return "\n".join(lines), ""
 
 
+# a leading label and number ("THEME IV.", "Topic 3:", "IV.", "2)") at the start of a draft
+_NUMBERED = re.compile(r"^\s*(?:(?P<word>[^\W\d_]+)\s+)?(?P<num>[IVXLC]+|\d+)\s*[.:)\-–]\s+")
+
+
+def without_invented_numbering(text: str, section_text: str) -> str:
+    """A draft keeps a leading label or number only if its section numbers its own lines
+    that way ("THEME VII." under "THEME I. ..."); otherwise it is removed."""
+    m = _NUMBERED.match(text)
+    if not m:
+        return text
+    word = m.group("word")
+    own = (rf"(?im)^\s*{re.escape(word)}\s+(?:[IVXLC]+|\d+)\s*[.:)\-–]" if word
+           else r"(?m)^\s*(?:[IVXLC]+|\d+)\s*[.:)\-–]\s")
+    return text if re.search(own, section_text) else text[m.end():].lstrip()
+
+
 def insert_text(section_text: str, text: str, after: str | None = None) -> str:
     head, tail = split_at(section_text, after)
     return "\n".join(x for x in (head, text, tail) if x)
@@ -312,10 +328,10 @@ invent content, and do not promise more than the course does: if the course does
 really do what the definition requires, say less, even if the skill is then not shown.
 - Match the page's style and language, and be concrete about what students do or \
 learn. Do not simply restate the skill's name.
-- Match the form of the section you add to: if it is a list of numbered topics or \
-items (e.g. "THEME III. ..."), write the addition as the next item in the same form \
-and numbering, with a short description after its title; otherwise one or two \
-sentences.
+- Copy the style of the section you add to, as its own lines are written: a list of \
+short topic lines gets a short topic line; sentences get one or two sentences. Use \
+numbering, labels or headings only if that section already uses them, continuing its \
+own; never add numbering, labels or headings it does not have.
 - Choose the section to add to from: {sections}. In "after", copy word for word the \
 line of that section after which your text fits best (e.g. the last item of the list \
 it belongs to, not a bibliography or a heading that starts another part); "" for the \
@@ -340,9 +356,10 @@ would need to add so that students develop this skill as defined above. Stay clo
 the course's subject and level, and build on what it already teaches where you can.
 - "text": one or two sentences for the page describing that new content, in the \
 page's style and language. Be concrete about what students learn or do; do not simply \
-restate the skill's name. If the section is a list of numbered topics or items (e.g. \
-"THEME III. ..."), write it as the next item in the same form and numbering, with a \
-short description after its title.
+restate the skill's name. Copy the style of the section's own lines: a list of short \
+topic lines gets a short topic line. Use numbering, labels or headings only if that \
+section already uses them, continuing its own; never add numbering, labels or headings \
+it does not have.
 - "section": where the sentences go, from: {sections}.
 - "after": copy word for word the line of that section after which the text fits best \
 (e.g. the last item of the list it belongs to); "" for the end of the section.{feedback}
@@ -860,6 +877,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                     data = json.loads(reply.content)
                     sec = _section(sections, data.get("section")) or wanted or list(sections)[-1]
                     text = " ".join(str(data["text"]).split())
+                    text = without_invented_numbering(text, sections.get(wanted or sec, ""))
                     after = " ".join(str(data.get("after") or "").split())
                     items = (data.get("add_to_course") or []) if mode == "teach" else []
                     items = [" ".join(str(x).split()) for x in items if str(x).strip()][:6]

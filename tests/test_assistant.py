@@ -3,6 +3,7 @@
 import asyncio
 import json
 
+import pytest
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
@@ -628,3 +629,44 @@ def test_find_skills_shows_the_topic_in_the_session_language_and_searches_in_eng
     out = last_result(s1)
     assert out["topic"] == "sistemas operativos" and out["searched_with"] == "operating systems"
     assert s1["events"][-1]["topic"] == "operating systems"          # the log keeps English
+
+
+def _contents(path):
+    from pathlib import Path
+    f = Path.home() / path
+    if not f.exists():
+        pytest.skip(f"needs ~/{path}")
+    return json.loads(f.read_text(encoding="utf-8"))["agent"]["course"]["Contents"]
+
+
+def test_draft_prompts_give_no_numbering_pattern_to_copy():
+    from esco_agent.assistant import SHOW_PROMPT, TEACH_PROMPT
+    for prompt in (SHOW_PROMPT, TEACH_PROMPT):
+        assert "THEME" not in prompt and "TOPIC" not in prompt
+        assert "never add numbering, labels or headings it does not have" in prompt
+
+
+def test_a_draft_keeps_numbering_only_where_its_section_uses_it():
+    from esco_agent.assistant import without_invented_numbering
+    compilers = _contents("compiladores_session.json")      # plain topic lines, no numbering
+    genetics = _contents("genetics_session.json")           # "THEME I. ...", "TOPIC V. ..."
+    # the Compiladores session's change 2 (1 Dec 2026): an invented "THEME IV."
+    assert without_invented_numbering("THEME IV. From specifications to implementations: steps", compilers) == \
+        "From specifications to implementations: steps"
+    assert without_invented_numbering("TOPIC VI. Cloning", compilers) == "Cloning"
+    assert without_invented_numbering("3. Cloning", compilers) == "Cloning"
+    # the genetics page numbers its themes: the next one keeps its number
+    assert without_invented_numbering("THEME VII. Stem cells and pluripotency", genetics) == \
+        "THEME VII. Stem cells and pluripotency"
+    assert without_invented_numbering("TOPIC VI. Cloning", genetics) == "TOPIC VI. Cloning"
+    assert without_invented_numbering("CHAPTER 2. Cloning", genetics) == "Cloning"   # not its label
+    assert without_invented_numbering("Code generation from specifications", compilers) == \
+        "Code generation from specifications"
+
+
+def test_an_invented_number_is_removed_from_a_proposed_change():
+    Judge.drafts[:] = [json.dumps({"section": "contents", "add_to_course": ["Debugging labs with gdb."],
+                                   "text": "THEME IV. Debugging: students find and fix faults with gdb."})]
+    agent = gap_then(call("suggest_text_change", skill="debug software", mode="teach"), AIMessage("."))
+    *_, s4 = run(agent, ["keep 1", "jobs?", "gap?", "teach it"])
+    assert s4["text_changes"][0]["text"] == "Debugging: students find and fix faults with gdb."
