@@ -374,3 +374,23 @@ def test_finish_names_the_skills_listed_before_starting(page, lang, heading):
     page.evaluate("""(l) => { lang = l; renderReview({ expected: 'compiladores', chat: [], skills: [], text_changes: [],
         questions: { sus: [], statements: [], open: [], scale: ['a', 'b'] } }); }""", lang)
     assert page.locator("#recap h2").first.text_content() == heading
+
+
+# spellings that are never Portuguese: ç before e or i, and common Spanish or Catalan
+# forms that slip into Portuguese text ("començar" for "começar")
+NOT_PORTUGUESE = (r"ç[eiéíêî]|\b(?:començ\w*|también|usted|habilidad\w*|competencia|ocupaciones|añadir"
+                  r"|contenido|aquí)\b")
+
+
+def test_the_portuguese_interface_has_no_non_portuguese_spellings(page):
+    import re
+    texts = page.evaluate("""() => { const out = [];
+        const walk = v => typeof v === 'string' ? out.push(v) : typeof v === 'function'
+            ? out.push(String((() => { try { return v(1, 'S', 'A'); } catch (e) { return v(['X']); } })()))
+            : v && typeof v === 'object' ? Object.values(v).forEach(walk) : null;
+        walk(T.pt); walk(STEPS.pt); return out; }""")
+    assert len(texts) > 100
+    bad = [x for x in texts if re.search(NOT_PORTUGUESE, x, re.I)]
+    assert bad == []
+    assert not re.search(NOT_PORTUGUESE, "Antes de começar", re.I)       # the right spelling passes
+    assert re.search(NOT_PORTUGUESE, "Antes de començar", re.I)          # the typo is caught

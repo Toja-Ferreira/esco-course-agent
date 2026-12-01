@@ -747,3 +747,27 @@ def test_no_missed_topic_chip_for_a_topic_a_skill_on_the_list_covers():
     # only skills on the list count: an undecided one does not hide the topic
     state["known"] = [{**regex, "status": "pending"}]
     assert [c["topic"] for c in suggestions(state, "en") if c["key"] == "topic"] == ["regular expressions"]
+
+
+def test_the_portuguese_server_texts_have_no_non_portuguese_spellings():
+    import re
+
+    from test_page import NOT_PORTUGUESE
+
+    from esco_agent.assistant import TEXT
+    from esco_agent.web.app import CHIPS, REASON_WORDS, RETRY_FIRST_TURN
+    from esco_agent.web.questionnaire import questions
+
+    def strings(v):
+        if isinstance(v, str):
+            yield v
+        elif isinstance(v, dict):
+            for x in v.values():
+                yield from strings(x)
+        elif isinstance(v, (list, tuple)):
+            for x in v:
+                yield from strings(x)
+    portuguese = [*strings(intake.MESSAGES["pt"]), *strings(CHIPS["pt"]), *strings(TEXT["pt"]),
+                  *strings(REASON_WORDS["pt"]), RETRY_FIRST_TURN["pt"], *strings(questions("pt"))]
+    assert len(portuguese) > 30
+    assert [x for x in portuguese if re.search(NOT_PORTUGUESE, x, re.I)] == []
