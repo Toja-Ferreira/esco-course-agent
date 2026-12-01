@@ -522,6 +522,8 @@ def export(state: dict) -> dict:
                 "type": s["type"], "reuse": s.get("reuse", ""),
                 "in_text": s["in_text"], "evidence": s["evidence"],
                 "origin": s["origin"], "text_change": s.get("text_change"),
+                # the first turn's search phrases that found it (the missed-topic chips use them)
+                "found_by": s.get("found_by", []),
                 "reject_reason": s.get("reject_reason"), "reject_note": s.get("reject_note")}
     known = list(enumerate(state.get("known") or [], 1))
     return {"language": state.get("language"), "course": state.get("sections", {}),

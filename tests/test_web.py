@@ -771,3 +771,11 @@ def test_the_portuguese_server_texts_have_no_non_portuguese_spellings():
                   *strings(REASON_WORDS["pt"]), RETRY_FIRST_TURN["pt"], *strings(questions("pt"))]
     assert len(portuguese) > 30
     assert [x for x in portuguese if re.search(NOT_PORTUGUESE, x, re.I)] == []
+
+
+def test_the_session_file_stores_the_phrases_that_found_each_first_turn_skill(tmp_path):
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)
+    log = saved(sessions, sid)["agent"]
+    first = [k for k in log["undecided"] + log["skills"] if k["origin"].startswith("search '")]
+    assert first and all(k["found_by"] and k["origin"] == f"search '{k['found_by'][0]}'" for k in first)
