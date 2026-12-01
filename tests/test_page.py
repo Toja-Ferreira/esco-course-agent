@@ -366,3 +366,11 @@ def test_an_accepted_changes_target_cites_the_change_and_says_it_is_not_on_the_p
     assert card.locator("summary .pills .tag").all_text_contents() == ["Da alteração 1 (por aplicar na página)"]
     assert card.locator("summary .tag.warn").count() == 0                  # not "não está no texto"
     assert "Code generation from specifications." in card.locator(".quote").text_content()
+
+
+@pytest.mark.parametrize("lang,heading", [("pt", "Competências que indicou antes de começar"),
+                                          ("en", "Skills you listed before starting")])
+def test_finish_names_the_skills_listed_before_starting(page, lang, heading):
+    page.evaluate("""(l) => { lang = l; renderReview({ expected: 'compiladores', chat: [], skills: [], text_changes: [],
+        questions: { sus: [], statements: [], open: [], scale: ['a', 'b'] } }); }""", lang)
+    assert page.locator("#recap h2").first.text_content() == heading
