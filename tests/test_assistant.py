@@ -294,7 +294,12 @@ def test_show_mode_draft_is_verified_and_accepting_it_adds_the_skill():
     assert any("page text for 'debug software'" in x and "[check passed; proposed]" in x
                for x in agent.systems)
 
-    assert last_result(s5)["list_now"][-1] == "4. debug software (NOT IN TEXT)"
+    # the accepted text is its evidence now: not "not in text", but not on the page yet
+    assert last_result(s5)["list_now"][-1] == "4. debug software (from accepted change 1, not yet on the page)"
+    target = s5["known"][3]
+    assert target["in_text"] and target["text_change"] == 1
+    assert target["evidence"] == [{"sentence": 1, "section": "Contents (accepted change 1)",
+                                   "text": "Students find and fix faults in their programs with gdb."}]
     saved = export(s5)
     assert saved["text_changes"] == [{
         "number": 1, "skill_id": "dbg", "label": "debug software", "mode": "show",
@@ -670,3 +675,15 @@ def test_an_invented_number_is_removed_from_a_proposed_change():
     agent = gap_then(call("suggest_text_change", skill="debug software", mode="teach"), AIMessage("."))
     *_, s4 = run(agent, ["keep 1", "jobs?", "gap?", "teach it"])
     assert s4["text_changes"][0]["text"] == "Debugging: students find and fix faults with gdb."
+
+
+def test_rejecting_an_accepted_change_takes_back_its_evidence():
+    Judge.drafts[:] = [json.dumps({"section": "contents", "text": "Students find and fix faults with gdb."})]
+    agent = gap_then(call("suggest_text_change", skill="debug software", mode="show"), AIMessage("."),
+                     call("decide_text_change", change=1, decision="accept"), AIMessage("."),
+                     call("decide_text_change", change=1, decision="reject"), AIMessage("."))
+    *_, s5, s6 = run(agent, ["keep 1", "jobs?", "gap?", "covers it", "ok", "no, drop it"])
+    target = s5["known"][3]
+    assert target["in_text"] and target["evidence"][0]["section"] == "Contents (accepted change 1)"
+    after = s6["known"][3]
+    assert after["text_change"] is None and not after["in_text"] and after["evidence"] == []

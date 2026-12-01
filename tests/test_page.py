@@ -356,3 +356,13 @@ def test_resuming_inside_pof_the_toggle_wins_over_the_sessions_language(page):
         assert frame.locator("#keys").text_content().startswith("Enter to send")
     finally:
         pg.close()
+
+
+def test_an_accepted_changes_target_cites_the_change_and_says_it_is_not_on_the_page_yet(page):
+    target = skill(3, "usar programação automática", from_change=1, evidence=[
+        {"section": "Contents (accepted change 1)", "text": "Code generation from specifications."}])
+    show(page, {"skills": [target]}, [])
+    card = page.locator('#panel details.skill[data-n="3"]')
+    assert card.locator("summary .pills .tag").all_text_contents() == ["Da alteração 1 (por aplicar na página)"]
+    assert card.locator("summary .tag.warn").count() == 0                  # not "não está no texto"
+    assert "Code generation from specifications." in card.locator(".quote").text_content()

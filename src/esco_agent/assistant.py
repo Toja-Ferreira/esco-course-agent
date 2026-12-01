@@ -800,8 +800,14 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         }, [event]
 
     def _on_list(w) -> list[str]:
-        return [f"{n}. {nm(w, s)}" + ("" if s["in_text"] else " (NOT IN TEXT)")
-                for n, s in enumerate(w["known"], 1) if s["status"] == "accepted"]
+        accepted = {n for n, c in enumerate(w["text_changes"], 1) if c["status"] == "accepted"}
+
+        def where(s):
+            by_change = change_source(s, accepted)
+            if by_change:
+                return f" (from accepted change {by_change[1]}, not yet on the page)"
+            return "" if s["in_text"] else " (NOT IN TEXT)"
+        return [f"{n}. {nm(w, s)}{where(s)}" for n, s in enumerate(w["known"], 1) if s["status"] == "accepted"]
 
     def _section(sections: Sections, name) -> str | None:
         by_name = {k.casefold(): k for k in sections}
@@ -1025,8 +1031,20 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                            "was": skill["status"] if c["skill_id"] in number else "offered",
                            "in_text": False, "via_text_change": change})
             skill["status"] = "accepted"
+        cited = f"{c['section']} (accepted change {change})"
         if decision == "accept":
             skill["text_change"] = change
+            if c["verified"]:
+                # the accepted text shows the skill (its check passed): cite it, as the
+                # re-check's skills do; the pill and the list say it is not on the page yet
+                skill["evidence"] = [e for e in skill.get("evidence", []) if e.get("section") != cited] + [
+                    {"sentence": 1, "section": cited, "text": c["text"]}]
+                skill["in_text"] = True
+        elif skill is not None and skill.get("text_change") == change:
+            # an accepted change rejected after all: its text no longer counts
+            skill["text_change"] = None
+            skill["evidence"] = [e for e in skill.get("evidence", []) if e.get("section") != cited]
+            skill["in_text"] = bool(skill["evidence"])
         also, recheck_events = ([], [])
         if decision == "accept":
             also, recheck_events = await _also_supported(w, c, change)
