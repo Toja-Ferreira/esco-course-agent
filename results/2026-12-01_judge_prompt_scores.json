@@ -1,0 +1,241 @@
+{
+ "labels": [
+  "2026-11-26_labels_human.csv",
+  "2026-11-27_replay_new_unlabelled_v3.csv",
+  "2026-12-01_judge_batch_unlabelled.csv",
+  "2026-12-01_judge_prompt_unlabelled.csv"
+ ],
+ "prompts": {
+  "current": {
+   "per_run": [
+    {
+     "right": 100,
+     "borderline": 12,
+     "wrong": 5,
+     "unlabelled": 0
+    },
+    {
+     "right": 104,
+     "borderline": 12,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 104,
+     "borderline": 16,
+     "wrong": 4,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 102.67,
+   "wrong_per_run": 4.33,
+   "precision_strict": 0.853,
+   "precision_strict_ci95": [
+    0.765,
+    0.922
+   ],
+   "precision_lenient": 0.964,
+   "teaching_skills_runs_kept": {
+    "language teaching methods": 3,
+    "apply teaching strategies": 3,
+    "apply intercultural teaching strategies": 3,
+    "adapt teaching to target group": 3,
+    "pedagogy": 3
+   },
+   "compiladores": [
+    [
+     [
+      "utilise regular expressions",
+      "right"
+     ],
+     [
+      "think abstractly",
+      "borderline"
+     ]
+    ],
+    [
+     [
+      "utilise regular expressions",
+      "right"
+     ],
+     [
+      "think abstractly",
+      "borderline"
+     ]
+    ],
+    [
+     [
+      "utilise regular expressions",
+      "right"
+     ],
+     [
+      "think abstractly",
+      "borderline"
+     ]
+    ]
+   ]
+  },
+  "new": {
+   "per_run": [
+    {
+     "right": 118,
+     "borderline": 17,
+     "wrong": 5,
+     "unlabelled": 0
+    },
+    {
+     "right": 117,
+     "borderline": 16,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 117,
+     "borderline": 16,
+     "wrong": 3,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 117.33,
+   "wrong_per_run": 4,
+   "precision_strict": 0.852,
+   "precision_strict_ci95": [
+    0.794,
+    0.911
+   ],
+   "precision_lenient": 0.971,
+   "teaching_skills_runs_kept": {
+    "language teaching methods": 3,
+    "apply teaching strategies": 3,
+    "apply intercultural teaching strategies": 3,
+    "adapt teaching to target group": 3,
+    "pedagogy": 3
+   },
+   "compiladores": [
+    [
+     [
+      "utilise regular expressions",
+      "right"
+     ],
+     [
+      "computer programming",
+      "borderline"
+     ],
+     [
+      "algorithms",
+      "right"
+     ],
+     [
+      "think abstractly",
+      "borderline"
+     ]
+    ],
+    [
+     [
+      "utilise regular expressions",
+      "right"
+     ],
+     [
+      "computer programming",
+      "borderline"
+     ],
+     [
+      "algorithms",
+      "right"
+     ],
+     [
+      "think abstractly",
+      "borderline"
+     ]
+    ],
+    [
+     [
+      "utilise regular expressions",
+      "right"
+     ],
+     [
+      "computer programming",
+      "borderline"
+     ],
+     [
+      "algorithms",
+      "right"
+     ],
+     [
+      "think abstractly",
+      "borderline"
+     ]
+    ]
+   ]
+  }
+ },
+ "current_dec1_batch30": {
+  "per_run": [
+   {
+    "right": 106,
+    "borderline": 13,
+    "wrong": 4,
+    "unlabelled": 0
+   },
+   {
+    "right": 106,
+    "borderline": 12,
+    "wrong": 5,
+    "unlabelled": 0
+   },
+   {
+    "right": 103,
+    "borderline": 12,
+    "wrong": 5,
+    "unlabelled": 0
+   }
+  ],
+  "right_per_run": 105,
+  "wrong_per_run": 4.67,
+  "precision_strict": 0.861,
+  "precision_strict_ci95": [
+   0.77,
+   0.933
+  ],
+  "precision_lenient": 0.962
+ },
+ "current_spread": {
+  "right_per_run_min_max_6_runs": [
+   100,
+   106
+  ],
+  "wrong_per_run_min_max_6_runs": [
+   4,
+   5
+  ]
+ },
+ "criteria": {
+  "right": {
+   "value": 117.33,
+   "needs": ">= 102.67",
+   "pass": true
+  },
+  "precision": {
+   "value": 0.852,
+   "needs": ">= 0.833",
+   "pass": true
+  },
+  "wrong": {
+   "value": 4,
+   "needs": "<= 4.33",
+   "pass": true
+  },
+  "teaching": {
+   "value": {
+    "language teaching methods": 3,
+    "apply teaching strategies": 3,
+    "apply intercultural teaching strategies": 3,
+    "adapt teaching to target group": 3,
+    "pedagogy": 3
+   },
+   "needs": "each >= 2 of 3",
+   "pass": true
+  }
+ },
+ "verdict": "adopt the new prompt"
+}
