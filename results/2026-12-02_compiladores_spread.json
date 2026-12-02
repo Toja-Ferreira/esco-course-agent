@@ -1,0 +1,6425 @@
+{
+ "model_asked": "deepseek-chat",
+ "settings": "ChatDeepSeek(temperature=0, max_retries=0), response_format json_object; top_p and seed not set",
+ "runs": [
+  {
+   "run": 1,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "apply operations on languages",
+    "classify languages by taxonomy",
+    "perform lexical analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply attributes and semantic actions",
+    "construct abstract syntax trees",
+    "perform semantic analysis",
+    "generate intermediate code"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 29.3,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "apply operations on languages",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "construct abstract syntax trees"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text",
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions",
+      "classify languages by taxonomy",
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "construct abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "apply attributes and semantic actions",
+      "construct abstract syntax trees",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "construct abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "37a438f3-e28c-4e32-83c5-299f047c1dc9",
+     "label": "apply tools for content development",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "70ed0119-0a2d-46bc-b1e8-da11a5ccdfbe",
+     "label": "apply foreign language for international trade",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855",
+     "label": "typology",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "e87da0cb-eb09-460c-9867-48a63b0ef145",
+     "label": "create natural science taxonomies",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "14c9635f-1afe-41a1-997e-7b406751e033",
+     "label": "organism taxonomy",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing",
+      "construct abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "apply attributes and semantic actions",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "apply attributes and semantic actions",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d8726a5a-0614-4dc6-ad03-cf5e3b3caaa5",
+     "label": "apply ICT terminology",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "75b3de5a-631e-4f03-be48-3808397dc165",
+     "label": "apply publicity code",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+     "label": "think abstractly",
+     "found_by": [
+      "construct abstract syntax trees"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+     "label": "develop assembly instructions",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "162c7407-14ec-43ef-a4c2-31ccd1267850",
+     "label": "design firmware",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+     "label": "think abstractly"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 32.9
+  },
+  {
+   "run": 2,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "perform lexical analysis",
+    "perform syntax analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply syntax-directed translation",
+    "use attributes and semantic actions",
+    "perform semantic analysis",
+    "generate intermediate code"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 27.97,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "use attributes and semantic actions",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "3f86173d-e101-4fcd-934f-ff9de29c081c",
+     "label": "perform system analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "21331900-9d2a-4806-9a0c-a1885e16dc3d",
+     "label": "perform forest analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "70159320-b7f9-4d3e-9f00-99e0adf3f77e",
+     "label": "perform inspection analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+     "label": "perform data analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform syntax analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing",
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "95d84b77-ba94-492f-a1e6-18be13f16cf0",
+     "label": "use computer-aided translation",
+     "found_by": [
+      "apply syntax-directed translation",
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+     "label": "compose description for web elements",
+     "found_by": [
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "use attributes and semantic actions",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "56a10e3e-c9e7-4d39-b6f1-6013398fcb3a",
+     "label": "use content management system software",
+     "found_by": [
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+     "label": "develop assembly instructions",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "162c7407-14ec-43ef-a4c2-31ccd1267850",
+     "label": "design firmware",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 31.3
+  },
+  {
+   "run": 3,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "perform lexical analysis",
+    "perform syntax analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply syntax-directed translation",
+    "use attributes and semantic actions",
+    "build abstract syntax trees",
+    "perform semantic analysis",
+    "generate intermediate code"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 27.83,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "build abstract syntax trees"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "build abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "use attributes and semantic actions",
+      "build abstract syntax trees",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "build abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "build abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "3f86173d-e101-4fcd-934f-ff9de29c081c",
+     "label": "perform system analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "21331900-9d2a-4806-9a0c-a1885e16dc3d",
+     "label": "perform forest analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "70159320-b7f9-4d3e-9f00-99e0adf3f77e",
+     "label": "perform inspection analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+     "label": "perform data analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform syntax analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing",
+      "build abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing",
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "95d84b77-ba94-492f-a1e6-18be13f16cf0",
+     "label": "use computer-aided translation",
+     "found_by": [
+      "apply syntax-directed translation",
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "e8d9ce55-7bc3-4f09-8412-0a393d4b5b96",
+     "label": "compose description for web elements",
+     "found_by": [
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "use attributes and semantic actions",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "56a10e3e-c9e7-4d39-b6f1-6013398fcb3a",
+     "label": "use content management system software",
+     "found_by": [
+      "use attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+     "label": "develop assembly instructions",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "162c7407-14ec-43ef-a4c2-31ccd1267850",
+     "label": "design firmware",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications"
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 31.3
+  },
+  {
+   "run": 4,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "perform lexical analysis",
+    "perform syntax analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply syntax-directed translation",
+    "perform semantic analysis",
+    "perform code generation"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 26.77,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "3f86173d-e101-4fcd-934f-ff9de29c081c",
+     "label": "perform system analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "21331900-9d2a-4806-9a0c-a1885e16dc3d",
+     "label": "perform forest analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "70159320-b7f9-4d3e-9f00-99e0adf3f77e",
+     "label": "perform inspection analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+     "label": "perform data analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform syntax analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "95d84b77-ba94-492f-a1e6-18be13f16cf0",
+     "label": "use computer-aided translation",
+     "found_by": [
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "f022b5ff-8496-4722-a7a3-ef3c072f01f6",
+     "label": "perform clinical coding procedures",
+     "found_by": [
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+     "label": "use object-oriented programming",
+     "found_by": [
+      "perform code generation"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 29.8
+  },
+  {
+   "run": 5,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "apply operations on languages",
+    "classify languages by taxonomy",
+    "perform lexical analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply attributes and semantic actions",
+    "construct abstract syntax trees",
+    "perform semantic analysis",
+    "generate intermediate code"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 29.35,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "apply operations on languages",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "construct abstract syntax trees"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text",
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions",
+      "classify languages by taxonomy",
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "construct abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "apply attributes and semantic actions",
+      "construct abstract syntax trees",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "construct abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "37a438f3-e28c-4e32-83c5-299f047c1dc9",
+     "label": "apply tools for content development",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "70ed0119-0a2d-46bc-b1e8-da11a5ccdfbe",
+     "label": "apply foreign language for international trade",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855",
+     "label": "typology",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "e87da0cb-eb09-460c-9867-48a63b0ef145",
+     "label": "create natural science taxonomies",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "14c9635f-1afe-41a1-997e-7b406751e033",
+     "label": "organism taxonomy",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing",
+      "construct abstract syntax trees",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "apply attributes and semantic actions",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "apply attributes and semantic actions",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d8726a5a-0614-4dc6-ad03-cf5e3b3caaa5",
+     "label": "apply ICT terminology",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "75b3de5a-631e-4f03-be48-3808397dc165",
+     "label": "apply publicity code",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+     "label": "think abstractly",
+     "found_by": [
+      "construct abstract syntax trees"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+     "label": "develop assembly instructions",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "162c7407-14ec-43ef-a4c2-31ccd1267850",
+     "label": "design firmware",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+     "label": "think abstractly"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 32.6
+  },
+  {
+   "run": 6,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "apply operations on languages",
+    "classify languages by taxonomy",
+    "perform lexical analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply syntax-directed definitions",
+    "generate intermediate code"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 26.88,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "classify languages by taxonomy",
+      "apply syntax-directed definitions"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "apply operations on languages",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "apply syntax-directed definitions"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text",
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions",
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "apply syntax-directed definitions"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "37a438f3-e28c-4e32-83c5-299f047c1dc9",
+     "label": "apply tools for content development",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "70ed0119-0a2d-46bc-b1e8-da11a5ccdfbe",
+     "label": "apply foreign language for international trade",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855",
+     "label": "typology",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "e87da0cb-eb09-460c-9867-48a63b0ef145",
+     "label": "create natural science taxonomies",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "14c9635f-1afe-41a1-997e-7b406751e033",
+     "label": "organism taxonomy",
+     "found_by": [
+      "classify languages by taxonomy"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "b63ba4e4-ebf4-4e17-b0d6-662244022a4f",
+     "label": "provide guidelines for content development",
+     "found_by": [
+      "apply syntax-directed definitions"
+     ]
+    },
+    {
+     "id": "f8bf9a84-d60b-4edc-bfa0-b0ece9bf8954",
+     "label": "create documented procedures",
+     "found_by": [
+      "apply syntax-directed definitions"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "apply syntax-directed definitions"
+     ]
+    },
+    {
+     "id": "d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+     "label": "develop assembly instructions",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "162c7407-14ec-43ef-a4c2-31ccd1267850",
+     "label": "design firmware",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    }
+   ],
+   "seconds": 30.2
+  },
+  {
+   "run": 7,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "perform lexical analysis",
+    "perform syntax analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply syntax-directed translation",
+    "perform semantic analysis",
+    "perform code generation"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 26.88,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "3f86173d-e101-4fcd-934f-ff9de29c081c",
+     "label": "perform system analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "21331900-9d2a-4806-9a0c-a1885e16dc3d",
+     "label": "perform forest analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "70159320-b7f9-4d3e-9f00-99e0adf3f77e",
+     "label": "perform inspection analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+     "label": "perform data analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform syntax analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "95d84b77-ba94-492f-a1e6-18be13f16cf0",
+     "label": "use computer-aided translation",
+     "found_by": [
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "f022b5ff-8496-4722-a7a3-ef3c072f01f6",
+     "label": "perform clinical coding procedures",
+     "found_by": [
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+     "label": "use object-oriented programming",
+     "found_by": [
+      "perform code generation"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 29.9
+  },
+  {
+   "run": 8,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "perform lexical analysis",
+    "perform syntax analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply syntax-directed translation",
+    "perform semantic analysis",
+    "perform code generation"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 26.75,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "3f86173d-e101-4fcd-934f-ff9de29c081c",
+     "label": "perform system analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "21331900-9d2a-4806-9a0c-a1885e16dc3d",
+     "label": "perform forest analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "70159320-b7f9-4d3e-9f00-99e0adf3f77e",
+     "label": "perform inspection analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+     "label": "perform data analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform syntax analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "95d84b77-ba94-492f-a1e6-18be13f16cf0",
+     "label": "use computer-aided translation",
+     "found_by": [
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "f022b5ff-8496-4722-a7a3-ef3c072f01f6",
+     "label": "perform clinical coding procedures",
+     "found_by": [
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+     "label": "use object-oriented programming",
+     "found_by": [
+      "perform code generation"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 30.4
+  },
+  {
+   "run": 9,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "apply operations on languages",
+    "represent and classify languages",
+    "perform lexical analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply attributes and semantic actions",
+    "generate intermediate code"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 26.86,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "represent and classify languages"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "apply operations on languages",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text",
+      "represent and classify languages"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages",
+      "apply operations on languages",
+      "represent and classify languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions",
+      "represent and classify languages",
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "37a438f3-e28c-4e32-83c5-299f047c1dc9",
+     "label": "apply tools for content development",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "70ed0119-0a2d-46bc-b1e8-da11a5ccdfbe",
+     "label": "apply foreign language for international trade",
+     "found_by": [
+      "apply operations on languages"
+     ]
+    },
+    {
+     "id": "f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855",
+     "label": "typology",
+     "found_by": [
+      "represent and classify languages"
+     ]
+    },
+    {
+     "id": "2de4572a-4724-4f76-afc2-72a568a264ac",
+     "label": "speak different languages",
+     "found_by": [
+      "represent and classify languages"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing",
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "d8726a5a-0614-4dc6-ad03-cf5e3b3caaa5",
+     "label": "apply ICT terminology",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "75b3de5a-631e-4f03-be48-3808397dc165",
+     "label": "apply publicity code",
+     "found_by": [
+      "apply attributes and semantic actions"
+     ]
+    },
+    {
+     "id": "d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+     "label": "develop assembly instructions",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    },
+    {
+     "id": "162c7407-14ec-43ef-a4c2-31ccd1267850",
+     "label": "design firmware",
+     "found_by": [
+      "generate intermediate code"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    }
+   ],
+   "seconds": 30.4
+  },
+  {
+   "run": 10,
+   "phrases": [
+    "work with regular languages",
+    "apply regular expressions",
+    "use finite automata",
+    "use regular grammars",
+    "work with context free grammars",
+    "design context free grammars",
+    "distinguish lexical and syntactic analysis",
+    "design syntax-directed translators",
+    "implement syntax-directed translators",
+    "use ANTLR4",
+    "understand the compilation process",
+    "understand compiler structure",
+    "understand language processors",
+    "perform lexical analysis",
+    "perform syntax analysis",
+    "perform top-down parsing",
+    "perform bottom-up parsing",
+    "apply syntax-directed translation",
+    "perform semantic analysis",
+    "perform code generation"
+   ],
+   "turn_profile": "course_lines_rerank",
+   "linker_s": 26.96,
+   "candidates": [
+    {
+     "id": "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+     "label": "grammar",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "distinguish lexical and syntactic analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+     "label": "computational linguistics",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+     "label": "teach linguistics",
+     "found_by": [
+      "whole text",
+      "distinguish lexical and syntactic analysis",
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "3ab10725-db47-403a-babe-11b5ec4bad22",
+     "label": "master language rules",
+     "found_by": [
+      "whole text",
+      "use regular grammars",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "understand language processors",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "2f0a426f-3b95-455b-a872-ef6dee168114",
+     "label": "compile course material",
+     "found_by": [
+      "whole text",
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "apply regular expressions",
+      "use finite automata",
+      "use regular grammars",
+      "work with context free grammars",
+      "design context free grammars",
+      "perform top-down parsing",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "810df100-e85a-4c13-b619-34030a75ecc2",
+     "label": "linguistics",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "fedabb92-9da0-4f8c-b22d-4450556a1737",
+     "label": "teach translation techniques",
+     "found_by": [
+      "whole text",
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "5d73a509-4c15-423a-8873-8ea84daa037c",
+     "label": "practical lexicography",
+     "found_by": [
+      "whole text",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "b820c9de-4d00-4e79-9af9-33f26044ff42",
+     "label": "teach computer science",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+     "label": "Perl",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "bf4d884f-c848-402a-b130-69c266b04164",
+     "label": "apply basic programming skills",
+     "found_by": [
+      "whole text",
+      "work with regular languages",
+      "use regular grammars",
+      "understand language processors",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+     "label": "Common Lisp",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming",
+     "found_by": [
+      "whole text"
+     ]
+    },
+    {
+     "id": "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+     "label": "develop translation memory software",
+     "found_by": [
+      "whole text",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "f9670490-8aa4-4540-b121-d440a8294aab",
+     "label": "develop data processing applications",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "75f839c2-fd9a-4ad3-8921-6e734608568d",
+     "label": "use query languages",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+     "label": "cooperate in linguistic process steps",
+     "found_by": [
+      "work with regular languages"
+     ]
+    },
+    {
+     "id": "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+     "label": "implement spam protection",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+     "label": "apply grammar and spelling rules",
+     "found_by": [
+      "apply regular expressions",
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+     "label": "define firewall rules",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+     "label": "organise information",
+     "found_by": [
+      "apply regular expressions"
+     ]
+    },
+    {
+     "id": "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+     "label": "use software design patterns",
+     "found_by": [
+      "apply regular expressions",
+      "use finite automata",
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "7482a123-e801-48de-9733-262125671410",
+     "label": "task algorithmisation",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+     "label": "use automatic programming",
+     "found_by": [
+      "use finite automata",
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "db77825e-0f3e-47d0-abdb-356794484272",
+     "label": "use mathematical tools and equipment",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms",
+     "found_by": [
+      "use finite automata"
+     ]
+    },
+    {
+     "id": "b5ff2ded-a91d-468b-afed-f9737f929e86",
+     "label": "write Chinese",
+     "found_by": [
+      "use regular grammars"
+     ]
+    },
+    {
+     "id": "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+     "label": "create semantic trees",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars",
+      "perform lexical analysis",
+      "perform top-down parsing",
+      "perform bottom-up parsing",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "96f80c78-c021-4e15-8f94-784f2961a355",
+     "label": "formulate game rules",
+     "found_by": [
+      "work with context free grammars",
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+     "label": "use logic programming",
+     "found_by": [
+      "work with context free grammars",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+     "label": "design user interface",
+     "found_by": [
+      "design context free grammars"
+     ]
+    },
+    {
+     "id": "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+     "label": "analyse text before translation",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+     "label": "understand written English",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "understand language processors",
+      "perform lexical analysis",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "07022138-d9c9-48cb-81da-6a18cba5c3be",
+     "label": "theoretical lexicography",
+     "found_by": [
+      "distinguish lexical and syntactic analysis",
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+     "label": "understand written Sanskrit",
+     "found_by": [
+      "distinguish lexical and syntactic analysis"
+     ]
+    },
+    {
+     "id": "6ca433d5-7633-406a-a870-667d5f1a86b0",
+     "label": "develop a translation strategy",
+     "found_by": [
+      "design syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+     "label": "evaluate translation technologies",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+     "label": "translate language concepts",
+     "found_by": [
+      "design syntax-directed translators",
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "5be704bc-e270-448c-93b4-fad465cf05b7",
+     "label": "translate tags",
+     "found_by": [
+      "design syntax-directed translators"
+     ]
+    },
+    {
+     "id": "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+     "label": "employ translation techniques",
+     "found_by": [
+      "implement syntax-directed translators",
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+     "label": "machine translation",
+     "found_by": [
+      "implement syntax-directed translators"
+     ]
+    },
+    {
+     "id": "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+     "label": "use software libraries",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "d86595cb-0c68-4d98-aea8-32269da7eef5",
+     "label": "operate scanner",
+     "found_by": [
+      "use ANTLR4"
+     ]
+    },
+    {
+     "id": "5ef0c719-5bcb-49f8-b8eb-824388225333",
+     "label": "use scripting programming",
+     "found_by": [
+      "use ANTLR4",
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+     "label": "compile content",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+     "label": "Assembly (computer programming)",
+     "found_by": [
+      "understand the compilation process",
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "c0e2f74c-51f0-4020-9756-d190848cf181",
+     "label": "integrate content into output media",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+     "label": "compile library lists",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+     "label": "compile data for navigation publications",
+     "found_by": [
+      "understand the compilation process"
+     ]
+    },
+    {
+     "id": "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+     "label": "C++",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+     "label": "software architecture models",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+     "label": "define software architecture",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "2180bd8c-86de-4889-8165-adac902eee9d",
+     "label": "embedded systems",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fae27053-8924-4bfd-b565-c9fe502044c9",
+     "label": "system design",
+     "found_by": [
+      "understand compiler structure"
+     ]
+    },
+    {
+     "id": "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+     "label": "natural language processing",
+     "found_by": [
+      "understand language processors",
+      "perform bottom-up parsing"
+     ]
+    },
+    {
+     "id": "93c6c3ac-e344-460b-888f-662f6dcc7685",
+     "label": "understand written Latin",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+     "label": "understand written Finnish",
+     "found_by": [
+      "understand language processors"
+     ]
+    },
+    {
+     "id": "97b23993-8836-4e66-9092-19c7b3324e5f",
+     "label": "perform brand analysis",
+     "found_by": [
+      "perform lexical analysis"
+     ]
+    },
+    {
+     "id": "3f86173d-e101-4fcd-934f-ff9de29c081c",
+     "label": "perform system analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "21331900-9d2a-4806-9a0c-a1885e16dc3d",
+     "label": "perform forest analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "70159320-b7f9-4d3e-9f00-99e0adf3f77e",
+     "label": "perform inspection analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "2b92a5b2-6758-4ee3-9fb4-b6387a55cc8f",
+     "label": "perform data analysis",
+     "found_by": [
+      "perform syntax analysis"
+     ]
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically",
+     "found_by": [
+      "perform syntax analysis",
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "d31fab87-2a7d-485c-b699-2901ca294b15",
+     "label": "use functional programming",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "85c11255-469f-41bd-a6d1-382bc4a87783",
+     "label": "interpret technical texts",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "0af062de-eb43-41e9-9b96-249e2cd22d26",
+     "label": "use markup languages",
+     "found_by": [
+      "perform top-down parsing"
+     ]
+    },
+    {
+     "id": "95d84b77-ba94-492f-a1e6-18be13f16cf0",
+     "label": "use computer-aided translation",
+     "found_by": [
+      "apply syntax-directed translation"
+     ]
+    },
+    {
+     "id": "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+     "label": "semantics",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "fda917eb-0d6a-4371-8c93-2a10bf950966",
+     "label": "manage ICT semantic integration",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "9646b1e4-7440-4f78-b025-8f3df225ea1d",
+     "label": "perform occupation analyses",
+     "found_by": [
+      "perform semantic analysis"
+     ]
+    },
+    {
+     "id": "f022b5ff-8496-4722-a7a3-ef3c072f01f6",
+     "label": "perform clinical coding procedures",
+     "found_by": [
+      "perform code generation"
+     ]
+    },
+    {
+     "id": "5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
+     "label": "use object-oriented programming",
+     "found_by": [
+      "perform code generation"
+     ]
+    }
+   ],
+   "kept": [
+    {
+     "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+     "label": "utilise regular expressions"
+    },
+    {
+     "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+     "label": "computer programming"
+    },
+    {
+     "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+     "label": "algorithms"
+    },
+    {
+     "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+     "label": "think analytically"
+    }
+   ],
+   "seconds": 29.8
+  }
+ ],
+ "judge_only_on_run1": [
+  [
+   {
+    "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+    "label": "utilise regular expressions"
+   },
+   {
+    "id": "bf4d884f-c848-402a-b130-69c266b04164",
+    "label": "apply basic programming skills"
+   },
+   {
+    "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+    "label": "computer programming"
+   },
+   {
+    "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+    "label": "algorithms"
+   },
+   {
+    "id": "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+    "label": "think abstractly"
+   },
+   {
+    "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+    "label": "think analytically"
+   }
+  ],
+  [
+   {
+    "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+    "label": "utilise regular expressions"
+   },
+   {
+    "id": "bf4d884f-c848-402a-b130-69c266b04164",
+    "label": "apply basic programming skills"
+   },
+   {
+    "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+    "label": "computer programming"
+   },
+   {
+    "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+    "label": "algorithms"
+   },
+   {
+    "id": "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+    "label": "think abstractly"
+   },
+   {
+    "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+    "label": "think analytically"
+   }
+  ],
+  [
+   {
+    "id": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+    "label": "utilise regular expressions"
+   },
+   {
+    "id": "bf4d884f-c848-402a-b130-69c266b04164",
+    "label": "apply basic programming skills"
+   },
+   {
+    "id": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+    "label": "computer programming"
+   },
+   {
+    "id": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+    "label": "algorithms"
+   },
+   {
+    "id": "9a58cd26-58eb-4a1c-b1b6-64037fe9cfa1",
+    "label": "think abstractly"
+   },
+   {
+    "id": "4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+    "label": "think analytically"
+   }
+  ]
+ ],
+ "run1_candidates_regathered_identical": true,
+ "jaccard": {
+  "phrases": 0.774,
+  "candidates": 0.862,
+  "kept": 0.74,
+  "kept_judge_only": 1.0
+ }
+}

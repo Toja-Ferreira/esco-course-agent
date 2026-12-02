@@ -558,3 +558,47 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
 - Files: `results/2026-12-01_judge_prompt_runs.json`, `..._judge_prompt_scores.json`,
   `..._judge_prompt_unlabelled.csv` (labels), `..._judge_batch_candidates.json`;
   `eval/judge_prompt.py`, `eval/score_judge_prompt.py`.
+
+## 2 Dec 2026 — Run-to-run spread of the first turn (Compiladores, 10 live runs)
+
+- Protocol (`eval/first_turn_spread.py`, rerunnable): the Compiladores page
+  (`~/compiladores_session.json`), course_lines_rerank on the laptop's GPU, tracing on; 10
+  full first turns (search phrases → reranked candidates → judge, the production functions
+  unchanged, the course name given to the judge), then the judge alone 3 more times on run
+  1's candidates. Data: `results/2026-12-02_compiladores_spread.json`; every figure below
+  is printed by `python eval/first_turn_spread.py report results/2026-12-02_compiladores_spread.json`.
+- Kept per run: **6, 5, 8, 5, 6, 4, 5, 4, 4, 4** (all 10 runs fully reranked).
+- Mean pairwise Jaccard overlap (45 pairs): phrases **0.774** (15 phrases in all 10 runs,
+  29 distinct), candidates **0.862** (61 in all runs, 88 distinct), kept skills **0.740**;
+  the judge alone on a fixed input (run 1's candidates, 4 times) **1.000**.
+- The three core skills (utilise regular expressions, computer programming, algorithms)
+  are kept in 10 of 10 runs. The borderline ones vary: apply basic programming skills (kept
+  8/10, a candidate 10/10), think analytically (8/10, a candidate 8/10: kept whenever
+  found), think abstractly (2/10, a candidate 2/10), and develop data processing
+  applications, use automatic programming, create semantic trees (1/10 each, candidates
+  10/10).
+- Of the 9 differences from the usual kept set, about **5** come from the judge judging a
+  candidate that was there differently, and about **4** from the candidate set (the skill
+  was not a candidate in that run). The judge also flipped on identical input:
+  runs 4, 7, 8 and 10 had the same candidates in the same order and kept 5, 5, 4 and 4 (apply basic
+  programming skills in or out), although its 4 repeats on run 1's input agreed exactly.
+- The phrase step runs at temperature 0 (`ChatDeepSeek(temperature=0)`, top_p and seed not
+  set; `deepseek-chat` asked for, served as `deepseek-flash`) and still varies from run to
+  run; the judge's verdicts on borderline skills move with which candidates share its batch.
+- **Decision:** the study runs on the frozen system and reports this spread. Judge majority
+  voting with shuffled batches, and caching the search phrases per page, come after the
+  study, measured with this same protocol (mean kept-skill overlap across repeated runs).
+
+## 2 Dec 2026 — Two findings from tracing (live check, `docs/tracing.md`)
+
+- **The topic translation translates every search phrase, not just the chips.** In the
+  traced sessions it translated 21 and 20 phrases in one call
+  (`results/2026-12-02_traced_session_compiladores.json`, `topic_translations`), while a
+  reply offers one missed-topic chip (the first untried phrase), so only a handful are ever
+  shown. Cheap (about 400 tokens, 1.2–1.6 s, after the reply is sent) but wasteful. Fix
+  after the study: translate only the chips shown.
+- **A 53.6 s cold start in the first `link_text` call.** In the traced first turn, the
+  candidate search took 86.5 s, of which one `link_text` call took 53.6 s (the others
+  1.5–4 s): the ESCO server's first tool call waits for its models to load and the reranker
+  to warm up. To check: whether production has it (the server loads at start-up, so a
+  teacher's first turn should only pay it if it comes right after a restart).

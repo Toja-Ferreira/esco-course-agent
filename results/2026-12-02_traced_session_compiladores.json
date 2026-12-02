@@ -1,0 +1,1037 @@
+{
+  "saved": "2026-12-02T16:08:52+00:00",
+  "session": "fc4bf68e5f1d4e1e83be7d666f1ff2ef",
+  "participant": "8d7cd5f31dfc9b6a",
+  "login": "typed",
+  "role": null,
+  "language": "pt",
+  "course_name": "Compiladores",
+  "language_switches": [],
+  "topic_translations": [
+    {
+      "t": "2026-12-02T16:08:31+00:00",
+      "language": "pt",
+      "phrases": 20,
+      "translated": 20,
+      "ok": true,
+      "seconds": 1.18,
+      "calls": 1,
+      "input_tokens": 205,
+      "output_tokens": 188,
+      "cached_input_tokens": 0
+    }
+  ],
+  "started": "2026-12-02T16:06:58+00:00",
+  "finished": null,
+  "expected_skills_before": "compiladores\nexpressões regulares",
+  "expected_skills_list": [
+    "compiladores",
+    "expressões regulares"
+  ],
+  "model": "deepseek-flash",
+  "app_version": {
+    "commit": "7ce7d6d",
+    "code": "a2ad29a5a381"
+  },
+  "esco_familiarity": null,
+  "usage": {
+    "calls": 18,
+    "input_tokens": 55294,
+    "output_tokens": 3320,
+    "cached_input_tokens": 35710
+  },
+  "llm_timeouts": {
+    "count": 0,
+    "gave_up": 0,
+    "interrupted": 0,
+    "calls": []
+  },
+  "first_turn": [],
+  "linker": {
+    "requested": "course_lines_rerank",
+    "profile": "course_lines_rerank",
+    "chosen_by": "server",
+    "override_refused": null,
+    "active": "course_lines_rerank",
+    "fallback_reason": null,
+    "degraded": false,
+    "calls": 23,
+    "calls_with_fallback": 0,
+    "rerank": {
+      "ok": 22,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+    },
+    "turns": [
+      {
+        "t": "2026-12-02T16:07:01+00:00",
+        "phrases": 20,
+        "queued_phrases": 0,
+        "measured_per_phrase_s": 2.0,
+        "margin": 1.25,
+        "per_phrase_s": 2.5,
+        "estimate_s": 50.0,
+        "budget_s": 90.0,
+        "turn_profile": "course_lines_rerank",
+        "reason": null,
+        "queue_wait_s": 0.0
+      }
+    ],
+    "call_log": [
+      {
+        "t": "2026-12-02T16:07:55+00:00",
+        "requested": "course_lines",
+        "profile": "course_lines",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": true
+      },
+      {
+        "t": "2026-12-02T16:07:56+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.308,
+        "gpu_s": 1.302,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:07:58+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.237,
+        "gpu_s": 1.237,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:07:59+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.286,
+        "gpu_s": 1.284,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:01+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.289,
+        "gpu_s": 1.285,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:02+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.294,
+        "gpu_s": 1.293,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:04+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.383,
+        "gpu_s": 1.38,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:05+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.31,
+        "gpu_s": 1.306,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:07+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.35,
+        "gpu_s": 1.349,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:08+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.351,
+        "gpu_s": 1.348,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:10+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.34,
+        "gpu_s": 1.337,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:11+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.387,
+        "gpu_s": 1.386,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:13+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.368,
+        "gpu_s": 1.367,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:14+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.316,
+        "gpu_s": 1.315,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:16+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.293,
+        "gpu_s": 1.29,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:17+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.317,
+        "gpu_s": 1.317,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:19+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.351,
+        "gpu_s": 1.351,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:23+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.52,
+        "gpu_s": 1.52,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:24+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.45,
+        "gpu_s": 1.447,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:26+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.333,
+        "gpu_s": 1.332,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:27+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.298,
+        "gpu_s": 1.295,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:42+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.205,
+        "gpu_s": 1.202,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-02T16:08:50+00:00",
+        "requested": "course_lines_rerank",
+        "profile": "course_lines_rerank",
+        "fallback": null,
+        "rerank": "ok",
+        "rerank_s": 1.307,
+        "gpu_s": 1.304,
+        "whole_text": false
+      }
+    ]
+  },
+  "ui": [],
+  "chat": [
+    {
+      "role": "assistant",
+      "content": "Olá! Vamos escolher as competências ESCO de **Compiladores**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+      "t": "2026-12-02T16:06:58+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Compilers\nObjectives\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers. By the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\n\nBe able to work with context free grammars, both at the interpretation and design levels.\n\nBe able to distinguish lexical and syntactic analysis.\n\nBe able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\n\nLearning Outcomes\nBy the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\nBe able to work with context free grammars, both at the interpretation and design levels.\nBe able to distinguish lexical and syntactic analysis.\nBe able to design and implement syntax-directed translators, including compilers.\nRequisites\nLooking at the covered subjects, knowledge about the following topics are desirable: set theory, graph theory, mathematical induction. For the practical work, skills in programming and data structures are mandatory.\n\nAssessment\nThe evaluation is based in two written exams and in two practical works. The written exams evaluate the comprehension of the given subjects whereas the practical works evaluate the capacity of the students to apply the acquired knowledge in the construction of syntax-directed translators, one of them involving code generation.\n\nIn the calculus of the final grade, the written examinations and the practical work have the same weight, 50% each.\n\nTeaching methods\nLectures are used to present the topics of the course and to work application examples. The practical classes take place in a computer laboratory and are firstly used  to introduce the used programing  tools and then to aid in the development of the practical works.\n\nAssessment is split into two components, one evaluating the comprehension of the subjects covered in the lectures and one evaluating the capacity of the students to apply the knowledge acquired in the construction of a lexical scanner and a syntax parser. The former is accomplished through two written exams, whereas the latter is accomplished through two practical group works. Each component weights 50% in the final grade.\n\nContents\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers using ANTLR4. It follows a summary of the course contents.\n\nIntroduction to the compilation process\n\nLanguage processors\nThe structure of a compiler\nLanguages\n\nBasic notions\nOperations on languages\nRepresentation and a taxonomy of languages\nLexical analysis\n\nThe role of the lexical analyser\nRegular expressions\nFinite automata: deterministic, non-deterministic and generalized\nRegular grammars\nEquivalence between regular expressions, finite automata and regular grammars\nSyntax analysis\n\nThe role of the parser\nContext free grammars\nDesigning a grammar\nTop-down parsing\nBottom-up parsing\nSyntax-directed translations\n\nAttibutes and semantic actions\nSyntax-directed definitions\nAbstract syntax trees\nSemantic analysis\nCode generation\n\nIntermediate-code generation\nRecommended bibliography\nAlfred Aho, Monica Lam, Ravi Sethi e Jeffrey Ullman, Compilers : principles, techniques, and tools, 2nd edition, 2007.\n\nPedro Reis Santos e Thibault Langlois; Compiladores: da teoria à prática, 2014.\n\nArtur Pereira, Apontamentos de Linguagens Formais e Autómatos, 2008-2015.\n\nTerrence Parr, The Definitive ANTLR 4 Reference, 2012, The Pragmatic Programmers\n\nTerrence Parr, Language Implementation Patterns, 2010, The Pragmatic Programmers",
+      "t": "2026-12-02T16:06:58+00:00",
+      "intake": "outcomes"
+    },
+    {
+      "role": "assistant",
+      "content": "Usei objetivos, resultados de aprendizagem e conteúdos da página (deixei de fora requisitos, avaliação, métodos de ensino e bibliografia, que não descrevem competências). A ler a unidade curricular e a procurar competências…",
+      "t": "2026-12-02T16:06:58+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Li a unidade curricular (Objectives, Learning outcomes, Contents) e encontrei 3 competências ESCO que o texto suporta:\n\n1. **utilizar expressões regulares** - \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular…\" (Objectives) | \"Regular expressions\" (Contents)\n2. **programação informática** - \"Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\" (Objectives) | \"Be able to design and implement syntax-directed translators, including compilers.\" (Learning outcomes)\n3. **algoritmos** - \"Finite automata: deterministic, non-deterministic and generalized\" (Contents) | \"Top-down parsing\" (Contents)\n\nDiga-me quais quer manter (por exemplo \"manter 1, 2 e 4\") ou use os botões Manter / Remover na lista, pergunte \"porquê a número 3?\", ou pergunte \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+      "t": "2026-12-02T16:08:30+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Manter todas as sugeridas",
+      "t": "2026-12-02T16:08:31+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Mantive as três. A lista tem agora: 1. utilizar expressões regulares, 2. programação informática, 3. algoritmos.",
+      "t": "2026-12-02T16:08:33+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Que ocupações estão relacionadas com esta lista?",
+      "t": "2026-12-02T16:08:33+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Com base nas 3 competências da lista, as ocupações ESCO mais relacionadas são:\n\n1. engenheiro de simulação de baterias/engenheira de simulação de baterias (algoritmos, programação informática)\n2. Especialista em qualidade de dados (utilizar expressões regulares)\n3. Engenheiro de aplicações/Engenheira de aplicações (algoritmos, programação informática)\n4. engenheiro de inteligência artificial/engenheira de inteligência artificial (algoritmos, programação informática)\n5. programador de Internet das Coisas/programadora de Internet das Coisas (algoritmos)\n6. Engenheiro da linguagem/Engenheira da linguagem (algoritmos)\n7. Praça de engenharia militar (algoritmos)\n8. especialista em condução autónoma (algoritmos)\n\nNote que a lista é curta e genérica, por isso o alinhamento é fraco. Se quiser, posso ver o que uma destas ocupações exige e falta à unidade curricular (por exemplo \"lacunas da 6\").",
+      "t": "2026-12-02T16:08:36+00:00"
+    },
+    {
+      "role": "user",
+      "content": "O que falta para engenheiro de simulação de baterias/engenheira de simulação de baterias?",
+      "t": "2026-12-02T16:08:36+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Para **engenheiro de simulação de baterias/engenheira de simulação de baterias** (12 competências essenciais):\n\n**Já na lista:** 2. programação informática, 3. algoritmos\n\n**O texto mostra mas não está na lista:** 4. ciências informáticas (Objectives: \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\" / \"Be able to work with context free grammars, both at the interpretation and design levels.\")\n\n**O texto não mostra:** identificar problemas operacionais, efetuar ensaios de produtos, física, engenharia mecânica, realizar simulações, analisar dados, Python (programação informática), desenvolver modelos preditivos, processar dados.\n\nQuer acrescentar a 4 à lista? E, se quiser aproximar a unidade curricular desta ocupação, posso propor uma alteração para começar a ensinar alguma destas (por exemplo \"realizar simulações\" ou \"Python (programação informática)\") — diga qual.",
+      "t": "2026-12-02T16:08:40+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Procurar na ESCO: «realizar análise lexical»",
+      "t": "2026-12-02T16:08:40+00:00",
+      "from_button": "topic"
+    },
+    {
+      "role": "assistant",
+      "content": "A pesquisa por «realizar análise lexical» não encontrou nenhuma competência ESCO que o texto da unidade curricular suporte. Os resultados mais próximos não se aplicam ao tema (por exemplo \"analisar um texto antes da sua tradução\", \"lexicografia prática\", \"compreender inglês escrito\", \"lexicografia teórica\", \"criar árvores de sintaxe\").\n\nOu seja, a ESCO não tem uma competência específica para análise lexical. O que o texto mostra sobre esse tema já está coberto por 1. utilizar expressões regulares e 2. programação informática. Quer procurar outro tema?",
+      "t": "2026-12-02T16:08:47+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Há alguma competência sobre análise sintática?",
+      "t": "2026-12-02T16:08:47+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Sim, há duas competências que o texto suporta:\n\n5. **gramática** - \"Be able to work with context free grammars, both at the interpretation and design levels.\" (Objectives) | \"Regular grammars\" (Contents)\n6. **pensar de forma analítica** - \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\" (Objectives) | \"Be able to work with context free grammars, both at the interpretation and design levels.\" (Objectives)\n\nNenhuma delas é exatamente \"análise sintática\": a ESCO não parece ter uma competência com esse nome. Quer acrescentar a 5 e/ou a 6 à lista?",
+      "t": "2026-12-02T16:08:52+00:00"
+    }
+  ],
+  "resumed": [],
+  "answers": null,
+  "agent": {
+    "language": "pt",
+    "course": {
+      "Objectives": "The course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers. By the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\n\nBe able to work with context free grammars, both at the interpretation and design levels.\n\nBe able to distinguish lexical and syntactic analysis.\n\nBe able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.",
+      "Learning outcomes": "By the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\nBe able to work with context free grammars, both at the interpretation and design levels.\nBe able to distinguish lexical and syntactic analysis.\nBe able to design and implement syntax-directed translators, including compilers.",
+      "Contents": "The course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers using ANTLR4. It follows a summary of the course contents.\n\nIntroduction to the compilation process\n\nLanguage processors\nThe structure of a compiler\nLanguages\n\nBasic notions\nOperations on languages\nRepresentation and a taxonomy of languages\nLexical analysis\n\nThe role of the lexical analyser\nRegular expressions\nFinite automata: deterministic, non-deterministic and generalized\nRegular grammars\nEquivalence between regular expressions, finite automata and regular grammars\nSyntax analysis\n\nThe role of the parser\nContext free grammars\nDesigning a grammar\nTop-down parsing\nBottom-up parsing\nSyntax-directed translations\n\nAttibutes and semantic actions\nSyntax-directed definitions\nAbstract syntax trees\nSemantic analysis\nCode generation\n\nIntermediate-code generation"
+    },
+    "skills": [
+      {
+        "number": 1,
+        "uri": "http://data.europa.eu/esco/skill/697dcc9f-ae92-4506-b5f2-e770d7589f74",
+        "label": "utilise regular expressions",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "occupation-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 3,
+            "section": "Objectives",
+            "text": "Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars."
+          },
+          {
+            "sentence": 19,
+            "section": "Contents",
+            "text": "Regular expressions"
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "Equivalence between regular expressions, finite automata and regular grammars"
+          }
+        ],
+        "origin": "search 'work with regular languages'",
+        "text_change": null,
+        "found_by": [
+          "work with regular languages",
+          "apply regular expressions",
+          "use finite automata",
+          "use regular grammars",
+          "work with context free grammars",
+          "design context free grammars",
+          "apply operations on languages",
+          "perform top-down parsing",
+          "perform bottom-up parsing",
+          "apply syntax-directed definitions"
+        ],
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 2,
+        "uri": "http://data.europa.eu/esco/skill/21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "label": "computer programming",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 6,
+            "section": "Objectives",
+            "text": "Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers."
+          },
+          {
+            "sentence": 7,
+            "section": "Learning outcomes",
+            "text": "Be able to design and implement syntax-directed translators, including compilers."
+          },
+          {
+            "sentence": 8,
+            "section": "Contents",
+            "text": "The course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers using ANTLR4."
+          }
+        ],
+        "origin": "the whole course text",
+        "text_change": null,
+        "found_by": [],
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 3,
+        "uri": "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "label": "algorithms",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Finite automata: deterministic, non-deterministic and generalized"
+          },
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Top-down parsing"
+          },
+          {
+            "sentence": 28,
+            "section": "Contents",
+            "text": "Bottom-up parsing"
+          }
+        ],
+        "origin": "search 'use finite automata'",
+        "text_change": null,
+        "found_by": [
+          "use finite automata"
+        ],
+        "reject_reason": null,
+        "reject_note": null
+      }
+    ],
+    "rejected": [],
+    "undecided": [
+      {
+        "number": 4,
+        "uri": "http://data.europa.eu/esco/skill/7b5cce4d-c7fe-4119-b48f-70aa05391787",
+        "label": "computer science",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 3,
+            "section": "Objectives",
+            "text": "Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars."
+          },
+          {
+            "sentence": 4,
+            "section": "Objectives",
+            "text": "Be able to work with context free grammars, both at the interpretation and design levels."
+          },
+          {
+            "sentence": 5,
+            "section": "Objectives",
+            "text": "Be able to distinguish lexical and syntactic analysis."
+          },
+          {
+            "sentence": 7,
+            "section": "Learning outcomes",
+            "text": "Be able to design and implement syntax-directed translators, including compilers."
+          },
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Finite automata: deterministic, non-deterministic and generalized"
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "Equivalence between regular expressions, finite automata and regular grammars"
+          },
+          {
+            "sentence": 25,
+            "section": "Contents",
+            "text": "Context free grammars"
+          },
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Top-down parsing"
+          },
+          {
+            "sentence": 28,
+            "section": "Contents",
+            "text": "Bottom-up parsing"
+          },
+          {
+            "sentence": 29,
+            "section": "Contents",
+            "text": "Syntax-directed translations"
+          },
+          {
+            "sentence": 32,
+            "section": "Contents",
+            "text": "Abstract syntax trees"
+          },
+          {
+            "sentence": 34,
+            "section": "Contents",
+            "text": "Code generation"
+          },
+          {
+            "sentence": 35,
+            "section": "Contents",
+            "text": "Intermediate-code generation"
+          }
+        ],
+        "origin": "required by 'battery simulation engineer'",
+        "text_change": null,
+        "found_by": [],
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 5,
+        "uri": "http://data.europa.eu/esco/skill/d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+        "label": "grammar",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 4,
+            "section": "Objectives",
+            "text": "Be able to work with context free grammars, both at the interpretation and design levels."
+          },
+          {
+            "sentence": 21,
+            "section": "Contents",
+            "text": "Regular grammars"
+          },
+          {
+            "sentence": 25,
+            "section": "Contents",
+            "text": "Context free grammars"
+          },
+          {
+            "sentence": 26,
+            "section": "Contents",
+            "text": "Designing a grammar"
+          }
+        ],
+        "origin": "search 'syntax analysis parsing'",
+        "text_change": null,
+        "found_by": [],
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 6,
+        "uri": "http://data.europa.eu/esco/skill/4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+        "label": "think analytically",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "transversal",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 3,
+            "section": "Objectives",
+            "text": "Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars."
+          },
+          {
+            "sentence": 4,
+            "section": "Objectives",
+            "text": "Be able to work with context free grammars, both at the interpretation and design levels."
+          },
+          {
+            "sentence": 5,
+            "section": "Objectives",
+            "text": "Be able to distinguish lexical and syntactic analysis."
+          },
+          {
+            "sentence": 7,
+            "section": "Learning outcomes",
+            "text": "Be able to design and implement syntax-directed translators, including compilers."
+          }
+        ],
+        "origin": "search 'syntax analysis parsing'",
+        "text_change": null,
+        "found_by": [],
+        "reject_reason": null,
+        "reject_note": null
+      }
+    ],
+    "text_changes": [],
+    "events": [
+      {
+        "t": "2026-12-02T16:08:30+00:00",
+        "type": "suggested",
+        "queries": [
+          "work with regular languages",
+          "apply regular expressions",
+          "use finite automata",
+          "use regular grammars",
+          "work with context free grammars",
+          "design context free grammars",
+          "distinguish lexical and syntactic analysis",
+          "design syntax-directed translators",
+          "implement syntax-directed translators",
+          "use ANTLR4",
+          "understand the compilation process",
+          "understand compiler structure",
+          "understand language processors",
+          "apply operations on languages",
+          "classify languages by taxonomy",
+          "perform lexical analysis",
+          "perform top-down parsing",
+          "perform bottom-up parsing",
+          "apply syntax-directed definitions",
+          "generate intermediate code"
+        ],
+        "n_candidates": 72,
+        "skills": [
+          "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+          "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "54924a2c-daca-40d3-9716-4b38ceb04f38"
+        ],
+        "judge_rejected": [
+          "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+          "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+          "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+          "3ab10725-db47-403a-babe-11b5ec4bad22",
+          "2f0a426f-3b95-455b-a872-ef6dee168114",
+          "810df100-e85a-4c13-b619-34030a75ecc2",
+          "fedabb92-9da0-4f8c-b22d-4450556a1737",
+          "5d73a509-4c15-423a-8873-8ea84daa037c",
+          "b820c9de-4d00-4e79-9af9-33f26044ff42",
+          "401eb8d8-6daa-4f8b-90ad-60afc71eb4f8",
+          "bf4d884f-c848-402a-b130-69c266b04164",
+          "0cd6dcf1-5778-42a5-b685-4d01ae4a4871",
+          "2b24cbb7-f94e-43c1-8377-138f80ad5c19",
+          "f9670490-8aa4-4540-b121-d440a8294aab",
+          "75f839c2-fd9a-4ad3-8921-6e734608568d",
+          "d0b85dca-a0b7-48be-a873-d011c49e32c7",
+          "c2cbbccf-4ffd-4626-86e7-505b39c872a0",
+          "96ae5ab6-d696-4d4f-be1c-d02e722c6f55",
+          "054f26ab-cfdc-4077-883c-1c4c9e9b310a",
+          "bf05da8d-772a-4423-adb2-df79672f46f7",
+          "2b7a79e5-84d8-4880-be66-3d9bb05bea17",
+          "7482a123-e801-48de-9733-262125671410",
+          "7d10fcb2-b368-48ab-996b-7c9fafcf68ed",
+          "db77825e-0f3e-47d0-abdb-356794484272",
+          "b5ff2ded-a91d-468b-afed-f9737f929e86",
+          "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+          "96f80c78-c021-4e15-8f94-784f2961a355",
+          "2c4e11ef-da18-4e19-816b-e6bc19e12424",
+          "fd33c66c-70c4-40e6-b87c-5495bd3bf26e",
+          "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+          "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+          "07022138-d9c9-48cb-81da-6a18cba5c3be",
+          "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+          "6ca433d5-7633-406a-a870-667d5f1a86b0",
+          "fc1fa8eb-a7fd-481c-b3b3-5fc45b3d1e97",
+          "fd8c0029-9dc7-4b54-845b-ed30c61ba0f8",
+          "5be704bc-e270-448c-93b4-fad465cf05b7",
+          "6073bb5f-3d4f-4ca3-864c-8bc2b54dcb50",
+          "32a2c63d-2d13-4784-abb8-678ef2cd8a46",
+          "8b94aa1e-89c9-459d-b3b4-1dfab8dec2df",
+          "d86595cb-0c68-4d98-aea8-32269da7eef5",
+          "5ef0c719-5bcb-49f8-b8eb-824388225333",
+          "96a67da1-881f-4d09-927e-ac75fcff4d93",
+          "47b9bbcf-356c-4782-83a4-7f5a1b2b51a3",
+          "c0e2f74c-51f0-4020-9756-d190848cf181",
+          "0c97c78e-53bb-4d4f-9aaa-2c64507e13ca",
+          "c216b67a-7462-4f6a-ba14-db02f6e91b68",
+          "b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f",
+          "2450c3b3-e78e-435b-b84d-e05d984e71dc",
+          "f7e2eb04-3e50-4561-bce1-7e51a1fec308",
+          "2180bd8c-86de-4889-8165-adac902eee9d",
+          "fae27053-8924-4bfd-b565-c9fe502044c9",
+          "fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+          "93c6c3ac-e344-460b-888f-662f6dcc7685",
+          "3a0814b1-5851-43f9-b886-1e496fefcf9c",
+          "37a438f3-e28c-4e32-83c5-299f047c1dc9",
+          "70ed0119-0a2d-46bc-b1e8-da11a5ccdfbe",
+          "f9f8f0a4-6e4d-400d-b2d7-83ab2c95f855",
+          "e87da0cb-eb09-460c-9867-48a63b0ef145",
+          "14c9635f-1afe-41a1-997e-7b406751e033",
+          "97b23993-8836-4e66-9092-19c7b3324e5f",
+          "d31fab87-2a7d-485c-b699-2901ca294b15",
+          "85c11255-469f-41bd-a6d1-382bc4a87783",
+          "0af062de-eb43-41e9-9b96-249e2cd22d26",
+          "b63ba4e4-ebf4-4e17-b0d6-662244022a4f",
+          "f8bf9a84-d60b-4edc-bfa0-b0ece9bf8954",
+          "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+          "d1a2b81b-a3b5-4e4c-958f-e361254c295e",
+          "162c7407-14ec-43ef-a4c2-31ccd1267850"
+        ],
+        "first_attempt_valid": true
+      },
+      {
+        "t": "2026-12-02T16:08:32+00:00",
+        "type": "accepted",
+        "skill": "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+        "was": "pending",
+        "in_text": true
+      },
+      {
+        "t": "2026-12-02T16:08:32+00:00",
+        "type": "accepted",
+        "skill": "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+        "was": "pending",
+        "in_text": true
+      },
+      {
+        "t": "2026-12-02T16:08:32+00:00",
+        "type": "accepted",
+        "skill": "54924a2c-daca-40d3-9716-4b38ceb04f38",
+        "was": "pending",
+        "in_text": true
+      },
+      {
+        "t": "2026-12-02T16:08:33+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-12-02T16:08:34+00:00",
+        "type": "occupations",
+        "isco_prefix": null,
+        "from_skills": [
+          "697dcc9f-ae92-4506-b5f2-e770d7589f74",
+          "21d2f96d-35f7-4e3f-9745-c533d2dd6e97",
+          "54924a2c-daca-40d3-9716-4b38ceb04f38"
+        ],
+        "occupations": [
+          "c2d36adb-ecf4-4823-980b-d84b0f11b2c8",
+          "7086d0ca-1e77-4690-89c9-7ed1a0478fa3",
+          "fde4372d-8293-42de-afbb-8b5a9b274fe7",
+          "35553663-deab-4d9a-bf22-15c1625d28e8",
+          "6ce5f7e3-a534-4aa2-ab23-255408ddb53a",
+          "4874fa37-0cd1-4a68-aed8-a838851f242d",
+          "555235ce-8c45-409b-a6c9-83e69c2d2bce",
+          "e8fca903-6590-48a8-8902-094bb41ee90c"
+        ]
+      },
+      {
+        "t": "2026-12-02T16:08:36+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-12-02T16:08:38+00:00",
+        "type": "gap",
+        "occupation": "c2d36adb-ecf4-4823-980b-d84b0f11b2c8",
+        "essential": 12,
+        "on_list": 2,
+        "in_text_not_on_list": [
+          "7b5cce4d-c7fe-4119-b48f-70aa05391787"
+        ],
+        "not_in_text": [
+          "334e3e49-fb02-4051-809a-f06adfdc1c40",
+          "371d57e6-cc5f-4fc0-9c0c-58feb595cc5b",
+          "692ace70-7f97-4214-92bd-88f7637d8a44",
+          "9c071f1d-eac3-449d-b004-c14775b5a3b9",
+          "a432ffcd-b58d-4417-836c-ea3282b626ca",
+          "a571ae14-3e16-4fd3-a615-5646e0b0b696",
+          "ccd0a1d9-afda-43d9-b901-96344886e14d",
+          "e2887d71-8ff4-4188-9926-22bdaefa7713",
+          "f2d57f41-43b4-4f5b-8100-3df5c21eda50"
+        ],
+        "first_attempt_valid": true
+      },
+      {
+        "t": "2026-12-02T16:08:40+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-12-02T16:08:45+00:00",
+        "type": "search",
+        "topic": "perform lexical analysis",
+        "supported": [],
+        "not_in_text": [
+          "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256",
+          "5d73a509-4c15-423a-8873-8ea84daa037c",
+          "7ee20fe2-facd-4cc5-837b-927429e0e7ac",
+          "07022138-d9c9-48cb-81da-6a18cba5c3be",
+          "cb89a5c0-b5cb-4c62-8e7e-7714631b66b5",
+          "97b23993-8836-4e66-9092-19c7b3324e5f",
+          "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+          "9646b1e4-7440-4f78-b025-8f3df225ea1d"
+        ],
+        "already_known": []
+      },
+      {
+        "t": "2026-12-02T16:08:47+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-12-02T16:08:51+00:00",
+        "type": "search",
+        "topic": "syntax analysis parsing",
+        "supported": [
+          "d4ae9564-0b61-4aa0-9df0-d4fdc969fd6f",
+          "4707da90-9cfc-46ca-8de0-38a0b7bfb137"
+        ],
+        "not_in_text": [
+          "a056851d-4a8b-4007-b0f6-8224ca1ec1c2",
+          "6bb0026e-3c7f-4b97-88bc-4da7d956b090",
+          "2522a6ce-3202-4ac8-9f5b-b9cb5a3a83a1",
+          "e6ee5bb8-12b9-4e60-8baf-102d0c4f1da5",
+          "ba98bef0-9c49-478f-b9db-14a4189d7c76",
+          "eb3f26ec-0c3c-462d-a8b7-3bfc8b44c256"
+        ],
+        "already_known": []
+      },
+      {
+        "t": "2026-12-02T16:08:52+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      }
+    ],
+    "transcript": [
+      {
+        "role": "human",
+        "content": "<course>\nObjectives\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers. By the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\n\nBe able to work with context free grammars, both at the interpretation and design levels.\n\nBe able to distinguish lexical and syntactic analysis.\n\nBe able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\n\nLearning outcomes\nBy the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\nBe able to work with context free grammars, both at the interpretation and design levels.\nBe able to distinguish lexical and syntactic analysis.\nBe able to design and implement syntax-directed translators, including compilers.\n\nContents\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers using ANTLR4. It follows a summary of the course contents.\n\nIntroduction to the compilation process\n\nLanguage processors\nThe structure of a compiler\nLanguages\n\nBasic notions\nOperations on languages\nRepresentation and a taxonomy of languages\nLexical analysis\n\nThe role of the lexical analyser\nRegular expressions\nFinite automata: deterministic, non-deterministic and generalized\nRegular grammars\nEquivalence between regular expressions, finite automata and regular grammars\nSyntax analysis\n\nThe role of the parser\nContext free grammars\nDesigning a grammar\nTop-down parsing\nBottom-up parsing\nSyntax-directed translations\n\nAttibutes and semantic actions\nSyntax-directed definitions\nAbstract syntax trees\nSemantic analysis\nCode generation\n\nIntermediate-code generation\n</course>"
+      },
+      {
+        "role": "ai",
+        "content": "Li a unidade curricular (Objectives, Learning outcomes, Contents) e encontrei 3 competências ESCO que o texto suporta:\n\n1. **utilizar expressões regulares** - \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular…\" (Objectives) | \"Regular expressions\" (Contents)\n2. **programação informática** - \"Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\" (Objectives) | \"Be able to design and implement syntax-directed translators, including compilers.\" (Learning outcomes)\n3. **algoritmos** - \"Finite automata: deterministic, non-deterministic and generalized\" (Contents) | \"Top-down parsing\" (Contents)\n\nDiga-me quais quer manter (por exemplo \"manter 1, 2 e 4\") ou use os botões Manter / Remover na lista, pergunte \"porquê a número 3?\", ou pergunte \"há alguma coisa sobre …?\" para um tema que esperava ver."
+      },
+      {
+        "role": "human",
+        "content": "Manter todas as sugeridas"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "update_skill_list",
+            "args": {
+              "accept": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"list_now\": [\"1. utilizar expressões regulares\", \"2. programação informática\", \"3. algoritmos\"]}",
+        "tool": "update_skill_list"
+      },
+      {
+        "role": "ai",
+        "content": "Mantive as três. A lista tem agora: 1. utilizar expressões regulares, 2. programação informática, 3. algoritmos."
+      },
+      {
+        "role": "human",
+        "content": "Que ocupações estão relacionadas com esta lista?"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "find_occupations",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"ranked_from\": \"the 3 skills on the list\", \"occupations\": [{\"rank\": 1, \"label\": \"engenheiro de simulação de baterias/engenheira de simulação de baterias\", \"isco_group\": \"2151\", \"score\": 0.296, \"matched_on\": [\"algoritmos\", \"programação informática\"]}, {\"rank\": 2, \"label\": \"Especialista em qualidade de dados\", \"isco_group\": \"2519\", \"score\": 0.192, \"matched_on\": [\"utilizar expressões regulares\"]}, {\"rank\": 3, \"label\": \"Engenheiro de aplicações/Engenheira de aplicações\", \"isco_group\": \"2149\", \"score\": 0.151, \"matched_on\": [\"algoritmos\", \"programação informática\"]}, {\"rank\": 4, \"label\": \"engenheiro de inteligência artificial/engenheira de inteligência artificial\", \"isco_group\": \"2511\", \"score\": 0.145, \"matched_on\": [\"algoritmos\", \"programação informática\"]}, {\"rank\": 5, \"label\": \"programador de Internet das Coisas/programadora de Internet das Coisas\", \"isco_group\": \"2512\", \"score\": 0.136, \"matched_on\": [\"algoritmos\"]}, {\"rank\": 6, \"label\": \"Engenheiro da linguagem/Engenheira da linguagem\", \"isco_group\": \"2152\", \"score\": 0.115, \"matched_on\": [\"algoritmos\"]}, {\"rank\": 7, \"label\": \"Praça de engenharia militar\", \"isco_group\": \"0310\", \"score\": 0.085, \"matched_on\": [\"algoritmos\"]}, {\"rank\": 8, \"label\": \"especialista em condução autónoma\", \"isco_group\": \"2149\", \"score\": 0.083, \"matched_on\": [\"algoritmos\"]}]}",
+        "tool": "find_occupations"
+      },
+      {
+        "role": "ai",
+        "content": "Com base nas 3 competências da lista, as ocupações ESCO mais relacionadas são:\n\n1. engenheiro de simulação de baterias/engenheira de simulação de baterias (algoritmos, programação informática)\n2. Especialista em qualidade de dados (utilizar expressões regulares)\n3. Engenheiro de aplicações/Engenheira de aplicações (algoritmos, programação informática)\n4. engenheiro de inteligência artificial/engenheira de inteligência artificial (algoritmos, programação informática)\n5. programador de Internet das Coisas/programadora de Internet das Coisas (algoritmos)\n6. Engenheiro da linguagem/Engenheira da linguagem (algoritmos)\n7. Praça de engenharia militar (algoritmos)\n8. especialista em condução autónoma (algoritmos)\n\nNote que a lista é curta e genérica, por isso o alinhamento é fraco. Se quiser, posso ver o que uma destas ocupações exige e falta à unidade curricular (por exemplo \"lacunas da 6\")."
+      },
+      {
+        "role": "human",
+        "content": "O que falta para engenheiro de simulação de baterias/engenheira de simulação de baterias?"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "check_occupation_gap",
+            "args": {
+              "occupation": 1
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"occupation\": \"engenheiro de simulação de baterias/engenheira de simulação de baterias\", \"essential_skills\": 12, \"on_the_list\": [\"2. programação informática\", \"3. algoritmos\"], \"in_course_text_but_not_on_list\": [{\"number\": 4, \"label\": \"ciências informáticas\", \"evidence\": [{\"section\": \"Objectives\", \"text\": \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\"}, {\"section\": \"Objectives\", \"text\": \"Be able to work with context free grammars, both at the interpretation and design levels.\"}]}], \"not_in_course_text\": [\"identificar problemas operacionais\", \"efetuar ensaios de produtos\", \"física\", \"engenharia mecânica\", \"realizar simulações\", \"analisar dados\", \"Python (programação informática)\", \"desenvolver modelos preditivos\", \"processar dados\"]}",
+        "tool": "check_occupation_gap"
+      },
+      {
+        "role": "ai",
+        "content": "Para **engenheiro de simulação de baterias/engenheira de simulação de baterias** (12 competências essenciais):\n\n**Já na lista:** 2. programação informática, 3. algoritmos\n\n**O texto mostra mas não está na lista:** 4. ciências informáticas (Objectives: \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\" / \"Be able to work with context free grammars, both at the interpretation and design levels.\")\n\n**O texto não mostra:** identificar problemas operacionais, efetuar ensaios de produtos, física, engenharia mecânica, realizar simulações, analisar dados, Python (programação informática), desenvolver modelos preditivos, processar dados.\n\nQuer acrescentar a 4 à lista? E, se quiser aproximar a unidade curricular desta ocupação, posso propor uma alteração para começar a ensinar alguma destas (por exemplo \"realizar simulações\" ou \"Python (programação informática)\") — diga qual."
+      },
+      {
+        "role": "human",
+        "content": "Procurar na ESCO: «realizar análise lexical»\n[Search ESCO with the English phrase \"perform lexical analysis\" (shown_as \"realizar análise lexical\"); with the teacher, call the topic «realizar análise lexical», never by the English phrase.]"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "find_skills",
+            "args": {
+              "topic": "perform lexical analysis",
+              "shown_as": "realizar análise lexical"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"topic\": \"realizar análise lexical\", \"searched_with\": \"perform lexical analysis\", \"supported_by_course_text\": [], \"not_in_course_text\": [{\"label\": \"analisar um texto antes da sua tradução\", \"definition\": \"Compreender as mensagens transmitidas e as nuances de um texto original a traduzir.\"}, {\"label\": \"lexicografia prática\", \"definition\": \"A ciência de compilar e editar dicionários.\"}, {\"label\": \"compreender inglês escrito\", \"definition\": \"Ler e compreender textos redigidos em inglês.\"}, {\"label\": \"lexicografia teórica\", \"definition\": \"O domínio académico que trata das relações sintáticas, paradigmáticas e semânticas no vocabulário de uma determinada…\"}, {\"label\": \"criar árvores de sintaxe\", \"definition\": \"Criar listas coerentes e hierarquias de conceitos e termos para assegurar uma indexação coerente nos sistemas de…\"}], \"already_known\": []}",
+        "tool": "find_skills"
+      },
+      {
+        "role": "ai",
+        "content": "A pesquisa por «realizar análise lexical» não encontrou nenhuma competência ESCO que o texto da unidade curricular suporte. Os resultados mais próximos não se aplicam ao tema (por exemplo \"analisar um texto antes da sua tradução\", \"lexicografia prática\", \"compreender inglês escrito\", \"lexicografia teórica\", \"criar árvores de sintaxe\").\n\nOu seja, a ESCO não tem uma competência específica para análise lexical. O que o texto mostra sobre esse tema já está coberto por 1. utilizar expressões regulares e 2. programação informática. Quer procurar outro tema?"
+      },
+      {
+        "role": "human",
+        "content": "Há alguma competência sobre análise sintática?"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "find_skills",
+            "args": {
+              "shown_as": "análise sintática",
+              "topic": "syntax analysis parsing"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"topic\": \"análise sintática\", \"searched_with\": \"syntax analysis parsing\", \"supported_by_course_text\": [{\"number\": 5, \"label\": \"gramática\", \"definition\": \"O conjunto de regras estruturais que regem a composição das orações, das frases e das palavras em qualquer língua natural.\", \"evidence\": [{\"section\": \"Objectives\", \"text\": \"Be able to work with context free grammars, both at the interpretation and design levels.\"}, {\"section\": \"Contents\", \"text\": \"Regular grammars\"}]}, {\"number\": 6, \"label\": \"pensar de forma analítica\", \"definition\": \"Apresentar pensamentos com lógica e raciocínio, a fim de identificar os pontos fortes e fracos de soluções alternativas, conclusões ou abordagens a problemas.\", \"evidence\": [{\"section\": \"Objectives\", \"text\": \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\"}, {\"section\": \"Objectives\", \"text\": \"Be able to work with context free grammars, both at the interpretation and design levels.\"}]}], \"not_in_course_text\": [{\"label\": \"linguística computacional\", \"definition\": \"Domínio das ciências informáticas que investiga a modelização das línguas naturais em línguas computacionais e de…\"}, {\"label\": \"ensinar linguística\", \"definition\": \"Ensinar aos estudantes a teoria e a prática da linguística, mais especificamente em matérias como tipologia…\"}, {\"label\": \"depurar software\", \"definition\": \"Reparar o código informático através da análise dos resultados dos ensaios, localizar as falhas que provocam o software…\"}, {\"label\": \"semântica\", \"definition\": \"O ramo da linguística que estuda o significado; analisa as palavras, as frases, os sinais e os símbolos e a relação…\"}, {\"label\": \"compreender sânscrito escrito\", \"definition\": \"Ler e entender textos escritos em sânscrito.\"}], \"already_known\": []}",
+        "tool": "find_skills"
+      },
+      {
+        "role": "ai",
+        "content": "Sim, há duas competências que o texto suporta:\n\n5. **gramática** - \"Be able to work with context free grammars, both at the interpretation and design levels.\" (Objectives) | \"Regular grammars\" (Contents)\n6. **pensar de forma analítica** - \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\" (Objectives) | \"Be able to work with context free grammars, both at the interpretation and design levels.\" (Objectives)\n\nNenhuma delas é exatamente \"análise sintática\": a ESCO não parece ter uma competência com esse nome. Quer acrescentar a 5 e/ou a 6 à lista?"
+      }
+    ]
+  }
+}
