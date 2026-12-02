@@ -380,3 +380,57 @@ def test_tool_arguments_are_summarised():
     long = "x" * 200
     assert tracing.summarise_args({"topic": "OS", "edited_text": long, "accept": [1, 2, 3, 4], "change": 2}) == {
         "topic": "OS", "edited_text": "x" * 80 + "…", "accept": {"n": 4, "first": ["1", "2", "3"]}, "change": 2}
+
+
+def test_two_sessions_at_once_each_tool_span_gets_only_its_own_linker_calls(recorded):
+    """linker_use's call log is a context variable set by start() in each turn's own task
+    (as Sessions does), so two turns running at the same time keep separate logs, and
+    each tool span summarises only its own session's link_text calls."""
+    import asyncio
+    import json
+
+    from langchain_core.messages import AIMessage, HumanMessage
+    from langgraph.checkpoint.memory import InMemorySaver
+    from test_assistant import FAKE_ESCO, SECTIONS, Agent, Judge, call
+
+    from esco_agent import linker_use
+    from esco_agent.assistant import Esco, build_assistant
+
+    async def link(text, k):     # reports the session's own profile; yields so the turns interleave
+        await asyncio.sleep(0.01)
+        linker_use.record({"requested": linker_use.profile(), "profile": linker_use.profile(),
+                           "rerank": None, "rerank_s": None, "gpu_s": None, "fallback": None})
+        await asyncio.sleep(0.01)
+        return await FAKE_ESCO.link(text, k)
+    esco = Esco(link, FAKE_ESCO.search_occupations, FAKE_ESCO.get_occupation_skills)
+
+    def graph():
+        agent = Agent(call("find_skills", topic="operating systems"), AIMessage("."))
+        return build_assistant(esco, agent, Judge(), InMemorySaver())
+
+    async def session(name, profile):
+        g, cfg = graph(), {"configurable": {"thread_id": name}}
+        for msg in (None, "anything on OS?"):
+            async def turn():
+                linker_use.start(profile)           # as Sessions._run does, inside the task
+                with tracing.turn("chat turn", session_id=name, user_id=name, tags=[], metadata={}):
+                    inp = ({"sections": SECTIONS, "language": "en", "messages": [HumanMessage("course")]}
+                           if msg is None else {"messages": [HumanMessage(msg)]})
+                    await g.ainvoke(inp, {**cfg, "callbacks": tracing.callbacks()})
+                return list(linker_use.calls())
+            log = await asyncio.create_task(turn())  # each turn its own task, as in the app
+        return log
+
+    async def both():
+        return await asyncio.gather(session("A", "default"), session("B", "course_lines_rerank"))
+    log_a, log_b = asyncio.run(both())
+    assert {c["profile"] for c in log_a} == {"default"} and {c["profile"] for c in log_b} == {"course_lines_rerank"}
+
+    spans = recorded()
+    session_of = {sp.context.trace_id: sp.attributes["session.id"] for sp in spans if sp.parent is None}
+    searches = [sp for sp in spans if sp.name == "find_skills"]
+    assert sorted(session_of[sp.context.trace_id] for sp in searches) == ["A", "B"]
+    for sp in searches:
+        own = {"A": "default", "B": "course_lines_rerank"}[session_of[sp.context.trace_id]]
+        meta = lambda k: json.loads(sp.attributes[f"langfuse.observation.metadata.{k}"])
+        assert meta("profiles") == {own: 1} and meta("linker_calls") == 1     # its one search, nothing of the other
