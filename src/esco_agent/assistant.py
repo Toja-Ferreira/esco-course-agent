@@ -64,7 +64,7 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from esco_agent import linker_use, llm_calls, names, usage
+from esco_agent import linker_use, llm_calls, names, tracing, usage
 from esco_agent.coverage import split_sentences
 from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
                                 propose_queries, suggest_skills)
@@ -561,15 +561,20 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("searching", n=len(queries), **({"slow": True} if reranked else {}),
                  **({"queued": True} if reranked and plan and plan["queued_phrases"] else {}))
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
-        try:
-            async with linker_use.gpu_turn():      # first come, first served by turn
-                candidates = await gather_candidates(esco.link, sections, queries)
-            if linker_use.redo_on_default():
+        # with tracing on: one span for the searches, the GPU queue wait included
+        with tracing.step("candidate search", "retriever",
+                          {"phrases": len(queries), "profile": linker_use.profile()}) as span:
+            try:
+                async with linker_use.gpu_turn():      # first come, first served by turn
+                    candidates = await gather_candidates(esco.link, sections, queries)
+                if linker_use.redo_on_default():
+                    linker_use.set_budget(None)
+                    candidates = await gather_candidates(esco.link, sections, queries)
+            finally:
                 linker_use.set_budget(None)
-                candidates = await gather_candidates(esco.link, sections, queries)
-        finally:
-            linker_use.set_budget(None)
-            linker_use.end_turn()
+                linker_use.end_turn()
+            tracing.step_done(span, {"candidates": candidates}, linker_use.calls(),
+                              {"rerank_plan": plan, "turns": linker_use.turns()})
         progress("checking", n=len(candidates))
         result = await suggest_skills(candidates, judge_llm, sections,
                                       course_name=state.get("course_name") or "")
@@ -1086,18 +1091,22 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         messages, events = [], []
         for call in state["messages"][-1].tool_calls:
             args = call["args"] if isinstance(call["args"], dict) else {}
-            try:
-                if call["name"] not in RUN:
-                    raise ToolProblem(f"unknown tool {call['name']}")
-                out = RUN[call["name"]](w, **args)
-                result, new = await out if hasattr(out, "__await__") else out
-                events += new
-            except ToolProblem as e:
-                result = {"error": str(e)}
-            except TypeError as e:          # an argument the tool doesn't have
-                result = {"error": f"bad arguments for {call['name']}: {e}"}
-            except Exception as e:          # e.g. the ESCO server refused the call
-                result = {"error": f"{call['name']} failed: {e}"}
+            linked = len(linker_use.calls())
+            # with tracing on: a span per tool call (esco_agent/tracing.py); off, a no-op
+            with tracing.step(call["name"], "tool", tracing.summarise_args(args)) as span:
+                try:
+                    if call["name"] not in RUN:
+                        raise ToolProblem(f"unknown tool {call['name']}")
+                    out = RUN[call["name"]](w, **args)
+                    result, new = await out if hasattr(out, "__await__") else out
+                    events += new
+                except ToolProblem as e:
+                    result = {"error": str(e)}
+                except TypeError as e:          # an argument the tool doesn't have
+                    result = {"error": f"bad arguments for {call['name']}: {e}"}
+                except Exception as e:          # e.g. the ESCO server refused the call
+                    result = {"error": f"{call['name']} failed: {e}"}
+                tracing.step_done(span, result, linker_use.calls()[linked:])
             messages.append(ToolMessage(json.dumps(result, ensure_ascii=False),
                                         tool_call_id=call["id"], name=call["name"]))
         return {"known": w["known"], "offered": w["offered"], "occupations": w["occupations"],

@@ -299,3 +299,84 @@ def test_a_failed_call_is_an_error_generation(recorded):
         asyncio.run(go())
     g = [sp for sp in recorded() if sp.name == "judge"][0].attributes
     assert g["langfuse.observation.level"] == "ERROR" and "bad request" in g["langfuse.observation.status_message"]
+
+
+# --- part 4: tool calls as spans, with the linker's own log --------------------------
+
+def test_each_tool_call_is_a_span_with_args_result_size_and_the_linkers_work(recorded):
+    import asyncio
+    import json
+
+    from langchain_core.messages import AIMessage, HumanMessage
+    from langgraph.checkpoint.memory import InMemorySaver
+    from test_assistant import FAKE_ESCO, SECTIONS, Agent, Judge, call
+
+    from esco_agent import linker_use
+    from esco_agent.assistant import Esco, build_assistant
+
+    async def link(text, k):              # the fake linker, reporting as link_text does
+        linker_use.record({"requested": "course_lines_rerank", "profile": "course_lines_rerank",
+                           "rerank": "ok", "rerank_s": 1.25, "gpu_s": 1.0, "fallback": None})
+        return await FAKE_ESCO.link(text, k)
+    esco = Esco(link, FAKE_ESCO.search_occupations, FAKE_ESCO.get_occupation_skills)
+    agent = Agent(call("update_skill_list", accept=[1]), AIMessage("."),
+                  call("find_skills", topic="operating systems"), AIMessage("."),
+                  call("find_occupations"), AIMessage("."),
+                  call("check_occupation_gap", occupation=1), AIMessage("."),
+                  call("find_skills"), AIMessage("."))         # no topic: the tool says so
+    graph = build_assistant(esco, agent, Judge(), InMemorySaver())
+
+    async def go():
+        cfg = {"configurable": {"thread_id": "t"}}
+        for i, msg in enumerate([None, "keep 1", "anything on OS?", "jobs?", "gap?", "search"]):
+            linker_use.start("course_lines_rerank")
+            with tracing.turn("first turn" if msg is None else "chat turn", session_id="s", user_id="u",
+                              tags=[], metadata={}):
+                inp = ({"sections": SECTIONS, "language": "en", "messages": [HumanMessage("course")]}
+                       if msg is None else {"messages": [HumanMessage(msg)]})
+                await graph.ainvoke(inp, {**cfg, "callbacks": tracing.callbacks()})
+    asyncio.run(go())
+    spans = recorded()
+    by_id = {sp.context.span_id: sp for sp in spans}
+    parent = lambda sp: by_id[sp.parent.span_id] if sp.parent else None
+    tools = [sp for sp in spans if sp.attributes.get("langfuse.observation.type") == "tool"
+             and parent(sp).name == "tools"]
+    assert sorted(sp.name for sp in tools) == ["check_occupation_gap", "find_occupations", "find_skills",
+                                               "find_skills", "update_skill_list"]
+    attr = lambda sp, k: json.loads(sp.attributes[f"langfuse.observation.{k}"])
+    search = next(sp for sp in tools if sp.name == "find_skills"
+                  and attr(sp, "input") == {"topic": "operating systems"})
+    out, meta = attr(search, "output"), {k[len("langfuse.observation.metadata."):]: v
+                                         for k, v in search.attributes.items()
+                                         if k.startswith("langfuse.observation.metadata.")}
+    assert out["chars"] > 0 and "supported_by_course_text" in out
+    assert json.loads(meta["linker_calls"]) == 1 and json.loads(meta["rerank_s"]) == 1.25
+    assert json.loads(meta["profiles"]) == {"course_lines_rerank": 1}
+    # the judge call that search made nests under the tool's span
+    assert any(sp.name == "judge" and parent(sp) is search for sp in spans)
+    # a tool that refused its call is a warning, with the error
+    bad = next(sp for sp in tools if sp.name == "find_skills" and sp is not search)
+    assert bad.attributes["langfuse.observation.level"] == "WARNING"
+    assert "topic is empty" in attr(bad, "output")["error"]
+    # the first turn's candidate search: under its node, with the linker's work
+    cand = next(sp for sp in spans if sp.name == "candidate search")
+    assert parent(cand).name == "first_turn"
+    assert attr(cand, "output")["candidates"] > 0
+    assert json.loads(cand.attributes["langfuse.observation.metadata.linker_calls"]) == 2   # whole text + 1 phrase
+
+
+def test_linker_summary_counts_profiles_outcomes_times_and_fallbacks():
+    calls = [{"profile": "course_lines_rerank", "rerank": "ok", "rerank_s": 1.2, "gpu_s": 1.0, "fallback": None},
+             {"profile": "default", "rerank": "timeout", "rerank_s": 10.0, "gpu_s": None,
+              "fallback": "reranker timeout"},
+             {"profile": "course_lines", "rerank": None, "rerank_s": None, "gpu_s": None, "fallback": None}]
+    assert tracing.linker_summary(calls) == {
+        "linker_calls": 3, "profiles": {"course_lines_rerank": 1, "default": 1, "course_lines": 1},
+        "rerank": {"ok": 1, "timeout": 1}, "rerank_s": 11.2, "gpu_s": 1.0, "fallbacks": ["reranker timeout"]}
+    assert tracing.linker_summary([]) == {"linker_calls": 0}
+
+
+def test_tool_arguments_are_summarised():
+    long = "x" * 200
+    assert tracing.summarise_args({"topic": "OS", "edited_text": long, "accept": [1, 2, 3, 4], "change": 2}) == {
+        "topic": "OS", "edited_text": "x" * 80 + "…", "accept": {"n": 4, "first": ["1", "2", "3"]}, "change": 2}

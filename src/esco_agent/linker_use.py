@@ -112,6 +112,12 @@ def start(profile: str | None) -> list[dict]:
     return calls
 
 
+def calls() -> list[dict]:
+    """This turn's link_text calls so far (record()'s entries); [] outside a turn."""
+    cur = _current.get()
+    return cur["calls"] if cur else []
+
+
 def turns() -> list[dict]:
     """This turn's all-or-nothing decisions (for the session log)."""
     cur = _current.get()

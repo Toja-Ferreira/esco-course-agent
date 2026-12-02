@@ -13,11 +13,14 @@ make through OpenTelemetry's global provider (FastAPI, LangSmith) never reach La
 
 from __future__ import annotations
 
+import json
 import os
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 
 _client = None
+_step: ContextVar = ContextVar("esco_tracing_step", default=None)   # the open step(), if any
 
 
 def enabled() -> bool:
@@ -160,7 +163,7 @@ def generation(name: str, llm, messages):
         return
     fields = {"as_type": "generation", "name": name, "model": _model_of(llm),
               "input": _as_messages(messages)}
-    node = _graph_node()
+    node = _step.get() or _graph_node()
     if node is None:
         with c.start_as_current_observation(**fields) as gen:
             yield gen
@@ -170,6 +173,72 @@ def generation(name: str, llm, messages):
         yield gen
     finally:
         gen.end()
+
+
+@contextmanager
+def step(name: str, as_type: str = "tool", input=None):
+    """A span for one step of a graph node (a tool call, the first turn's candidate
+    search), under that node; generations made inside it nest under it. Yields the span,
+    or None when tracing is off."""
+    c = client()
+    if c is None:
+        yield None
+        return
+    parent = _step.get() or _graph_node()
+    fields = {"as_type": as_type, "name": name, "input": input}
+    span = parent.start_observation(**fields) if parent is not None else c.start_observation(**fields)
+    token = _step.set(span)
+    try:
+        yield span
+    except BaseException as exc:
+        span.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}"[:300])
+        raise
+    finally:
+        _step.reset(token)
+        span.end()
+
+
+def summarise_args(args: dict, limit: int = 80) -> dict:
+    """A tool call's arguments, short: long text cut, lists as their length and start."""
+    out = {}
+    for k, v in (args or {}).items():
+        if isinstance(v, str):
+            out[k] = v if len(v) <= limit else v[:limit] + "…"
+        elif isinstance(v, (list, tuple)):
+            out[k] = {"n": len(v), "first": [str(x)[:40] for x in v[:3]]}
+        else:
+            out[k] = v
+    return out
+
+
+def linker_summary(calls: list[dict]) -> dict:
+    """What the linker did for these link_text calls, from the agent's call log (the MCP
+    server reports profile, rerank outcome and times with every result)."""
+    if not calls:
+        return {"linker_calls": 0}
+    profiles, outcomes = {}, {}
+    for c in calls:
+        profiles[c.get("profile")] = profiles.get(c.get("profile"), 0) + 1
+        if c.get("rerank"):
+            outcomes[c["rerank"]] = outcomes.get(c["rerank"], 0) + 1
+    return {"linker_calls": len(calls), "profiles": profiles, "rerank": outcomes,
+            "rerank_s": round(sum(c.get("rerank_s") or 0 for c in calls), 2),
+            "gpu_s": round(sum(c.get("gpu_s") or 0 for c in calls), 2),
+            "fallbacks": sorted({c["fallback"] for c in calls if c.get("fallback")})}
+
+
+def step_done(span, result, linker_calls: list[dict], extra: dict | None = None) -> None:
+    """A tool's outcome: its result's size (and error, if any), and the linker's work."""
+    if span is None:
+        return
+    text = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False, default=str)
+    out = {"chars": len(text)}
+    if isinstance(result, dict):
+        out.update({k: len(v) for k, v in result.items() if isinstance(v, (list, dict))})
+        if result.get("error"):
+            out["error"] = str(result["error"])[:200]
+    span.update(output=out, metadata={**linker_summary(linker_calls), **(extra or {})},
+                **({"level": "WARNING", "status_message": out["error"]} if "error" in out else {}))
 
 
 def generation_done(gen, reply, started: datetime, retries: list) -> None:
