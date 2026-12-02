@@ -47,7 +47,7 @@ from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
-from esco_agent import linker_use, llm_calls, names, usage
+from esco_agent import linker_use, llm_calls, names, tracing, usage
 from esco_agent.assistant import MAX_NOTE, insert_text, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
 from esco_agent.grounding import check_reply
 from esco_agent.suggest import course_text
@@ -643,7 +643,8 @@ class Sessions:
                     raise Problem("This session has reached its message limit; press Finish. / "
                                   "Esta sessão atingiu o limite de mensagens; carregue em Terminar.")
                 s["turns"] += 1
-                work = asyncio.create_task(self._converse(s, text, topic if from_button == "topic" else None))
+                work = asyncio.create_task(self._in_trace(
+                    s, "chat turn", text, self._converse(s, text, topic if from_button == "topic" else None)))
             elif retry:
                 work = asyncio.create_task(self._retry_first_turn(s))
             else:
@@ -708,7 +709,29 @@ class Sessions:
             self._say(s, "assistant", r["reply"])    # for a page: which sections were used
         if r["stage"] != "ready":
             return {}
-        return await self._first_turn(s)
+        return await self._in_trace(s, "first turn", course_text(s["sections"]), self._first_turn(s))
+
+    def _trace_attributes(self, s: dict) -> dict:
+        """What every span of a session's turn carries in Langfuse (tracing only)."""
+        commit = VERSION.get("commit") or "unknown"
+        profile = (s.get("linker") or {}).get("profile") or "default"
+        return {"session_id": s["id"], "user_id": s["participant"],
+                "tags": [f"app:{commit}", f"linker:{profile}", f"lang:{s['language']}"],
+                "metadata": {"app_version": commit, "app_code": VERSION.get("code", ""),
+                             "linker_profile": profile, "language": s["language"],
+                             "turn": s["turns"]}}
+
+    async def _in_trace(self, s: dict, name: str, input: str, work) -> dict:
+        """Run one turn's work (a coroutine) inside its Langfuse trace when tracing is on
+        (esco_agent/tracing.py); the trace's output is the reply the teacher sees."""
+        start = len(s["chat"])
+        with tracing.turn(name, input=input, **self._trace_attributes(s)) as root:
+            s["trace_id"] = getattr(root, "trace_id", None)
+            state = await work
+            if root is not None:
+                shown = [m["content"] for m in s["chat"][start:] if m["role"] == "assistant"]
+                root.update(output="\n\n".join(shown) or None)
+            return state
 
     async def _first_turn(self, s: dict) -> dict:
         """The first answer, from the course text the intake collected."""
@@ -730,7 +753,7 @@ class Sessions:
         s["thread_n"] = s.get("thread_n", 0) + 1
         s.setdefault("first_turn_log", []).append({"t": _now(), "event": "retry",
                                                    "attempt": s["thread_n"] + 1})
-        return await self._first_turn(s)
+        return await self._in_trace(s, "first turn", course_text(s["sections"]), self._first_turn(s))
 
     async def _converse(self, s: dict, text: str, topic: str | None = None) -> dict:
         graph = await self.graph()
@@ -788,7 +811,10 @@ class Sessions:
             s["linker_turns"].extend(linker_use.turns())
 
     async def _stream(self, s: dict, graph, graph_input: dict, report) -> dict:
-        async for mode, chunk in graph.astream(graph_input, self._config(s),
+        config = self._config(s)
+        if tracing.enabled():           # Langfuse's handler, inside the turn's trace
+            config = {**config, "callbacks": tracing.callbacks()}
+        async for mode, chunk in graph.astream(graph_input, config,
                                                stream_mode=["custom", "messages"]):
             if mode == "custom":
                 report({"progress": chunk})

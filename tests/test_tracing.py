@@ -96,3 +96,76 @@ def test_on_creates_one_client_without_sending(clean_env):
     from opentelemetry import trace
     assert type(trace.get_tracer_provider()).__name__ in ("ProxyTracerProvider", "NoOpTracerProvider")
     c.shutdown()
+
+
+@pytest.fixture
+def recorded(clean_env):
+    """Tracing on, with the real SDK, but spans go to memory instead of a server."""
+    import uuid
+    pytest.importorskip("langfuse")
+    from langfuse import Langfuse
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+    key = "pk-test-" + uuid.uuid4().hex          # a client per test (the SDK keeps one per key)
+    for k, v in (("LANGFUSE_TRACING", "1"), ("LANGFUSE_PUBLIC_KEY", key),
+                 ("LANGFUSE_SECRET_KEY", "sk-test"), ("LANGFUSE_HOST", "http://127.0.0.1:9")):
+        clean_env.setenv(k, v)
+    exporter = InMemorySpanExporter()
+    c = Langfuse(public_key=key, secret_key="sk-test", base_url="http://127.0.0.1:9",
+                 tracer_provider=TracerProvider(), span_exporter=exporter)
+    clean_env.setattr(tracing, "_client", c)
+
+    def spans():
+        c.flush()
+        return exporter.get_finished_spans()
+    yield spans
+    c.shutdown()
+
+
+def by_trace(spans) -> dict:
+    out: dict = {}
+    for sp in spans:
+        out.setdefault(sp.context.trace_id, []).append(sp)
+    return out
+
+
+def test_one_trace_per_turn_with_session_user_tags_and_the_graph_run_inside(recorded, tmp_path):
+    from langchain_core.messages import AIMessage
+    from test_web import begin, client
+    c, sessions = client(tmp_path, AIMessage("Mantive."))
+    sid, _ = begin(c)                                   # the first turn
+    c.post("/api/message", json={"session": sid, "text": "ok"})     # a chat turn
+    s = sessions.sessions[sid]
+    traces = by_trace(recorded())
+    roots = {sp.name: sp for spans in traces.values() for sp in spans if sp.parent is None}
+    assert set(roots) == {"first turn", "chat turn"} and len(traces) == 2
+    for name, root in roots.items():
+        a = root.attributes
+        assert a["session.id"] == sid and a["user.id"] == s["participant"]       # hashed, not the email
+        assert "Teacher@ua.pt".lower() not in str(a).lower()
+        tags = set(a["langfuse.trace.tags"])
+        assert {"linker:default", "lang:pt"} <= tags and any(t.startswith("app:") for t in tags)
+        assert a["langfuse.trace.metadata.linker_profile"] == '"default"'
+        # the graph run is inside the same trace, under the root
+        inside = [sp for sp in traces[root.context.trace_id] if sp is not root]
+        assert any(sp.name == "LangGraph" and sp.parent.span_id == root.context.span_id for sp in inside)
+    assert any(sp.name == "first_turn" for sp in traces[roots["first turn"].context.trace_id])
+    assert any(sp.name == "agent" for sp in traces[roots["chat turn"].context.trace_id])
+    assert "Mantive." in roots["chat turn"].attributes["langfuse.observation.output"]
+    assert s["trace_id"] == format(roots["chat turn"].context.trace_id, "032x")
+
+
+def test_off_the_graph_runs_without_callbacks(clean_env, tmp_path):
+    from langchain_core.messages import AIMessage
+    from test_web import begin, client
+    c, sessions = client(tmp_path, AIMessage("Mantive."))
+    configs, real = [], sessions._graph.astream
+
+    def spy(graph_input, config, **kw):
+        configs.append(config)
+        return real(graph_input, config, **kw)
+    sessions._graph.astream = spy
+    sid, _ = begin(c)
+    c.post("/api/message", json={"session": sid, "text": "ok"})
+    assert len(configs) == 2 and not any("callbacks" in cfg for cfg in configs)
+    assert sessions.sessions[sid]["trace_id"] is None
