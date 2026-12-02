@@ -7,6 +7,23 @@ name = "esco-course-agent"
 version = "0.1.0"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+# Optional Langfuse tracing for local development (docs/tracing.md): pip install ".[tracing]".
+# Never in the study image (the Dockerfile installs requirements.txt and this package with
+# --no-deps). The OpenTelemetry packages are pinned to the versions langfuse 5.3.0 resolved
+# to on 2 Dec 2026. langfuse 5.x needs Python >= 3.11.
+tracing = [
+    "langfuse==5.3.0",
+    "opentelemetry-api==1.45.3",
+    "opentelemetry-sdk==1.45.3",
+    "opentelemetry-proto==1.45.3",
+    "opentelemetry-exporter-otlp-proto-common==1.45.3",
+    "opentelemetry-exporter-otlp-proto-http==1.45.3",
+    "opentelemetry-exporter-otlp-common==0.66b3",
+    "opentelemetry-exporter-http-transport==0.66b3",
+    "opentelemetry-semantic-conventions==0.66b3",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

@@ -63,12 +63,24 @@ def test_the_default_app_never_imports_langfuse_and_sets_up_no_exporter():
     assert loaded == "[]" and provider in ("ProxyTracerProvider", "NoOpTracerProvider", "none")
 
 
-def test_the_study_image_does_not_install_langfuse():
+def test_the_study_image_never_installs_the_tracing_packages():
+    """The pins live in pyproject's optional "tracing" extra; the Dockerfile installs
+    requirements.txt and the package itself with --no-deps, never the extra."""
+    import re
+    import tomllib
     from pathlib import Path
     root = Path(__file__).parent.parent
-    assert "langfuse" not in (root / "requirements.txt").read_text()
-    assert "langfuse==5.3.0" in (root / "requirements-tracing.txt").read_text()
-    assert "requirements-tracing" not in (root / "Dockerfile").read_text()
+    extra = tomllib.loads((root / "pyproject.toml").read_text())["project"]["optional-dependencies"]["tracing"]
+    assert "langfuse==5.3.0" in extra
+    assert all(re.fullmatch(r"[a-z0-9-]+==[\w.]+", d) for d in extra)            # exact pins only
+    assert any(d.startswith("opentelemetry-sdk==") for d in extra)
+    tracing = {d.split("==")[0] for d in extra}
+    requirements = (root / "requirements.txt").read_text()
+    assert not [p for p in tracing if re.search(rf"^{p}\b", requirements, re.M)]
+    docker = (root / "Dockerfile").read_text()
+    assert "[tracing]" not in docker and "langfuse" not in docker
+    installs = re.findall(r"pip install[^\n]*?(?<![\w-])\.(?:\[\w+\])?(?=\s|$)", docker)
+    assert installs and all("--no-deps" in i for i in installs)
 
 
 def test_on_creates_one_client_without_sending(clean_env):

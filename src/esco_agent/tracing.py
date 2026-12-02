@@ -5,7 +5,7 @@ LANGFUSE_HOST are all set. Otherwise the langfuse package is never imported: no
 OpenTelemetry setup, no background threads, nothing sent. The study app on the VM runs
 with tracing off.
 
-The SDK (langfuse==5.3.0, requirements-tracing.txt; OpenTelemetry-based) reads
+The SDK (langfuse==5.3.0, the "tracing" extra in pyproject.toml; OpenTelemetry-based) reads
 LANGFUSE_BASE_URL for the server; this project's .env names it LANGFUSE_HOST, so the host
 is passed explicitly. It gets a tracer provider of its own, so spans that other libraries
 make through OpenTelemetry's global provider (FastAPI, LangSmith) never reach Langfuse.
