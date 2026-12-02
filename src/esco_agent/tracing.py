@@ -271,3 +271,36 @@ def within(trace_id: str | None, name: str):
     with c.start_as_current_observation(trace_context={"trace_id": trace_id}, name=name,
                                         as_type="span") as span:
         yield span
+
+
+# --- scores on a turn's trace -------------------------------------------------------------
+
+def score(trace_id: str | None, name: str, value, data_type: str, comment: str | None = None,
+          metadata: dict | None = None) -> None:
+    """A score on a turn's trace; nothing when tracing is off or there is no trace."""
+    c = client()
+    if c is None or not trace_id:
+        return
+    c.create_score(trace_id=trace_id, name=name, value=value, data_type=data_type,
+                   comment=comment, metadata=metadata)
+
+
+def score_grounding(trace_id: str | None, issues: list[dict]) -> None:
+    """The reply's grounding check (grounding.check_reply): 1 if no issue, else 0, with the
+    issue kinds (all of them, the log-only ones included) as the comment."""
+    kinds = sorted({i.get("kind", "?") for i in issues})
+    score(trace_id, "grounded", 0 if issues else 1, "BOOLEAN",
+          comment=", ".join(kinds) or "no issues", metadata={"issues": issues[:20]} if issues else None)
+
+
+def score_turn(trace_id: str | None, timeouts: list[dict], linker: dict) -> None:
+    """A turn's LLM timeouts (llm_calls' log) and whether its linker ran degraded (the
+    session log's definition: linker_use.summary on this turn's calls)."""
+    outcomes = sorted({t.get("outcome", "?") for t in timeouts})
+    score(trace_id, "llm_timeouts", len(timeouts), "NUMERIC",
+          comment=", ".join(f"{t.get('call')}: {t.get('outcome')}" for t in timeouts) or None,
+          metadata={"outcomes": outcomes} if timeouts else None)
+    score(trace_id, "linker_degraded", 1 if linker.get("degraded") else 0, "BOOLEAN",
+          comment=linker.get("fallback_reason") or f"ran {linker.get('active')}",
+          metadata={"profile": linker.get("profile"), "calls": linker.get("calls"),
+                    "rerank": linker.get("rerank")})

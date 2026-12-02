@@ -434,3 +434,76 @@ def test_two_sessions_at_once_each_tool_span_gets_only_its_own_linker_calls(reco
         own = {"A": "default", "B": "course_lines_rerank"}[session_of[sp.context.trace_id]]
         meta = lambda k: json.loads(sp.attributes[f"langfuse.observation.metadata.{k}"])
         assert meta("profiles") == {own: 1} and meta("linker_calls") == 1     # its one search, nothing of the other
+
+
+# --- part 5: scores --------------------------------------------------------------------
+
+@pytest.fixture
+def scores(recorded, clean_env):
+    """Scores go to Langfuse's API, not as spans: record the client's create_score calls."""
+    out = []
+    clean_env.setattr(tracing._client, "create_score", lambda **kw: out.append(kw))
+    return out
+
+
+def test_each_reply_gets_a_grounding_score_and_each_turn_timeout_and_linker_scores(scores, tmp_path):
+    import asyncio
+
+    from langchain_core.messages import AIMessage
+    from langgraph.checkpoint.memory import InMemorySaver
+    from test_assistant import FAKE_ESCO, Agent, Judge
+    from test_web import begin, client
+
+    from esco_agent.assistant import build_assistant
+
+    class Slow(Agent):                    # the model times out once in the last turn, then answers
+        timed_out = False
+
+        async def ainvoke(self, messages):
+            if len(self.replies) == 1 and not self.timed_out:
+                self.timed_out = True
+                raise asyncio.TimeoutError()
+            return await super().ainvoke(messages)
+    agent = Slow(AIMessage("A número 1 está na lista."),
+                 AIMessage('O texto diz "Students design compilers for robots in space."'),
+                 AIMessage("Feito."))
+    c, sessions = client(tmp_path)
+    sessions._graph = build_assistant(FAKE_ESCO, agent, Judge(), InMemorySaver())
+    sid, _ = begin(c)
+    traces = [sessions.sessions[sid]["trace_id"]]                    # the first turn
+    for text in ("e a 1?", "mostra-me", "ok"):
+        c.post("/api/message", json={"session": sid, "text": text})
+        traces.append(sessions.sessions[sid]["trace_id"])
+    assert len(set(traces)) == 4
+    by = lambda name: [(s["trace_id"], s["value"], s.get("comment")) for s in scores if s["name"] == name]
+    # grounding: chat replies only (the first answer is grounded by construction)
+    assert by("grounded") == [(traces[1], 1, "no issues"), (traces[2], 0, "quote_not_found"),
+                              (traces[3], 1, "no issues")]
+    assert all(s["data_type"] == "BOOLEAN" for s in scores if s["name"] == "grounded")
+    # every turn: its timeouts and whether its linker ran degraded
+    assert [(t, v) for t, v, _ in by("llm_timeouts")] == [(traces[0], 0), (traces[1], 0), (traces[2], 0), (traces[3], 1)]
+    assert by("llm_timeouts")[3][2] == "conversation: retried"
+    assert [v for _, v, _ in by("linker_degraded")] == [0, 0, 0, 0]
+
+
+def test_a_turn_whose_linker_fell_back_scores_degraded(scores):
+    from esco_agent import linker_use
+    choice = {"requested": "course_lines_rerank", "profile": "course_lines_rerank", "chosen_by": "server",
+              "override_refused": None}
+    calls = [{"requested": "course_lines_rerank", "profile": "default", "fallback": "reranker timeout",
+              "rerank": "timeout", "rerank_s": 10.0, "gpu_s": None, "whole_text": False}]
+    tracing.score_turn("t1", [], linker_use.summary(choice, calls, []))
+    deg = next(s for s in scores if s["name"] == "linker_degraded")
+    assert (deg["trace_id"], deg["value"], deg["comment"]) == ("t1", 1, "reranker timeout")
+
+
+def test_no_scores_without_a_trace_or_with_tracing_off(clean_env):
+    sent = []
+
+    class Spy:
+        def create_score(self, **kw):
+            sent.append(kw)
+    tracing.score_grounding("t1", [])                      # tracing off: nothing
+    clean_env.setattr(tracing, "client", lambda: Spy())
+    tracing.score_grounding(None, [])                      # on, but no trace: nothing
+    assert sent == []

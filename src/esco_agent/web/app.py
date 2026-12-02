@@ -779,6 +779,7 @@ class Sessions:
                    if m.type == "ai" and m.content]
         reply = "\n\n".join(replies) or "…"
         issues = check_reply(reply, state, earlier=before, course_name=s.get("course_name"))
+        tracing.score_grounding(s.get("trace_id"), issues)      # a no-op with tracing off
         self._say(s, "assistant", reply, **({"grounding_issues": issues} if issues else {}))
         await graph.aupdate_state(self._config(s), {"events": [
             {"t": _now(), "type": "grounding", "ok": not issues, "issues": issues}]},
@@ -811,6 +812,9 @@ class Sessions:
             s.setdefault("llm_timeouts", []).extend(timeouts)
             s["linker_calls"].extend(calls)
             s["linker_turns"].extend(linker_use.turns())
+            if tracing.enabled():           # this turn's timeouts and linker state, as scores
+                tracing.score_turn(s.get("trace_id"), timeouts,
+                                   linker_use.summary(s["linker"], calls, linker_use.turns()))
 
     async def _stream(self, s: dict, graph, graph_input: dict, report) -> dict:
         config = self._config(s)
