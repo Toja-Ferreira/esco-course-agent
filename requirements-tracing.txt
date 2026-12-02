@@ -1,0 +1,3 @@
+# Optional Langfuse tracing for local development (docs/tracing.md); never in the study
+# image, which installs requirements.txt only. pip install -r requirements-tracing.txt
+langfuse==5.3.0
