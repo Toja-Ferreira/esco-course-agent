@@ -261,15 +261,21 @@ def generation_failed(gen, exc: BaseException, retries: list) -> None:
 
 
 @contextmanager
-def within(trace_id: str | None, name: str):
+def within(trace_id: str | None, name: str, *, session_id: str, user_id: str, tags: list[str],
+           metadata: dict):
     """A span added to a turn's trace after the turn's own span has ended (e.g. the topic
-    translation, made while the reply is sent). Nothing when tracing is off."""
+    translation, made while the reply is sent), with the same session, user, tags and
+    metadata as the turn's spans (without them, filtering by session misses it). Nothing
+    when tracing is off."""
     c = client()
     if c is None or not trace_id:
         yield None
         return
+    from langfuse import propagate_attributes
     with c.start_as_current_observation(trace_context={"trace_id": trace_id}, name=name,
-                                        as_type="span") as span:
+                                        as_type="span") as span, \
+            propagate_attributes(session_id=session_id, user_id=user_id, tags=tags,
+                                 metadata={k: str(v)[:200] for k, v in metadata.items()}):
         yield span
 
 

@@ -248,6 +248,9 @@ def test_every_direct_call_is_a_generation_under_its_graph_node(recorded, tmp_pa
     assert tr and parent(tr[0]) == "topic translation"
     turn_of = {sp.context.trace_id: sp.name for sp in spans if sp.parent is None}
     assert turn_of[tr[0].context.trace_id] == "first turn"
+    # with the session's attributes, like every other span (found by session in Langfuse)
+    for sp in spans_of(spans, "topic translation") + tr:
+        assert sp.attributes["session.id"] == sid and "lang:pt" in sp.attributes["langfuse.trace.tags"]
     # model, input, output, tokens (cached apart) and cost
     g = spans_of(gens, "judge")[0].attributes
     assert g["langfuse.observation.model.name"] == "deepseek-flash"

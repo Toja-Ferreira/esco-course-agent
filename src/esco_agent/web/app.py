@@ -464,7 +464,7 @@ class Sessions:
             counter, t0 = usage.start(), time.monotonic()     # its own call: timed and counted
             try:
                 # made while the reply is sent, after the turn's span: added to its trace
-                with tracing.within(s.get("trace_id"), "topic translation"):
+                with tracing.within(s.get("trace_id"), "topic translation", **self._trace_attributes(s)):
                     got = await self.translate(missing)
                 known.update(got)
             except Exception:                # display only: no chip for those topics
