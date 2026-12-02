@@ -462,7 +462,9 @@ class Sessions:
             tried += missing                 # one attempt per phrase: no call on every turn
             counter, t0 = usage.start(), time.monotonic()     # its own call: timed and counted
             try:
-                got = await self.translate(missing)
+                # made while the reply is sent, after the turn's span: added to its trace
+                with tracing.within(s.get("trace_id"), "topic translation"):
+                    got = await self.translate(missing)
                 known.update(got)
             except Exception:                # display only: no chip for those topics
                 got = None

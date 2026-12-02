@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 from contextlib import contextmanager
+from datetime import datetime, timezone
 
 _client = None
 
@@ -64,4 +65,140 @@ def callbacks() -> list:
     if client() is None:
         return []
     from langfuse.langchain import CallbackHandler
-    return [CallbackHandler(public_key=os.environ["LANGFUSE_PUBLIC_KEY"])]
+
+    class GraphHandler(CallbackHandler):
+        """The graph's nodes, chains and tools; not its model calls, which
+        llm_calls.call() records itself as generations (with our cost), so none is
+        counted twice."""
+        def on_chat_model_start(self, *a, **k): return None
+        def on_llm_start(self, *a, **k): return None
+        def on_llm_new_token(self, *a, **k): return None
+        def on_llm_end(self, *a, **k): return None
+        def on_llm_error(self, *a, **k): return None
+    return [GraphHandler(public_key=os.environ["LANGFUSE_PUBLIC_KEY"])]
+
+
+# --- LLM calls as generations (llm_calls.call) ------------------------------------------
+
+# deepseek-flash, US$ per million tokens at peak; off-peak is half. Source:
+# https://api-docs.deepseek.com/quick_start/pricing (read 2 Dec 2026): peak is 01:00-04:00
+# and 06:00-10:00 UTC, Monday to Friday, except Chinese public holidays (not known here,
+# so counted as peak: an overestimate on those days); every other hour is off-peak.
+PEAK_PRICES = {"input_cached_tokens": 0.006, "input": 0.30, "output": 1.20}
+
+
+def peak(at: datetime) -> bool:
+    at = at.astimezone(timezone.utc)
+    return at.weekday() < 5 and (1 <= at.hour < 4 or 6 <= at.hour < 10)
+
+
+def usage_details(reply) -> dict:
+    """Tokens by price: input not served from DeepSeek's cache, input served from it, and
+    output. LangChain's input_tokens includes the cached ones."""
+    u = getattr(reply, "usage_metadata", None) or {}
+    cached = (u.get("input_token_details") or {}).get("cache_read", 0) or 0
+    return {"input": max(0, (u.get("input_tokens") or 0) - cached),
+            "input_cached_tokens": cached, "output": u.get("output_tokens") or 0}
+
+
+def cost_details(usage: dict, at: datetime) -> dict:
+    """US$ per token type at deepseek-flash's price for that time, and the total."""
+    factor = 1.0 if peak(at) else 0.5
+    out = {k: usage.get(k, 0) * PEAK_PRICES[k] * factor / 1e6 for k in PEAK_PRICES}
+    return {**out, "total": sum(out.values())}
+
+
+def _model_of(llm) -> str | None:
+    for x in (llm, getattr(llm, "bound", None)):       # .bind() wraps the model
+        name = getattr(x, "model_name", None) or getattr(x, "model", None)
+        if isinstance(name, str):
+            return name
+    return None
+
+
+def _as_messages(messages) -> list:
+    out = []
+    for m in messages:
+        if isinstance(m, tuple):
+            out.append({"role": m[0], "content": m[1]})
+        else:
+            item = {"role": getattr(m, "type", "?"), "content": getattr(m, "content", str(m))}
+            if getattr(m, "tool_calls", None):
+                item["tool_calls"] = m.tool_calls
+            out.append(item)
+    return out
+
+
+def _graph_node():
+    """The span of the graph node running now, if any: LangChain keeps the running run's
+    config in a context variable, and the handler maps run ids to its spans. (The
+    handler's spans are not OpenTelemetry's current span inside the node's code.) Uses
+    the handler's private run map, pinned with langfuse==5.3.0; tests/test_tracing.py
+    checks the nesting."""
+    try:
+        from langchain_core.runnables.config import var_child_runnable_config
+        cfg = var_child_runnable_config.get() or {}
+        manager = cfg.get("callbacks")
+        run = getattr(manager, "parent_run_id", None)
+        for h in getattr(manager, "handlers", None) or []:
+            runs = getattr(h, "_runs", None)
+            if run is not None and isinstance(runs, dict) and run in runs:
+                return runs[run]
+    except Exception:
+        pass
+    return None
+
+
+@contextmanager
+def generation(name: str, llm, messages):
+    """One LLM call as a generation, under the graph node that makes it (or else the
+    current span: the turn, or a span like the topic translation). Yields the
+    generation, or None when tracing is off."""
+    c = client()
+    if c is None:
+        yield None
+        return
+    fields = {"as_type": "generation", "name": name, "model": _model_of(llm),
+              "input": _as_messages(messages)}
+    node = _graph_node()
+    if node is None:
+        with c.start_as_current_observation(**fields) as gen:
+            yield gen
+        return
+    gen = node.start_observation(**fields)
+    try:
+        yield gen
+    finally:
+        gen.end()
+
+
+def generation_done(gen, reply, started: datetime, retries: list) -> None:
+    if gen is None:
+        return
+    usage = usage_details(reply)
+    output = {"role": "assistant", "content": reply.content}
+    if getattr(reply, "tool_calls", None):
+        output["tool_calls"] = reply.tool_calls
+    served = (getattr(reply, "response_metadata", None) or {}).get("model_name")
+    gen.update(output=output, usage_details=usage, cost_details=cost_details(usage, started),
+               **({"model": served} if served else {}),
+               metadata={"price": "peak" if peak(started) else "off-peak", "retries": retries})
+
+
+def generation_failed(gen, exc: BaseException, retries: list) -> None:
+    if gen is not None:
+        gen.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}"[:300],
+                   metadata={"retries": retries})
+
+
+@contextmanager
+def within(trace_id: str | None, name: str):
+    """A span added to a turn's trace after the turn's own span has ended (e.g. the topic
+    translation, made while the reply is sent). Nothing when tracing is off."""
+    c = client()
+    if c is None or not trace_id:
+        yield None
+        return
+    with c.start_as_current_observation(trace_context={"trace_id": trace_id}, name=name,
+                                        as_type="span") as span:
+        yield span

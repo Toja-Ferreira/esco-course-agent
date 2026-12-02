@@ -32,7 +32,7 @@ import os
 from contextvars import ContextVar
 from datetime import datetime, timezone
 
-from esco_agent import usage
+from esco_agent import tracing, usage
 
 _current: ContextVar[list | None] = ContextVar("esco_llm_timeouts", default=None)
 _shown: ContextVar[list | None] = ContextVar("esco_llm_shown", default=None)   # text sent to the page
@@ -124,7 +124,24 @@ def _is_transient(exc: BaseException) -> bool:
 async def call(llm, messages, name: str, streamed: bool = False):
     """llm.ainvoke(messages) with the time limits; counts token use (usage.count).
     streamed: the gap limit is the client's (deepseek(streamed=True)); otherwise the
-    whole call is limited here too."""
+    whole call is limited here too. With tracing on (esco_agent/tracing.py), each call
+    is a Langfuse generation: model, input, output, tokens, cost, time."""
+    if not tracing.enabled():
+        return await _call(llm, messages, name, streamed)
+    log = _current.get()
+    before = len(log) if log is not None else 0
+    started = datetime.now(timezone.utc)
+    with tracing.generation(name, llm, messages) as gen:
+        try:
+            reply = await _call(llm, messages, name, streamed)
+        except BaseException as exc:
+            tracing.generation_failed(gen, exc, (log or [])[before:])
+            raise
+        tracing.generation_done(gen, reply, started, (log or [])[before:])
+        return reply
+
+
+async def _call(llm, messages, name: str, streamed: bool):
     timeouts = errors = 0
     while True:
         sent = _shown.get()

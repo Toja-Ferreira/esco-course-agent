@@ -169,3 +169,133 @@ def test_off_the_graph_runs_without_callbacks(clean_env, tmp_path):
     c.post("/api/message", json={"session": sid, "text": "ok"})
     assert len(configs) == 2 and not any("callbacks" in cfg for cfg in configs)
     assert sessions.sessions[sid]["trace_id"] is None
+
+
+# --- part 3: LLM calls as generations -------------------------------------------------
+
+from datetime import datetime, timezone  # noqa: E402
+
+
+@pytest.mark.parametrize("at,is_peak", [
+    ("2026-12-01T07:30:00+00:00", True),     # Tuesday, 06:00-10:00 UTC
+    ("2026-12-01T02:00:00+00:00", True),     # Tuesday, 01:00-04:00 UTC
+    ("2026-12-01T05:00:00+00:00", False),    # between the two windows
+    ("2026-12-01T10:00:00+00:00", False),    # the window ends at 10:00
+    ("2026-12-05T07:30:00+00:00", False),    # Saturday
+    ("2026-12-01T08:30:00+01:00", True),     # 07:30 UTC, given in another zone
+])
+def test_peak_hours_are_deepseeks(at, is_peak):
+    assert tracing.peak(datetime.fromisoformat(at)) is is_peak
+
+
+def test_cost_splits_cached_and_uncached_input_at_deepseek_flash_prices():
+    from langchain_core.messages import AIMessage
+    reply = AIMessage("x", usage_metadata={"input_tokens": 10000, "output_tokens": 500, "total_tokens": 10500,
+                                           "input_token_details": {"cache_read": 9000}})
+    usage = tracing.usage_details(reply)
+    assert usage == {"input": 1000, "input_cached_tokens": 9000, "output": 500}
+    peak = tracing.cost_details(usage, datetime(2026, 12, 1, 7, 30, tzinfo=timezone.utc))
+    assert peak["input"] == pytest.approx(1000 * 0.30 / 1e6)
+    assert peak["input_cached_tokens"] == pytest.approx(9000 * 0.006 / 1e6)
+    assert peak["output"] == pytest.approx(500 * 1.20 / 1e6)
+    assert peak["total"] == pytest.approx(0.000954)
+    off = tracing.cost_details(usage, datetime(2026, 12, 5, 7, 30, tzinfo=timezone.utc))
+    assert off["total"] == pytest.approx(peak["total"] / 2)
+
+
+def spans_of(spans, name):
+    return [sp for sp in spans if sp.name == name]
+
+
+def test_every_direct_call_is_a_generation_under_its_graph_node(recorded, tmp_path):
+    import json
+
+    from langchain_core.messages import AIMessage
+    from langgraph.checkpoint.memory import InMemorySaver
+    from test_assistant import FAKE_ESCO, Agent, Judge
+    from test_web import begin, client
+
+    from esco_agent.assistant import build_assistant, translate_topics
+
+    class Billed(Judge):                 # the fake judge, reporting token use as DeepSeek does
+        async def ainvoke(self, messages):
+            reply = await super().ainvoke(messages)
+            if "translations" in messages[0][1]:
+                reply = AIMessage(json.dumps({"translations": ["PT"]}))
+            reply.usage_metadata = {"input_tokens": 1200, "output_tokens": 40, "total_tokens": 1240,
+                                    "input_token_details": {"cache_read": 1000}}
+            reply.response_metadata = {"model_name": "deepseek-flash"}
+            return reply
+    c, sessions = client(tmp_path, AIMessage("Mantive."))
+    judge = Billed()
+    sessions._graph = build_assistant(FAKE_ESCO, Agent(AIMessage("Mantive.")), judge, InMemorySaver())
+    sessions.translate = lambda phrases: translate_topics(judge, phrases)
+    sid, _ = begin(c)
+    c.post("/api/message", json={"session": sid, "text": "ok"})
+    spans = recorded()
+    by_id = {sp.context.span_id: sp for sp in spans}
+    parent = lambda sp: by_id.get(sp.parent.span_id).name if sp.parent else None
+    gens = [sp for sp in spans if sp.attributes.get("langfuse.observation.type") == "generation"]
+    # the first turn's phrases and judge under its node; the conversation under "agent"
+    assert {parent(g) for g in spans_of(gens, "queries") + spans_of(gens, "judge")} == {"first_turn"}
+    assert [parent(g) for g in spans_of(gens, "conversation")] == ["agent"]
+    # the topic translation, made after the turn's span ended, is in that turn's trace
+    tr = spans_of(gens, "translate topics")
+    assert tr and parent(tr[0]) == "topic translation"
+    turn_of = {sp.context.trace_id: sp.name for sp in spans if sp.parent is None}
+    assert turn_of[tr[0].context.trace_id] == "first turn"
+    # model, input, output, tokens (cached apart) and cost
+    g = spans_of(gens, "judge")[0].attributes
+    assert g["langfuse.observation.model.name"] == "deepseek-flash"
+    assert json.loads(g["langfuse.observation.usage_details"]) == {"input": 200, "input_cached_tokens": 1000, "output": 40}
+    cost = json.loads(g["langfuse.observation.cost_details"])
+    assert cost["total"] > 0
+    assert cost["total"] == pytest.approx(cost["input"] + cost["input_cached_tokens"] + cost["output"])
+    assert "For EVERY candidate" in g["langfuse.observation.input"]
+    assert "judgements" in g["langfuse.observation.output"]
+
+
+def test_a_model_call_in_the_graph_is_one_generation_not_two(recorded):
+    """The handler skips model calls; llm_calls.call() records them, once."""
+    import asyncio
+
+    from langchain_core.language_models.fake_chat_models import FakeListChatModel
+    from langgraph.graph import END, START, MessagesState, StateGraph
+
+    from esco_agent import llm_calls
+    llm = FakeListChatModel(responses=["hello"])
+
+    async def node(state):
+        return {"messages": [await llm_calls.call(llm, [("user", "hi")], "conversation")]}
+    g = StateGraph(MessagesState)
+    g.add_node("agent", node)
+    g.add_edge(START, "agent")
+    g.add_edge("agent", END)
+    graph = g.compile()
+
+    async def go():
+        with tracing.turn("chat turn", session_id="s", user_id="u", tags=[], metadata={}):
+            await graph.ainvoke({"messages": []}, {"callbacks": tracing.callbacks()})
+    asyncio.run(go())
+    gens = [sp for sp in recorded() if sp.attributes.get("langfuse.observation.type") == "generation"]
+    assert [sp.name for sp in gens] == ["conversation"]
+
+
+def test_a_failed_call_is_an_error_generation(recorded):
+    import asyncio
+
+    from esco_agent import llm_calls
+
+    class Broken:
+        model_name = "deepseek-flash"
+
+        async def ainvoke(self, messages):
+            raise ValueError("bad request")
+
+    async def go():
+        with tracing.turn("chat turn", session_id="s", user_id="u", tags=[], metadata={}):
+            await llm_calls.call(Broken(), [("user", "hi")], "judge")
+    with pytest.raises(ValueError):
+        asyncio.run(go())
+    g = [sp for sp in recorded() if sp.name == "judge"][0].attributes
+    assert g["langfuse.observation.level"] == "ERROR" and "bad request" in g["langfuse.observation.status_message"]
