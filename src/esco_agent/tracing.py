@@ -304,3 +304,27 @@ def score_turn(trace_id: str | None, timeouts: list[dict], linker: dict) -> None
           comment=linker.get("fallback_reason") or f"ran {linker.get('active')}",
           metadata={"profile": linker.get("profile"), "calls": linker.get("calls"),
                     "rerank": linker.get("rerank")})
+
+
+# --- sending: after each turn, and on exit -----------------------------------------------
+
+_flushing = None        # the flush running in a worker thread, if any
+
+
+def flush_soon() -> None:
+    """Send what the turn queued, in a worker thread, without waiting: the reply is not
+    held up by Langfuse. One flush at a time (the SDK also sends on its own schedule).
+    Call from the event loop; nothing when tracing is off."""
+    global _flushing
+    c = client()
+    if c is None or (_flushing is not None and not _flushing.done()):
+        return
+    import asyncio
+    _flushing = asyncio.get_running_loop().run_in_executor(None, c.flush)
+
+
+def shutdown() -> None:
+    """Send what is queued and stop the SDK's threads (on the app's exit). Blocking:
+    call it off the event loop. Nothing if no client was ever made."""
+    if _client is not None:
+        _client.shutdown()

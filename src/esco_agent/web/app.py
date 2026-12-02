@@ -26,6 +26,7 @@ the same email gives the same hash across restarts; keep that file).
 from __future__ import annotations
 
 import asyncio
+from contextlib import asynccontextmanager
 import functools
 import hashlib
 import hmac
@@ -612,6 +613,16 @@ class Sessions:
 
     async def message_events(self, sid: str, text: str, from_button: str | None = None,
                              topic: str | None = None):
+        """_message_events (below); with tracing on, the turn's traces are sent once its
+        last event has gone out, in a worker thread, so the reply never waits for them."""
+        try:
+            async for event in self._message_events(sid, text, from_button, topic):
+                yield event
+        finally:
+            tracing.flush_soon()
+
+    async def _message_events(self, sid: str, text: str, from_button: str | None = None,
+                              topic: str | None = None):
         """Like message(), but yields events while the assistant works:
         {"progress": {...}} when a step starts, {"token": "..."} as the model writes
         its reply, then {"done": result}. The page shows them as they arrive."""
@@ -1007,7 +1018,14 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
     university's (UA_OAUTH_*), or none (a typed email, for development).
     Pass False to turn one off in tests."""
     sessions = sessions or Sessions()
-    app = FastAPI(title="ESCO skill assistant", docs_url=None, redoc_url=None)
+    @asynccontextmanager
+    async def lifespan(app):
+        yield
+        # on exit, send what tracing still holds (a no-op when tracing is off); the SDK's
+        # own atexit hook does the same if the process ends another way
+        await asyncio.to_thread(tracing.shutdown)
+
+    app = FastAPI(title="ESCO skill assistant", docs_url=None, redoc_url=None, lifespan=lifespan)
     pof = pof_auth.PofConfig.from_env() if pof_config is None else pof_config or None
     oauth = None if pof else (auth.OAuthConfig.from_env() if oauth_config is None
                               else oauth_config or None)

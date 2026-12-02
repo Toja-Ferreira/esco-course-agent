@@ -507,3 +507,65 @@ def test_no_scores_without_a_trace_or_with_tracing_off(clean_env):
     clean_env.setattr(tracing, "client", lambda: Spy())
     tracing.score_grounding(None, [])                      # on, but no trace: nothing
     assert sent == []
+
+
+# --- part 6: sending after each turn and on exit -----------------------------------------
+
+def test_flush_after_a_turn_runs_in_a_thread_and_does_not_hold_up_the_caller(recorded, clean_env):
+    import asyncio
+    import threading
+    import time
+    started, release = threading.Event(), threading.Event()
+
+    def slow_flush():                  # Langfuse taking its time
+        started.set()
+        release.wait(5)
+    clean_env.setattr(tracing._client, "flush", slow_flush)
+    clean_env.setattr(tracing, "_flushing", None)
+
+    async def go():
+        t0 = time.monotonic()
+        tracing.flush_soon()
+        tracing.flush_soon()           # one at a time: the second does nothing
+        waited = time.monotonic() - t0
+        await asyncio.to_thread(started.wait, 5)
+        first = tracing._flushing
+        release.set()
+        await first
+        return waited
+    assert asyncio.run(go()) < 0.05            # returned at once, though the flush took longer
+    clean_env.setattr(tracing, "_flushing", None)
+
+
+def test_the_app_flushes_after_each_turn_and_shuts_tracing_down_on_exit(recorded, clean_env, tmp_path):
+    import time
+
+    from fastapi.testclient import TestClient
+    from langchain_core.messages import AIMessage
+    from test_web import begin, client
+    flushed, shut = [], []
+    clean_env.setattr(tracing._client, "flush", lambda: flushed.append(1))
+    clean_env.setattr(tracing._client, "shutdown", lambda: shut.append(1))
+    clean_env.setattr(tracing, "_flushing", None)
+    _, sessions = client(tmp_path, AIMessage("Mantive."))
+    from esco_agent.web.app import create_app
+    with TestClient(create_app(sessions)) as c:
+        sid, _ = begin(c)
+        for _ in range(100):           # the flush runs in a worker thread after the reply
+            if flushed:
+                break
+            time.sleep(0.01)
+        assert flushed and not shut
+    assert shut == [1]                 # on exit
+
+
+def test_with_tracing_off_exit_makes_no_client(clean_env, tmp_path):
+    from fastapi.testclient import TestClient
+    from langchain_core.messages import AIMessage
+    from test_web import begin, client
+
+    from esco_agent.web.app import create_app
+    _, sessions = client(tmp_path, AIMessage("Mantive."))
+    with TestClient(create_app(sessions)) as c:
+        begin(c)
+    assert tracing._client is None
