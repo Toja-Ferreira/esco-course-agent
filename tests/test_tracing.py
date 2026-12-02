@@ -114,10 +114,14 @@ def recorded(clean_env):
     c = Langfuse(public_key=key, secret_key="sk-test", base_url="http://127.0.0.1:9",
                  tracer_provider=TracerProvider(), span_exporter=exporter)
     clean_env.setattr(tracing, "_client", c)
+    # scores go to Langfuse's API, not as spans: keep them here, so no test sends anything
+    sent_scores = []
+    clean_env.setattr(c, "create_score", lambda **kw: sent_scores.append(kw))
 
     def spans():
         c.flush()
         return exporter.get_finished_spans()
+    spans.scores = sent_scores
     yield spans
     c.shutdown()
 
@@ -439,11 +443,9 @@ def test_two_sessions_at_once_each_tool_span_gets_only_its_own_linker_calls(reco
 # --- part 5: scores --------------------------------------------------------------------
 
 @pytest.fixture
-def scores(recorded, clean_env):
-    """Scores go to Langfuse's API, not as spans: record the client's create_score calls."""
-    out = []
-    clean_env.setattr(tracing._client, "create_score", lambda **kw: out.append(kw))
-    return out
+def scores(recorded):
+    """The scores the client was asked to send (recorded keeps them instead of sending)."""
+    return recorded.scores
 
 
 def test_each_reply_gets_a_grounding_score_and_each_turn_timeout_and_linker_scores(scores, tmp_path):
