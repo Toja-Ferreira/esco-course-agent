@@ -674,7 +674,10 @@ def test_a_topic_chip_searches_with_the_english_phrase(tmp_path):
     graph = build_assistant(FAKE_ESCO, agent, Judge(), InMemorySaver())
     sessions = Sessions(graph=graph, model="fake-model", results_dir=str(tmp_path))
 
+    sent = []
+
     async def translate(phrases):
+        sent.append(list(phrases))
         return {q: "PT " + q for q in phrases}
     sessions.translate = translate
     c = TestClient(create_app(sessions))
@@ -693,9 +696,11 @@ def test_a_topic_chip_searches_with_the_english_phrase(tmp_path):
     assert '«PT manipulate DNA», never by the English phrase' in asked
     assert saved(sessions, sid)["chat"][-2]["content"] == topic["text"]     # the teacher saw this
     assert state["topic_names"][topic["topic"]] == "PT " + topic["topic"]
-    # the translation call is timed and logged, once per phrase
+    # the translation call is timed and logged, once per phrase; only phrases that can be
+    # a chip are sent ("test code" found a skill, so it never is)
     log = saved(sessions, sid)["topic_translations"]
-    assert [(x["phrases"], x["translated"], x["ok"]) for x in log] == [(1, 1, True), (1, 1, True)]
+    assert [(x["phrases"], x["translated"], x["ok"]) for x in log] == [(1, 1, True)]
+    assert sent == [["manipulate DNA"]]
     assert all(x["seconds"] >= 0 for x in log)
 
 
@@ -818,3 +823,14 @@ def test_an_app_given_its_graph_does_not_warm_up(tmp_path):
     c, sessions = client(tmp_path, AIMessage("ok"))
     with c:
         assert sessions.warmed is None
+
+
+def test_only_phrases_that_can_become_a_topic_chip_are_candidates():
+    from esco_agent.web.app import chip_topics
+    known = [{"id": "a", "label": "test code", "status": "accepted", "origin": "search 'unit tests'"},
+             {"id": "b", "label": "use regular expressions", "status": "accepted", "origin": "the whole course text"}]
+    state = {"known": known, "events": [{"type": "search", "topic": "Compilers"}],
+             "queries": ["unit tests", "compilers", "regular expressions", "manipulate DNA",
+                         "understand the history of programming languages", "understand parsing"]}
+    # found a skill; searched since; covered by a listed skill's name; over 4 words: none can be a chip
+    assert chip_topics(state) == ["manipulate DNA", "understand parsing"]

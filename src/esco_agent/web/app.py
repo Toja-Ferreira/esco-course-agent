@@ -284,6 +284,23 @@ def covered_by_list(topic: str, accepted: list[dict]) -> bool:
     return False
 
 
+def chip_topics(state: dict, accepted: list[dict] | None = None) -> list[str]:
+    """The first turn's search phrases that may be offered as a topic chip, best first:
+    a topic that led to no suggestion and hasn't been searched since, often a real miss
+    ("manipulate DNA"). Short specific phrases first (long ones read as the model's
+    wording). Every condition only removes topics as the session goes on, so these
+    include every topic a later chip can offer: only they are translated."""
+    known = state.get("known") or []
+    if accepted is None:
+        accepted = [k for k in known if k["status"] == "accepted"]
+    found_by = {k["origin"] for k in known}
+    searched = {e["topic"].lower() for e in state.get("events") or [] if e.get("type") == "search"}
+    topics = [q for q in state.get("queries") or []
+              if f"search '{q}'" not in found_by and q.lower() not in searched
+              and len(q.split()) <= MAX_TOPIC_WORDS and not covered_by_list(q, accepted)]
+    return sorted(topics, key=lambda q: (q.lower().startswith(GENERIC_START), len(q.split())))
+
+
 def suggestions(state: dict, language: str, asked: set[str] | None = None,
                 topic_names: dict[str, str] | None = None) -> list[dict]:
     """Next messages worth offering, chosen by rules from the conversation's state
@@ -347,16 +364,8 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
                 and presented(nm(skill), reply)):
             add("text", c["text"].format(skill=nm(skill)))
             break
-    # a topic from the first turn's search phrases that led to no suggestion and hasn't
-    # been searched since: often a real miss ("manipulate DNA"). Offered as a search, not
-    # a question, and short specific phrases first (long ones read as the model's wording)
-    found_by = {k["origin"] for k in known}
-    searched = {e["topic"].lower() for e in state.get("events") or [] if e.get("type") == "search"}
-    topics = [q for q in state.get("queries") or []
-              if f"search '{q}'" not in found_by and q.lower() not in searched
-              and len(q.split()) <= MAX_TOPIC_WORDS and not covered_by_list(q, accepted)]
-    topics.sort(key=lambda q: (q.lower().startswith(GENERIC_START), len(q.split())))
-    for q in topics:
+    # a missed topic from the first turn (chip_topics), offered as a search, not a question
+    for q in chip_topics(state, accepted):
         # shown in the session's language, searched with the English phrase ("topic");
         # a Portuguese session without a translation of the phrase gets no chip for it
         shown = q if language == "en" else (topic_names or {}).get(q)
@@ -481,7 +490,7 @@ class Sessions:
             return {}
         known = s.setdefault("topic_names", {}).setdefault(s["language"], {})
         tried = s.setdefault("topic_names_tried", {}).setdefault(s["language"], [])
-        missing = [q for q in state["queries"] if q not in known and q not in tried]
+        missing = [q for q in chip_topics(state) if q not in known and q not in tried]
         if missing and self.translate:
             tried += missing                 # one attempt per phrase: no call on every turn
             counter, t0 = usage.start(), time.monotonic()     # its own call: timed and counted

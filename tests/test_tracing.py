@@ -224,6 +224,8 @@ def test_every_direct_call_is_a_generation_under_its_graph_node(recorded, tmp_pa
     class Billed(Judge):                 # the fake judge, reporting token use as DeepSeek does
         async def ainvoke(self, messages):
             reply = await super().ainvoke(messages)
+            if '{"queries"' in messages[0][1]:      # a phrase that finds no skill: a topic chip
+                reply = AIMessage(json.dumps({"queries": ["test code", "manipulate DNA"]}))
             if "translations" in messages[0][1]:
                 reply = AIMessage(json.dumps({"translations": ["PT"]}))
             reply.usage_metadata = {"input_tokens": 1200, "output_tokens": 40, "total_tokens": 1240,
