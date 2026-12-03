@@ -213,8 +213,9 @@ does not have a skill for everything.
 - A skill listed under not_in_course_text has no number. The teacher may still \
 want it: add it with add_not_in_text, using its exact name, and tell them the \
 course text doesn't show it.
-- "Why number N?": answer from CURRENT STATE with the skill's ESCO definition, the \
-course sentence(s) that support it, quoted word for word, and where it was found.
+- "Why number N?": answer from CURRENT STATE with the skill's full ESCO definition, \
+the course sentence(s) that support it, quoted word for word, and how it was found. \
+Never quote a search phrase: searches are internal.
 - Which occupations or jobs the course relates to: call find_occupations. It uses \
 the skills on the list, so the list must not be empty.
 - What an occupation needs that the course lacks: call check_occupation_gap with \
@@ -428,6 +429,12 @@ def _evidence_text(skill: dict, limit: int = 160) -> str:
                       for e in skill["evidence"][:2])
 
 
+def _found_by(origin: str) -> str:
+    """How a skill was found, for the assistant to tell: a search's phrase is the
+    linker's query (English, not the teacher's words), so it is not given (3 Dec audit)."""
+    return "a search on one of the course's topics" if origin.startswith("search '") else origin
+
+
 def render_state(known: list[dict], occupations: list[dict] | None = None,
                  text_changes: list[dict] | None = None, language: str | None = None) -> str:
     """The skills (and latest occupations) as the LLM sees them each turn, with ESCO
@@ -446,10 +453,10 @@ def render_state(known: list[dict], occupations: list[dict] | None = None,
             line = f"  {n}. {nm(s)} [{s['type']}]"
             if status != "rejected":
                 definition = names.described(s["id"], s["description"], language)
-                line += f" - definition: {_shorten(definition, 160) or 'n/a'}"
+                line += f" - definition: {definition or 'n/a'}"      # whole: "why number N?" quotes it
                 line += (f" - evidence: {_evidence_text(s)}" if s["in_text"]
                          else " - NOT IN TEXT")
-                line += f" - found by: {s['origin']}"
+                line += f" - found by: {_found_by(s['origin'])}"
             lines.append(line)
     if occupations:
         lines.append("LATEST OCCUPATIONS (rank. name): " + "; ".join(

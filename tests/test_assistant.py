@@ -180,7 +180,8 @@ def test_accept_reject_search_and_add_a_skill_not_in_the_text():
     # the LLM sees the current list, evidence and origin on every turn
     last = agent.systems[-1]
     assert "ON THE LIST" in last and "4. Kali Linux [knowledge]" in last and "NOT IN TEXT" in last
-    assert '"the Linux command line" (Contents)' in last and "found by: search 'Linux'" in last
+    assert '"the Linux command line" (Contents)' in last and "found by: a search on one of the course's topics" in last
+    assert "search 'Linux'" not in last           # the search phrase is internal
     assert "2. perform software unit testing" in last.split("REJECTED BY THE TEACHER")[1]
 
     out = export(s4)
@@ -758,3 +759,23 @@ def test_a_redraft_with_the_same_page_text_is_not_checked_again():
     assert (c["attempts"], c["redraft_same_text"], c["status"]) == (2, True, "failed")
     assert len([p for p in Judge.prompts if '{"reason"' in p]) == 1         # one "why not shown"
     assert s4["events"][-1]["redraft_same_text"] is True
+
+
+
+def test_why_number_n_has_the_full_definition_in_the_session_language_and_no_search_phrase(monkeypatch):
+    """3 Dec audit: 6 of 13 "why" answers cut the definition with "…" (the state gave 160
+    characters) and 6 of 7 Portuguese ones named the linker's English search phrase."""
+    from esco_agent import names
+    from esco_agent.assistant import SYSTEM, render_state
+    long_pt = "Combinar caracteres de um alfabeto específico " + "segundo regras bem definidas " * 8 + "."
+    monkeypatch.setattr(names, "pt_names", lambda: {"re": ("utilizar expressões regulares", long_pt)})
+    known = [{"id": "re", "label": "utilise regular expressions", "type": "skill", "status": "accepted",
+              "description": "Combine characters.", "in_text": True, "origin": "search 'work with regular languages'",
+              "evidence": [{"section": "Contents", "text": "Regular expressions"}]},
+             {"id": "x", "label": "compilers", "type": "knowledge", "status": "accepted", "description": "d",
+              "in_text": True, "origin": "the whole course text", "evidence": []}]
+    state = render_state(known, language="pt")
+    assert len(long_pt) > 200 and f"definition: {long_pt} - evidence" in state
+    assert "work with regular languages" not in state
+    assert "found by: a search on one of the course's topics" in state and "found by: the whole course text" in state
+    assert "full ESCO definition" in SYSTEM and "Never quote a search phrase" in SYSTEM
