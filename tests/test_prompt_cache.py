@@ -45,3 +45,20 @@ def test_each_dev_course_page_splits_into_its_sections_and_has_a_search_topic():
     for course in COURSES:
         kept, _ = split_page(page_of(course))
         assert list(kept) == ["Learning outcomes", "Contents"], course
+
+
+def test_the_read_back_follows_the_cursor_past_an_empty_page():
+    """Langfuse may return an empty page while a cursor remains (its API docs)."""
+    from types import SimpleNamespace as NS
+
+    from prompt_cache import read_back
+    gen = {"type": "GENERATION", "name": "conversation", "traceId": "t", "metadata": {}, "model": "m",
+           "startTime": "2026-12-03T00:00:00Z", "endTime": "2026-12-03T00:00:01Z",
+           "usageDetails": {"input": 1}, "totalCost": 0.0}
+    pages = {None: ([gen], "a"), "a": ([], "b"), "b": ([gen], None)}
+
+    def get_many(cursor=None, **kw):
+        data, nxt = pages[cursor]
+        return NS(data=[NS(dict=lambda g=g: g) for g in data], meta=NS(cursor=nxt))
+    client = NS(api=NS(observations=NS(get_many=get_many)))
+    assert len(read_back(client, "s")) == 2

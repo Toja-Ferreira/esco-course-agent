@@ -173,7 +173,7 @@ def read_back(c, sid: str) -> list[dict]:
                                         fields="core,basic,usage,model,metadata")
         obs += [o.dict() for o in r.data]
         cursor = getattr(getattr(r, "meta", None), "cursor", None)
-        if not cursor or not r.data:
+        if not cursor:           # a page can be empty while a cursor remains: follow it
             break
     t = lambda s: datetime.fromisoformat(str(s).replace("Z", "+00:00"))
     gens = sorted((o for o in obs if o["type"] == "GENERATION"), key=lambda o: t(o["startTime"]))
