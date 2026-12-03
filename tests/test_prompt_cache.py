@@ -69,3 +69,20 @@ def test_the_audit_drops_the_langfuse_key_from_saved_observations():
     o = {"id": "x", "metadata": {"scope.attributes.public_key": "pk-lf-x", "turn": 2}}
     assert scrub(o)["metadata"] == {"turn": 2} and "scope.attributes.public_key" in o["metadata"]
     assert scrub({"id": "y", "metadata": None})["metadata"] is None
+
+
+def test_the_state_once_experiment_renders_the_state_on_every_call_only_in_before(monkeypatch):
+    from langchain_core.messages import ToolMessage
+
+    import prompt_cache
+    from esco_agent import assistant, llm_calls
+    monkeypatch.setattr(assistant, "state_for_call", assistant.state_for_call)   # restored after
+    monkeypatch.setattr(llm_calls, "call", llm_calls.call)
+    monkeypatch.setitem(prompt_cache.ARM, "experiment", "state_once")
+    prompt_cache.patch_conversation_call()
+    mid_turn = {"known": [], "occupations": [], "text_changes": [], "language": "en",
+                "turn_state": "AS THE TURN STARTED", "messages": [ToolMessage("{}", tool_call_id="x")]}
+    monkeypatch.setitem(prompt_cache.ARM, "arm", "after")
+    assert assistant.state_for_call(mid_turn) == "AS THE TURN STARTED"
+    monkeypatch.setitem(prompt_cache.ARM, "arm", "before")
+    assert assistant.state_for_call(mid_turn) == "No skills yet."
