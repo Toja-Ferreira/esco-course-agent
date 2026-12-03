@@ -788,3 +788,58 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   was written for. The other gains are within the current prompt's run-to-run spread
   (right 111-113 in its own 3 runs). It also removed "promote sustainability" (wrong) in
   tourism economics.
+
+## 3 Dec 2026 — Final scoring round: dev vs held-out, and who labelled what
+
+**Whose labels.** Dev courses: the author's labels (the 93 of 20 Nov, v3, the 1 Dec batch
+and prompt sheets), every suggestion covered. Held-out courses: labelled by Claude only,
+blind subagents with the same rule (`results/2026-12-03_heldout_labels_claude.csv`,
+instructions in `..._claude.prompt.md`; the sheet itself stays unlabelled for the author).
+Both are checks of the first turn; **the teachers' decisions in the study (kept, removed and
+why) are the primary measure.**
+
+The final system's first turn (production judge prompt, course_lines_rerank; scored by
+`python eval/score_final.py`, `results/2026-12-03_final_scores.json`):
+
+| per run | dev, author's labels | dev, Claude's labels | held-out, Claude's labels |
+|---|---|---|---|
+| right / borderline / wrong | 112.3 / 17.3 / 4.7 | 75.0 / 55.7 / 3.7 | 26.0 / 60.7 / 4.7 |
+| strict precision | 0.836 [0.77, 0.90] | 0.558 [0.48, 0.62] | 0.285 [0.20, 0.36] |
+| lenient precision | 0.965 [0.93, 0.99] | 0.973 [0.94, 0.99] | 0.949 [0.89, 0.98] |
+| kept-skill overlap across runs | 0.976 | 0.976 | 0.661 |
+
+- Dev: the judge on the cached 1 Dec phrases and candidates (k=6, batch 30), 3 runs.
+  Held-out: 3 whole first turns per course through the app
+  (`results/2026-12-03_heldout_replay.json`), so the overlaps are not comparable: dev
+  varies only the judge, held-out also the search phrases (Compiladores, 10 whole runs:
+  0.740).
+- **The labellers differ by a step.** The same blind Claude labeller on the 137 dev
+  suggestions agrees with the author on 0.64 [0.55, 0.72] of rows (κ 0.25), 0.96 on
+  wrong-vs-not; 41 of the author's 113 right are its borderline, the same direction as on
+  20 Nov (`results/2026-12-03_dev_labels_agreement.json`). So only like-for-like columns
+  compare.
+- **Like for like (Claude on both), held-out courses get fewer fully right suggestions:**
+  strict 0.285 against 0.558, intervals apart; about as few wrong (4.7 against 3.7 per
+  run) and lenient 0.949 against 0.973. Most held-out suggestions are related but only
+  partly shown by the cited sentences. The dev courses were what the linker and the
+  prompts were tuned on.
+
+**Audit re-run on pre-study** (`eval/audit.py`, the same 13 courses and script;
+`results/2026-12-03_audit2_sessions.json`, app d5c17f5):
+- Grounding issues: 10 on 3 Dec, 2 now, over 169 replies each. The 10 were the checker's
+  own false alarms, fixed in `1691482` (re-checked with today's checker: 0), so like for
+  like it is 0 → 2. Both are real misquotes: a course sentence with ", quantification"
+  turned into "and quantification" (molecular biology), and two ESCO definition sentences
+  joined in one quote (design).
+- First turn: median 35.7 → 30.1 s, max 71.6 → 44.6 s, min 11.9 → 10.7 s. The 71.6 s was
+  the cold start of 3 Dec, now taken at start-up (`141dc40`).
+- Not measured yet: cost per session, prompt size per turn and the share of graph plumbing
+  come from Langfuse, and local Docker (Langfuse) stopped during sessions 10-13; some score
+  uploads were dropped, and the observations were not fetched. With Docker running:
+  `python eval/audit.py fetch --sessions results/2026-12-03_audit2_sessions.json --out
+  results/2026-12-03_audit2_observations.json`, then `eval/audit.py slim` and
+  `python eval/audit_compare.py --before results/2026-12-03_audit_sessions.json
+  results/2026-12-03_audit_observations_slim.json --after results/2026-12-03_audit2_sessions.json
+  results/2026-12-03_audit2_observations_slim.json --out results/2026-12-03_audit_compare.json`.
+  Check first that every session has its conversation generations (spans were retried
+  after one refused connection).
