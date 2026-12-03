@@ -22,10 +22,6 @@ the same bytes either way.) --tag puts a unique random tag at the very start of
 each session's system prompt, so no session can reuse another's cache. Both exist only
 here, as a patch of llm_calls.call: never in the app (docs/prompt_cache_rule.md).
 
---experiment state_once (docs/state_once_rule.md) compares instead CURRENT STATE
-rendered on every call ("before", patched here: assistant.state_for_call renders afresh)
-with the app's, rendered once per turn ("after"); both arms keep the app's message order.
-
 report prints every figure the findings entry quotes, from the files.
 """
 
@@ -191,7 +187,7 @@ def read_back(c, sid: str) -> list[dict]:
 
 # --- experiment only: the arm and the tag (never in the app) -------------------------------
 
-ARM = {"arm": "after", "tag": None, "experiment": "order"}   # set before each session; one at a time
+ARM = {"arm": "after", "tag": None}       # set before each session; sessions run one at a time
 
 
 def experiment_messages(messages: list, arm: str, tag: str | None) -> list:
@@ -213,22 +209,14 @@ def experiment_messages(messages: list, arm: str, tag: str | None) -> list:
 
 
 def patch_conversation_call() -> None:
-    from esco_agent import assistant, llm_calls
-    real, once = llm_calls.call, assistant.state_for_call
+    from esco_agent import llm_calls
+    real = llm_calls.call
 
     async def call(llm, messages, name, streamed=False):
         if name == "conversation":
-            order = ARM["arm"] if ARM["experiment"] == "order" else "before"   # the app's order
-            messages = experiment_messages(messages, order, ARM["tag"])
+            messages = experiment_messages(messages, ARM["arm"], ARM["tag"])
         return await real(llm, messages, name, streamed)
-
-    def state_for_call(state):
-        if ARM["experiment"] == "state_once" and ARM["arm"] == "before":    # on every call
-            return assistant.render_state(state["known"], state.get("occupations"),
-                                          state.get("text_changes"), state["language"])
-        return once(state)
     llm_calls.call = call
-    assistant.state_for_call = state_for_call
 
 
 def _app_sessions(plan: list[dict]) -> list[dict]:
@@ -291,11 +279,9 @@ def page_of(course: str) -> str:
                      + [f"{h}\n{t}" for h, t in sections.items()])
 
 
-def courses(out_before: Path, out_after: Path, tag: bool, names: list[str],
-            experiment: str = "order") -> None:
+def courses(out_before: Path, out_after: Path, tag: bool, names: list[str]) -> None:
     from esco_agent.web.app import app_version
     patch_conversation_call()
-    ARM["experiment"] = experiment
     plan = []
     for i, course in enumerate(names):
         arms = ("before", "after") if i % 2 == 0 else ("after", "before")
@@ -306,10 +292,7 @@ def courses(out_before: Path, out_after: Path, tag: bool, names: list[str],
                  for arm in arms]
     runs = _app_sessions(plan)
     meta = {"app_version": app_version(), "linker": "course_lines_rerank", "tagged": tag,
-            "experiment": experiment,
-            "arms": ("interleaved per course; before = 78cb0cd's order rebuilt in eval/prompt_cache.py"
-                     if experiment == "order" else "interleaved per course; before = CURRENT STATE "
-                     "rendered on every call (patched in eval/prompt_cache.py), after = once per turn")}
+            "arms": "interleaved per course; before = 78cb0cd's order rebuilt in eval/prompt_cache.py"}
     for arm, out in (("before", out_before), ("after", out_after)):
         out.write_text(json.dumps({**meta, "arm": arm, "sessions": [r for r in runs if r["arm"] == arm]},
                                   indent=1, ensure_ascii=False), encoding="utf-8")
@@ -330,7 +313,6 @@ def main() -> None:
     k.add_argument("--tag", action="store_true", help="a unique random tag at the start of each "
                    "session's system prompt (experiment only)")
     k.add_argument("--courses", nargs="*", default=COURSES)
-    k.add_argument("--experiment", choices=("order", "state_once"), default="order")
     p = sub.add_parser("report")
     p.add_argument("before", type=Path)
     p.add_argument("after", type=Path)
@@ -344,7 +326,7 @@ def main() -> None:
         if a.out_before.exists() or a.out_after.exists():
             sys.exit("an output file exists")
         os.environ["LANGFUSE_TRACING"] = "1"
-        courses(a.out_before, a.out_after, a.tag, a.courses, a.experiment)
+        courses(a.out_before, a.out_after, a.tag, a.courses)
     else:
         load = lambda f: json.loads(f.read_text(encoding="utf-8"))
         print(json.dumps(report(load(a.before), load(a.after)), indent=1))

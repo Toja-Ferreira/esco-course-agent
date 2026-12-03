@@ -711,3 +711,38 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
 - Possible next step (not done): keep the state in the system message but cache better
   within a turn, e.g. a state that changes less often (definitions and evidence only for
   the skills a reply is about). To be measured with this same protocol.
+
+## 3 Dec 2026 — CURRENT STATE rendered once per turn, on the 6 dev courses: keep rendering it on every call (negative result)
+
+- Rule, fixed before the runs: `docs/state_once_rule.md` (adopt only if mean conversation
+  cost per session drops by at least 15% and the grounding check finds no more issues).
+  The audit's finding 1 suggested it: 88 of the 101 conversation calls under 0.6 cache hit
+  were a turn's later call, after a tool had changed the state.
+- Protocol as in the entry above (`python eval/prompt_cache.py courses --tag --experiment
+  state_once`): one scripted session per course per arm, interleaved, a unique random tag
+  at the start of every session's system prompt (every session's first call hit 0.0, so
+  no session reused another's cache). "Before" renders the state on every call (a patch in
+  the eval script), "after" is the code of `202d995`. 10 conversation calls per session; all
+  off-peak. Data: `results/2026-12-03_state_once_before.json`, `..._after.json`.
+
+| course | skills listed (before / after) | hit rate | conversation cost, US$ | drop | session cost, US$ |
+|---|---|---|---|---|---|
+| industrial-electronics | 23 / 25 | 0.688 / 0.671 | 0.004325 / 0.004771 | -0.103 | 0.00648 / 0.006764 |
+| maths-and-statistics | 27 / 28 | 0.631 / 0.611 | 0.005249 / 0.005678 | -0.082 | 0.007183 / 0.007552 |
+| molecular-cell-biology-labs | 27 / 28 | 0.63 / 0.612 | 0.005987 / 0.00649 | -0.084 | 0.007933 / 0.008258 |
+| plurilingual-intercultural-education | 17 / 18 | 0.558 / 0.592 | 0.00576 / 0.005281 | 0.083 | 0.007571 / 0.007161 |
+| programming-fundamentals | 22 / 23 | 0.683 / 0.664 | 0.00443 / 0.004935 | -0.114 | 0.00647 / 0.007015 |
+| tourism-economics | 10 / 11 | 0.669 / 0.658 | 0.00338 / 0.003654 | -0.081 | 0.005445 / 0.005267 |
+| **all 6** | | **0.643 / 0.635** (pooled 0.673 / 0.661) | mean **0.004855 / 0.005135** | **-0.058** | mean **0.006847 / 0.007003** |
+
+- **Verdict: keep rendering the state on every call.** Conversation cost per session rose
+  by 5.8% (the rule asked for a drop of at least 15%), dearer on 5 of 6 courses. Grounding
+  issues: 0 / 0. Mean conversation call 1.53 / 1.46 s. Reverted.
+- Why: the cache miss moved, it did not go away. Within a turn, the later calls now hit
+  (median 0.95 against 0.409; uncached input 446 against 4,575 tokens), but the next turn's
+  first call, which renders the changed state, missed (median 0.359 against 0.972; uncached
+  5,722 against 204 tokens). CURRENT STATE is at the end of the system message, so a state
+  change uncaches everything after it once, whenever it is first sent; one turn later the
+  history after it is longer. Saving it needs the change to reach the model without
+  touching anything before the history (e.g. the state as a message after it, which the
+  3 Dec order test found dearer because the state was then never cached).

@@ -786,18 +786,6 @@ def test_why_number_n_has_the_full_definition_in_the_session_language_and_no_sea
     assert "full ESCO definition" in SYSTEM and "Never quote a search phrase" in SYSTEM
 
 
-def test_current_state_is_rendered_once_per_turn():
-    """docs/state_once_rule.md: a turn's later calls reuse the state its first call had,
-    so each extends the one before (DeepSeek's cache); the next turn renders it afresh."""
-    agent = Agent(call("update_skill_list", accept=[1]), AIMessage("Kept."), AIMessage("Ok."))
-    run(agent, ["keep 1", "thanks"])
-    first, second, next_turn = agent.systems
-    assert second == first                                   # same bytes, though 1 is now kept
-    on_list = lambda system: system.split("ON THE LIST:")[1].split("SUGGESTED, UNDECIDED")[0]
-    assert "computer programming" not in on_list(second)
-    assert "1. computer programming" in on_list(next_turn)  # the next turn sees the change
-
-
 def test_occupations_need_two_matched_skills_from_three_and_a_short_list_gets_a_note():
     """3 Dec audit, finding 10. The fake's occupations each match at most one skill, so
     with 3 skills none qualifies and the ranking falls back to one shared skill."""

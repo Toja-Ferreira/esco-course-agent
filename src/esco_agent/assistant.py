@@ -60,7 +60,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Annotated, Awaitable, Callable
 
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
@@ -396,22 +396,7 @@ class AssistantState(MessagesState):
     text_changes: list[dict]            # suggested additions to the page; number = index + 1
     queries: list[str]                  # search phrases of the first turn
     topic_names: dict                   # search phrase -> as shown in the session's language
-    turn_state: str                     # CURRENT STATE as rendered when this turn started
     events: Annotated[list[dict], operator.add]
-
-
-def state_for_call(state: dict) -> str:
-    """CURRENT STATE for a conversation call: rendered when a turn starts (the last
-    message is the teacher's), then the same text for the turn's later calls, so each
-    call's prompt extends the one before and is served from DeepSeek's cache (3 Dec
-    audit, finding 1: 88% of the conversation's cost was calls after a tool changed the
-    state). A tool's result says what it changed; the next turn renders it afresh.
-    Adopted under docs/state_once_rule.md."""
-    messages = state.get("messages") or []
-    if state.get("turn_state") and messages and not isinstance(messages[-1], HumanMessage):
-        return state["turn_state"]
-    return render_state(state["known"], state.get("occupations"), state.get("text_changes"),
-                        state["language"])
 
 
 def progress(stage: str, **detail) -> None:
@@ -624,11 +609,11 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
 
     async def agent(state: AssistantState):
         progress("thinking")
-        rendered = state_for_call(state)
-        system = SYSTEM.format(language=LANGUAGES[state["language"]], state=rendered)
+        system = SYSTEM.format(language=LANGUAGES[state["language"]],
+                               state=render_state(state["known"], state.get("occupations"),
+                                                  state.get("text_changes"), state["language"]))
         return {"messages": [await llm_calls.call(
-            llm_with_tools, [SystemMessage(system), *state["messages"]], "conversation", streamed=True)],
-                "turn_state": rendered}
+            llm_with_tools, [SystemMessage(system), *state["messages"]], "conversation", streamed=True)]}
 
     # --- tools. Each takes the working copy `w` of the state, changes it in
     # --- place, and returns (result for the LLM, events for the log). Every ESCO name
