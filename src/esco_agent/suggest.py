@@ -35,7 +35,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
 from collections import Counter
 from pathlib import Path
 
@@ -133,36 +132,18 @@ async def propose_queries(llm, course: str | Sections) -> list[str]:
 
 # --- stage 2: candidates ------------------------------------------------------
 
-def search_concurrency() -> int:
-    """How many linker calls of one first turn are in flight at once
-    (LINKER_SEARCH_CONCURRENCY, default 4; 1 = one at a time, as before 3 Dec)."""
-    try:
-        return max(1, int(os.environ.get("LINKER_SEARCH_CONCURRENCY") or 4))
-    except ValueError:
-        return 4
-
-
 async def gather_candidates(link, course: str | Sections, queries: list[str],
                             whole_k: int = WHOLE_TEXT_K,
-                            per_query_k: int = PER_QUERY_K,
-                            concurrency: int | None = None) -> list[dict]:
+                            per_query_k: int = PER_QUERY_K) -> list[dict]:
     """link: async callable (text, k) -> link_text's "skills" list.
-    Runs the linker on the whole course and on each query, up to `concurrency` calls
-    at once (search_concurrency()): the server embeds one call while it reranks
-    another (3 Dec audit, finding 3: the calls never overlapped). Returns unique
+    Runs the linker on the whole course and on each query. Returns unique
     candidates. Scores are only comparable within one query, so each candidate
-    keeps its best score; order is whole-text hits first, then query order, however
-    the calls finish. Each candidate records the queries that found it ("found_by")."""
-    jobs = [(course_text(course), whole_k, "whole text")] + [(q, per_query_k, q) for q in queries]
-    gate = asyncio.Semaphore(concurrency or search_concurrency())
-
-    async def one(text, k):
-        async with gate:
-            return await link(text, k)
-    results = await asyncio.gather(*(one(text, k) for text, k, _ in jobs))
+    keeps its best score; order is whole-text hits first, then query order.
+    Each candidate records the queries that found it ("found_by")."""
     seen: dict[str, dict] = {}
-    for (_, _, source), skills in zip(jobs, results):
-        for skill in skills:
+    for text, k, source in [(course_text(course), whole_k, "whole text")] + [
+            (q, per_query_k, q) for q in queries]:
+        for skill in await link(text, k):
             old = seen.get(skill["id"])
             if old is None:
                 seen[skill["id"]] = {**skill, "found_by": [source]}

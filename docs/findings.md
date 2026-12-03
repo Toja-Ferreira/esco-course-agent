@@ -746,3 +746,23 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   history after it is longer. Saving it needs the change to reach the model without
   touching anything before the history (e.g. the state as a message after it, which the
   3 Dec order test found dearer because the state was then never cached).
+
+## 3 Dec 2026 — Concurrent first-turn linker calls: keep one at a time (measured negative)
+
+- Audit finding 3 suggested running the first turn's linker calls up to 4 at once
+  (`0c060a7`, with the rerank budget as a deadline). Measured on the laptop, real ESCO
+  server, course_lines_rerank, each course's search phrases fixed from its 3 Dec audit
+  session, 2 rounds, arms alternating (`eval/linker_concurrency.py` at `0c060a7`; data:
+  `results/2026-12-03_linker_concurrency.json`):
+
+| course | phrases | one at a time, s | 4 at once, s | speed-up |
+|---|---|---|---|---|
+| metodologias-de-avaliacao-em-fisioterapia | 6 | 10.67 / 10.14 | 9.39 / 9.83 | ×1.08 |
+| legislacao-e-administracao-urbanistica | 14 | 22.09 / 22.82 | 21.25 / 21.47 | ×1.05 |
+| energia-nos-edificios | 23 | 37.99 / 37.78 | 36.14 / 36.36 | ×1.05 |
+
+- Same candidates in every run, none degraded.
+- **Verdict: reverted.** The turn is GPU-bound: the reranker is ~90% of each call (median
+  gpu_s 1.38 of 1.54 s) and the GPU executor runs one call at a time, so concurrency only
+  overlaps the small CPU part. 5–8% is not worth changing the validated GPU queue and
+  turn-budget logic. A real gain would need the reranker itself to batch phrases.

@@ -234,11 +234,7 @@ def test_first_turn_sets_the_reranking_budget_and_spends_it():
 
     async def budget_link(text, k):
         seen.append(linker_use.budget())
-        await asyncio.sleep(0.05)
-        # rerank_s includes the wait behind the turn's other calls: not summed (a deadline)
         linker_use.record({"profile": "course_lines_rerank", "rerank": "ok", "rerank_s": 2.0})
-        if seen[-1] is not None:
-            seen.append(linker_use.budget())                 # after the call
         return []
 
     async def go():
@@ -250,11 +246,8 @@ def test_first_turn_sets_the_reranking_budget_and_spends_it():
         return linker_use.budget()
 
     after = asyncio.run(go())
-    # spent as wall-clock time (calls run 4 at once), not as the sum of their rerank_s; cleared after
-    assert seen[0] == pytest.approx(90.0, abs=0.02)
-    during = [b for b in seen if b is not None]          # the searches' calls (not later lookups)
-    # two calls of 0.05 s each with rerank_s 2.0: about 0.05 s spent, not 4 s
-    assert len(during) == 4 and all(89.5 < b <= 90.0 for b in during) and min(during) < 89.96
+    # spent per call (and the wait for the GPU queue, here none), cleared after
+    assert seen[0] == pytest.approx(90.0, abs=0.01) and seen[1] == pytest.approx(88.0, abs=0.01)
     assert after is None
     assert linker_use._committed == {}                              # released after the searches
 
@@ -543,30 +536,3 @@ def test_a_reranker_unavailable_from_startup_sends_the_turn_to_default_before_se
     rt.unavailable.clear()                                  # the server reranks again
     linker_use.seed(rt.status())
     assert linker_use._rerank_off["why"] is None
-
-
-
-def test_a_first_turns_searches_run_four_at_once_and_keep_their_order(monkeypatch):
-    """3 Dec audit, finding 3: the calls never overlapped. Up to 4 in flight; the
-    candidates (order, found_by, best score) are those of one call at a time."""
-    import random
-    rng = random.Random(1)
-    running, most = [0], [0]
-
-    async def link(text, k):
-        running[0] += 1
-        most[0] = max(most[0], running[0])
-        await asyncio.sleep(rng.uniform(0.001, 0.02))      # finish in another order
-        running[0] -= 1
-        return [{"id": f"s{(len(text) + i) % 7}", "label": "x", "score": (len(text) % 5 + i) / 10}
-                for i in range(k)]
-    queries = [f"phrase {'x' * i}" for i in range(12)]
-    together = asyncio.run(gather_candidates(link, SECTIONS, queries))
-    assert most[0] == 4
-    most[0] = 0
-    one_by_one = asyncio.run(gather_candidates(link, SECTIONS, queries, concurrency=1))
-    assert most[0] == 1 and together == one_by_one
-    monkeypatch.setenv("LINKER_SEARCH_CONCURRENCY", "2")
-    most[0] = 0
-    asyncio.run(gather_candidates(link, SECTIONS, queries))
-    assert most[0] == 2
