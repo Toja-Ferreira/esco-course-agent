@@ -305,7 +305,7 @@ def test_show_mode_draft_is_verified_and_accepting_it_adds_the_skill():
         "number": 1, "skill_id": "dbg", "label": "debug software", "mode": "show",
         "add_to_course": [], "section": "Contents",
         "text": "Students find and fix faults in their programs with gdb.", "verified": True,
-        "reason": "", "attempts": 1, "edited_by_teacher": False, "definition": "Find and fix faults.",
+        "reason": "", "attempts": 1, "redraft_same_text": False, "edited_by_teacher": False, "definition": "Find and fix faults.",
         "after": "", "tried_description": False, "description_reason": "",
         "status": "accepted"}]
     assert saved["skills"][-1]["label"] == "debug software" and saved["skills"][-1]["text_change"] == 1
@@ -738,3 +738,23 @@ def test_the_judges_prompt_carries_the_course_name(monkeypatch):
             return await super().ainvoke(messages)
     run(Agent(), [], judge=Recording(), course_name="Programação em C")
     assert prompts and all("\nCourse: Programação em C\n" in p for p in prompts)
+
+
+def test_a_redraft_with_the_same_page_text_is_not_checked_again():
+    """3 Dec audit, finding 8 (maths): the redraft changed only the items to add."""
+    teach = lambda items: json.dumps({"add_to_course": items, "section": "Contents",
+                                      "text": "Students debug software."})
+    Judge.drafts[:] = [teach(["debugging"]), teach(["debugging", "breakpoints"])]
+    Judge.prompts.clear()
+    agent = gap_then(
+        call("suggest_text_change", skill="debug software", mode="teach", section="Contents"),
+        AIMessage("."))
+    *_, s4 = run(agent, ["keep 1", "jobs?", "gap?", "cover debugging"])
+    out = last_result(s4)
+    assert out["check_passed"] is False and "not checked again" in out["redraft"]
+    assert out["reason"] == "It does not mention a debugger."               # the first check's
+    assert out["add_to_course"] == ["debugging", "breakpoints"]             # the redraft's items
+    c = s4["text_changes"][0]
+    assert (c["attempts"], c["redraft_same_text"], c["status"]) == (2, True, "failed")
+    assert len([p for p in Judge.prompts if '{"reason"' in p]) == 1         # one "why not shown"
+    assert s4["events"][-1]["redraft_same_text"] is True

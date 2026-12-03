@@ -879,9 +879,12 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 raise ToolProblem(f"no section {section!r}; the sections are {list(sections)}")
 
         async def draft_in(mode: str, feedback: str = "") -> dict:
-            """Up to two drafts in one mode, each checked; the last one is kept."""
+            """Up to two drafts in one mode, each checked; the last one is kept. A redraft
+            with the same page text (section, text and place) is not checked again: the
+            check reads only those, so it would repeat the first verdict (3 Dec audit,
+            finding 8: 2 calls and ~2.5 s for nothing)."""
             prompt = SHOW_PROMPT if mode == "show" else TEACH_PROMPT
-            attempts, draft, add, verified, reason = 0, None, [], False, ""
+            attempts, draft, add, verified, reason, same_text = 0, None, [], False, "", False
             while attempts < 2 and not verified:
                 attempts += 1
                 progress("drafting" if attempts == 1 else "redrafting", skill=nm(w, target))
@@ -910,6 +913,9 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 section_name = wanted or sec
                 head, _ = split_at(sections[section_name], after)
                 placed = after if after and head != sections[section_name].rstrip() else ""
+                if draft == (section_name, text, placed):     # the first check's verdict stands
+                    add, same_text = items, True
+                    break
                 draft, add = (section_name, text, placed), items
                 progress("verifying", skill=nm(w, target))
                 verified, reason = await _verify(sections, target, *draft, course_name=w["course_name"])
@@ -922,7 +928,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                                  if mode == "show" else
                                  "\nAddress that reason in what you propose to add and in the text."))
             return {"mode": mode, "draft": draft, "add": add, "verified": verified,
-                    "reason": reason, "attempts": attempts}
+                    "reason": reason, "attempts": attempts, "same_text": same_text}
 
         result = await draft_in(mode)
         described = None
@@ -949,6 +955,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                   "tried_description": described is not None,
                   "description_reason": described["reason"] if described else "",
                   "verified": verified, "reason": reason, "attempts": attempts,
+                  "redraft_same_text": result["same_text"],     # its check was not repeated
                   "edited_by_teacher": False,
                   "definition": target.get("description", ""),   # what ESCO requires
                   "status": "proposed" if verified else "failed"}
@@ -956,7 +963,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         n = len(w["text_changes"])
         event = {"t": _now(), "type": "text_change_proposed", "change": n, "mode": mode,
                  "skill": target["id"], "verified": verified, "attempts": attempts,
-                 "tried_description": described is not None}
+                 "tried_description": described is not None,
+                 "redraft_same_text": result["same_text"]}
         out = {"change": n, "mode": mode, "target_skill": nm(w, target)}
         if described is not None:
             out["note"] = ("A description of what the course already does could not show this "
@@ -981,6 +989,10 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                             "cover for this skill, and ask whether the teacher wants that.")
             out["reason"] = reason
             out["esco_definition"] = df(w, target, target.get("description", ""))
+            if result["same_text"]:
+                out["redraft"] = ("The redraft proposed the same text for the page, so it was not "
+                                  "checked again: the first check's result stands. Say so in one "
+                                  "short sentence.")
         return out, [event]
 
     async def _also_supported(w, c, change):
