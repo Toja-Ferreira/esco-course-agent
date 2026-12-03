@@ -7,7 +7,14 @@
 
 The first turn also has a reranking budget (LINKER_RERANK_TURN_BUDGET_S, default
 90 s; 60 s until 29 Nov, an unmeasured choice): set_budget() before its searches, each call passes what is left
-(rerank_budget_s) and spends its rerank_s; set_budget(None) after.
+(rerank_budget_s); set_budget(None) after. What is left is wall-clock time since
+set_budget (a deadline), the wait for the GPU queue included: since 3 Dec a turn's
+calls run several at once (suggest.gather_candidates), and their rerank_s overlap,
+each including the wait behind the others, so summing them (as before) would spend
+the budget up to 4 times too fast. The estimate below is unchanged: the server still
+reranks one call at a time (one GPU worker), so a turn's reranking takes about
+n x the time per phrase whether its calls overlap or not; what overlapping saves is
+the embedding and the round trips (measured in results/2026-12-03_linker_concurrency.json).
 
 In a first turn on course_lines_rerank only the search phrases are reranked:
 the whole-course-text call asks for course_lines (the reranker was selected on
@@ -183,9 +190,7 @@ async def gpu_turn():
         return
     t0 = time.monotonic()
     async with _lock():
-        waited = time.monotonic() - t0
-        if cur["budget"] is not None:
-            cur["budget"] -= waited
+        waited = time.monotonic() - t0             # spent from the budget: it is a deadline
         if cur["turns"]:
             cur["turns"][-1]["queue_wait_s"] = round(waited, 1)
         yield
@@ -205,15 +210,16 @@ def _now() -> str:
 
 
 def set_budget(seconds: float | None) -> None:
+    """The turn's reranking time from now on (None: no limit), kept as a deadline."""
     cur = _current.get()
     if cur is not None:
-        cur["budget"] = seconds
+        cur["budget"] = None if seconds is None else time.monotonic() + seconds
 
 
 def budget() -> float | None:
     """Reranking time left in this turn, or None (no turn limit)."""
     cur = _current.get()
-    return None if cur is None or cur["budget"] is None else max(0.0, cur["budget"])
+    return None if cur is None or cur["budget"] is None else max(0.0, cur["budget"] - time.monotonic())
 
 
 def profile() -> str | None:
@@ -249,8 +255,6 @@ def record(info: dict | None) -> None:
             cur["turn_profile"] = INSTEAD
             cur["fell_back"] = info.get("fallback") or f"ran on {info.get('profile')}"
             log.warning("rerank turn switches to %s: %s", INSTEAD, cur["fell_back"])
-        if cur["budget"] is not None and info.get("rerank_s"):
-            cur["budget"] -= info["rerank_s"]
         if cur["commit"] in _committed:
             _committed[cur["commit"]] = max(0, _committed[cur["commit"]] - 1)
         if info.get("gpu_s"):

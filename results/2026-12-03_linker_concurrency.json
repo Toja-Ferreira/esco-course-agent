@@ -1,0 +1,6398 @@
+{
+ "environment": {
+  "esco_version": "75115da97fcdc168e08c9ab09391633c062634ce",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "timestamp": "2026-12-03T15:44:03+00:00"
+ },
+ "profile": "course_lines_rerank",
+ "runs": [
+  {
+   "round": 1,
+   "course": "metodologias-de-avaliacao-em-fisioterapia",
+   "concurrency": 1,
+   "phrases": 6,
+   "wall_s": 10.67,
+   "estimate_s": 10.0,
+   "per_phrase_s": 1.673,
+   "gpu_s_sum": 8.65,
+   "rerank_s_sum": 8.66,
+   "degraded": false,
+   "rerank": {
+    "ok": 6,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "6d6fb354-ae77-4fb0-80d3-e4e52270774a",
+     0.8,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a3aff665-ab4a-4a9a-9eba-0cd60cba6517",
+     0.991,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "154c7027-53f6-4e52-96b9-32bdf949c389",
+     0.921,
+     [
+      "whole text",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment",
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "d07e7d39-60f9-4ab9-ba03-73f5f8d65cc8",
+     0.479,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "1e80fa2a-df90-461e-a531-727e4921c69c",
+     0.909,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.451,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "0cd351e5-8798-482e-88a0-4d3eb8fec257",
+     0.447,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "32fcad69-381e-43cb-aebc-94f51ea15bab",
+     0.444,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "029e2bb0-6dd8-4600-bb89-ac7480ae8fb0",
+     0.442,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "af5e7f45-325f-4424-8724-5692d62caada",
+     0.842,
+     [
+      "whole text",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "59f2dfec-ea06-4eb5-9e10-01578b2e8526",
+     0.85,
+     [
+      "whole text",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "0f62b20e-90ea-446b-b5a4-eb5ece4057b0",
+     0.416,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "f4d1fce0-6d7f-4a5e-b317-2040b64758f2",
+     0.413,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "d81a22a2-4f57-4b4d-a3eb-11767238be21",
+     0.405,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c524d364-e818-44e0-800e-5963f42b07e5",
+     0.393,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a6145363-e52f-4f82-bac7-800fb268e54c",
+     0.806,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "951cf2b2-cff4-4079-8bd3-3e14aa839cef",
+     0.725,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "e18a6a3c-4f26-4141-8c72-4b4f01d77914",
+     0.693,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "cea46a1b-d29a-4373-8c39-e465a90756ac",
+     0.665,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "1b9899a4-5b50-44b0-a21a-e2f86c51ac5a",
+     0.924,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "721419a7-f1b6-454c-80f4-2a84ad90dd33",
+     0.798,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "8f5d6a1b-32fa-4c3f-b3d6-5f070d2e0f74",
+     0.917,
+     [
+      "concepts and principles of physical therapy assessment",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "2435cec5-38ed-4ec2-8cbe-57381ffcf353",
+     0.796,
+     [
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "0f551181-e1af-47e2-b2d8-ff9f4e011ecd",
+     0.952,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "87a708d8-a14d-42ce-8f03-c8a199f999d5",
+     0.936,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "fd02e17b-05ea-4449-963d-95273199159d",
+     0.918,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "1d7fd6c8-10e3-43cc-b0af-6172eaedf087",
+     0.957,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "3bb15854-8428-4357-9c9c-c7dbe10e4145",
+     0.806,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "a5a21732-eb04-4f94-a72f-c138b3f7c33f",
+     0.858,
+     [
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "cc892855-cb24-4d48-8344-a5d71d48f61d",
+     0.978,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.881,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "a6e3e74a-d907-40a7-b7cc-9399afc0176a",
+     0.749,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "e1c21024-c2d4-4374-a886-61562d37c293",
+     0.74,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "6fe019dd-027f-45f3-b19c-d27f7ae00980",
+     0.731,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "9f4b0bcb-e2eb-4e8c-b866-f868073af856",
+     0.608,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "course": "metodologias-de-avaliacao-em-fisioterapia",
+   "concurrency": 4,
+   "phrases": 6,
+   "wall_s": 9.39,
+   "estimate_s": 10.8,
+   "per_phrase_s": 1.803,
+   "gpu_s_sum": 8.9,
+   "rerank_s_sum": 19.78,
+   "degraded": false,
+   "rerank": {
+    "ok": 6,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "6d6fb354-ae77-4fb0-80d3-e4e52270774a",
+     0.8,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a3aff665-ab4a-4a9a-9eba-0cd60cba6517",
+     0.991,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "154c7027-53f6-4e52-96b9-32bdf949c389",
+     0.921,
+     [
+      "whole text",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment",
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "d07e7d39-60f9-4ab9-ba03-73f5f8d65cc8",
+     0.479,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "1e80fa2a-df90-461e-a531-727e4921c69c",
+     0.909,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.451,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "0cd351e5-8798-482e-88a0-4d3eb8fec257",
+     0.447,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "32fcad69-381e-43cb-aebc-94f51ea15bab",
+     0.444,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "029e2bb0-6dd8-4600-bb89-ac7480ae8fb0",
+     0.442,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "af5e7f45-325f-4424-8724-5692d62caada",
+     0.842,
+     [
+      "whole text",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "59f2dfec-ea06-4eb5-9e10-01578b2e8526",
+     0.85,
+     [
+      "whole text",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "0f62b20e-90ea-446b-b5a4-eb5ece4057b0",
+     0.416,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "f4d1fce0-6d7f-4a5e-b317-2040b64758f2",
+     0.413,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "d81a22a2-4f57-4b4d-a3eb-11767238be21",
+     0.405,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c524d364-e818-44e0-800e-5963f42b07e5",
+     0.393,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a6145363-e52f-4f82-bac7-800fb268e54c",
+     0.806,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "951cf2b2-cff4-4079-8bd3-3e14aa839cef",
+     0.725,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "e18a6a3c-4f26-4141-8c72-4b4f01d77914",
+     0.693,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "cea46a1b-d29a-4373-8c39-e465a90756ac",
+     0.665,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "1b9899a4-5b50-44b0-a21a-e2f86c51ac5a",
+     0.924,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "721419a7-f1b6-454c-80f4-2a84ad90dd33",
+     0.798,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "8f5d6a1b-32fa-4c3f-b3d6-5f070d2e0f74",
+     0.917,
+     [
+      "concepts and principles of physical therapy assessment",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "2435cec5-38ed-4ec2-8cbe-57381ffcf353",
+     0.796,
+     [
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "0f551181-e1af-47e2-b2d8-ff9f4e011ecd",
+     0.952,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "87a708d8-a14d-42ce-8f03-c8a199f999d5",
+     0.936,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "fd02e17b-05ea-4449-963d-95273199159d",
+     0.918,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "1d7fd6c8-10e3-43cc-b0af-6172eaedf087",
+     0.957,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "3bb15854-8428-4357-9c9c-c7dbe10e4145",
+     0.806,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "a5a21732-eb04-4f94-a72f-c138b3f7c33f",
+     0.858,
+     [
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "cc892855-cb24-4d48-8344-a5d71d48f61d",
+     0.978,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.881,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "a6e3e74a-d907-40a7-b7cc-9399afc0176a",
+     0.749,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "e1c21024-c2d4-4374-a886-61562d37c293",
+     0.74,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "6fe019dd-027f-45f3-b19c-d27f7ae00980",
+     0.731,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "9f4b0bcb-e2eb-4e8c-b866-f868073af856",
+     0.608,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "course": "legislacao-e-administracao-urbanistica",
+   "concurrency": 1,
+   "phrases": 14,
+   "wall_s": 22.09,
+   "estimate_s": 25.6,
+   "per_phrase_s": 1.829,
+   "gpu_s_sum": 19.66,
+   "rerank_s_sum": 19.68,
+   "degraded": false,
+   "rerank": {
+    "ok": 14,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "1f632076-fd9b-4b18-a9a2-b59a59181d3e",
+     0.844,
+     [
+      "whole text",
+      "understand urbanistic executions in partnerships",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "7f18039d-dfae-471b-9daa-507f6b2d2842",
+     0.802,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "apply urbanistic tools",
+      "understand public urbanistic executions",
+      "articulate urbanistic execution with urban design",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "0a71a150-17fd-448e-a5b8-19fbea76d569",
+     0.694,
+     [
+      "whole text",
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "edff6d20-660d-4d33-b412-9a5b664a14be",
+     0.619,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4264f3aa-037e-44f4-bb08-90d2337953ee",
+     0.568,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4ac715f8-7c4e-4e78-a96d-2398b8bdc49d",
+     0.519,
+     [
+      "whole text",
+      "understand public urbanistic executions",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "77e1563f-84fb-48dd-98f2-59a4e33908ca",
+     0.96,
+     [
+      "whole text",
+      "understand property rights and landed revenue",
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9ef06b7c-991c-46a5-9dbc-82506031e8f9",
+     0.497,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "2db7ca4d-89ed-460b-9cb6-404acdb80209",
+     0.47,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "e77cbe19-1830-4c24-b43e-38767929e75a",
+     0.689,
+     [
+      "whole text",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.437,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "82887396-e5bf-4306-af51-3fe8d82790b2",
+     0.427,
+     [
+      "whole text",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "3dfea5b8-5a6f-412d-8c77-d5e7f4fbf907",
+     0.426,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "6b7968ae-34fc-44cf-bbe4-28bded032004",
+     0.421,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "7ee872de-db39-4ae3-8e19-75d1a2cdf697",
+     0.373,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c5afeb33-4291-44c9-a89a-373185d0bfef",
+     0.396,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "2cc30e4e-2139-411a-9fa9-f0d616b64c57",
+     0.238,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "27c7910a-c3b5-4d8d-a713-a6c334929a42",
+     0.404,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "f5019d58-1f9a-4c1d-9a68-6ed7b8ec3eca",
+     0.159,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "b3a4924a-f793-485c-8dc1-54e12198d95d",
+     0.107,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "379ec127-c158-4ce3-90dc-9996678bf05c",
+     0.056,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "6f6163dc-a801-416c-86e9-ce857d71c24d",
+     0.527,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "b1a1149a-9bc5-468d-9d09-f6d171cfd619",
+     0.263,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "387ee646-0aaa-4161-ab3b-cde87ec09fdf",
+     0.042,
+     [
+      "understand property rights and landed revenue",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "2f573172-298a-4345-bddb-a619df747709",
+     0.324,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "620b7a6a-2231-4fea-b175-fd7ff16cce0a",
+     0.224,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "11f364dd-0814-4398-b00e-10d1be8b27af",
+     0.075,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9be758b6-a45d-403c-8943-68390ee2c961",
+     0.052,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9dfab993-ecab-4292-9cb2-528a93eb3161",
+     0.288,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "765f2d06-775e-45bf-93a7-c83b8fad5a1a",
+     0.223,
+     [
+      "apply urbanistic tools",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.193,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "c0e13578-3499-4ace-90a3-4002d179bbcf",
+     0.121,
+     [
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "0d9c959a-cdd4-41f7-aa82-5e2e25b27e3f",
+     0.242,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.154,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "a3aa300b-6636-40fc-abe7-4ab3808dd742",
+     0.071,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b9bf9e17-ae47-417b-bbb1-e8b7c263ccac",
+     0.042,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "cb885129-ec40-4b9c-8064-5900dbceeb4f",
+     0.028,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "79fc83a3-9c76-4e21-b766-2e9c0f8d31eb",
+     0.024,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b5feaf25-3975-4e74-85fd-4470e344ba2e",
+     0.769,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9fa06999-9ba9-4d74-9b15-edfc788b55f7",
+     0.706,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "14464b13-19b5-4403-8c2c-09eb98e28f2f",
+     0.198,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "3379edec-4d25-4135-83c1-2bf47b2fb52e",
+     0.186,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "2ecf90f1-c511-464b-b26f-598d69182c70",
+     0.165,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "404b3fcd-306a-4d18-b5db-d90c517ff72f",
+     0.893,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "df2433cc-b53e-42ad-b40a-952c83b8e60b",
+     0.882,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6e3b0762-4e5e-41dc-8f71-9a5dbd6d2076",
+     0.856,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6ecf7113-c7bb-4747-85a4-9606c74dbe5e",
+     0.81,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "b7dbaaab-ea76-4f23-b45c-69d715b52f43",
+     0.793,
+     [
+      "manage urbanistic licensing and promoters' duties",
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "6766e2e3-425b-4c6b-963d-82f9b2846e21",
+     0.788,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "efb523d0-c998-440d-8639-cd14ba841c4c",
+     0.062,
+     [
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "10ff3d22-1f29-48bc-98e4-63fc61c78034",
+     0.566,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "ff6ffc8d-433d-4b32-a943-0a948db2820b",
+     0.504,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "99c4c69a-025c-464f-adda-874c7f107a31",
+     0.492,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "20e7c937-a5e5-4a27-bb87-ddda5826f777",
+     0.465,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "73b87890-d2ec-4842-b824-b4851ff12051",
+     0.457,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "921f52c7-d977-4e84-8b62-adf64fed999f",
+     0.423,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "88680a21-57f9-46b6-8268-7d8e42aef849",
+     0.415,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "9ea42b8b-1eb5-4984-8877-6a39ba49cc85",
+     0.342,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.23,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "410ed4d3-78a5-44c4-a5bd-4276900b463e",
+     0.288,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "63cfa540-d7fa-4756-9fad-1b340344655b",
+     0.138,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "fe39d4db-4cb5-4299-bb9f-896c8fd6ab13",
+     0.111,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "c32c9c44-6a83-42e8-9dba-09b3582335b1",
+     0.26,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "b191a064-0c14-424e-8582-8c9f8c9f305a",
+     0.08,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5cd78d6b-b414-4a52-a24a-ae3ba1ffe7a1",
+     0.074,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "76395873-7fe2-4f9a-b4b6-9932f8cbd0b4",
+     0.073,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "1d25213c-ab01-45c5-8bb3-f2fd9702a919",
+     0.068,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5d09da0d-ac68-40a1-9c21-cd6d9413358d",
+     0.508,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "16d61c6a-30e8-49e2-abbb-d20879eb8afd",
+     0.43,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "5cede168-97f8-47a4-89fd-8f7188c55c5d",
+     0.415,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "9ecd4016-b9de-480d-8ec3-9881644f0eda",
+     0.696,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "adc6dc11-3376-467b-96c5-9b0a21edc869",
+     0.676,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "03b9b491-fc9b-4868-914a-bf7cd47b5041",
+     0.278,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+     0.203,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "course": "legislacao-e-administracao-urbanistica",
+   "concurrency": 4,
+   "phrases": 14,
+   "wall_s": 21.25,
+   "estimate_s": 25.0,
+   "per_phrase_s": 1.789,
+   "gpu_s_sum": 20.54,
+   "rerank_s_sum": 60.43,
+   "degraded": false,
+   "rerank": {
+    "ok": 14,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "1f632076-fd9b-4b18-a9a2-b59a59181d3e",
+     0.844,
+     [
+      "whole text",
+      "understand urbanistic executions in partnerships",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "7f18039d-dfae-471b-9daa-507f6b2d2842",
+     0.802,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "apply urbanistic tools",
+      "understand public urbanistic executions",
+      "articulate urbanistic execution with urban design",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "0a71a150-17fd-448e-a5b8-19fbea76d569",
+     0.694,
+     [
+      "whole text",
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "edff6d20-660d-4d33-b412-9a5b664a14be",
+     0.619,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4264f3aa-037e-44f4-bb08-90d2337953ee",
+     0.568,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4ac715f8-7c4e-4e78-a96d-2398b8bdc49d",
+     0.519,
+     [
+      "whole text",
+      "understand public urbanistic executions",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "77e1563f-84fb-48dd-98f2-59a4e33908ca",
+     0.96,
+     [
+      "whole text",
+      "understand property rights and landed revenue",
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9ef06b7c-991c-46a5-9dbc-82506031e8f9",
+     0.497,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "2db7ca4d-89ed-460b-9cb6-404acdb80209",
+     0.47,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "e77cbe19-1830-4c24-b43e-38767929e75a",
+     0.689,
+     [
+      "whole text",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.437,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "82887396-e5bf-4306-af51-3fe8d82790b2",
+     0.427,
+     [
+      "whole text",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "3dfea5b8-5a6f-412d-8c77-d5e7f4fbf907",
+     0.426,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "6b7968ae-34fc-44cf-bbe4-28bded032004",
+     0.421,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "7ee872de-db39-4ae3-8e19-75d1a2cdf697",
+     0.373,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c5afeb33-4291-44c9-a89a-373185d0bfef",
+     0.396,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "2cc30e4e-2139-411a-9fa9-f0d616b64c57",
+     0.238,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "27c7910a-c3b5-4d8d-a713-a6c334929a42",
+     0.404,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "f5019d58-1f9a-4c1d-9a68-6ed7b8ec3eca",
+     0.159,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "b3a4924a-f793-485c-8dc1-54e12198d95d",
+     0.107,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "379ec127-c158-4ce3-90dc-9996678bf05c",
+     0.056,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "6f6163dc-a801-416c-86e9-ce857d71c24d",
+     0.527,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "b1a1149a-9bc5-468d-9d09-f6d171cfd619",
+     0.263,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "387ee646-0aaa-4161-ab3b-cde87ec09fdf",
+     0.042,
+     [
+      "understand property rights and landed revenue",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "2f573172-298a-4345-bddb-a619df747709",
+     0.324,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "620b7a6a-2231-4fea-b175-fd7ff16cce0a",
+     0.224,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "11f364dd-0814-4398-b00e-10d1be8b27af",
+     0.075,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9be758b6-a45d-403c-8943-68390ee2c961",
+     0.052,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9dfab993-ecab-4292-9cb2-528a93eb3161",
+     0.288,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "765f2d06-775e-45bf-93a7-c83b8fad5a1a",
+     0.223,
+     [
+      "apply urbanistic tools",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.193,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "c0e13578-3499-4ace-90a3-4002d179bbcf",
+     0.121,
+     [
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "0d9c959a-cdd4-41f7-aa82-5e2e25b27e3f",
+     0.242,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.154,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "a3aa300b-6636-40fc-abe7-4ab3808dd742",
+     0.071,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b9bf9e17-ae47-417b-bbb1-e8b7c263ccac",
+     0.042,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "cb885129-ec40-4b9c-8064-5900dbceeb4f",
+     0.028,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "79fc83a3-9c76-4e21-b766-2e9c0f8d31eb",
+     0.024,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b5feaf25-3975-4e74-85fd-4470e344ba2e",
+     0.769,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9fa06999-9ba9-4d74-9b15-edfc788b55f7",
+     0.706,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "14464b13-19b5-4403-8c2c-09eb98e28f2f",
+     0.198,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "3379edec-4d25-4135-83c1-2bf47b2fb52e",
+     0.186,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "2ecf90f1-c511-464b-b26f-598d69182c70",
+     0.165,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "404b3fcd-306a-4d18-b5db-d90c517ff72f",
+     0.893,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "df2433cc-b53e-42ad-b40a-952c83b8e60b",
+     0.882,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6e3b0762-4e5e-41dc-8f71-9a5dbd6d2076",
+     0.856,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6ecf7113-c7bb-4747-85a4-9606c74dbe5e",
+     0.81,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "b7dbaaab-ea76-4f23-b45c-69d715b52f43",
+     0.793,
+     [
+      "manage urbanistic licensing and promoters' duties",
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "6766e2e3-425b-4c6b-963d-82f9b2846e21",
+     0.788,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "efb523d0-c998-440d-8639-cd14ba841c4c",
+     0.062,
+     [
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "10ff3d22-1f29-48bc-98e4-63fc61c78034",
+     0.566,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "ff6ffc8d-433d-4b32-a943-0a948db2820b",
+     0.504,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "99c4c69a-025c-464f-adda-874c7f107a31",
+     0.492,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "20e7c937-a5e5-4a27-bb87-ddda5826f777",
+     0.465,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "73b87890-d2ec-4842-b824-b4851ff12051",
+     0.457,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "921f52c7-d977-4e84-8b62-adf64fed999f",
+     0.423,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "88680a21-57f9-46b6-8268-7d8e42aef849",
+     0.415,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "9ea42b8b-1eb5-4984-8877-6a39ba49cc85",
+     0.342,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.23,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "410ed4d3-78a5-44c4-a5bd-4276900b463e",
+     0.288,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "63cfa540-d7fa-4756-9fad-1b340344655b",
+     0.138,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "fe39d4db-4cb5-4299-bb9f-896c8fd6ab13",
+     0.111,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "c32c9c44-6a83-42e8-9dba-09b3582335b1",
+     0.26,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "b191a064-0c14-424e-8582-8c9f8c9f305a",
+     0.08,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5cd78d6b-b414-4a52-a24a-ae3ba1ffe7a1",
+     0.074,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "76395873-7fe2-4f9a-b4b6-9932f8cbd0b4",
+     0.073,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "1d25213c-ab01-45c5-8bb3-f2fd9702a919",
+     0.068,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5d09da0d-ac68-40a1-9c21-cd6d9413358d",
+     0.508,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "16d61c6a-30e8-49e2-abbb-d20879eb8afd",
+     0.43,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "5cede168-97f8-47a4-89fd-8f7188c55c5d",
+     0.415,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "9ecd4016-b9de-480d-8ec3-9881644f0eda",
+     0.696,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "adc6dc11-3376-467b-96c5-9b0a21edc869",
+     0.676,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "03b9b491-fc9b-4868-914a-bf7cd47b5041",
+     0.278,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+     0.203,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "course": "energia-nos-edificios",
+   "concurrency": 1,
+   "phrases": 23,
+   "wall_s": 37.99,
+   "estimate_s": 41.5,
+   "per_phrase_s": 1.805,
+   "gpu_s_sum": 33.56,
+   "rerank_s_sum": 33.62,
+   "degraded": false,
+   "rerank": {
+    "ok": 23,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "60032986-43ac-4c26-a830-c825f3fa205a",
+     0.862,
+     [
+      "whole text",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4efb00d2-e8b3-4d13-8ab7-70bc7a0a8af9",
+     0.896,
+     [
+      "whole text",
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc0a45a7-4883-4122-af11-7ca6c45a37c2",
+     0.856,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "555343c3-e580-4b3d-82dc-51af4e1b3b75",
+     0.919,
+     [
+      "whole text",
+      "understand buildings as energy systems"
+     ]
+    ],
+    [
+     "4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+     0.949,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "ce689fb5-2c21-4f96-a4b0-d02d4af35923",
+     0.994,
+     [
+      "whole text",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "9c07b3e2-b919-4594-b6f2-e01df6e9390f",
+     0.707,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "9b5aa426-7daa-4143-8d70-c3623e8c7e60",
+     0.69,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "30685aeb-512f-4517-adc8-63bdc1eefb8e",
+     0.647,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "bf9a2403-850d-4dd3-b266-edaabebc8ab0",
+     0.813,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "ba54cf3c-dd64-48ea-8a9d-ee621a05fb07",
+     0.651,
+     [
+      "whole text",
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "2307b2e5-433d-4168-b486-fddb2b5ce129",
+     0.703,
+     [
+      "whole text",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "63f9a5bc-f070-46a6-bea7-c6b9e9dbacc3",
+     0.976,
+     [
+      "whole text",
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "27ad6528-0914-4049-87c0-2f05791d0e2e",
+     0.528,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "fd082998-8cea-4abc-8504-03f7e4b7088e",
+     0.52,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "96d901a6-c931-4e8d-b685-a47e1deaaa1b",
+     0.91,
+     [
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "885808f7-f42b-406e-95f2-28efcd45ddda",
+     0.942,
+     [
+      "understand buildings as energy systems",
+      "use dynamic simulation tools for building energy consumption",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "8a7252d1-7007-4f16-a56e-225d692cd5fe",
+     0.989,
+     [
+      "apply climate control regulatory constraints",
+      "climatization regulatory framework",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "b618584f-6bdf-4d8f-89a7-f28c2c95afc2",
+     0.669,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "089ee650-297e-4716-87d1-440743b70a0d",
+     0.527,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "f453b1a6-c7db-4d9d-9ba3-47c45159bfe3",
+     0.385,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "cb21f7c2-6bf6-46b5-a638-ad494e95ffbf",
+     0.349,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "6f5850ea-5785-4e2c-b062-743066fd5bdb",
+     0.234,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.996,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software",
+      "thermal inertia in buildings",
+      "energy rehabilitation of existing buildings",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.577,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "0ad6d5e8-593f-4191-843c-439b23a468ca",
+     0.997,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "0823ccef-813f-4f22-afef-ac0d68615e8f",
+     0.95,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "438d5286-1cf8-4013-a1ef-cde62682ff7a",
+     0.596,
+     [
+      "relate SCE regulation to building energy objectives",
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "ecd368bc-6383-4a03-9b61-46e0a94750f7",
+     0.122,
+     [
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "83fc0b2b-6cd2-46af-b1ff-d3fc83604c26",
+     0.752,
+     [
+      "relate SCE regulation to building energy objectives",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.438,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "7f4d1dee-bc5a-495a-926b-17b383b8d8fd",
+     0.4,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "1b71f0d0-8e57-44dc-aaa0-3ee6fbb59991",
+     0.321,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "3d3ee5c3-4286-457f-9f76-1704011f7e11",
+     0.294,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "5d46ca01-f2b4-4d0b-9232-6b8f012c223c",
+     0.849,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "bb2a71c4-ff2e-47cf-ab44-684797a1ee5d",
+     0.824,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "78fef945-17e8-4d56-aab2-8625060ab3d3",
+     0.604,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "cb304338-3a44-4b6f-802b-dfc6c64de109",
+     0.516,
+     [
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "3c42d13b-d6e4-4ed9-bdc4-991251461dc4",
+     0.516,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "e36c1f47-3913-4d35-a6ae-fd9a7243483f",
+     0.407,
+     [
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+     0.835,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "76654176-5cc8-4cb3-b307-4ef1b6c2543c",
+     0.543,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "5d3798b0-d3a3-45ef-9df2-8b8756d4d79c",
+     0.52,
+     [
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3c1622fc-6c95-4b51-98da-1814ebe6e889",
+     0.608,
+     [
+      "geometry definition and thermal zoning",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f85c6fbb-51c9-4b3f-adc9-391df4b2da65",
+     0.423,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "92f8ebaa-da5f-4159-9b33-ac8dc4b9c84e",
+     0.719,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "9edb214e-8940-4260-be9b-a3df0518c87b",
+     0.547,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "29843732-b695-4947-b8ab-2bdc35133ff4",
+     0.342,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3b4f2a64-9884-4f3d-8020-44dc95919a7c",
+     0.884,
+     [
+      "thermal inertia in buildings"
+     ]
+    ],
+    [
+     "e9e57db9-a6ef-4e44-a33c-a022d7c4a17f",
+     0.585,
+     [
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+     0.929,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "128f318e-1bc8-4921-821f-b0aad1d98922",
+     0.763,
+     [
+      "centralized and decentralized HVAC solutions"
+     ]
+    ],
+    [
+     "aba2e61d-ef78-45bd-a9bc-392a718d4877",
+     0.835,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "ab1cb4c3-8a39-4e26-aa53-6e0680eb08dc",
+     0.626,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "95013213-ee67-493b-86d0-e383e0f72482",
+     0.89,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "debd4fe7-58c9-499e-8a7e-b42984afe728",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "02a78cf3-8b31-4911-bcad-c989a1b7ff40",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "badfeca0-e839-44e0-9f76-dc78785b7f97",
+     0.658,
+     [
+      "direct expansion and hydronic systems",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "592188c6-7212-47bb-ba58-f9361026addc",
+     0.651,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "c0133edf-845a-47bf-968b-bd4a5bd03bbf",
+     0.637,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "d96e25fe-18f2-47bc-9939-bad113934204",
+     0.558,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "615cfc39-797f-4229-8e92-159fcf8f3030",
+     0.453,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "68e8e227-b843-4f2b-8572-9cbe63aada3a",
+     0.16,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "bd2102ea-c8d9-40f6-8327-211450120e96",
+     0.084,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "a8d41cca-3bc9-4d2a-ae09-436dabe86e21",
+     0.083,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "d1072655-88ce-4445-8803-e6273da273e7",
+     0.079,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "2f12b96c-7e14-48aa-89e4-91603879a3a7",
+     0.938,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "539edd73-5c9b-4498-96f2-68a9cd2e6073",
+     0.927,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "b7dce8db-f634-4a19-9ecd-83ed9a0ed15b",
+     0.924,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "89f40647-69e8-427a-8671-8621024311fd",
+     0.877,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "9a8043af-5b1c-4f16-9e00-39416b46f512",
+     0.85,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "f519caf2-a69f-4357-a8b7-d992e4bfdae3",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f2071535-4da0-4253-a548-920d170b80e0",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4e0a7f6e-b546-4cc6-9f8b-53e4fa31a426",
+     0.543,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "829d1376-41bf-4c41-9bc3-62dce647677c",
+     0.965,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+     0.951,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc885179-7a29-483b-995c-515fcda547cd",
+     0.916,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "20afa37b-4b6d-49c1-81c6-2941dd2762ab",
+     0.835,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "c39b8441-359e-4cf9-8a52-c5f6dd918813",
+     0.722,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "935d6f91-60c7-4eec-b6e0-255f96fa37d3",
+     0.719,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "1ae7c07e-7594-4f43-846c-db47698b3164",
+     0.37,
+     [
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "5bf756dd-a54a-47cd-80fe-3418fedd1c51",
+     0.973,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c3ac5c4c-b4b9-4842-b871-43e12cfc0442",
+     0.648,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "46454506-fb7c-4ad7-84e0-d4a6a5589ea1",
+     0.492,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c214d86e-fbb8-45c0-87d4-f2cefc954057",
+     0.968,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "0037c821-2898-4919-b96e-7ed1cd89554c",
+     0.897,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "44d5340c-45df-4478-9e55-2363342a7324",
+     0.922,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "34921476-4b44-4912-bc6b-bc7c47cf69d9",
+     0.686,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "60ab2bf7-c812-4a88-86c0-7c81a9b2f77c",
+     0.872,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "29bfe2cd-f011-4f94-a3aa-f77768e60460",
+     0.864,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "01895f13-1989-4756-80d6-9b9ee19ddb32",
+     0.783,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "fae7e545-5114-43cc-8e83-178e2549ecb9",
+     0.63,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "e2887d71-8ff4-4188-9926-22bdaefa7713",
+     0.328,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "737f8895-46df-4283-8f38-13f3f0fc3b77",
+     0.225,
+     [
+      "validation of dynamic building models"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "course": "energia-nos-edificios",
+   "concurrency": 4,
+   "phrases": 23,
+   "wall_s": 36.14,
+   "estimate_s": 41.5,
+   "per_phrase_s": 1.804,
+   "gpu_s_sum": 35.3,
+   "rerank_s_sum": 111.13,
+   "degraded": false,
+   "rerank": {
+    "ok": 23,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "60032986-43ac-4c26-a830-c825f3fa205a",
+     0.862,
+     [
+      "whole text",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4efb00d2-e8b3-4d13-8ab7-70bc7a0a8af9",
+     0.896,
+     [
+      "whole text",
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc0a45a7-4883-4122-af11-7ca6c45a37c2",
+     0.856,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "555343c3-e580-4b3d-82dc-51af4e1b3b75",
+     0.919,
+     [
+      "whole text",
+      "understand buildings as energy systems"
+     ]
+    ],
+    [
+     "4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+     0.949,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "ce689fb5-2c21-4f96-a4b0-d02d4af35923",
+     0.994,
+     [
+      "whole text",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "9c07b3e2-b919-4594-b6f2-e01df6e9390f",
+     0.707,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "9b5aa426-7daa-4143-8d70-c3623e8c7e60",
+     0.69,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "30685aeb-512f-4517-adc8-63bdc1eefb8e",
+     0.647,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "bf9a2403-850d-4dd3-b266-edaabebc8ab0",
+     0.813,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "ba54cf3c-dd64-48ea-8a9d-ee621a05fb07",
+     0.651,
+     [
+      "whole text",
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "2307b2e5-433d-4168-b486-fddb2b5ce129",
+     0.703,
+     [
+      "whole text",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "63f9a5bc-f070-46a6-bea7-c6b9e9dbacc3",
+     0.976,
+     [
+      "whole text",
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "27ad6528-0914-4049-87c0-2f05791d0e2e",
+     0.528,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "fd082998-8cea-4abc-8504-03f7e4b7088e",
+     0.52,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "96d901a6-c931-4e8d-b685-a47e1deaaa1b",
+     0.91,
+     [
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "885808f7-f42b-406e-95f2-28efcd45ddda",
+     0.942,
+     [
+      "understand buildings as energy systems",
+      "use dynamic simulation tools for building energy consumption",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "8a7252d1-7007-4f16-a56e-225d692cd5fe",
+     0.989,
+     [
+      "apply climate control regulatory constraints",
+      "climatization regulatory framework",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "b618584f-6bdf-4d8f-89a7-f28c2c95afc2",
+     0.669,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "089ee650-297e-4716-87d1-440743b70a0d",
+     0.527,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "f453b1a6-c7db-4d9d-9ba3-47c45159bfe3",
+     0.385,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "cb21f7c2-6bf6-46b5-a638-ad494e95ffbf",
+     0.349,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "6f5850ea-5785-4e2c-b062-743066fd5bdb",
+     0.234,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.996,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software",
+      "thermal inertia in buildings",
+      "energy rehabilitation of existing buildings",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.577,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "0ad6d5e8-593f-4191-843c-439b23a468ca",
+     0.997,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "0823ccef-813f-4f22-afef-ac0d68615e8f",
+     0.95,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "438d5286-1cf8-4013-a1ef-cde62682ff7a",
+     0.596,
+     [
+      "relate SCE regulation to building energy objectives",
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "ecd368bc-6383-4a03-9b61-46e0a94750f7",
+     0.122,
+     [
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "83fc0b2b-6cd2-46af-b1ff-d3fc83604c26",
+     0.752,
+     [
+      "relate SCE regulation to building energy objectives",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.438,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "7f4d1dee-bc5a-495a-926b-17b383b8d8fd",
+     0.4,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "1b71f0d0-8e57-44dc-aaa0-3ee6fbb59991",
+     0.321,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "3d3ee5c3-4286-457f-9f76-1704011f7e11",
+     0.294,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "5d46ca01-f2b4-4d0b-9232-6b8f012c223c",
+     0.849,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "bb2a71c4-ff2e-47cf-ab44-684797a1ee5d",
+     0.824,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "78fef945-17e8-4d56-aab2-8625060ab3d3",
+     0.604,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "cb304338-3a44-4b6f-802b-dfc6c64de109",
+     0.516,
+     [
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "3c42d13b-d6e4-4ed9-bdc4-991251461dc4",
+     0.516,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "e36c1f47-3913-4d35-a6ae-fd9a7243483f",
+     0.407,
+     [
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+     0.835,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "76654176-5cc8-4cb3-b307-4ef1b6c2543c",
+     0.543,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "5d3798b0-d3a3-45ef-9df2-8b8756d4d79c",
+     0.52,
+     [
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3c1622fc-6c95-4b51-98da-1814ebe6e889",
+     0.608,
+     [
+      "geometry definition and thermal zoning",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f85c6fbb-51c9-4b3f-adc9-391df4b2da65",
+     0.423,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "92f8ebaa-da5f-4159-9b33-ac8dc4b9c84e",
+     0.719,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "9edb214e-8940-4260-be9b-a3df0518c87b",
+     0.547,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "29843732-b695-4947-b8ab-2bdc35133ff4",
+     0.342,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3b4f2a64-9884-4f3d-8020-44dc95919a7c",
+     0.884,
+     [
+      "thermal inertia in buildings"
+     ]
+    ],
+    [
+     "e9e57db9-a6ef-4e44-a33c-a022d7c4a17f",
+     0.585,
+     [
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+     0.929,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "128f318e-1bc8-4921-821f-b0aad1d98922",
+     0.763,
+     [
+      "centralized and decentralized HVAC solutions"
+     ]
+    ],
+    [
+     "aba2e61d-ef78-45bd-a9bc-392a718d4877",
+     0.835,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "ab1cb4c3-8a39-4e26-aa53-6e0680eb08dc",
+     0.626,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "95013213-ee67-493b-86d0-e383e0f72482",
+     0.89,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "debd4fe7-58c9-499e-8a7e-b42984afe728",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "02a78cf3-8b31-4911-bcad-c989a1b7ff40",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "badfeca0-e839-44e0-9f76-dc78785b7f97",
+     0.658,
+     [
+      "direct expansion and hydronic systems",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "592188c6-7212-47bb-ba58-f9361026addc",
+     0.651,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "c0133edf-845a-47bf-968b-bd4a5bd03bbf",
+     0.637,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "d96e25fe-18f2-47bc-9939-bad113934204",
+     0.558,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "615cfc39-797f-4229-8e92-159fcf8f3030",
+     0.453,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "68e8e227-b843-4f2b-8572-9cbe63aada3a",
+     0.16,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "bd2102ea-c8d9-40f6-8327-211450120e96",
+     0.084,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "a8d41cca-3bc9-4d2a-ae09-436dabe86e21",
+     0.083,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "d1072655-88ce-4445-8803-e6273da273e7",
+     0.079,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "2f12b96c-7e14-48aa-89e4-91603879a3a7",
+     0.938,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "539edd73-5c9b-4498-96f2-68a9cd2e6073",
+     0.927,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "b7dce8db-f634-4a19-9ecd-83ed9a0ed15b",
+     0.924,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "89f40647-69e8-427a-8671-8621024311fd",
+     0.877,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "9a8043af-5b1c-4f16-9e00-39416b46f512",
+     0.85,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "f519caf2-a69f-4357-a8b7-d992e4bfdae3",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f2071535-4da0-4253-a548-920d170b80e0",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4e0a7f6e-b546-4cc6-9f8b-53e4fa31a426",
+     0.543,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "829d1376-41bf-4c41-9bc3-62dce647677c",
+     0.965,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+     0.951,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc885179-7a29-483b-995c-515fcda547cd",
+     0.916,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "20afa37b-4b6d-49c1-81c6-2941dd2762ab",
+     0.835,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "c39b8441-359e-4cf9-8a52-c5f6dd918813",
+     0.722,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "935d6f91-60c7-4eec-b6e0-255f96fa37d3",
+     0.719,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "1ae7c07e-7594-4f43-846c-db47698b3164",
+     0.37,
+     [
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "5bf756dd-a54a-47cd-80fe-3418fedd1c51",
+     0.973,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c3ac5c4c-b4b9-4842-b871-43e12cfc0442",
+     0.648,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "46454506-fb7c-4ad7-84e0-d4a6a5589ea1",
+     0.492,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c214d86e-fbb8-45c0-87d4-f2cefc954057",
+     0.968,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "0037c821-2898-4919-b96e-7ed1cd89554c",
+     0.897,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "44d5340c-45df-4478-9e55-2363342a7324",
+     0.922,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "34921476-4b44-4912-bc6b-bc7c47cf69d9",
+     0.686,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "60ab2bf7-c812-4a88-86c0-7c81a9b2f77c",
+     0.872,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "29bfe2cd-f011-4f94-a3aa-f77768e60460",
+     0.864,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "01895f13-1989-4756-80d6-9b9ee19ddb32",
+     0.783,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "fae7e545-5114-43cc-8e83-178e2549ecb9",
+     0.63,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "e2887d71-8ff4-4188-9926-22bdaefa7713",
+     0.328,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "737f8895-46df-4283-8f38-13f3f0fc3b77",
+     0.225,
+     [
+      "validation of dynamic building models"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "course": "metodologias-de-avaliacao-em-fisioterapia",
+   "concurrency": 4,
+   "phrases": 6,
+   "wall_s": 9.83,
+   "estimate_s": 11.2,
+   "per_phrase_s": 1.865,
+   "gpu_s_sum": 9.22,
+   "rerank_s_sum": 23.56,
+   "degraded": false,
+   "rerank": {
+    "ok": 6,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "6d6fb354-ae77-4fb0-80d3-e4e52270774a",
+     0.8,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a3aff665-ab4a-4a9a-9eba-0cd60cba6517",
+     0.991,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "154c7027-53f6-4e52-96b9-32bdf949c389",
+     0.921,
+     [
+      "whole text",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment",
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "d07e7d39-60f9-4ab9-ba03-73f5f8d65cc8",
+     0.479,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "1e80fa2a-df90-461e-a531-727e4921c69c",
+     0.909,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.451,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "0cd351e5-8798-482e-88a0-4d3eb8fec257",
+     0.447,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "32fcad69-381e-43cb-aebc-94f51ea15bab",
+     0.444,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "029e2bb0-6dd8-4600-bb89-ac7480ae8fb0",
+     0.442,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "af5e7f45-325f-4424-8724-5692d62caada",
+     0.842,
+     [
+      "whole text",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "59f2dfec-ea06-4eb5-9e10-01578b2e8526",
+     0.85,
+     [
+      "whole text",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "0f62b20e-90ea-446b-b5a4-eb5ece4057b0",
+     0.416,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "f4d1fce0-6d7f-4a5e-b317-2040b64758f2",
+     0.413,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "d81a22a2-4f57-4b4d-a3eb-11767238be21",
+     0.405,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c524d364-e818-44e0-800e-5963f42b07e5",
+     0.393,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a6145363-e52f-4f82-bac7-800fb268e54c",
+     0.806,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "951cf2b2-cff4-4079-8bd3-3e14aa839cef",
+     0.725,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "e18a6a3c-4f26-4141-8c72-4b4f01d77914",
+     0.693,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "cea46a1b-d29a-4373-8c39-e465a90756ac",
+     0.665,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "1b9899a4-5b50-44b0-a21a-e2f86c51ac5a",
+     0.924,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "721419a7-f1b6-454c-80f4-2a84ad90dd33",
+     0.798,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "8f5d6a1b-32fa-4c3f-b3d6-5f070d2e0f74",
+     0.917,
+     [
+      "concepts and principles of physical therapy assessment",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "2435cec5-38ed-4ec2-8cbe-57381ffcf353",
+     0.796,
+     [
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "0f551181-e1af-47e2-b2d8-ff9f4e011ecd",
+     0.952,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "87a708d8-a14d-42ce-8f03-c8a199f999d5",
+     0.936,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "fd02e17b-05ea-4449-963d-95273199159d",
+     0.918,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "1d7fd6c8-10e3-43cc-b0af-6172eaedf087",
+     0.957,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "3bb15854-8428-4357-9c9c-c7dbe10e4145",
+     0.806,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "a5a21732-eb04-4f94-a72f-c138b3f7c33f",
+     0.858,
+     [
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "cc892855-cb24-4d48-8344-a5d71d48f61d",
+     0.978,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.881,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "a6e3e74a-d907-40a7-b7cc-9399afc0176a",
+     0.749,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "e1c21024-c2d4-4374-a886-61562d37c293",
+     0.74,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "6fe019dd-027f-45f3-b19c-d27f7ae00980",
+     0.731,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "9f4b0bcb-e2eb-4e8c-b866-f868073af856",
+     0.608,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "course": "metodologias-de-avaliacao-em-fisioterapia",
+   "concurrency": 1,
+   "phrases": 6,
+   "wall_s": 10.14,
+   "estimate_s": 11.3,
+   "per_phrase_s": 1.882,
+   "gpu_s_sum": 9.0,
+   "rerank_s_sum": 9.02,
+   "degraded": false,
+   "rerank": {
+    "ok": 6,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "6d6fb354-ae77-4fb0-80d3-e4e52270774a",
+     0.8,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a3aff665-ab4a-4a9a-9eba-0cd60cba6517",
+     0.991,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "154c7027-53f6-4e52-96b9-32bdf949c389",
+     0.921,
+     [
+      "whole text",
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment",
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "d07e7d39-60f9-4ab9-ba03-73f5f8d65cc8",
+     0.479,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "1e80fa2a-df90-461e-a531-727e4921c69c",
+     0.909,
+     [
+      "whole text",
+      "apply assessment procedures in physical therapy",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.451,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "0cd351e5-8798-482e-88a0-4d3eb8fec257",
+     0.447,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "32fcad69-381e-43cb-aebc-94f51ea15bab",
+     0.444,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "029e2bb0-6dd8-4600-bb89-ac7480ae8fb0",
+     0.442,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "af5e7f45-325f-4424-8724-5692d62caada",
+     0.842,
+     [
+      "whole text",
+      "physical therapy assessment methods"
+     ]
+    ],
+    [
+     "59f2dfec-ea06-4eb5-9e10-01578b2e8526",
+     0.85,
+     [
+      "whole text",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "0f62b20e-90ea-446b-b5a4-eb5ece4057b0",
+     0.416,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "f4d1fce0-6d7f-4a5e-b317-2040b64758f2",
+     0.413,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "d81a22a2-4f57-4b4d-a3eb-11767238be21",
+     0.405,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c524d364-e818-44e0-800e-5963f42b07e5",
+     0.393,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "a6145363-e52f-4f82-bac7-800fb268e54c",
+     0.806,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "951cf2b2-cff4-4079-8bd3-3e14aa839cef",
+     0.725,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "e18a6a3c-4f26-4141-8c72-4b4f01d77914",
+     0.693,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "cea46a1b-d29a-4373-8c39-e465a90756ac",
+     0.665,
+     [
+      "apply assessment procedures in physical therapy"
+     ]
+    ],
+    [
+     "1b9899a4-5b50-44b0-a21a-e2f86c51ac5a",
+     0.924,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "721419a7-f1b6-454c-80f4-2a84ad90dd33",
+     0.798,
+     [
+      "physical therapy assessment methods",
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "8f5d6a1b-32fa-4c3f-b3d6-5f070d2e0f74",
+     0.917,
+     [
+      "concepts and principles of physical therapy assessment",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "2435cec5-38ed-4ec2-8cbe-57381ffcf353",
+     0.796,
+     [
+      "concepts and principles of physical therapy assessment"
+     ]
+    ],
+    [
+     "0f551181-e1af-47e2-b2d8-ff9f4e011ecd",
+     0.952,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "87a708d8-a14d-42ce-8f03-c8a199f999d5",
+     0.936,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "fd02e17b-05ea-4449-963d-95273199159d",
+     0.918,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "1d7fd6c8-10e3-43cc-b0af-6172eaedf087",
+     0.957,
+     [
+      "clinical reasoning in physical therapy",
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "3bb15854-8428-4357-9c9c-c7dbe10e4145",
+     0.806,
+     [
+      "clinical reasoning in physical therapy"
+     ]
+    ],
+    [
+     "a5a21732-eb04-4f94-a72f-c138b3f7c33f",
+     0.858,
+     [
+      "clinical decision-making in physical therapy"
+     ]
+    ],
+    [
+     "cc892855-cb24-4d48-8344-a5d71d48f61d",
+     0.978,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "31b67516-af16-4b97-8430-a8a8e0f84190",
+     0.881,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "a6e3e74a-d907-40a7-b7cc-9399afc0176a",
+     0.749,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "e1c21024-c2d4-4374-a886-61562d37c293",
+     0.74,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "6fe019dd-027f-45f3-b19c-d27f7ae00980",
+     0.731,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ],
+    [
+     "9f4b0bcb-e2eb-4e8c-b866-f868073af856",
+     0.608,
+     [
+      "practical implementation of assessment procedures"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "course": "legislacao-e-administracao-urbanistica",
+   "concurrency": 4,
+   "phrases": 14,
+   "wall_s": 21.47,
+   "estimate_s": 26.5,
+   "per_phrase_s": 1.893,
+   "gpu_s_sum": 20.93,
+   "rerank_s_sum": 63.85,
+   "degraded": false,
+   "rerank": {
+    "ok": 14,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "1f632076-fd9b-4b18-a9a2-b59a59181d3e",
+     0.844,
+     [
+      "whole text",
+      "understand urbanistic executions in partnerships",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "7f18039d-dfae-471b-9daa-507f6b2d2842",
+     0.802,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "apply urbanistic tools",
+      "understand public urbanistic executions",
+      "articulate urbanistic execution with urban design",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "0a71a150-17fd-448e-a5b8-19fbea76d569",
+     0.694,
+     [
+      "whole text",
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "edff6d20-660d-4d33-b412-9a5b664a14be",
+     0.619,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4264f3aa-037e-44f4-bb08-90d2337953ee",
+     0.568,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4ac715f8-7c4e-4e78-a96d-2398b8bdc49d",
+     0.519,
+     [
+      "whole text",
+      "understand public urbanistic executions",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "77e1563f-84fb-48dd-98f2-59a4e33908ca",
+     0.96,
+     [
+      "whole text",
+      "understand property rights and landed revenue",
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9ef06b7c-991c-46a5-9dbc-82506031e8f9",
+     0.497,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "2db7ca4d-89ed-460b-9cb6-404acdb80209",
+     0.47,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "e77cbe19-1830-4c24-b43e-38767929e75a",
+     0.689,
+     [
+      "whole text",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.437,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "82887396-e5bf-4306-af51-3fe8d82790b2",
+     0.427,
+     [
+      "whole text",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "3dfea5b8-5a6f-412d-8c77-d5e7f4fbf907",
+     0.426,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "6b7968ae-34fc-44cf-bbe4-28bded032004",
+     0.421,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "7ee872de-db39-4ae3-8e19-75d1a2cdf697",
+     0.373,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c5afeb33-4291-44c9-a89a-373185d0bfef",
+     0.396,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "2cc30e4e-2139-411a-9fa9-f0d616b64c57",
+     0.238,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "27c7910a-c3b5-4d8d-a713-a6c334929a42",
+     0.404,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "f5019d58-1f9a-4c1d-9a68-6ed7b8ec3eca",
+     0.159,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "b3a4924a-f793-485c-8dc1-54e12198d95d",
+     0.107,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "379ec127-c158-4ce3-90dc-9996678bf05c",
+     0.056,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "6f6163dc-a801-416c-86e9-ce857d71c24d",
+     0.527,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "b1a1149a-9bc5-468d-9d09-f6d171cfd619",
+     0.263,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "387ee646-0aaa-4161-ab3b-cde87ec09fdf",
+     0.042,
+     [
+      "understand property rights and landed revenue",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "2f573172-298a-4345-bddb-a619df747709",
+     0.324,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "620b7a6a-2231-4fea-b175-fd7ff16cce0a",
+     0.224,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "11f364dd-0814-4398-b00e-10d1be8b27af",
+     0.075,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9be758b6-a45d-403c-8943-68390ee2c961",
+     0.052,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9dfab993-ecab-4292-9cb2-528a93eb3161",
+     0.288,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "765f2d06-775e-45bf-93a7-c83b8fad5a1a",
+     0.223,
+     [
+      "apply urbanistic tools",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.193,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "c0e13578-3499-4ace-90a3-4002d179bbcf",
+     0.121,
+     [
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "0d9c959a-cdd4-41f7-aa82-5e2e25b27e3f",
+     0.242,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.154,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "a3aa300b-6636-40fc-abe7-4ab3808dd742",
+     0.071,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b9bf9e17-ae47-417b-bbb1-e8b7c263ccac",
+     0.042,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "cb885129-ec40-4b9c-8064-5900dbceeb4f",
+     0.028,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "79fc83a3-9c76-4e21-b766-2e9c0f8d31eb",
+     0.024,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b5feaf25-3975-4e74-85fd-4470e344ba2e",
+     0.769,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9fa06999-9ba9-4d74-9b15-edfc788b55f7",
+     0.706,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "14464b13-19b5-4403-8c2c-09eb98e28f2f",
+     0.198,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "3379edec-4d25-4135-83c1-2bf47b2fb52e",
+     0.186,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "2ecf90f1-c511-464b-b26f-598d69182c70",
+     0.165,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "404b3fcd-306a-4d18-b5db-d90c517ff72f",
+     0.893,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "df2433cc-b53e-42ad-b40a-952c83b8e60b",
+     0.882,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6e3b0762-4e5e-41dc-8f71-9a5dbd6d2076",
+     0.856,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6ecf7113-c7bb-4747-85a4-9606c74dbe5e",
+     0.81,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "b7dbaaab-ea76-4f23-b45c-69d715b52f43",
+     0.793,
+     [
+      "manage urbanistic licensing and promoters' duties",
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "6766e2e3-425b-4c6b-963d-82f9b2846e21",
+     0.788,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "efb523d0-c998-440d-8639-cd14ba841c4c",
+     0.062,
+     [
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "10ff3d22-1f29-48bc-98e4-63fc61c78034",
+     0.566,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "ff6ffc8d-433d-4b32-a943-0a948db2820b",
+     0.504,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "99c4c69a-025c-464f-adda-874c7f107a31",
+     0.492,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "20e7c937-a5e5-4a27-bb87-ddda5826f777",
+     0.465,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "73b87890-d2ec-4842-b824-b4851ff12051",
+     0.457,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "921f52c7-d977-4e84-8b62-adf64fed999f",
+     0.423,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "88680a21-57f9-46b6-8268-7d8e42aef849",
+     0.415,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "9ea42b8b-1eb5-4984-8877-6a39ba49cc85",
+     0.342,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.23,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "410ed4d3-78a5-44c4-a5bd-4276900b463e",
+     0.288,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "63cfa540-d7fa-4756-9fad-1b340344655b",
+     0.138,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "fe39d4db-4cb5-4299-bb9f-896c8fd6ab13",
+     0.111,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "c32c9c44-6a83-42e8-9dba-09b3582335b1",
+     0.26,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "b191a064-0c14-424e-8582-8c9f8c9f305a",
+     0.08,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5cd78d6b-b414-4a52-a24a-ae3ba1ffe7a1",
+     0.074,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "76395873-7fe2-4f9a-b4b6-9932f8cbd0b4",
+     0.073,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "1d25213c-ab01-45c5-8bb3-f2fd9702a919",
+     0.068,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5d09da0d-ac68-40a1-9c21-cd6d9413358d",
+     0.508,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "16d61c6a-30e8-49e2-abbb-d20879eb8afd",
+     0.43,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "5cede168-97f8-47a4-89fd-8f7188c55c5d",
+     0.415,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "9ecd4016-b9de-480d-8ec3-9881644f0eda",
+     0.696,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "adc6dc11-3376-467b-96c5-9b0a21edc869",
+     0.676,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "03b9b491-fc9b-4868-914a-bf7cd47b5041",
+     0.278,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+     0.203,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "course": "legislacao-e-administracao-urbanistica",
+   "concurrency": 1,
+   "phrases": 14,
+   "wall_s": 22.82,
+   "estimate_s": 26.6,
+   "per_phrase_s": 1.896,
+   "gpu_s_sum": 20.5,
+   "rerank_s_sum": 20.52,
+   "degraded": false,
+   "rerank": {
+    "ok": 14,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "1f632076-fd9b-4b18-a9a2-b59a59181d3e",
+     0.844,
+     [
+      "whole text",
+      "understand urbanistic executions in partnerships",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "7f18039d-dfae-471b-9daa-507f6b2d2842",
+     0.802,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "apply urbanistic tools",
+      "understand public urbanistic executions",
+      "articulate urbanistic execution with urban design",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "0a71a150-17fd-448e-a5b8-19fbea76d569",
+     0.694,
+     [
+      "whole text",
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "edff6d20-660d-4d33-b412-9a5b664a14be",
+     0.619,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4264f3aa-037e-44f4-bb08-90d2337953ee",
+     0.568,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "4ac715f8-7c4e-4e78-a96d-2398b8bdc49d",
+     0.519,
+     [
+      "whole text",
+      "understand public urbanistic executions",
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "77e1563f-84fb-48dd-98f2-59a4e33908ca",
+     0.96,
+     [
+      "whole text",
+      "understand property rights and landed revenue",
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9ef06b7c-991c-46a5-9dbc-82506031e8f9",
+     0.497,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "2db7ca4d-89ed-460b-9cb6-404acdb80209",
+     0.47,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "e77cbe19-1830-4c24-b43e-38767929e75a",
+     0.689,
+     [
+      "whole text",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "538f8bc6-a5bf-422b-8112-5ad3fe9de9a0",
+     0.437,
+     [
+      "whole text",
+      "analyze urbanization and edification agents and processes",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "82887396-e5bf-4306-af51-3fe8d82790b2",
+     0.427,
+     [
+      "whole text",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "3dfea5b8-5a6f-412d-8c77-d5e7f4fbf907",
+     0.426,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "6b7968ae-34fc-44cf-bbe4-28bded032004",
+     0.421,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "7ee872de-db39-4ae3-8e19-75d1a2cdf697",
+     0.373,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "c5afeb33-4291-44c9-a89a-373185d0bfef",
+     0.396,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "2cc30e4e-2139-411a-9fa9-f0d616b64c57",
+     0.238,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "27c7910a-c3b5-4d8d-a713-a6c334929a42",
+     0.404,
+     [
+      "analyze urbanization and edification agents and processes",
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "f5019d58-1f9a-4c1d-9a68-6ed7b8ec3eca",
+     0.159,
+     [
+      "analyze urbanization and edification agents and processes"
+     ]
+    ],
+    [
+     "b3a4924a-f793-485c-8dc1-54e12198d95d",
+     0.107,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "379ec127-c158-4ce3-90dc-9996678bf05c",
+     0.056,
+     [
+      "understand property rights and landed revenue"
+     ]
+    ],
+    [
+     "6f6163dc-a801-416c-86e9-ce857d71c24d",
+     0.527,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "b1a1149a-9bc5-468d-9d09-f6d171cfd619",
+     0.263,
+     [
+      "understand property rights and landed revenue",
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "387ee646-0aaa-4161-ab3b-cde87ec09fdf",
+     0.042,
+     [
+      "understand property rights and landed revenue",
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "2f573172-298a-4345-bddb-a619df747709",
+     0.324,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "620b7a6a-2231-4fea-b175-fd7ff16cce0a",
+     0.224,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "11f364dd-0814-4398-b00e-10d1be8b27af",
+     0.075,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9be758b6-a45d-403c-8943-68390ee2c961",
+     0.052,
+     [
+      "identify typology and costs of public infrastructure"
+     ]
+    ],
+    [
+     "9dfab993-ecab-4292-9cb2-528a93eb3161",
+     0.288,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "765f2d06-775e-45bf-93a7-c83b8fad5a1a",
+     0.223,
+     [
+      "apply urbanistic tools",
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.193,
+     [
+      "apply urbanistic tools"
+     ]
+    ],
+    [
+     "c0e13578-3499-4ace-90a3-4002d179bbcf",
+     0.121,
+     [
+      "apply urbanistic tools",
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "0d9c959a-cdd4-41f7-aa82-5e2e25b27e3f",
+     0.242,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "50ed4d18-60a8-4f14-a94c-73fd0d561c23",
+     0.154,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "a3aa300b-6636-40fc-abe7-4ab3808dd742",
+     0.071,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b9bf9e17-ae47-417b-bbb1-e8b7c263ccac",
+     0.042,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "cb885129-ec40-4b9c-8064-5900dbceeb4f",
+     0.028,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "79fc83a3-9c76-4e21-b766-2e9c0f8d31eb",
+     0.024,
+     [
+      "understand normative referential frameworks"
+     ]
+    ],
+    [
+     "b5feaf25-3975-4e74-85fd-4470e344ba2e",
+     0.769,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "9fa06999-9ba9-4d74-9b15-edfc788b55f7",
+     0.706,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "14464b13-19b5-4403-8c2c-09eb98e28f2f",
+     0.198,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "3379edec-4d25-4135-83c1-2bf47b2fb52e",
+     0.186,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "2ecf90f1-c511-464b-b26f-598d69182c70",
+     0.165,
+     [
+      "understand real estate taxation policy"
+     ]
+    ],
+    [
+     "404b3fcd-306a-4d18-b5db-d90c517ff72f",
+     0.893,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "df2433cc-b53e-42ad-b40a-952c83b8e60b",
+     0.882,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6e3b0762-4e5e-41dc-8f71-9a5dbd6d2076",
+     0.856,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "6ecf7113-c7bb-4747-85a4-9606c74dbe5e",
+     0.81,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "b7dbaaab-ea76-4f23-b45c-69d715b52f43",
+     0.793,
+     [
+      "manage urbanistic licensing and promoters' duties",
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "6766e2e3-425b-4c6b-963d-82f9b2846e21",
+     0.788,
+     [
+      "manage urbanistic licensing and promoters' duties"
+     ]
+    ],
+    [
+     "efb523d0-c998-440d-8639-cd14ba841c4c",
+     0.062,
+     [
+      "understand public urbanistic executions"
+     ]
+    ],
+    [
+     "10ff3d22-1f29-48bc-98e4-63fc61c78034",
+     0.566,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "ff6ffc8d-433d-4b32-a943-0a948db2820b",
+     0.504,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "99c4c69a-025c-464f-adda-874c7f107a31",
+     0.492,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "20e7c937-a5e5-4a27-bb87-ddda5826f777",
+     0.465,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "73b87890-d2ec-4842-b824-b4851ff12051",
+     0.457,
+     [
+      "understand urbanistic executions in partnerships"
+     ]
+    ],
+    [
+     "921f52c7-d977-4e84-8b62-adf64fed999f",
+     0.423,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "88680a21-57f9-46b6-8268-7d8e42aef849",
+     0.415,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "9ea42b8b-1eb5-4984-8877-6a39ba49cc85",
+     0.342,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.23,
+     [
+      "apply Portuguese urbanistic legislation"
+     ]
+    ],
+    [
+     "410ed4d3-78a5-44c4-a5bd-4276900b463e",
+     0.288,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "63cfa540-d7fa-4756-9fad-1b340344655b",
+     0.138,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "fe39d4db-4cb5-4299-bb9f-896c8fd6ab13",
+     0.111,
+     [
+      "engage with real estate markets"
+     ]
+    ],
+    [
+     "c32c9c44-6a83-42e8-9dba-09b3582335b1",
+     0.26,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "b191a064-0c14-424e-8582-8c9f8c9f305a",
+     0.08,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5cd78d6b-b414-4a52-a24a-ae3ba1ffe7a1",
+     0.074,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "76395873-7fe2-4f9a-b4b6-9932f8cbd0b4",
+     0.073,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "1d25213c-ab01-45c5-8bb3-f2fd9702a919",
+     0.068,
+     [
+      "formulate executory and equal distribution guidelines"
+     ]
+    ],
+    [
+     "5d09da0d-ac68-40a1-9c21-cd6d9413358d",
+     0.508,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "16d61c6a-30e8-49e2-abbb-d20879eb8afd",
+     0.43,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "5cede168-97f8-47a4-89fd-8f7188c55c5d",
+     0.415,
+     [
+      "articulate urbanistic execution with urban design"
+     ]
+    ],
+    [
+     "9ecd4016-b9de-480d-8ec3-9881644f0eda",
+     0.696,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "adc6dc11-3376-467b-96c5-9b0a21edc869",
+     0.676,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "03b9b491-fc9b-4868-914a-bf7cd47b5041",
+     0.278,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ],
+    [
+     "c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+     0.203,
+     [
+      "use urbanistic instruments to solve urban problems"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "course": "energia-nos-edificios",
+   "concurrency": 4,
+   "phrases": 23,
+   "wall_s": 36.36,
+   "estimate_s": 43.0,
+   "per_phrase_s": 1.871,
+   "gpu_s_sum": 35.76,
+   "rerank_s_sum": 119.93,
+   "degraded": false,
+   "rerank": {
+    "ok": 23,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "60032986-43ac-4c26-a830-c825f3fa205a",
+     0.862,
+     [
+      "whole text",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4efb00d2-e8b3-4d13-8ab7-70bc7a0a8af9",
+     0.896,
+     [
+      "whole text",
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc0a45a7-4883-4122-af11-7ca6c45a37c2",
+     0.856,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "555343c3-e580-4b3d-82dc-51af4e1b3b75",
+     0.919,
+     [
+      "whole text",
+      "understand buildings as energy systems"
+     ]
+    ],
+    [
+     "4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+     0.949,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "ce689fb5-2c21-4f96-a4b0-d02d4af35923",
+     0.994,
+     [
+      "whole text",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "9c07b3e2-b919-4594-b6f2-e01df6e9390f",
+     0.707,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "9b5aa426-7daa-4143-8d70-c3623e8c7e60",
+     0.69,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "30685aeb-512f-4517-adc8-63bdc1eefb8e",
+     0.647,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "bf9a2403-850d-4dd3-b266-edaabebc8ab0",
+     0.813,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "ba54cf3c-dd64-48ea-8a9d-ee621a05fb07",
+     0.651,
+     [
+      "whole text",
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "2307b2e5-433d-4168-b486-fddb2b5ce129",
+     0.703,
+     [
+      "whole text",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "63f9a5bc-f070-46a6-bea7-c6b9e9dbacc3",
+     0.976,
+     [
+      "whole text",
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "27ad6528-0914-4049-87c0-2f05791d0e2e",
+     0.528,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "fd082998-8cea-4abc-8504-03f7e4b7088e",
+     0.52,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "96d901a6-c931-4e8d-b685-a47e1deaaa1b",
+     0.91,
+     [
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "885808f7-f42b-406e-95f2-28efcd45ddda",
+     0.942,
+     [
+      "understand buildings as energy systems",
+      "use dynamic simulation tools for building energy consumption",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "8a7252d1-7007-4f16-a56e-225d692cd5fe",
+     0.989,
+     [
+      "apply climate control regulatory constraints",
+      "climatization regulatory framework",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "b618584f-6bdf-4d8f-89a7-f28c2c95afc2",
+     0.669,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "089ee650-297e-4716-87d1-440743b70a0d",
+     0.527,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "f453b1a6-c7db-4d9d-9ba3-47c45159bfe3",
+     0.385,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "cb21f7c2-6bf6-46b5-a638-ad494e95ffbf",
+     0.349,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "6f5850ea-5785-4e2c-b062-743066fd5bdb",
+     0.234,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.996,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software",
+      "thermal inertia in buildings",
+      "energy rehabilitation of existing buildings",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.577,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "0ad6d5e8-593f-4191-843c-439b23a468ca",
+     0.997,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "0823ccef-813f-4f22-afef-ac0d68615e8f",
+     0.95,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "438d5286-1cf8-4013-a1ef-cde62682ff7a",
+     0.596,
+     [
+      "relate SCE regulation to building energy objectives",
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "ecd368bc-6383-4a03-9b61-46e0a94750f7",
+     0.122,
+     [
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "83fc0b2b-6cd2-46af-b1ff-d3fc83604c26",
+     0.752,
+     [
+      "relate SCE regulation to building energy objectives",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.438,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "7f4d1dee-bc5a-495a-926b-17b383b8d8fd",
+     0.4,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "1b71f0d0-8e57-44dc-aaa0-3ee6fbb59991",
+     0.321,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "3d3ee5c3-4286-457f-9f76-1704011f7e11",
+     0.294,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "5d46ca01-f2b4-4d0b-9232-6b8f012c223c",
+     0.849,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "bb2a71c4-ff2e-47cf-ab44-684797a1ee5d",
+     0.824,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "78fef945-17e8-4d56-aab2-8625060ab3d3",
+     0.604,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "cb304338-3a44-4b6f-802b-dfc6c64de109",
+     0.516,
+     [
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "3c42d13b-d6e4-4ed9-bdc4-991251461dc4",
+     0.516,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "e36c1f47-3913-4d35-a6ae-fd9a7243483f",
+     0.407,
+     [
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+     0.835,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "76654176-5cc8-4cb3-b307-4ef1b6c2543c",
+     0.543,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "5d3798b0-d3a3-45ef-9df2-8b8756d4d79c",
+     0.52,
+     [
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3c1622fc-6c95-4b51-98da-1814ebe6e889",
+     0.608,
+     [
+      "geometry definition and thermal zoning",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f85c6fbb-51c9-4b3f-adc9-391df4b2da65",
+     0.423,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "92f8ebaa-da5f-4159-9b33-ac8dc4b9c84e",
+     0.719,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "9edb214e-8940-4260-be9b-a3df0518c87b",
+     0.547,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "29843732-b695-4947-b8ab-2bdc35133ff4",
+     0.342,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3b4f2a64-9884-4f3d-8020-44dc95919a7c",
+     0.884,
+     [
+      "thermal inertia in buildings"
+     ]
+    ],
+    [
+     "e9e57db9-a6ef-4e44-a33c-a022d7c4a17f",
+     0.585,
+     [
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+     0.929,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "128f318e-1bc8-4921-821f-b0aad1d98922",
+     0.763,
+     [
+      "centralized and decentralized HVAC solutions"
+     ]
+    ],
+    [
+     "aba2e61d-ef78-45bd-a9bc-392a718d4877",
+     0.835,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "ab1cb4c3-8a39-4e26-aa53-6e0680eb08dc",
+     0.626,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "95013213-ee67-493b-86d0-e383e0f72482",
+     0.89,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "debd4fe7-58c9-499e-8a7e-b42984afe728",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "02a78cf3-8b31-4911-bcad-c989a1b7ff40",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "badfeca0-e839-44e0-9f76-dc78785b7f97",
+     0.658,
+     [
+      "direct expansion and hydronic systems",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "592188c6-7212-47bb-ba58-f9361026addc",
+     0.651,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "c0133edf-845a-47bf-968b-bd4a5bd03bbf",
+     0.637,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "d96e25fe-18f2-47bc-9939-bad113934204",
+     0.558,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "615cfc39-797f-4229-8e92-159fcf8f3030",
+     0.453,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "68e8e227-b843-4f2b-8572-9cbe63aada3a",
+     0.16,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "bd2102ea-c8d9-40f6-8327-211450120e96",
+     0.084,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "a8d41cca-3bc9-4d2a-ae09-436dabe86e21",
+     0.083,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "d1072655-88ce-4445-8803-e6273da273e7",
+     0.079,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "2f12b96c-7e14-48aa-89e4-91603879a3a7",
+     0.938,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "539edd73-5c9b-4498-96f2-68a9cd2e6073",
+     0.927,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "b7dce8db-f634-4a19-9ecd-83ed9a0ed15b",
+     0.924,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "89f40647-69e8-427a-8671-8621024311fd",
+     0.877,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "9a8043af-5b1c-4f16-9e00-39416b46f512",
+     0.85,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "f519caf2-a69f-4357-a8b7-d992e4bfdae3",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f2071535-4da0-4253-a548-920d170b80e0",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4e0a7f6e-b546-4cc6-9f8b-53e4fa31a426",
+     0.543,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "829d1376-41bf-4c41-9bc3-62dce647677c",
+     0.965,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+     0.951,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc885179-7a29-483b-995c-515fcda547cd",
+     0.916,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "20afa37b-4b6d-49c1-81c6-2941dd2762ab",
+     0.835,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "c39b8441-359e-4cf9-8a52-c5f6dd918813",
+     0.722,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "935d6f91-60c7-4eec-b6e0-255f96fa37d3",
+     0.719,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "1ae7c07e-7594-4f43-846c-db47698b3164",
+     0.37,
+     [
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "5bf756dd-a54a-47cd-80fe-3418fedd1c51",
+     0.973,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c3ac5c4c-b4b9-4842-b871-43e12cfc0442",
+     0.648,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "46454506-fb7c-4ad7-84e0-d4a6a5589ea1",
+     0.492,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c214d86e-fbb8-45c0-87d4-f2cefc954057",
+     0.968,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "0037c821-2898-4919-b96e-7ed1cd89554c",
+     0.897,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "44d5340c-45df-4478-9e55-2363342a7324",
+     0.922,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "34921476-4b44-4912-bc6b-bc7c47cf69d9",
+     0.686,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "60ab2bf7-c812-4a88-86c0-7c81a9b2f77c",
+     0.872,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "29bfe2cd-f011-4f94-a3aa-f77768e60460",
+     0.864,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "01895f13-1989-4756-80d6-9b9ee19ddb32",
+     0.783,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "fae7e545-5114-43cc-8e83-178e2549ecb9",
+     0.63,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "e2887d71-8ff4-4188-9926-22bdaefa7713",
+     0.328,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "737f8895-46df-4283-8f38-13f3f0fc3b77",
+     0.225,
+     [
+      "validation of dynamic building models"
+     ]
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "course": "energia-nos-edificios",
+   "concurrency": 1,
+   "phrases": 23,
+   "wall_s": 37.78,
+   "estimate_s": 43.5,
+   "per_phrase_s": 1.89,
+   "gpu_s_sum": 34.24,
+   "rerank_s_sum": 34.28,
+   "degraded": false,
+   "rerank": {
+    "ok": 23,
+    "timeout": 0,
+    "turn_limit": 0,
+    "error": 0
+   },
+   "redone": false,
+   "candidates": [
+    [
+     "60032986-43ac-4c26-a830-c825f3fa205a",
+     0.862,
+     [
+      "whole text",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4efb00d2-e8b3-4d13-8ab7-70bc7a0a8af9",
+     0.896,
+     [
+      "whole text",
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc0a45a7-4883-4122-af11-7ca6c45a37c2",
+     0.856,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "555343c3-e580-4b3d-82dc-51af4e1b3b75",
+     0.919,
+     [
+      "whole text",
+      "understand buildings as energy systems"
+     ]
+    ],
+    [
+     "4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+     0.949,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "ce689fb5-2c21-4f96-a4b0-d02d4af35923",
+     0.994,
+     [
+      "whole text",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "9c07b3e2-b919-4594-b6f2-e01df6e9390f",
+     0.707,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "9b5aa426-7daa-4143-8d70-c3623e8c7e60",
+     0.69,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "30685aeb-512f-4517-adc8-63bdc1eefb8e",
+     0.647,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "bf9a2403-850d-4dd3-b266-edaabebc8ab0",
+     0.813,
+     [
+      "whole text",
+      "understand buildings as energy systems",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "ba54cf3c-dd64-48ea-8a9d-ee621a05fb07",
+     0.651,
+     [
+      "whole text",
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "2307b2e5-433d-4168-b486-fddb2b5ce129",
+     0.703,
+     [
+      "whole text",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "63f9a5bc-f070-46a6-bea7-c6b9e9dbacc3",
+     0.976,
+     [
+      "whole text",
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior",
+      "thermal inertia in buildings",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "27ad6528-0914-4049-87c0-2f05791d0e2e",
+     0.528,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "fd082998-8cea-4abc-8504-03f7e4b7088e",
+     0.52,
+     [
+      "whole text"
+     ]
+    ],
+    [
+     "96d901a6-c931-4e8d-b685-a47e1deaaa1b",
+     0.91,
+     [
+      "understand buildings as energy systems",
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "885808f7-f42b-406e-95f2-28efcd45ddda",
+     0.942,
+     [
+      "understand buildings as energy systems",
+      "use dynamic simulation tools for building energy consumption",
+      "relate SCE regulation to building energy objectives",
+      "passive and active energy efficiency solutions",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "8a7252d1-7007-4f16-a56e-225d692cd5fe",
+     0.989,
+     [
+      "apply climate control regulatory constraints",
+      "climatization regulatory framework",
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "b618584f-6bdf-4d8f-89a7-f28c2c95afc2",
+     0.669,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "089ee650-297e-4716-87d1-440743b70a0d",
+     0.527,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "f453b1a6-c7db-4d9d-9ba3-47c45159bfe3",
+     0.385,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "cb21f7c2-6bf6-46b5-a638-ad494e95ffbf",
+     0.349,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "6f5850ea-5785-4e2c-b062-743066fd5bdb",
+     0.234,
+     [
+      "apply climate control regulatory constraints"
+     ]
+    ],
+    [
+     "ffa1d58b-ba09-49bd-a982-e743b2237006",
+     0.996,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software",
+      "thermal inertia in buildings",
+      "energy rehabilitation of existing buildings",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "55cc1f3f-69fc-46ec-b24a-9708f6bd92b4",
+     0.577,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "0ad6d5e8-593f-4191-843c-439b23a468ca",
+     0.997,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "energy rehabilitation of existing buildings",
+      "building energy audits"
+     ]
+    ],
+    [
+     "0823ccef-813f-4f22-afef-ac0d68615e8f",
+     0.95,
+     [
+      "use dynamic simulation tools for building energy consumption",
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "438d5286-1cf8-4013-a1ef-cde62682ff7a",
+     0.596,
+     [
+      "relate SCE regulation to building energy objectives",
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "ecd368bc-6383-4a03-9b61-46e0a94750f7",
+     0.122,
+     [
+      "relate SCE regulation to building energy objectives"
+     ]
+    ],
+    [
+     "83fc0b2b-6cd2-46af-b1ff-d3fc83604c26",
+     0.752,
+     [
+      "relate SCE regulation to building energy objectives",
+      "solar orientation for energy efficiency",
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "f698f8df-b473-40aa-a5c9-033cd892467a",
+     0.438,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "7f4d1dee-bc5a-495a-926b-17b383b8d8fd",
+     0.4,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "1b71f0d0-8e57-44dc-aaa0-3ee6fbb59991",
+     0.321,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "3d3ee5c3-4286-457f-9f76-1704011f7e11",
+     0.294,
+     [
+      "climatization regulatory framework"
+     ]
+    ],
+    [
+     "5d46ca01-f2b4-4d0b-9232-6b8f012c223c",
+     0.849,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "bb2a71c4-ff2e-47cf-ab44-684797a1ee5d",
+     0.824,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "78fef945-17e8-4d56-aab2-8625060ab3d3",
+     0.604,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "cb304338-3a44-4b6f-802b-dfc6c64de109",
+     0.516,
+     [
+      "dynamic simulation theoretical principles",
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "3c42d13b-d6e4-4ed9-bdc4-991251461dc4",
+     0.516,
+     [
+      "dynamic simulation theoretical principles"
+     ]
+    ],
+    [
+     "e36c1f47-3913-4d35-a6ae-fd9a7243483f",
+     0.407,
+     [
+      "building energy simulation software"
+     ]
+    ],
+    [
+     "21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+     0.835,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "76654176-5cc8-4cb3-b307-4ef1b6c2543c",
+     0.543,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "5d3798b0-d3a3-45ef-9df2-8b8756d4d79c",
+     0.52,
+     [
+      "geometry definition and thermal zoning",
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3c1622fc-6c95-4b51-98da-1814ebe6e889",
+     0.608,
+     [
+      "geometry definition and thermal zoning",
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f85c6fbb-51c9-4b3f-adc9-391df4b2da65",
+     0.423,
+     [
+      "geometry definition and thermal zoning"
+     ]
+    ],
+    [
+     "92f8ebaa-da5f-4159-9b33-ac8dc4b9c84e",
+     0.719,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "9edb214e-8940-4260-be9b-a3df0518c87b",
+     0.547,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "29843732-b695-4947-b8ab-2bdc35133ff4",
+     0.342,
+     [
+      "opaque and glazed envelope thermal behavior"
+     ]
+    ],
+    [
+     "3b4f2a64-9884-4f3d-8020-44dc95919a7c",
+     0.884,
+     [
+      "thermal inertia in buildings"
+     ]
+    ],
+    [
+     "e9e57db9-a6ef-4e44-a33c-a022d7c4a17f",
+     0.585,
+     [
+      "thermal inertia in buildings",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+     0.929,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "128f318e-1bc8-4921-821f-b0aad1d98922",
+     0.763,
+     [
+      "centralized and decentralized HVAC solutions"
+     ]
+    ],
+    [
+     "aba2e61d-ef78-45bd-a9bc-392a718d4877",
+     0.835,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems",
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "ab1cb4c3-8a39-4e26-aa53-6e0680eb08dc",
+     0.626,
+     [
+      "centralized and decentralized HVAC solutions",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "95013213-ee67-493b-86d0-e383e0f72482",
+     0.89,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "debd4fe7-58c9-499e-8a7e-b42984afe728",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "02a78cf3-8b31-4911-bcad-c989a1b7ff40",
+     0.863,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "badfeca0-e839-44e0-9f76-dc78785b7f97",
+     0.658,
+     [
+      "direct expansion and hydronic systems",
+      "all-air and indirect HVAC systems"
+     ]
+    ],
+    [
+     "592188c6-7212-47bb-ba58-f9361026addc",
+     0.651,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "c0133edf-845a-47bf-968b-bd4a5bd03bbf",
+     0.637,
+     [
+      "direct expansion and hydronic systems"
+     ]
+    ],
+    [
+     "d96e25fe-18f2-47bc-9939-bad113934204",
+     0.558,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "615cfc39-797f-4229-8e92-159fcf8f3030",
+     0.453,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "68e8e227-b843-4f2b-8572-9cbe63aada3a",
+     0.16,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "bd2102ea-c8d9-40f6-8327-211450120e96",
+     0.084,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "a8d41cca-3bc9-4d2a-ae09-436dabe86e21",
+     0.083,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "d1072655-88ce-4445-8803-e6273da273e7",
+     0.079,
+     [
+      "RECS minimum design requirements"
+     ]
+    ],
+    [
+     "2f12b96c-7e14-48aa-89e4-91603879a3a7",
+     0.938,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "539edd73-5c9b-4498-96f2-68a9cd2e6073",
+     0.927,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "b7dce8db-f634-4a19-9ecd-83ed9a0ed15b",
+     0.924,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "89f40647-69e8-427a-8671-8621024311fd",
+     0.877,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "9a8043af-5b1c-4f16-9e00-39416b46f512",
+     0.85,
+     [
+      "ventilation, pumping, filtration and energy accumulation auxiliary systems"
+     ]
+    ],
+    [
+     "f519caf2-a69f-4357-a8b7-d992e4bfdae3",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "f2071535-4da0-4253-a548-920d170b80e0",
+     0.585,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "4e0a7f6e-b546-4cc6-9f8b-53e4fa31a426",
+     0.543,
+     [
+      "sensitive and latent thermal loads"
+     ]
+    ],
+    [
+     "829d1376-41bf-4c41-9bc3-62dce647677c",
+     0.965,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+     0.951,
+     [
+      "natural and artificial lighting",
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "cc885179-7a29-483b-995c-515fcda547cd",
+     0.916,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "20afa37b-4b6d-49c1-81c6-2941dd2762ab",
+     0.835,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "c39b8441-359e-4cf9-8a52-c5f6dd918813",
+     0.722,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "935d6f91-60c7-4eec-b6e0-255f96fa37d3",
+     0.719,
+     [
+      "natural and artificial lighting"
+     ]
+    ],
+    [
+     "1ae7c07e-7594-4f43-846c-db47698b3164",
+     0.37,
+     [
+      "lighting implications for climate control"
+     ]
+    ],
+    [
+     "5bf756dd-a54a-47cd-80fe-3418fedd1c51",
+     0.973,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c3ac5c4c-b4b9-4842-b871-43e12cfc0442",
+     0.648,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "46454506-fb7c-4ad7-84e0-d4a6a5589ea1",
+     0.492,
+     [
+      "solar orientation for energy efficiency"
+     ]
+    ],
+    [
+     "c214d86e-fbb8-45c0-87d4-f2cefc954057",
+     0.968,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "0037c821-2898-4919-b96e-7ed1cd89554c",
+     0.897,
+     [
+      "passive and active energy efficiency solutions"
+     ]
+    ],
+    [
+     "44d5340c-45df-4478-9e55-2363342a7324",
+     0.922,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "34921476-4b44-4912-bc6b-bc7c47cf69d9",
+     0.686,
+     [
+      "energy rehabilitation of existing buildings"
+     ]
+    ],
+    [
+     "60ab2bf7-c812-4a88-86c0-7c81a9b2f77c",
+     0.872,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "29bfe2cd-f011-4f94-a3aa-f77768e60460",
+     0.864,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "01895f13-1989-4756-80d6-9b9ee19ddb32",
+     0.783,
+     [
+      "building energy audits"
+     ]
+    ],
+    [
+     "fae7e545-5114-43cc-8e83-178e2549ecb9",
+     0.63,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "e2887d71-8ff4-4188-9926-22bdaefa7713",
+     0.328,
+     [
+      "validation of dynamic building models"
+     ]
+    ],
+    [
+     "737f8895-46df-4283-8f38-13f3f0fc3b77",
+     0.225,
+     [
+      "validation of dynamic building models"
+     ]
+    ]
+   ]
+  }
+ ],
+ "summary": {
+  "metodologias-de-avaliacao-em-fisioterapia": {
+   "phrases": 6,
+   "wall_s_x1": [
+    10.67,
+    10.14
+   ],
+   "wall_s_x4": [
+    9.39,
+    9.83
+   ],
+   "speedup": 1.08,
+   "estimate_s": 10.0,
+   "parity": true,
+   "candidates": 35,
+   "degraded": false
+  },
+  "legislacao-e-administracao-urbanistica": {
+   "phrases": 14,
+   "wall_s_x1": [
+    22.09,
+    22.82
+   ],
+   "wall_s_x4": [
+    21.25,
+    21.47
+   ],
+   "speedup": 1.05,
+   "estimate_s": 25.6,
+   "parity": true,
+   "candidates": 74,
+   "degraded": false
+  },
+  "energia-nos-edificios": {
+   "phrases": 23,
+   "wall_s_x1": [
+    37.99,
+    37.78
+   ],
+   "wall_s_x4": [
+    36.14,
+    36.36
+   ],
+   "speedup": 1.05,
+   "estimate_s": 41.5,
+   "parity": true,
+   "candidates": 94,
+   "degraded": false
+  }
+ }
+}
