@@ -9,7 +9,17 @@ session is then read back from Langfuse, with tokens, cost and time.
 
     python eval/prompt_cache.py run --session ~/compiladores_session.json \\
         --out results/<date>_prompt_cache_before.json [--sessions 3]
+    python eval/prompt_cache.py courses --out-before results/<date>_prompt_cache_courses_before.json \\
+        --out-after results/<date>_prompt_cache_courses_after.json [--tag]
     python eval/prompt_cache.py report results/<before>.json results/<after>.json
+
+courses runs the same session on each of the 6 dev courses (courses/*.json, as a pasted
+page) in both arms, interleaved per course, the arm that goes first alternating:
+"after" is the code as it is (CURRENT STATE last), "before" the old order (78cb0cd),
+rebuilt from the same call by moving CURRENT STATE back to the end of the system message
+(the same bytes as the old template). --tag puts a unique random tag at the very start of
+each session's system prompt, so no session can reuse another's cache. Both exist only
+here, as a patch of llm_calls.call: never in the app (docs/prompt_cache_rule.md).
 
 report prints every figure the findings entry quotes, from the files.
 """
@@ -23,6 +33,7 @@ import statistics
 import sys
 import tempfile
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,6 +41,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 OFF_PEAK = datetime(2026, 12, 2, 12, tzinfo=timezone.utc)    # a Wednesday, 12:00 UTC
+COURSES = sorted(p.stem for p in (ROOT / "courses").glob("*.json"))
+# the session's last step: a search on a topic of the course, in Portuguese like the rest
+SEARCH = {"industrial-electronics": "microcontroladores",
+          "maths-and-statistics": "testes de hipóteses",
+          "molecular-cell-biology-labs": "cultura de células",
+          "plurilingual-intercultural-education": "comunicação intercultural",
+          "programming-fundamentals": "depuração de programas",
+          "tourism-economics": "gestão de receitas"}
 
 
 # --- the figures ---------------------------------------------------------------------
@@ -50,6 +69,7 @@ def figures(data: dict) -> dict:
     every = [g for c in conv for g in c]
     return {
         "app_version": data["app_version"],
+        "courses": [s.get("course", "Compiladores") for s in sessions],
         "conversation_generations_per_session": [len(c) for c in conv],
         "per_generation": [[{"input": _input(g), "cached": g["usage"].get("input_cached_tokens", 0),
                              "hit": round(g["usage"].get("input_cached_tokens", 0) / _input(g), 3),
@@ -73,6 +93,8 @@ def figures(data: dict) -> dict:
         "session_cost_off_peak": [round(off_peak(s["generations"]), 6) for s in sessions],
         "prices": sorted({g["price"] for s in sessions for g in s["generations"]}),
         "mean_conversation_seconds": round(statistics.mean(g["seconds"] for g in every), 2),
+        "mean_conversation_seconds_per_session": [round(statistics.mean(g["seconds"] for g in c), 2)
+                                                  for c in conv],
         "median_conversation_seconds": round(statistics.median(g["seconds"] for g in every), 2),
         "grounding_issues": [sum(len(r.get("grounding_issues") or []) for r in s["replies"])
                              for s in sessions],
@@ -93,16 +115,21 @@ def report(before: dict, after: dict) -> dict:
             mean(a["conversation_cost_per_session_off_peak"])],
         "mean_session_cost_off_peak": [mean(b["session_cost_off_peak"]), mean(a["session_cost_off_peak"])],
         "mean_conversation_seconds": [b["mean_conversation_seconds"], a["mean_conversation_seconds"]],
+        "conversation_cost_drop": round(1 - mean(a["conversation_cost_per_session"])
+                                        / mean(b["conversation_cost_per_session"]), 3),
+        "grounding_issues": [sum(b["grounding_issues"]), sum(a["grounding_issues"])],
     }}
 
 
 # --- the sessions ------------------------------------------------------------------------
 
-def one_session(c, sessions, page: str) -> tuple[str, list[dict]]:
-    """The 2 Dec live check's session (docs/tracing.md), unchanged."""
+def one_session(c, page: str, course_name: str = "Compiladores",
+                expected: str = "compiladores\nexpressões regulares",
+                search: str = "análise sintática") -> tuple[str, list[dict]]:
+    """The 2 Dec live check's session (docs/tracing.md); its defaults are Compiladores'."""
     sid = c.post("/api/session", json={"email": "trace-test@test.example", "language": "pt",
-                                       "expected": "compiladores\nexpressões regulares",
-                                       "course_name": "Compiladores"}).json()["session"]
+                                       "expected": expected,
+                                       "course_name": course_name}).json()["session"]
     steps, view = [], {}
 
     def say(step, text, button=None, topic=None):
@@ -122,7 +149,7 @@ def one_session(c, sessions, page: str) -> tuple[str, list[dict]]:
     say("gap check", f"O que falta para {occ}?")
     if topic:
         say("missed-topic chip", topic["text"], "topic", topic["topic"])
-    say("search", "Há alguma competência sobre análise sintática?")
+    say("search", f"Há alguma competência sobre {search}?")
     return sid, steps
 
 
@@ -146,7 +173,38 @@ def read_back(c, sid: str) -> list[dict]:
             for o in gens]
 
 
-def run(session_file: Path, out: Path, n: int) -> None:
+# --- experiment only: the arm and the tag (never in the app) -------------------------------
+
+ARM = {"arm": "after", "tag": None}       # set before each session; sessions run one at a time
+
+
+def experiment_messages(messages: list, arm: str, tag: str | None) -> list:
+    """The conversation call's messages for an arm. "before": CURRENT STATE (the last
+    message) back at the end of the system message, as 78cb0cd sent it. tag: put at the
+    very start of the system prompt."""
+    from langchain_core.messages import SystemMessage
+    msgs = list(messages)
+    if arm == "before":
+        msgs = [SystemMessage(msgs[0].content + "\n\n" + msgs[-1].content), *msgs[1:-1]]
+    if tag:
+        msgs[0] = SystemMessage(f"[session {tag}]\n" + msgs[0].content)
+    return msgs
+
+
+def patch_conversation_call() -> None:
+    from esco_agent import llm_calls
+    real = llm_calls.call
+
+    async def call(llm, messages, name, streamed=False):
+        if name == "conversation":
+            messages = experiment_messages(messages, ARM["arm"], ARM["tag"])
+        return await real(llm, messages, name, streamed)
+    llm_calls.call = call
+
+
+def _app_sessions(plan: list[dict]) -> list[dict]:
+    """Run each planned session ({"page", "arm", "tag", and one_session's arguments})
+    through the real app, then add its replies and its generations from Langfuse."""
     from dotenv import load_dotenv
     load_dotenv(ROOT / ".env")
     os.environ.pop("ESCO_AUTH", None)
@@ -154,18 +212,18 @@ def run(session_file: Path, out: Path, n: int) -> None:
     from fastapi.testclient import TestClient
 
     from esco_agent import tracing
-    from esco_agent.web.app import Sessions, app_version, create_app
+    from esco_agent.web.app import Sessions, create_app
     assert tracing.enabled(), "tracing is off: LANGFUSE_TRACING=1 and the keys in .env"
-    s = json.loads(session_file.read_text(encoding="utf-8"))
-    page = next(m["content"] for m in s["chat"] if m["role"] == "user" and m.get("intake"))
     tmp = Path(tempfile.mkdtemp(prefix="prompt_cache_"))
     sessions = Sessions(results_dir=str(tmp))
     runs = []
     with TestClient(create_app(sessions)) as c:     # the lifespan shuts tracing down at the end
-        for i in range(1, n + 1):
-            print(f"session {i}", flush=True)
-            sid, steps = one_session(c, sessions, page)
-            runs.append({"session": sid, "steps": steps})
+        for p in plan:
+            ARM.update(arm=p.get("arm", "after"), tag=p.get("tag"))
+            print(f"session {len(runs) + 1}/{len(plan)}: {p.get('course', '')} {ARM}", flush=True)
+            sid, steps = one_session(c, p["page"], **p.get("args", {}))
+            runs.append({**{k: p[k] for k in ("course", "arm", "tag") if k in p},
+                         "session": sid, "steps": steps})
     # the replies the teacher saw, with the app's grounding check
     for r in runs:
         saved = json.loads(next((tmp / "sessions").glob(f"*_{r['session'][:6]}.json")).read_text(encoding="utf-8"))
@@ -182,11 +240,47 @@ def run(session_file: Path, out: Path, n: int) -> None:
         last = counts
     for r in runs:
         r["generations"] = read_back(lf, r["session"])
+    return runs
+
+
+def run(session_file: Path, out: Path, n: int) -> None:
+    from esco_agent.web.app import app_version
+    s = json.loads(session_file.read_text(encoding="utf-8"))
+    page = next(m["content"] for m in s["chat"] if m["role"] == "user" and m.get("intake"))
+    runs = _app_sessions([{"page": page}] * n)
     out.write_text(json.dumps({"page": session_file.name, "app_version": app_version(),
                                "linker": "course_lines_rerank", "sessions": runs},
                               indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in figures(json.loads(out.read_text())).items()
                       if k != "per_generation"}, indent=1))
+
+
+def page_of(course: str) -> str:
+    """A dev course as a teacher pastes its page: a title, then each heading and its text."""
+    sections = json.loads((ROOT / "courses" / f"{course}.json").read_text(encoding="utf-8"))
+    return "\n".join([course.replace("-", " ").title()]
+                     + [f"{h}\n{t}" for h, t in sections.items()])
+
+
+def courses(out_before: Path, out_after: Path, tag: bool, names: list[str]) -> None:
+    from esco_agent.web.app import app_version
+    patch_conversation_call()
+    plan = []
+    for i, course in enumerate(names):
+        arms = ("before", "after") if i % 2 == 0 else ("after", "before")
+        name = course.replace("-", " ").title()
+        plan += [{"course": course, "arm": arm, "tag": uuid.uuid4().hex if tag else None,
+                  "page": page_of(course),
+                  "args": {"course_name": name, "expected": "", "search": SEARCH[course]}}
+                 for arm in arms]
+    runs = _app_sessions(plan)
+    meta = {"app_version": app_version(), "linker": "course_lines_rerank", "tagged": tag,
+            "arms": "interleaved per course; before = 78cb0cd's order rebuilt in eval/prompt_cache.py"}
+    for arm, out in (("before", out_before), ("after", out_after)):
+        out.write_text(json.dumps({**meta, "arm": arm, "sessions": [r for r in runs if r["arm"] == arm]},
+                                  indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(report(json.loads(out_before.read_text()), json.loads(out_after.read_text()))["change"],
+                     indent=1))
 
 
 def main() -> None:
@@ -196,6 +290,12 @@ def main() -> None:
     r.add_argument("--session", type=Path, required=True, help="a session file: its page")
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--sessions", type=int, default=3)
+    k = sub.add_parser("courses")
+    k.add_argument("--out-before", type=Path, required=True)
+    k.add_argument("--out-after", type=Path, required=True)
+    k.add_argument("--tag", action="store_true", help="a unique random tag at the start of each "
+                   "session's system prompt (experiment only)")
+    k.add_argument("--courses", nargs="*", default=COURSES)
     p = sub.add_parser("report")
     p.add_argument("before", type=Path)
     p.add_argument("after", type=Path)
@@ -205,6 +305,11 @@ def main() -> None:
             sys.exit(f"{a.out} exists")
         os.environ["LANGFUSE_TRACING"] = "1"
         run(a.session.expanduser(), a.out, a.sessions)
+    elif a.cmd == "courses":
+        if a.out_before.exists() or a.out_after.exists():
+            sys.exit("an output file exists")
+        os.environ["LANGFUSE_TRACING"] = "1"
+        courses(a.out_before, a.out_after, a.tag, a.courses)
     else:
         load = lambda f: json.loads(f.read_text(encoding="utf-8"))
         print(json.dumps(report(load(a.before), load(a.after)), indent=1))

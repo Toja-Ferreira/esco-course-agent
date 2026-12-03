@@ -1,0 +1,40 @@
+"""eval/prompt_cache.py's experiment-only parts: the old order rebuilt, the tag, the pages."""
+
+import sys
+from pathlib import Path
+
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "eval"))
+
+from prompt_cache import COURSES, SEARCH, experiment_messages, page_of  # noqa: E402
+
+from esco_agent.assistant import STATE, SYSTEM  # noqa: E402
+from esco_agent.web.intake import split_page  # noqa: E402
+
+
+def call():
+    return [SystemMessage(SYSTEM.format(language="English")), HumanMessage("<course>"),
+            AIMessage("first answer"), SystemMessage(STATE.format(state="ON THE LIST: none"))]
+
+
+def test_after_is_the_call_unchanged_and_before_is_the_old_order():
+    assert experiment_messages(call(), "after", None) == call()
+    before = experiment_messages(call(), "before", None)
+    assert [m.type for m in before] == ["system", "human", "ai"]
+    assert before[0].content == (SYSTEM.format(language="English") + "\n\nCURRENT STATE\nON THE LIST: none")
+
+
+def test_the_tag_is_at_the_very_start_of_the_system_prompt_in_both_arms():
+    for arm in ("before", "after"):
+        msgs = experiment_messages(call(), arm, "abc123")
+        assert msgs[0].content.startswith("[session abc123]\nYou help a teacher")
+        assert sum("abc123" in m.content for m in msgs) == 1
+
+
+def test_each_dev_course_page_splits_into_its_sections_and_has_a_search_topic():
+    assert len(COURSES) == 6 and set(SEARCH) == set(COURSES)
+    for course in COURSES:
+        kept, _ = split_page(page_of(course))
+        assert list(kept) == ["Learning outcomes", "Contents"], course
