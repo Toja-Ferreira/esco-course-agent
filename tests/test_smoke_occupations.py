@@ -40,4 +40,13 @@ def test_tfidf_rank_matches_the_assistants_search():
         hits = index.search_occupations({u: 1.0 for u in r["query"].split(";")}, k=1)
         assert hits[0].uri == r["occupation"]
     res = report(rows[:200], n_boot=100, seed=0)
-    assert set(res["scorers"]) == {"tfidf", "overlap", "coverage"}
+    assert set(res["scorers"]) == {"tfidf", "tfidf_min2", "overlap", "coverage"}
+
+
+def test_the_min2_rule_never_ranks_the_target_lower():
+    """The target lists every query skill (at least 2), so it always qualifies: only
+    occupations matching one skill are removed above it."""
+    if not (data_dir() / "occupations.parquet").exists():
+        pytest.skip(f"no data in {data_dir()}")
+    rows = run(OccupationIndex(data_dir()), seed=0)
+    assert all(r["tfidf_min2"] <= r["tfidf"] for r in rows)

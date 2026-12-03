@@ -63,6 +63,17 @@ class OccupationHit:
     matched: list[Contribution]        # sorted, largest contribution first
 
 
+MIN_MATCHED_FROM = 3     # with this many skills or more, an occupation must match 2 of them
+
+
+def min_matched_for(n_skills: int) -> int:
+    """How many of the given skills an occupation must list to be ranked: 2 once there
+    are 3 or more, so one shared skill cannot put a far-fetched occupation first (3 Dec
+    audit, finding 10: "import-export specialist in watches and jewellery" for
+    intercultural education, on one transversal skill); else 1."""
+    return 2 if n_skills >= MIN_MATCHED_FROM else 1
+
+
 class OccupationIndex:
     def __init__(self, data: Path):
         data = Path(data)
@@ -142,7 +153,8 @@ class OccupationIndex:
 
     def search_occupations(self, skill_scores: dict[str, float], k: int = 10,
                            isco_prefix: str | None = None,
-                           max_matched: int | None = 5) -> list[OccupationHit]:
+                           max_matched: int | None = 5,
+                           min_matched: int = 1) -> list[OccupationHit]:
         """Rank occupations by TF-IDF cosine with the given skills.
 
         skill_scores: skill URI -> weight (the linker's fused score, or 1.0).
@@ -150,6 +162,8 @@ class OccupationIndex:
                      e.g. "25" (ICT professionals) or "2" (professionals).
         max_matched: how many contributing skills to return per occupation
                      (None = all; then the contributions sum to the score).
+        min_matched: keep only occupations that list at least this many of the
+                     given skills (min_matched_for: 2 once there are 3 or more).
         Skills that no occupation lists are ignored.
         """
         q = np.zeros(len(self.skill_uris))
@@ -164,6 +178,9 @@ class OccupationIndex:
 
         scores = self.matrix @ q
         keep = scores > 0
+        if min_matched > 1:
+            cols = np.flatnonzero(q)
+            keep &= np.asarray((self.matrix[:, cols] != 0).sum(axis=1)).ravel() >= min_matched
         if isco_prefix:
             keep &= np.char.startswith(
                 np.asarray([self.isco_group[u] for u in self.occ_uris], dtype=str),

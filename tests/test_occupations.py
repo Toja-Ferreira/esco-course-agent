@@ -92,3 +92,21 @@ def test_end_to_end_database_course(index):
         print(f"  {o.score:.3f}  {o.label}  (ISCO {o.isco_group})  <- "
               + ", ".join(c.skill_label for c in o.matched[:3]))
     assert any("database" in o.label.lower() for o in occs)
+
+
+def test_min_matched_keeps_only_occupations_listing_that_many_of_the_skills(index, relations):
+    """3 Dec audit, finding 10: one shared skill could rank a far-fetched occupation first."""
+    from esco_core.occupations import min_matched_for
+    assert [min_matched_for(n) for n in (1, 2, 3, 10)] == [1, 1, 2, 2]
+    # two skills of one occupation (so some occupation lists both) and ten others
+    ess = relations[relations["relationType"] == "essential"]
+    first = ess["occupationUri"].iloc[0]
+    skills = list(ess.loc[ess["occupationUri"] == first, "skillUri"][:2]) + list(
+        relations["skillUri"].drop_duplicates().sample(10, random_state=2))
+    every = index.search_occupations({s: 1.0 for s in skills}, k=3000, max_matched=None)
+    two = index.search_occupations({s: 1.0 for s in skills}, k=3000, max_matched=None, min_matched=2)
+    assert two and len(two) < len(every)
+    assert all(len(h.matched) >= 2 for h in two)
+    assert {h.uri for h in every if len(h.matched) >= 2} == {h.uri for h in two}
+    # the order of those that remain is unchanged
+    assert [h.uri for h in every if len(h.matched) >= 2] == [h.uri for h in two]

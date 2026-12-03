@@ -6,6 +6,9 @@ them (rounded down, at least 1) is used as the query, each with weight 1. We rec
 where the occupation itself ranks among all 3,039 under three scorers:
 
   tfidf     the assistant's search (TF-IDF cosine; essential 1.0, optional 0.5)
+  tfidf_min2  the same, keeping only occupations that list at least
+            occupations.min_matched_for(query size) of the query skills (2 from 3 skills
+            up; 3 Dec), falling back to tfidf if none does
   overlap   how many query skills the occupation lists (essential or optional)
   coverage  overlap / number of skills the occupation lists
 
@@ -26,10 +29,10 @@ from pathlib import Path
 import numpy as np
 from scipy import sparse
 
-from esco_core.occupations import OccupationIndex
+from esco_core.occupations import OccupationIndex, min_matched_for
 
 MIN_ESSENTIAL = 4          # a half of fewer than 2 skills says little
-SCORERS = ("tfidf", "overlap", "coverage")
+SCORERS = ("tfidf", "tfidf_min2", "overlap", "coverage")
 
 
 def rank_of(scores: np.ndarray, target: int) -> float:
@@ -85,12 +88,15 @@ def run(index: OccupationIndex, seed: int = 0) -> list[dict]:
         qb = np.zeros(len(index.skill_uris)); qb[cols_q] = 1.0
         overlap = binary @ qb
         coverage = overlap / n_listed
+        kept = overlap >= min_matched_for(len(cols_q))
+        tfidf_min2 = np.where(kept, tfidf, 0.0) if kept.any() else tfidf
 
         t = occ_pos[occ]
         out.append({"occupation": occ, "label": index.occ_label.get(occ, occ),
                     "n_essential": len(skills), "n_query": len(cols_q),
                     "query": ";".join(index.skill_uris[cols_q]),
-                    "tfidf": rank_of(tfidf, t), "overlap": rank_of(overlap, t),
+                    "tfidf": rank_of(tfidf, t), "tfidf_min2": rank_of(tfidf_min2, t),
+                    "overlap": rank_of(overlap, t),
                     "coverage": rank_of(coverage, t)})
     return out
 
@@ -105,7 +111,7 @@ def report(rows: list[dict], n_boot: int, seed: int) -> dict:
         res["scorers"][s] = {m: {"value": v, "ci95": bootstrap(ranks[s], lambda x, m=m: metrics(x)[m],
                                                                n_boot, rng)}
                              for m, v in point.items()}
-    for base in ("overlap", "coverage"):
+    for base in ("tfidf_min2", "overlap", "coverage"):
         diff = 1.0 / ranks["tfidf"] - 1.0 / ranks[base]       # paired, per occupation
         res["mrr_difference"][f"tfidf-{base}"] = {
             "value": float(diff.mean()), "ci95": bootstrap(diff, np.mean, n_boot, rng)}

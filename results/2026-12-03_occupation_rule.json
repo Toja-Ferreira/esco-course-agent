@@ -1,0 +1,749 @@
+[
+ {
+  "course": "compiladores",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "data quality specialist",
+    "isco": "2519",
+    "score": 0.232,
+    "matched": [
+     "utilise regular expressions"
+    ]
+   },
+   "after": {
+    "label": "data quality specialist",
+    "isco": "2519",
+    "score": 0.232,
+    "matched": [
+     "utilise regular expressions"
+    ]
+   }
+  },
+  "all": {
+   "skills": 5,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "battery simulation engineer",
+    "isco": "2151",
+    "score": 0.296,
+    "matched": [
+     "algorithms",
+     "computer programming"
+    ]
+   },
+   "after": {
+    "label": "battery simulation engineer",
+    "isco": "2151",
+    "score": 0.296,
+    "matched": [
+     "algorithms",
+     "computer programming"
+    ]
+   }
+  }
+ },
+ {
+  "course": "industrial-electronics",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "avionics inspector",
+    "isco": "3114",
+    "score": 0.199,
+    "matched": [
+     "operate electronic measuring instruments"
+    ]
+   },
+   "after": {
+    "label": "avionics inspector",
+    "isco": "3114",
+    "score": 0.199,
+    "matched": [
+     "operate electronic measuring instruments"
+    ]
+   }
+  },
+  "all": {
+   "skills": 27,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "electronic equipment inspector",
+    "isco": "7543",
+    "score": 0.284,
+    "matched": [
+     "electronic components",
+     "electronic test procedures",
+     "electrical testing methods",
+     "measure electrical characteristics",
+     "test electronic units",
+     "use measurement instruments",
+     "use testing equipment"
+    ]
+   },
+   "after": {
+    "label": "electronic equipment inspector",
+    "isco": "7543",
+    "score": 0.284,
+    "matched": [
+     "electronic components",
+     "electronic test procedures",
+     "electrical testing methods",
+     "measure electrical characteristics",
+     "test electronic units",
+     "use measurement instruments",
+     "use testing equipment"
+    ]
+   }
+  }
+ },
+ {
+  "course": "maths-and-statistics",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "mathematics teacher at secondary school",
+    "isco": "2330",
+    "score": 0.196,
+    "matched": [
+     "curriculum objectives",
+     "mathematics"
+    ]
+   },
+   "after": {
+    "label": "mathematics teacher at secondary school",
+    "isco": "2330",
+    "score": 0.196,
+    "matched": [
+     "curriculum objectives",
+     "mathematics"
+    ]
+   }
+  },
+  "all": {
+   "skills": 28,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "mathematician",
+    "isco": "2120",
+    "score": 0.304,
+    "matched": [
+     "study the relationships between quantities",
+     "algebra",
+     "communicate mathematical information",
+     "numerical sequences",
+     "mathematical modelling",
+     "execute analytical mathematical calculations",
+     "quantitative analysis",
+     "statistics",
+     "mathematics",
+     "apply statistical analysis techniques"
+    ]
+   },
+   "after": {
+    "label": "mathematician",
+    "isco": "2120",
+    "score": 0.304,
+    "matched": [
+     "study the relationships between quantities",
+     "algebra",
+     "communicate mathematical information",
+     "numerical sequences",
+     "mathematical modelling",
+     "execute analytical mathematical calculations",
+     "quantitative analysis",
+     "statistics",
+     "mathematics",
+     "apply statistical analysis techniques"
+    ]
+   }
+  }
+ },
+ {
+  "course": "molecular-cell-biology-labs",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "botanicals specialist",
+    "isco": "2131",
+    "score": 0.183,
+    "matched": [
+     "laboratory-based sciences"
+    ]
+   },
+   "after": {
+    "label": "botanicals specialist",
+    "isco": "2131",
+    "score": 0.183,
+    "matched": [
+     "laboratory-based sciences"
+    ]
+   }
+  },
+  "all": {
+   "skills": 33,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "bacteriology technician",
+    "isco": "3141",
+    "score": 0.328,
+    "matched": [
+     "use laboratory equipment",
+     "assist in the production of laboratory documentation",
+     "molecular biology",
+     "analyse experimental laboratory data",
+     "apply safety procedures in laboratory",
+     "laboratory techniques",
+     "biology",
+     "perform laboratory tests",
+     "apply scientific methods",
+     "life sciences",
+     "perform scientific research"
+    ]
+   },
+   "after": {
+    "label": "bacteriology technician",
+    "isco": "3141",
+    "score": 0.328,
+    "matched": [
+     "use laboratory equipment",
+     "assist in the production of laboratory documentation",
+     "molecular biology",
+     "analyse experimental laboratory data",
+     "apply safety procedures in laboratory",
+     "laboratory techniques",
+     "biology",
+     "perform laboratory tests",
+     "apply scientific methods",
+     "life sciences",
+     "perform scientific research"
+    ]
+   }
+  }
+ },
+ {
+  "course": "plurilingual-intercultural-education",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "import export specialist in watches and jewellery",
+    "isco": "3331",
+    "score": 0.156,
+    "matched": [
+     "build rapport with people from different cultural backgrounds"
+    ]
+   },
+   "after": {
+    "label": "import export specialist in watches and jewellery",
+    "isco": "3331",
+    "score": 0.156,
+    "matched": [
+     "build rapport with people from different cultural backgrounds"
+    ]
+   }
+  },
+  "all": {
+   "skills": 18,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "modern languages teacher secondary school",
+    "isco": "2330",
+    "score": 0.233,
+    "matched": [
+     "modern languages",
+     "language teaching methods",
+     "ethnolinguistics",
+     "apply intercultural teaching strategies",
+     "apply teaching strategies"
+    ]
+   },
+   "after": {
+    "label": "modern languages teacher secondary school",
+    "isco": "2330",
+    "score": 0.233,
+    "matched": [
+     "modern languages",
+     "language teaching methods",
+     "ethnolinguistics",
+     "apply intercultural teaching strategies",
+     "apply teaching strategies"
+    ]
+   }
+  }
+ },
+ {
+  "course": "programming-fundamentals",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "web designer",
+    "isco": "2166",
+    "score": 0.185,
+    "matched": [
+     "web programming"
+    ]
+   },
+   "after": {
+    "label": "web designer",
+    "isco": "2166",
+    "score": 0.185,
+    "matched": [
+     "web programming"
+    ]
+   }
+  },
+  "all": {
+   "skills": 23,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "webmaster",
+    "isco": "3514",
+    "score": 0.35,
+    "matched": [
+     "maintain responsive design",
+     "implement front-end website design",
+     "style sheet languages",
+     "web programming",
+     "use scripting programming",
+     "use markup languages",
+     "CSS",
+     "data models",
+     "World Wide Web Consortium standards",
+     "ASP.NET",
+     "Java (computer programming)",
+     "PHP",
+     "JavaScript",
+     "computer programming"
+    ]
+   },
+   "after": {
+    "label": "webmaster",
+    "isco": "3514",
+    "score": 0.35,
+    "matched": [
+     "maintain responsive design",
+     "implement front-end website design",
+     "style sheet languages",
+     "web programming",
+     "use scripting programming",
+     "use markup languages",
+     "CSS",
+     "data models",
+     "World Wide Web Consortium standards",
+     "ASP.NET",
+     "Java (computer programming)",
+     "PHP",
+     "JavaScript",
+     "computer programming"
+    ]
+   }
+  }
+ },
+ {
+  "course": "tourism-economics",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "financial analyst",
+    "isco": "2413",
+    "score": 0.193,
+    "matched": [
+     "microeconomics"
+    ]
+   },
+   "after": {
+    "label": "financial analyst",
+    "isco": "2413",
+    "score": 0.193,
+    "matched": [
+     "microeconomics"
+    ]
+   }
+  },
+  "all": {
+   "skills": 13,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "financial analyst",
+    "isco": "2413",
+    "score": 0.234,
+    "matched": [
+     "macroeconomics",
+     "microeconomics",
+     "consider economic criteria in decision making",
+     "economics"
+    ]
+   },
+   "after": {
+    "label": "financial analyst",
+    "isco": "2413",
+    "score": 0.234,
+    "matched": [
+     "macroeconomics",
+     "microeconomics",
+     "consider economic criteria in decision making",
+     "economics"
+    ]
+   }
+  }
+ },
+ {
+  "course": "fundamentos-do-design",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "interior planner",
+    "isco": "3432",
+    "score": 0.265,
+    "matched": [
+     "conduct research on trends in design",
+     "keep up-to-date to design industry trends"
+    ]
+   },
+   "after": {
+    "label": "interior planner",
+    "isco": "3432",
+    "score": 0.265,
+    "matched": [
+     "conduct research on trends in design",
+     "keep up-to-date to design industry trends"
+    ]
+   }
+  },
+  "all": {
+   "skills": 15,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "interior planner",
+    "isco": "3432",
+    "score": 0.192,
+    "matched": [
+     "create new concepts",
+     "conduct research on trends in design",
+     "keep up-to-date to design industry trends"
+    ]
+   },
+   "after": {
+    "label": "interior planner",
+    "isco": "3432",
+    "score": 0.192,
+    "matched": [
+     "create new concepts",
+     "conduct research on trends in design",
+     "keep up-to-date to design industry trends"
+    ]
+   }
+  }
+ },
+ {
+  "course": "legislacao-e-administracao-urbanistica",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "land planner",
+    "isco": "2164",
+    "score": 0.303,
+    "matched": [
+     "urban planning law",
+     "urban planning"
+    ]
+   },
+   "after": {
+    "label": "land planner",
+    "isco": "2164",
+    "score": 0.303,
+    "matched": [
+     "urban planning law",
+     "urban planning"
+    ]
+   }
+  },
+  "all": {
+   "skills": 13,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "real estate surveyor",
+    "isco": "3315",
+    "score": 0.279,
+    "matched": [
+     "perform property market research",
+     "real estate market",
+     "property law",
+     "cadastral taxation"
+    ]
+   },
+   "after": {
+    "label": "real estate surveyor",
+    "isco": "3315",
+    "score": 0.279,
+    "matched": [
+     "perform property market research",
+     "real estate market",
+     "property law",
+     "cadastral taxation"
+    ]
+   }
+  }
+ },
+ {
+  "course": "quimica-de-materiais-agro-florestais",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "wood technology engineer",
+    "isco": "2149",
+    "score": 0.263,
+    "matched": [
+     "chemistry of wood",
+     "paper chemistry"
+    ]
+   },
+   "after": {
+    "label": "wood technology engineer",
+    "isco": "2149",
+    "score": 0.263,
+    "matched": [
+     "chemistry of wood",
+     "paper chemistry"
+    ]
+   }
+  },
+  "all": {
+   "skills": 10,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "paper engineer",
+    "isco": "2145",
+    "score": 0.263,
+    "matched": [
+     "paper chemistry",
+     "paper production processes",
+     "types of pulp"
+    ]
+   },
+   "after": {
+    "label": "paper engineer",
+    "isco": "2145",
+    "score": 0.263,
+    "matched": [
+     "paper chemistry",
+     "paper production processes",
+     "types of pulp"
+    ]
+   }
+  }
+ },
+ {
+  "course": "metodologias-de-avaliacao-em-fisioterapia",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "clinical informatics manager",
+    "isco": "1342",
+    "score": 0.121,
+    "matched": [
+     "use clinical assessment techniques"
+    ]
+   },
+   "after": {
+    "label": "clinical informatics manager",
+    "isco": "1342",
+    "score": 0.121,
+    "matched": [
+     "use clinical assessment techniques"
+    ]
+   }
+  },
+  "all": {
+   "skills": 4,
+   "min_matched": 2,
+   "fell_back": true,
+   "note": true,
+   "before": {
+    "label": "biomedical scientist advanced",
+    "isco": "2269",
+    "score": 0.102,
+    "matched": [
+     "make clinical decisions"
+    ]
+   },
+   "after": {
+    "label": "biomedical scientist advanced",
+    "isco": "2269",
+    "score": 0.102,
+    "matched": [
+     "make clinical decisions"
+    ]
+   }
+  }
+ },
+ {
+  "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "quantity surveyor",
+    "isco": "2149",
+    "score": 0.172,
+    "matched": [
+     "building construction principles"
+    ]
+   },
+   "after": {
+    "label": "quantity surveyor",
+    "isco": "2149",
+    "score": 0.172,
+    "matched": [
+     "building construction principles"
+    ]
+   }
+  },
+  "all": {
+   "skills": 13,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "document management officer",
+    "isco": "1349",
+    "score": 0.159,
+    "matched": [
+     "facilitate access to information",
+     "organise information",
+     "develop classification systems"
+    ]
+   },
+   "after": {
+    "label": "document management officer",
+    "isco": "1349",
+    "score": 0.159,
+    "matched": [
+     "facilitate access to information",
+     "organise information",
+     "develop classification systems"
+    ]
+   }
+  }
+ },
+ {
+  "course": "energia-nos-edificios",
+  "audit": {
+   "skills": 2,
+   "min_matched": 1,
+   "fell_back": false,
+   "note": true,
+   "before": {
+    "label": "insulation supervisor",
+    "isco": "3123",
+    "score": 0.287,
+    "matched": [
+     "design building envelope systems",
+     "energy performance of buildings"
+    ]
+   },
+   "after": {
+    "label": "insulation supervisor",
+    "isco": "3123",
+    "score": 0.287,
+    "matched": [
+     "design building envelope systems",
+     "energy performance of buildings"
+    ]
+   }
+  },
+  "all": {
+   "skills": 36,
+   "min_matched": 2,
+   "fell_back": false,
+   "note": false,
+   "before": {
+    "label": "heating, ventilation, air conditioning engineer",
+    "isco": "2144",
+    "score": 0.215,
+    "matched": [
+     "design heating and cooling emission systems",
+     "assess heating and cooling systems",
+     "determine appropriate heating and cooling system",
+     "domestic cooling systems",
+     "heating, ventilation, air conditioning and refrigeration parts",
+     "distribution of heating cooling and hot water",
+     "design passive energy measures",
+     "ventilation systems",
+     "domestic heating systems"
+    ]
+   },
+   "after": {
+    "label": "heating, ventilation, air conditioning engineer",
+    "isco": "2144",
+    "score": 0.215,
+    "matched": [
+     "design heating and cooling emission systems",
+     "assess heating and cooling systems",
+     "determine appropriate heating and cooling system",
+     "domestic cooling systems",
+     "heating, ventilation, air conditioning and refrigeration parts",
+     "distribution of heating cooling and hot water",
+     "design passive energy measures",
+     "ventilation systems",
+     "domestic heating systems"
+    ]
+   }
+  }
+ }
+]

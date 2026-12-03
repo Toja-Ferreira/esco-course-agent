@@ -92,10 +92,12 @@ def format_first_answer(linked: dict, occ: dict) -> str:
 
 
 # What the LLM sees of the MCP server: its three ESCO tools as they were before the
-# linker profiles. linker_status (for /api/health) and link_text's profile and
-# rerank_budget_s (set by the agent's code, never by the model) are left out.
+# linker profiles. linker_status (for /api/health), link_text's profile and
+# rerank_budget_s and search_occupations' min_matched (set by the agent's code, never
+# by the model) are left out.
 LLM_TOOLS = ("link_text", "search_occupations", "get_occupation_skills")
-HIDDEN_ARGS = {"link_text": ("profile", "rerank_budget_s")}
+HIDDEN_ARGS = {"link_text": ("profile", "rerank_budget_s"),
+               "search_occupations": ("min_matched",)}
 
 
 def llm_tools(mcp_tools: list) -> list:

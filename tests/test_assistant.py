@@ -42,9 +42,14 @@ async def link(text, k):
     return [ESCO["prog"], ESCO["test"], ESCO["cpp"]]
 
 
-async def search_occupations(skill_ids, isco_prefix, k):
+async def search_occupations(skill_ids, isco_prefix, k, min_matched=1):
     searches.append((skill_ids, isco_prefix))
-    return [o for o in OCCUPATIONS if not isco_prefix or o["isco_group"].startswith(isco_prefix)]
+    min_seen.append(min_matched)
+    return [o for o in OCCUPATIONS if (not isco_prefix or o["isco_group"].startswith(isco_prefix))
+            and len(o.get("top_matching_skills") or [None]) >= min_matched]
+
+
+min_seen = []
 
 
 async def get_occupation_skills(occupation_id):
@@ -791,3 +796,26 @@ def test_current_state_is_rendered_once_per_turn():
     on_list = lambda system: system.split("ON THE LIST:")[1].split("SUGGESTED, UNDECIDED")[0]
     assert "computer programming" not in on_list(second)
     assert "1. computer programming" in on_list(next_turn)  # the next turn sees the change
+
+
+def test_occupations_need_two_matched_skills_from_three_and_a_short_list_gets_a_note():
+    """3 Dec audit, finding 10. The fake's occupations each match at most one skill, so
+    with 3 skills none qualifies and the ranking falls back to one shared skill."""
+    agent = Agent(call("update_skill_list", accept=[1]), AIMessage("."),
+                  call("find_occupations"), AIMessage("."))
+    min_seen.clear()
+    *_, s = run(agent, ["keep 1", "jobs?"])
+    out = last_result(s)
+    assert min_seen == [1] and "only 1 skill" in out["note"] and "far-fetched" in out["note"]
+    assert s["events"][-1]["min_matched"] == 1 and s["events"][-1]["fell_back_to_one"] is False
+
+    agent = Agent(call("update_skill_list", accept=[1, 2]), AIMessage("."),
+                  call("find_skills", topic="Linux"), AIMessage("."),
+                  call("update_skill_list", accept=[3]), AIMessage("."),
+                  call("find_occupations"), AIMessage("."))
+    min_seen.clear()
+    *_, s = run(agent, ["keep 1 and 2", "anything on Linux?", "keep 3", "jobs?"])
+    assert sum(k["status"] == "accepted" for k in s["known"]) == 3
+    assert min_seen == [2, 1]                          # none matched 2: the ranking on one
+    assert s["events"][-1]["fell_back_to_one"] is True and s["events"][-1]["min_matched"] == 1
+    assert [o["label"] for o in last_result(s)["occupations"]][0] == "software developer"

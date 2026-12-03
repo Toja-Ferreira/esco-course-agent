@@ -65,6 +65,7 @@ from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
 from esco_agent import linker_use, llm_calls, names, tracing, usage
+from esco_core.occupations import min_matched_for
 from esco_agent.coverage import split_sentences
 from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
                                 propose_queries, suggest_skills)
@@ -73,6 +74,7 @@ SKILL_URI = "http://data.europa.eu/esco/skill/"
 FIND_K = 8          # ESCO skills fetched per "anything on X?" search
 SHOW_NOT_IN_TEXT = 5  # unsupported results reported per search
 OCCUPATIONS_K = 8
+FEW_SKILLS = 5          # below this many skills on the list, the occupation ranking gets a note
 MAX_CHANGE_CHARS = 500
 ALSO_K = 10              # candidates searched in an accepted text change
 
@@ -748,8 +750,15 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                               "skills on the list, so the teacher has to keep some first")
         prefix = isco_prefix.strip() if isinstance(isco_prefix, str) and isco_prefix.strip() else None
         progress("find_occupations", isco_prefix=prefix)
-        occupations = await esco.search_occupations([s["id"] for s in accepted], prefix,
-                                                    OCCUPATIONS_K)
+        ids = [s["id"] for s in accepted]
+        # with 3 or more skills, an occupation must match at least 2 (min_matched_for);
+        # if none does, the ranking on any one skill, as before
+        need = min_matched_for(len(ids))
+        occupations = await (esco.search_occupations(ids, prefix, OCCUPATIONS_K, min_matched=need)
+                             if need > 1 else esco.search_occupations(ids, prefix, OCCUPATIONS_K))
+        fell_back = need > 1 and not occupations
+        if fell_back:
+            occupations = await esco.search_occupations(ids, prefix, OCCUPATIONS_K)
         # each occupation's ESCO description and essential skills, for its card (a lookup
         # in ESCO, no LLM call); the page marks which are on the list
         details = await asyncio.gather(*(esco.get_occupation_skills(o["id"]) for o in occupations))
@@ -767,10 +776,16 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                  for r, o in enumerate(occupations, 1)]
         event = {"t": _now(), "type": "occupations", "isco_prefix": prefix,
                  "from_skills": [s["id"] for s in accepted],
+                 "min_matched": 1 if fell_back else need, "fell_back_to_one": fell_back,
                  "occupations": [o["id"] for o in occupations]}
         out = {"ranked_from": f"the {len(accepted)} skills on the list", "occupations": shown}
         if not shown:
             out["note"] = "no occupation matched" + (f" within ISCO {prefix}" if prefix else "")
+        elif len(accepted) < FEW_SKILLS:
+            out["note"] = (f"The list has only {len(accepted)} skill{'s' if len(accepted) != 1 else ''}: "
+                           "an occupation can rank high on a single shared skill, so the ranking may "
+                           "be far-fetched. Say so in one short sentence, and that keeping more "
+                           "skills gives a better ranking.")
         return out, [event]
 
     async def check_occupation_gap(w, occupation=None):
@@ -1180,8 +1195,8 @@ def esco_from_mcp(mcp_tools: list) -> Esco:
         linker_use.record(result.get("linker"))
         return result["skills"]
 
-    async def search_occupations(skill_ids, isco_prefix, k):
-        call = {"skill_ids": skill_ids, "k": k}
+    async def search_occupations(skill_ids, isco_prefix, k, min_matched=1):
+        call = {"skill_ids": skill_ids, "k": k, **({"min_matched": min_matched} if min_matched > 1 else {})}
         if isco_prefix:
             call["isco_prefix"] = isco_prefix
         return parse_tool_result(await mcp["search_occupations"].ainvoke(call))["occupations"]

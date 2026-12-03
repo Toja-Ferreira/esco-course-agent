@@ -147,7 +147,7 @@ def linker_status() -> dict:
 
 @mcp.tool()
 def search_occupations(skill_ids: list[str], weights: list[float] | None = None,
-                       isco_prefix: str | None = None, k: int = 10) -> dict:
+                       isco_prefix: str | None = None, k: int = 10, min_matched: int = 1) -> dict:
     """Rank ESCO occupations by how well they match a set of ESCO skills.
 
     skill_ids: ids from link_text or get_occupation_skills.
@@ -163,6 +163,7 @@ def search_occupations(skill_ids: list[str], weights: list[float] | None = None,
     most to it, with whether the occupation lists that skill as essential or
     optional. Use those to explain why an occupation matched.
     """
+    # Not in the docstring: min_matched, set by the agent's code (occupations.min_matched_for)
     if not skill_ids:
         raise ToolError("skill_ids is empty")
     if weights is not None and len(weights) != len(skill_ids):
@@ -185,7 +186,7 @@ def search_occupations(skill_ids: list[str], weights: list[float] | None = None,
         raise ToolError(f"none of these are ESCO skill ids: {unknown}")
 
     hits = occ.search_occupations(scores, k=k, isco_prefix=isco_prefix,
-                                  max_matched=3)
+                                  max_matched=3, min_matched=max(1, int(min_matched)))
     out = {"occupations": [
         {"id": _short(h.uri), "label": h.label, "isco_group": h.isco_group,
          "score": round(h.score, 3),
