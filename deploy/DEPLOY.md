@@ -127,6 +127,12 @@ be linked to each other.
 > A plain `docker compose up -d` (or `up -d --build`) starts the container without the
 > GPU. The reranker then fails to load, and the study's linker (course_lines_rerank) falls
 > back to default without stopping the app. Check `/api/health` after every restart.
+
+> **Start-up takes about 45 s (since 3 Dec 2026).** Before it accepts sessions, the app
+> starts the ESCO server and runs one warm-up search, so the first teacher does not wait
+> ~40 s for it. Until then the port does not answer (nginx gives 502): wait about a
+> minute after `up -d` before checking. `/api/health` then shows the warm-up's outcome
+> under `warm_up` (`ok`, and the seconds it took).
 > Apply the same two `-f` options to the update, stop and restart commands below.
 
 - Update: `git pull && GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build`.
