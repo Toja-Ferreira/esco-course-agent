@@ -1,0 +1,694 @@
+{
+ "app_version": {
+  "commit": "d8450a6",
+  "code": "41d8786f8aaa"
+ },
+ "linker": "course_lines_rerank",
+ "runs": [
+  {
+   "arm": "before",
+   "course": "compiladores",
+   "session": "530526bfed57417a96005dec63db1af3",
+   "steps": [
+    {
+     "step": "first turn",
+     "status": 200,
+     "seconds": 32.7
+    },
+    {
+     "step": "why 2",
+     "status": 200,
+     "seconds": 1.4
+    },
+    {
+     "step": "keep 1 and 3, remove 2",
+     "status": 200,
+     "seconds": 2.3
+    },
+    {
+     "step": "why 4",
+     "status": 200,
+     "seconds": 1.6
+    },
+    {
+     "step": "occupations",
+     "status": 200,
+     "seconds": 2.1
+    }
+   ],
+   "first_answer_chars": 1458,
+   "skills": 4,
+   "why_2": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 2,
+    "skill": "programação informática"
+   },
+   "why_4": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 4,
+    "skill": "pensar de forma analítica"
+   },
+   "keep_remove": {
+    "1": "accepted",
+    "2": "rejected",
+    "3": "accepted"
+   },
+   "grounding_issues": [],
+   "replies": {
+    "why 2": "A número 2 é **programação informática** [knowledge], com a definição ESCO: \"As técnicas e os princípios de desenvolvimento de software, como análise, algoritmos, codificação, teste e compilação de paradigmas de programação (por exemplo, programação orientada por objetos, programação funcional) e de linguagens de programação.\"\n\nFrases da unidade curricular que a suportam, palavra por palavra:\n- \"Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\" (Objectives)\n- \"Be able to design and implement syntax-directed translators, including compilers.\" (Learning outcomes)\n\nFoi encontrada pela análise do texto completo da unidade curricular: o desenho e a implementação de tradutores e compiladores com ANTLR4 corresponde aos princípios de desenvolvimento de software e de compilação descritos na definição.\n\nQuer mantê-la na lista?",
+    "keep 1 and 3, remove 2": "Feito: a lista fica com **1. utilizar expressões regulares** e **3. algoritmos**; a 2 foi removida.\n\nNota: a página da unidade curricular afirma o que a UC não ensina. Estas frases continuam lá e convém atualizá-las para corresponderem ao que é lecionado:\n- \"Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\" (Objectives)\n- \"Be able to design and implement syntax-directed translators, including compilers.\" (Learning outcomes)\n- \"Syntax-directed translations\", \"Code generation\" e \"Intermediate-code generation\" (Contents)\n\nQuer que sugira texto para corrigir essas secções?",
+    "why 4": "A número 4 é **pensar de forma analítica** [skill/competence], com a definição ESCO: \"Apresentar pensamentos com lógica e raciocínio, a fim de identificar os pontos fortes e fracos de soluções alternativas, conclusões ou abordagens a problemas.\"\n\nFrases da unidade curricular que a suportam, palavra por palavra:\n- \"Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\" (Objectives)\n- \"Be able to work with context free grammars, both at the interpretation and design levels.\" (Objectives)\n\nFoi encontrada pela análise do texto da unidade curricular: trabalhar com linguagens regulares e com gramáticas independentes do contexto, ao nível da interpretação e do desenho, implica comparar e avaliar soluções alternativas.\n\nEstá como sugestão por decidir. Quer mantê-la na lista ou removê-la?",
+    "occupations": "Com base nas 2 competências da lista, as ocupações mais relacionadas são:\n\n1. Especialista em qualidade de dados\n2. engenheiro de simulação de baterias/engenheira de simulação de baterias\n3. programador de Internet das Coisas/programadora de Internet das Coisas\n4. Engenheiro da linguagem/Engenheira da linguagem\n5. Engenheiro de aplicações/Engenheira de aplicações\n6. engenheiro de inteligência artificial/engenheira de inteligência artificial\n7. Praça de engenharia militar\n8. especialista em condução autónoma\n\nAtenção: a lista tem apenas 2 competências, por isso uma ocupação pode subir só por partilhar uma delas e o ranking pode ser pouco fiável; manter mais competências dá um ranking melhor. Quer ver o que falta a alguma destas ocupações?"
+   },
+   "calls": [
+    {
+     "arm": "before",
+     "course": "compiladores",
+     "turn": "why 2",
+     "input_tokens": 3732,
+     "cached": 0,
+     "system_chars": 7581,
+     "history_chars": 3205
+    },
+    {
+     "arm": "before",
+     "course": "compiladores",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 3961,
+     "cached": 3712,
+     "system_chars": 7581,
+     "history_chars": 4158
+    },
+    {
+     "arm": "before",
+     "course": "compiladores",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 4073,
+     "cached": 1024,
+     "system_chars": 7031,
+     "history_chars": 4762
+    },
+    {
+     "arm": "before",
+     "course": "compiladores",
+     "turn": "why 4",
+     "input_tokens": 4238,
+     "cached": 4096,
+     "system_chars": 7031,
+     "history_chars": 5416
+    },
+    {
+     "arm": "before",
+     "course": "compiladores",
+     "turn": "occupations",
+     "input_tokens": 4460,
+     "cached": 4224,
+     "system_chars": 7031,
+     "history_chars": 6343
+    },
+    {
+     "arm": "before",
+     "course": "compiladores",
+     "turn": "occupations",
+     "input_tokens": 5113,
+     "cached": 1408,
+     "system_chars": 7509,
+     "history_chars": 7790
+    }
+   ]
+  },
+  {
+   "arm": "after",
+   "course": "compiladores",
+   "session": "c66f66a4c09b4285a4e82e38e2e304ff",
+   "steps": [
+    {
+     "step": "first turn",
+     "status": 200,
+     "seconds": 34.9
+    },
+    {
+     "step": "why 2",
+     "status": 200,
+     "seconds": 1.1
+    },
+    {
+     "step": "keep 1 and 3, remove 2",
+     "status": 200,
+     "seconds": 2.0
+    },
+    {
+     "step": "why 4",
+     "status": 200,
+     "seconds": 1.1
+    },
+    {
+     "step": "occupations",
+     "status": 200,
+     "seconds": 2.2
+    }
+   ],
+   "first_answer_chars": 809,
+   "skills": 5,
+   "why_2": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 2,
+    "skill": "programação informática"
+   },
+   "why_4": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 4,
+    "skill": "aplicar competências básicas de programação"
+   },
+   "keep_remove": {
+    "1": "accepted",
+    "2": "rejected",
+    "3": "accepted"
+   },
+   "grounding_issues": [],
+   "replies": {
+    "why 2": "A número 2 é **programação informática** [knowledge].\n\n**Definição ESCO:** \"As técnicas e os princípios de desenvolvimento de software, como análise, algoritmos, codificação, teste e compilação de paradigmas de programação (por exemplo, programação orientada por objetos, programação funcional) e de linguagens de programação.\"\n\n**Frases da unidade curricular que a sustentam:**\n- \"Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\" (Objectives)\n- \"Be able to design and implement syntax-directed translators, including compilers.\" (Learning outcomes)\n\n**Como foi encontrada:** a partir do texto completo da unidade curricular.",
+    "keep 1 and 3, remove 2": "Feito. A lista tem agora: 1. utilizar expressões regulares e 3. algoritmos.\n\nNota: a página continua a afirmar o que a unidade curricular não ensina, nestas frases:\n- \"Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\"\n- \"Be able to design and implement syntax-directed translators, including compilers.\"\n\nSugiro atualizar essas frases na página para corresponderem ao que a unidade curricular ensina. Quer que o faça?",
+    "why 4": "A número 4 é **aplicar competências básicas de programação** [skill/competence] — está sugerida, ainda por decidir.\n\n**Definição ESCO:** \"Enumerar instruções simples para um sistema informático resolver problemas ou executar tarefas a um nível básico, se necessário com ajuda.\"\n\n**Frases da unidade curricular que a sustentam:**\n- \"Be able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\" (Objectives)\n- \"Be able to design and implement syntax-directed translators, including compilers.\" (Learning outcomes)\n\n**Como foi encontrada:** a partir do texto completo da unidade curricular.",
+    "occupations": "Com base nas 2 competências da lista, as ocupações relacionadas são:\n\n1. Especialista em qualidade de dados\n2. engenheiro de simulação de baterias/engenheira de simulação de baterias\n3. programador de Internet das Coisas/programadora de Internet das Coisas\n4. Engenheiro da linguagem/Engenheira da linguagem\n5. Engenheiro de aplicações/Engenheira de aplicações\n6. engenheiro de inteligência artificial/engenheira de inteligência artificial\n7. Praça de engenharia militar\n8. especialista em condução autónoma\n\nAtenção: a lista tem apenas 2 competências, por isso o ranking pode ser pouco fiável (uma ocupação pode subir por partilhar uma só competência); com mais competências na lista, o ranking melhora."
+   },
+   "calls": [
+    {
+     "arm": "after",
+     "course": "compiladores",
+     "turn": "why 2",
+     "input_tokens": 3718,
+     "cached": 0,
+     "system_chars": 8099,
+     "history_chars": 2556
+    },
+    {
+     "arm": "after",
+     "course": "compiladores",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 3898,
+     "cached": 3712,
+     "system_chars": 8099,
+     "history_chars": 3307
+    },
+    {
+     "arm": "after",
+     "course": "compiladores",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 3996,
+     "cached": 1024,
+     "system_chars": 7549,
+     "history_chars": 3828
+    },
+    {
+     "arm": "after",
+     "course": "compiladores",
+     "turn": "why 4",
+     "input_tokens": 4124,
+     "cached": 3968,
+     "system_chars": 7549,
+     "history_chars": 4324
+    },
+    {
+     "arm": "after",
+     "course": "compiladores",
+     "turn": "occupations",
+     "input_tokens": 4283,
+     "cached": 4096,
+     "system_chars": 7549,
+     "history_chars": 5009
+    },
+    {
+     "arm": "after",
+     "course": "compiladores",
+     "turn": "occupations",
+     "input_tokens": 4936,
+     "cached": 1536,
+     "system_chars": 8027,
+     "history_chars": 6456
+    }
+   ]
+  },
+  {
+   "arm": "after",
+   "course": "energia-nos-edificios",
+   "session": "347c94b708d34565a47cb6a3eabf8db5",
+   "steps": [
+    {
+     "step": "first turn",
+     "status": 200,
+     "seconds": 40.9
+    },
+    {
+     "step": "why 2",
+     "status": 200,
+     "seconds": 1.0
+    },
+    {
+     "step": "keep 1 and 3, remove 2",
+     "status": 200,
+     "seconds": 2.7
+    },
+    {
+     "step": "why 4",
+     "status": 200,
+     "seconds": 1.1
+    },
+    {
+     "step": "occupations",
+     "status": 200,
+     "seconds": 2.1
+    }
+   ],
+   "first_answer_chars": 683,
+   "skills": 40,
+   "why_2": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 2,
+    "skill": "projetar um sistema de envelope de edifícios"
+   },
+   "why_4": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 4,
+    "skill": "medidas de energia passiva em sistemas de design"
+   },
+   "keep_remove": {
+    "1": "accepted",
+    "2": "rejected",
+    "3": "accepted"
+   },
+   "grounding_issues": [],
+   "replies": {
+    "why 2": "A número 2 é **projetar um sistema de envelope de edifícios** [skill/competence].\n\nDefinição ESCO: «Projetar um sistema de envelope como parte do sistema energético global do edifício, tendo em conta conceitos de poupança de energia.»\n\nFrases da unidade curricular que a sustentam, palavra por palavra:\n- «The Opaque and Glazed Envelope» (Contents)\n- «Passive Building Thermal Component» (Contents)\n\nFoi encontrada por uma pesquisa sobre um dos temas da unidade curricular.",
+    "keep 1 and 3, remove 2": "Feito: a lista tem agora 1. estudar microclimas para edifícios e 3. desempenho energético dos edifícios; a 2 foi removida.\n\nNota: a página da unidade curricular continua a mencionar «Passive Building Thermal Component», «The Opaque and Glazed Envelope» e «The inertia». Como a unidade curricular não ensina isso, convém atualizar esses pontos da página para que correspondam ao que é lecionado.",
+    "why 4": "A número 4 é **medidas de energia passiva em sistemas de design** [skill/competence], uma sugestão ainda por decidir.\n\nDefinição ESCO: «Os sistemas de design que têm um bom desempenho energético utilizando medidas passivas (ou seja, iluminação e ventilação naturais, controlo dos ganhos solares) são menos propensos a avarias e isentos de custos e exigências de manutenção. Complementar as medidas passivas com o número de medidas ativas necessárias.»\n\nFrases da unidade curricular que a sustentam, palavra por palavra:\n- «Passive Building Thermal Component» (Contents)\n- «Solar orientation» (Contents)\n\nFoi encontrada por uma pesquisa sobre um dos temas da unidade curricular.",
+    "occupations": "Com base nas 2 competências da lista, as ocupações relacionadas são:\n\n1. Agente de economia de energia\n2. Assessor de desempenho energético/Assessora de desempenho energético\n3. Avaliador de património/Avaliadora de património\n4. Arquiteto/Arquiteta\n5. Supervisor de telhados/Supervisora de telhados\n6. Supervisor de assentamento de tijolos/Supervisora de assentamento de tijolos\n7. Assessor de desempenho energético doméstico/ Assessora de desempenho energético doméstico\n8. Supervisor de carpintaria/Supervisora de carpintaria\n\nAtenção: a lista tem apenas 2 competências, por isso o ranking pode ser pouco fiável — uma ocupação pode subir por partilhar uma só competência. Manter mais competências dá um ranking melhor."
+   },
+   "calls": [
+    {
+     "arm": "after",
+     "course": "energia-nos-edificios",
+     "turn": "why 2",
+     "input_tokens": 7753,
+     "cached": 0,
+     "system_chars": 25342,
+     "history_chars": 1977
+    },
+    {
+     "arm": "after",
+     "course": "energia-nos-edificios",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 7899,
+     "cached": 7680,
+     "system_chars": 25342,
+     "history_chars": 2514
+    },
+    {
+     "arm": "after",
+     "course": "energia-nos-edificios",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 8039,
+     "cached": 1024,
+     "system_chars": 25027,
+     "history_chars": 2975
+    },
+    {
+     "arm": "after",
+     "course": "energia-nos-edificios",
+     "turn": "why 4",
+     "input_tokens": 8156,
+     "cached": 7936,
+     "system_chars": 25027,
+     "history_chars": 3387
+    },
+    {
+     "arm": "after",
+     "course": "energia-nos-edificios",
+     "turn": "occupations",
+     "input_tokens": 8335,
+     "cached": 8192,
+     "system_chars": 25027,
+     "history_chars": 4112
+    },
+    {
+     "arm": "after",
+     "course": "energia-nos-edificios",
+     "turn": "occupations",
+     "input_tokens": 9076,
+     "cached": 5760,
+     "system_chars": 25526,
+     "history_chars": 5800
+    }
+   ]
+  },
+  {
+   "arm": "before",
+   "course": "energia-nos-edificios",
+   "session": "1a88c2b4b9864f53bee876754e1632c7",
+   "steps": [
+    {
+     "step": "first turn",
+     "status": 200,
+     "seconds": 42.3
+    },
+    {
+     "step": "why 2",
+     "status": 200,
+     "seconds": 1.2
+    },
+    {
+     "step": "keep 1 and 3, remove 2",
+     "status": 200,
+     "seconds": 2.3
+    },
+    {
+     "step": "why 4",
+     "status": 200,
+     "seconds": 1.1
+    },
+    {
+     "step": "occupations",
+     "status": 200,
+     "seconds": 2.3
+    }
+   ],
+   "first_answer_chars": 6682,
+   "skills": 39,
+   "why_2": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 2,
+    "skill": "projetar um sistema de envelope de edifícios"
+   },
+   "why_4": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 4,
+    "skill": "medidas de energia passiva em sistemas de design"
+   },
+   "keep_remove": {
+    "1": "accepted",
+    "2": "rejected",
+    "3": "accepted"
+   },
+   "grounding_issues": [],
+   "replies": {
+    "why 2": "**projetar um sistema de envelope de edifícios** [skill/competence]\n\nDefinição ESCO: Projetar um sistema de envelope como parte do sistema energético global do edifício, tendo em conta conceitos de poupança de energia.\n\nFrases da unidade curricular que a suportam, palavra por palavra:\n- \"Passive Building Thermal Component\" (Contents)\n- \"The Opaque and Glazed Envelope\" (Contents)\n\nComo foi encontrada: numa pesquisa sobre um dos temas da unidade curricular.",
+    "keep 1 and 3, remove 2": "Feito. A lista tem agora 2 competências: **estudar microclimas para edifícios** (1) e **desempenho energético dos edifícios** (3).\n\nNota: a página da unidade curricular ainda refere \"Passive Building Thermal Component\", \"The Opaque and Glazed Envelope\" e \"The inertia\" como se ensinasse a projetar um sistema de envelope. Como a UC não ensina isso, convém atualizar o texto da página para corresponder ao que é lecionado.",
+    "why 4": "A número 4 é **medidas de energia passiva em sistemas de design** [skill/competence], uma sugestão ainda por decidir (não está na lista).\n\nDefinição ESCO: Os sistemas de design que têm um bom desempenho energético utilizando medidas passivas (ou seja, iluminação e ventilação naturais, controlo dos ganhos solares) são menos propensos a avarias e isentos de custos e exigências de manutenção. Complementar as medidas passivas com o número de medidas ativas necessárias.\n\nFrases da unidade curricular que a suportam, palavra por palavra:\n- \"Passive Building Thermal Component\" (Contents)\n- \"Solar orientation\" (Contents)\n\nComo foi encontrada: numa pesquisa sobre um dos temas da unidade curricular.",
+    "occupations": "Com base nas 2 competências da lista, as ocupações mais relacionadas são:\n\n1. **Agente de economia de energia**\n2. **Assessor de desempenho energético/Assessora de desempenho energético**\n3. **Avaliador de património/Avaliadora de património**\n4. **Arquiteto/Arquiteta**\n5. **Supervisor de telhados/Supervisora de telhados**\n6. **Supervisor de assentamento de tijolos/Supervisora de assentamento de tijolos**\n7. **Assessor de desempenho energético doméstico/ Assessora de desempenho energético doméstico**\n8. **Supervisor de carpintaria/Supervisora de carpintaria**\n\nAtenção: com apenas 2 competências, o ranking pode ser pouco fiável (uma ocupação pode subir por partilhar uma só competência). Manter mais competências dá um ranking melhor."
+   },
+   "calls": [
+    {
+     "arm": "before",
+     "course": "energia-nos-edificios",
+     "turn": "why 2",
+     "input_tokens": 8865,
+     "cached": 0,
+     "system_chars": 23898,
+     "history_chars": 7976
+    },
+    {
+     "arm": "before",
+     "course": "energia-nos-edificios",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 9006,
+     "cached": 8832,
+     "system_chars": 23898,
+     "history_chars": 8499
+    },
+    {
+     "arm": "before",
+     "course": "energia-nos-edificios",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 9146,
+     "cached": 1024,
+     "system_chars": 23583,
+     "history_chars": 8960
+    },
+    {
+     "arm": "before",
+     "course": "energia-nos-edificios",
+     "turn": "why 4",
+     "input_tokens": 9274,
+     "cached": 9088,
+     "system_chars": 23583,
+     "history_chars": 9399
+    },
+    {
+     "arm": "before",
+     "course": "energia-nos-edificios",
+     "turn": "occupations",
+     "input_tokens": 9459,
+     "cached": 9216,
+     "system_chars": 23583,
+     "history_chars": 10144
+    },
+    {
+     "arm": "before",
+     "course": "energia-nos-edificios",
+     "turn": "occupations",
+     "input_tokens": 10200,
+     "cached": 5376,
+     "system_chars": 24082,
+     "history_chars": 11832
+    }
+   ]
+  },
+  {
+   "arm": "before",
+   "course": "legislacao-e-administracao-urbanistica",
+   "session": "5403688ceb1a4c738dfe92be0ee591ae",
+   "steps": [
+    {
+     "step": "first turn",
+     "status": 200,
+     "seconds": 23.8
+    },
+    {
+     "step": "why 2",
+     "status": 200,
+     "seconds": 1.1
+    },
+    {
+     "step": "keep 1 and 3, remove 2",
+     "status": 200,
+     "seconds": 2.3
+    },
+    {
+     "step": "why 4",
+     "status": 200,
+     "seconds": 1.6
+    },
+    {
+     "step": "occupations",
+     "status": 200,
+     "seconds": 1.9
+    }
+   ],
+   "first_answer_chars": 3044,
+   "skills": 16,
+   "why_2": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 2,
+    "skill": "planeamento urbano"
+   },
+   "why_4": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 4,
+    "skill": "realizar estudos do mercado imobiliário"
+   },
+   "keep_remove": {
+    "1": "accepted",
+    "2": "rejected",
+    "3": "accepted"
+   },
+   "grounding_issues": [],
+   "replies": {
+    "why 2": "**planeamento urbano** [knowledge]\n\nDefinição ESCO: \"Processo político e técnico que procura conceber o ambiente urbano e otimizar a utilização dos solos, considerando vários aspetos como as infraestruturas, a água e os espaços verdes e sociais.\"\n\nFrases da unidade curricular que a sustentam, palavra por palavra:\n- \"Territory’s urbanization and edification: agents and processes;\" (Contents)\n- \"Urbanistic tools (overview with reference to several countries): normative referential;\" (Contents)\n\nComo foi encontrada: através de uma pesquisa sobre um dos temas da unidade curricular.",
+    "keep 1 and 3, remove 2": "Feito: a lista tem agora **direito urbanístico** (1) e **tributação relativa ao cadastro predial** (3); **planeamento urbano** (2) foi removida por não ser ensinada.\n\nNota: a página ainda refere frases que sugerem planeamento urbano — \"Territory’s urbanization and edification: agents and processes;\", \"Urbanistic tools (overview with reference to several countries): normative referential;\" e \"formulating executory and equal distribution guidelines, in articulation with urban design.\". Se quiser, sugiro uma alteração ao texto da página para que corresponda ao que a unidade curricular ensina.",
+    "why 4": "**realizar estudos do mercado imobiliário** [skill/competence] — está na lista como sugestão, ainda por decidir.\n\nDefinição ESCO: \"Pesquisar bens imóveis para avaliar a sua utilidade para atividades imobiliárias, utilizando vários métodos, como pesquisas nos meios de comunicação social e visitas a propriedades, e identificar a potencial rendibilidade na promoção e comercialização de bens imóveis.\"\n\nFrase da unidade curricular que a sustenta, palavra por palavra:\n- \"Practical endeavours in urbanistic execution: contact with real estate markets;\" (Contents)\n\nComo foi encontrada: através de uma pesquisa sobre um dos temas da unidade curricular.",
+    "occupations": "Com base nas 2 competências da lista, as ocupações relacionadas são:\n\n1. Analista de política fiscal\n2. Inspetor de edifícios/Inspetora de edifícios\n3. Engenheiro especialista em cálculo dos custos de projetos de construção/Engenheira especialista em cálculo dos custos de projetos de construção\n4. Urbanista planificador territorial/Urbanista planificadora territorial\n5. Urbanista de tráfego\n6. Avaliador de imóveis/Avaliadora de imóveis\n7. consultor de cidades inteligentes/consultora de cidades inteligentes\n8. gestor de fundos da UE/gestora de fundos da UE\n\nAtenção: a lista tem apenas 2 competências, por isso o ranking pode ser pouco fiável — uma ocupação pode subir por partilhar uma só competência. Manter mais competências dá um ranking melhor."
+   },
+   "calls": [
+    {
+     "arm": "before",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "why 2",
+     "input_tokens": 5072,
+     "cached": 0,
+     "system_chars": 12641,
+     "history_chars": 3737
+    },
+    {
+     "arm": "before",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 5238,
+     "cached": 4992,
+     "system_chars": 12641,
+     "history_chars": 4385
+    },
+    {
+     "arm": "before",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 5361,
+     "cached": 1024,
+     "system_chars": 12183,
+     "history_chars": 4975
+    },
+    {
+     "arm": "before",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "why 4",
+     "input_tokens": 5519,
+     "cached": 5376,
+     "system_chars": 12183,
+     "history_chars": 5589
+    },
+    {
+     "arm": "before",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "occupations",
+     "input_tokens": 5684,
+     "cached": 5504,
+     "system_chars": 12183,
+     "history_chars": 6286
+    },
+    {
+     "arm": "before",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "occupations",
+     "input_tokens": 6380,
+     "cached": 2560,
+     "system_chars": 12715,
+     "history_chars": 7880
+    }
+   ]
+  },
+  {
+   "arm": "after",
+   "course": "legislacao-e-administracao-urbanistica",
+   "session": "8b666c2a27c44375a2edc3ed44688e0c",
+   "steps": [
+    {
+     "step": "first turn",
+     "status": 200,
+     "seconds": 25.1
+    },
+    {
+     "step": "why 2",
+     "status": 200,
+     "seconds": 1.6
+    },
+    {
+     "step": "keep 1 and 3, remove 2",
+     "status": 200,
+     "seconds": 2.6
+    },
+    {
+     "step": "why 4",
+     "status": 200,
+     "seconds": 1.5
+    },
+    {
+     "step": "occupations",
+     "status": 200,
+     "seconds": 2.5
+    }
+   ],
+   "first_answer_chars": 683,
+   "skills": 13,
+   "why_2": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 2,
+    "skill": "planeamento urbano"
+   },
+   "why_4": {
+    "names_skill": true,
+    "full_definition": true,
+    "number": 4,
+    "skill": "realizar estudos do mercado imobiliário"
+   },
+   "keep_remove": {
+    "1": "accepted",
+    "2": "rejected",
+    "3": "accepted"
+   },
+   "grounding_issues": [],
+   "replies": {
+    "why 2": "A número 2 é **planeamento urbano** [knowledge].\n\n**Definição ESCO:** Processo político e técnico que procura conceber o ambiente urbano e otimizar a utilização dos solos, considerando vários aspetos como as infraestruturas, a água e os espaços verdes e sociais.\n\n**Frases da unidade curricular que a sustentam:**\n- \"Territory’s urbanization and edification: agents and processes;\" (Contents)\n- \"Urbanistic tools (overview with reference to several countries): normative referential;\" (Contents)\n\n**Como foi encontrada:** através de uma pesquisa sobre um dos temas da unidade curricular.",
+    "keep 1 and 3, remove 2": "Feito: a lista tem agora 1. direito urbanístico e 3. tributação relativa ao cadastro predial.\n\nNota: a página da unidade curricular ainda refere frases que sugerem planeamento urbano — \"Territory’s urbanization and edification: agents and processes;\", \"Urbanistic tools (overview with reference to several countries): normative referential;\" e \"formulating executory and equal distribution guidelines, in articulation with urban design.\". Como a unidade curricular não ensina isso, convém atualizar essas frases na página para que correspondam ao que é lecionado.",
+    "why 4": "A número 4 é **realizar estudos do mercado imobiliário** [skill/competence] — está sugerida, ainda por decidir.\n\n**Definição ESCO:** Pesquisar bens imóveis para avaliar a sua utilidade para atividades imobiliárias, utilizando vários métodos, como pesquisas nos meios de comunicação social e visitas a propriedades, e identificar a potencial rendibilidade na promoção e comercialização de bens imóveis.\n\n**Frase da unidade curricular que a sustenta:**\n- \"Practical endeavours in urbanistic execution: contact with real estate markets;\" (Contents)\n\n**Como foi encontrada:** através de uma pesquisa sobre um dos temas da unidade curricular.",
+    "occupations": "Com base nas 2 competências da lista, as ocupações relacionadas são:\n\n1. Analista de política fiscal\n2. Inspetor de edifícios/Inspetora de edifícios\n3. Engenheiro especialista em cálculo dos custos de projetos de construção/Engenheira especialista em cálculo dos custos de projetos de construção\n4. Urbanista planificador territorial/Urbanista planificadora territorial\n5. Urbanista de tráfego\n6. Avaliador de imóveis/Avaliadora de imóveis\n7. consultor de cidades inteligentes/consultora de cidades inteligentes\n8. gestor de fundos da UE/gestora de fundos da UE\n\nComo a lista tem apenas 2 competências, o ranking pode ser pouco fiável — uma ocupação pode subir por partilhar uma só competência. Manter mais competências dá um ranking melhor."
+   },
+   "calls": [
+    {
+     "arm": "after",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "why 2",
+     "input_tokens": 4256,
+     "cached": 0,
+     "system_chars": 11328,
+     "history_chars": 1376
+    },
+    {
+     "arm": "after",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 4426,
+     "cached": 4224,
+     "system_chars": 11328,
+     "history_chars": 2027
+    },
+    {
+     "arm": "after",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "keep 1 and 3, remove 2",
+     "input_tokens": 4549,
+     "cached": 1024,
+     "system_chars": 10870,
+     "history_chars": 2617
+    },
+    {
+     "arm": "after",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "why 4",
+     "input_tokens": 4689,
+     "cached": 4480,
+     "system_chars": 10870,
+     "history_chars": 3198
+    },
+    {
+     "arm": "after",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "occupations",
+     "input_tokens": 4853,
+     "cached": 4608,
+     "system_chars": 10870,
+     "history_chars": 3883
+    },
+    {
+     "arm": "after",
+     "course": "legislacao-e-administracao-urbanistica",
+     "turn": "occupations",
+     "input_tokens": 5549,
+     "cached": 2304,
+     "system_chars": 11402,
+     "history_chars": 5477
+    }
+   ]
+  }
+ ],
+ "note": "full_definition rescored from the saved replies with whitespace normalised (the run's exact-match check missed definitions ending in a newline and tab)"
+}

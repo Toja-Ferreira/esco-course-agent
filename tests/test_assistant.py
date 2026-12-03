@@ -139,7 +139,10 @@ def test_first_turn_suggests_supported_skills_with_evidence():
     assert [k["label"] for k in s["known"]] == ["computer programming",
                                                 "perform software unit testing"]  # C++ judged out
     text = s["messages"][-1].content
-    assert '1. **computer programming** - "Students write programs in C." (Learning outcomes)' in text
+    # a summary: the counts and where the list is, not the list (3 Dec audit, finding 9)
+    assert "found 2 ESCO skills that the text supports: all specific to this course." in text
+    assert "list on the right" in text and '"why number 3?"' in text and '"remove 3"' in text
+    assert "computer programming" not in text and "Students write programs" not in text
     assert s["known"][1]["origin"] == "search 'test code'"
     assert s["events"][0]["type"] == "suggested" and s["events"][0]["judge_rejected"] == ["cpp"]
 
@@ -615,7 +618,7 @@ def test_a_portuguese_session_gives_the_assistant_every_esco_name_in_portuguese(
                              language="pt")
     # the first answer, the state the model reads and every tool result: Portuguese names
     first = s0["messages"][-1].content
-    assert "**programação informática**" in first and "computer programming" not in first
+    assert "competências ESCO" in first and "computer programming" not in first
     assert "1. programação informática [knowledge] - definition: As técnicas" in agent.systems[1]
     assert "computer programming" not in agent.systems[1]
     assert "1. programação informática" in last_result(s1)["list_now"][0]

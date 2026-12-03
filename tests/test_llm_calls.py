@@ -294,7 +294,7 @@ def test_first_turn_gives_up_then_try_again_fails_again_then_works(tmp_path):
                                      "from_button": "retry_first_turn"})
     assert r.status_code == 200, r.text
     out = r.json()
-    assert out["stage"] == "chat" and "computer programming" in out["new"][-1]["content"]
+    assert out["stage"] == "chat" and "encontrei 2 competências" in out["new"][-1]["content"]
     assert s["sections"] == sections and s["expected"] == expected
     log = saved(sessions, sid)
     assert [e["event"] for e in log["first_turn"]] == ["gave up", "retry", "gave up", "retry", "ok"]

@@ -260,20 +260,43 @@ say the text was added to the page or that the page now shows it.
 CURRENT STATE
 {state}"""
 
+# The first answer: a summary, not the list (3 Dec audit, finding 9: up to 8.9k characters,
+# repeated in every later prompt). The list on the right has every skill, numbered.
 TEXT = {
     "en": {
-        "intro": "I read the course ({sections}) and found {n} ESCO skills that the text supports:",
+        "intro": "I read the course ({sections}) and found {n} ESCO {skills} that the text supports: {groups}.",
+        "groups": "{specific} specific to this course and {generic} transversal (general, common to many fields)",
+        "only_specific": "all specific to this course",
+        "only_generic": "all transversal (general, common to many fields)",
+        "one_specific": "specific to this course", "one_generic": "transversal (general, common to many fields)",
+        "skill": "skill", "skills": "skills",
+        "where": ("They are in the list on the right, numbered, each with its ESCO definition and the "
+                  "course sentences that support it."),
+        "where_one": ("It is in the list on the right, as number 1, with its ESCO definition and the "
+                      "course sentences that support it."),
         "none": "I read the course ({sections}) but found no ESCO skill that the text clearly supports.",
-        "ask": ("Tell me which to keep (for example \"keep 1, 2 and 4\") or use the Keep / Remove "
-                "buttons in the list, ask \"why number 3?\", or ask \"anything on …?\" for a "
-                "topic you expected to see."),
+        "ask": ("To keep or remove skills, use the Keep / Remove buttons in the list, or write for "
+                "example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a "
+                "skill was suggested, or \"anything on …?\" for a topic you expected to see."),
     },
     "pt": {
-        "intro": "Li a unidade curricular ({sections}) e encontrei {n} competências ESCO que o texto suporta:",
+        "intro": "Li a unidade curricular ({sections}) e encontrei {n} {skills} ESCO que o texto suporta: {groups}.",
+        "groups": ("{specific} específicas desta unidade curricular e {generic} transversais (gerais, "
+                   "comuns a muitas áreas)"),
+        "only_specific": "todas específicas desta unidade curricular",
+        "only_generic": "todas transversais (gerais, comuns a muitas áreas)",
+        "one_specific": "específica desta unidade curricular",
+        "one_generic": "transversal (geral, comum a muitas áreas)",
+        "skill": "competência", "skills": "competências",
+        "where": ("Estão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da "
+                  "unidade curricular que a sustentam."),
+        "where_one": ("Está na lista à direita, com o número 1, com a definição ESCO e as frases da "
+                      "unidade curricular que a sustentam."),
         "none": "Li a unidade curricular ({sections}), mas não encontrei nenhuma competência ESCO que o texto suporte claramente.",
-        "ask": ("Diga-me quais quer manter (por exemplo \"manter 1, 2 e 4\") ou use os botões "
-                "Manter / Remover na lista, pergunte \"porquê a número 3?\", ou pergunte \"há "
-                "alguma coisa sobre …?\" para um tema que esperava ver."),
+        "ask": ("Para manter ou remover competências, use os botões Manter / Remover na lista, ou "
+                "escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a "
+                "número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um "
+                "tema que esperava ver."),
     },
 }
 
@@ -478,10 +501,15 @@ def format_first_answer(known: list[dict], sections: Sections, language: str) ->
     secs = ", ".join(sections)
     if not known:
         return t["none"].format(sections=secs) + "\n\n" + t["ask"]
-    lines = [t["intro"].format(sections=secs, n=len(known)), ""]
-    for n, s in enumerate(known, 1):
-        lines.append(f"{n}. **{names.name(s['id'], s['label'], language)}** - {_evidence_text(s, 140)}")
-    return "\n".join(lines + ["", t["ask"]])
+    generic = sum(s.get("reuse") == "transversal" for s in known)
+    specific = len(known) - generic
+    one = len(known) == 1
+    groups = (t["groups"].format(specific=specific, generic=generic) if specific and generic
+              else t["one_specific" if one else "only_specific"] if specific
+              else t["one_generic" if one else "only_generic"])
+    intro = t["intro"].format(sections=secs, n=len(known), groups=groups,
+                              skills=t["skill"] if one else t["skills"])
+    return "\n\n".join([intro, t["where_one" if one else "where"], t["ask"]])
 
 
 def course_message(sections: Sections) -> str:
