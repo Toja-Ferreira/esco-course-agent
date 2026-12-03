@@ -62,3 +62,10 @@ def test_the_read_back_follows_the_cursor_past_an_empty_page():
         return NS(data=[NS(dict=lambda g=g: g) for g in data], meta=NS(cursor=nxt))
     client = NS(api=NS(observations=NS(get_many=get_many)))
     assert len(read_back(client, "s")) == 2
+
+
+def test_the_audit_drops_the_langfuse_key_from_saved_observations():
+    from audit import scrub
+    o = {"id": "x", "metadata": {"scope.attributes.public_key": "pk-lf-x", "turn": 2}}
+    assert scrub(o)["metadata"] == {"turn": 2} and "scope.attributes.public_key" in o["metadata"]
+    assert scrub({"id": "y", "metadata": None})["metadata"] is None

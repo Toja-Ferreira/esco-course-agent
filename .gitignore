@@ -14,4 +14,8 @@ hf-cache/
 models/
 *.npy
 *.safetensors
+
+# the audit's full observations (88 MB; a GitHub release asset): the slim extract is committed
+results/2026-12-03_audit_observations.json
+results/2026-12-03_audit_observations.json.gz
 *.swp
