@@ -33,7 +33,8 @@ Inside a trace:
   Langfuse's LangChain callback handler.
 - **Every LLM call** (`llm_calls.call`: search phrases, judge, drafts and their checks,
   topic translation, gap check, the conversation reply) as a *generation*, under the graph
-  node or tool that made it: the model as served, input messages, output (with tool
+  node or tool that made it: the model as served, input messages (in Langfuse's roles: system,
+  user, assistant, tool), output (with tool
   calls), tokens split into uncached input, cached input and output, cost, time, retries.
   A failed call is an ERROR generation.
 - **Every tool call** as a *tool* span under the `tools` node: a short summary of its

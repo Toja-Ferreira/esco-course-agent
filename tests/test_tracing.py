@@ -260,6 +260,17 @@ def test_every_direct_call_is_a_generation_under_its_graph_node(recorded, tmp_pa
     assert cost["total"] == pytest.approx(cost["input"] + cost["input_cached_tokens"] + cost["output"])
     assert "For EVERY candidate" in g["langfuse.observation.input"]
     assert "judgements" in g["langfuse.observation.output"]
+    # the conversation's messages in Langfuse's roles: the rules, the course, the history, the state
+    conv = json.loads(spans_of(gens, "conversation")[0].attributes["langfuse.observation.input"])
+    assert [m["role"] for m in conv] == ["system", "user", "assistant", "user", "system"]
+    assert conv[-1]["content"].startswith("CURRENT STATE")
+
+
+def test_langchain_roles_become_langfuses():
+    from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+    msgs = [SystemMessage("s"), HumanMessage("h"), AIMessage("a"), ToolMessage("t", tool_call_id="1"),
+            ("user", "u")]
+    assert [m["role"] for m in tracing._as_messages(msgs)] == ["system", "user", "assistant", "tool", "user"]
 
 
 def test_a_model_call_in_the_graph_is_one_generation_not_two(recorded):

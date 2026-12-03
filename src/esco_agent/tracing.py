@@ -119,13 +119,17 @@ def _model_of(llm) -> str | None:
     return None
 
 
+ROLES = {"human": "user", "ai": "assistant", "tool": "tool", "system": "system"}   # LangChain's → Langfuse's
+
+
 def _as_messages(messages) -> list:
     out = []
     for m in messages:
         if isinstance(m, tuple):
-            out.append({"role": m[0], "content": m[1]})
+            out.append({"role": ROLES.get(m[0], m[0]), "content": m[1]})
         else:
-            item = {"role": getattr(m, "type", "?"), "content": getattr(m, "content", str(m))}
+            role = getattr(m, "type", "?")
+            item = {"role": ROLES.get(role, role), "content": getattr(m, "content", str(m))}
             if getattr(m, "tool_calls", None):
                 item["tool_calls"] = m.tool_calls
             out.append(item)
