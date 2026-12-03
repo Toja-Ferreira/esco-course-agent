@@ -71,3 +71,30 @@ def test_the_prompt_cache_findings_quote_the_files_figures():
         assert f["conversation_generations_per_session"] == [10, 10, 10]
     for key in ("mean_conversation_cost_per_session", "mean_session_cost"):
         assert all(f"**{x}**" in text for x in r["change"][key]), key
+
+
+def test_the_tagged_courses_findings_quote_the_files_figures():
+    before, after = (ROOT / f"results/2026-12-03_prompt_cache_courses_{v}.json" for v in ("before", "after"))
+    if not (before.exists() and after.exists()):
+        pytest.skip("no tagged prompt-cache results")
+    from prompt_cache import report
+    r = report(*(json.loads(f.read_text(encoding="utf-8")) for f in (before, after)))
+    text = (ROOT / "docs/findings.md").read_text(encoding="utf-8").split(
+        "## 3 Dec 2026 — Prompt caching, tagged")[1]
+    b, a, ch = r["before"], r["after"], r["change"]
+    assert b["first_call_hit_rate_per_session"] == a["first_call_hit_rate_per_session"] == [0.0] * 6
+    assert b["prices"] == a["prices"] == ["off-peak"]
+    for i, course in enumerate(b["courses"]):
+        row = next(ln for ln in text.splitlines() if ln.startswith(f"| {course} |"))
+        for key in ("first_turn_skills_per_session", "mean_cache_hit_rate_per_session",
+                    "mean_uncached_input_per_session", "conversation_cost_per_session_off_peak",
+                    "session_cost_off_peak", "mean_conversation_seconds_per_session"):
+            assert f"{b[key][i]} / {a[key][i]}" in row, (course, key)
+        assert f"| {ch['conversation_cost_drop_per_session_off_peak'][i]} |" in row
+    total = next(ln for ln in text.splitlines() if ln.startswith("| **all 6** |"))
+    for key in ("mean_cache_hit_rate", "mean_conversation_cost_per_session", "mean_session_cost",
+                "mean_conversation_seconds"):
+        assert f"**{ch[key][0]} / {ch[key][1]}**" in total, key
+    assert f"**{ch['conversation_cost_drop_off_peak']}**" in total
+    assert f"{-ch['conversation_cost_drop_off_peak']:.1%}" in text          # "21.2%"
+    assert ch["grounding_issues"] == [0, 1] and "1 issue after against 0 before" in text

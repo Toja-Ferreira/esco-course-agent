@@ -649,4 +649,65 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   call's prompt extends the last one's).
 - **Decision:** to the user. A clean comparison needs sessions that cannot share a cache
   (a different list each run, or several pages); the fresh-session figures above favour
-  the new order.
+  the new order. *Superseded by the next entry: with tagged sessions on the 6 dev courses
+  the new order cost more, and it was reverted.*
+
+## 3 Dec 2026 — Prompt caching, tagged, on the 6 dev courses: keep the old order (negative result)
+
+- Rule, fixed before the runs: `docs/prompt_cache_rule.md` (adopt CURRENT STATE as the last
+  message only if mean conversation cost per session drops by at least 15%, the grounding
+  check finds no more issues, and replies keep the state's names and one-line list
+  summaries).
+- Protocol (`python eval/prompt_cache.py courses --tag`): the scripted session (first turn
+  on the course's page as pasted, keep, occupations, gap check, missed-topic chip, a search
+  on a topic of the course; Portuguese, course_lines_rerank) once per course per arm,
+  interleaved per course with the first arm alternating. Each session's system prompt
+  starts with a unique random tag in both arms (experiment only, a patch in the eval
+  script; never in the app). Both arms are built from the same call, the old one by
+  moving CURRENT STATE back to the end of the system message (the same bytes as
+  `78cb0cd`'s template). Data: `results/2026-12-03_prompt_cache_courses_before.json`,
+  `..._courses_after.json`; every figure is printed by
+  `python eval/prompt_cache.py report <before> <after>`. 10 conversation generations in
+  each of the 12 sessions; all calls between 00:43 and 00:55 UTC, so all off-peak.
+- The tag worked: the first conversation call of every session had a hit rate of 0.0, so
+  no session reused another's cache.
+
+| course | skills listed (before / after) | hit rate | uncached input per call | conversation cost, US$ | drop | session cost, US$ | conversation call, s |
+|---|---|---|---|---|---|---|---|
+| industrial-electronics | 26 / 22 | 0.683 / 0.561 | 2217 / 3133 | 0.004238 / 0.005514 | -0.301 | 0.006614 / 0.007861 | 1.21 / 1.15 |
+| maths-and-statistics | 32 / 28 | 0.685 / 0.541 | 2498 / 3778 | 0.004659 / 0.006518 | -0.399 | 0.006793 / 0.009439 | 1.39 / 1.33 |
+| molecular-cell-biology-labs | 35 / 27 | 0.632 / 0.527 | 3700 / 4559 | 0.006491 / 0.00771 | -0.188 | 0.008849 / 0.009967 | 1.35 / 1.24 |
+| plurilingual-intercultural-education | 17 / 16 | 0.549 / 0.579 | 3288 / 2977 | 0.00598 / 0.005487 | 0.082 | 0.007986 / 0.007742 | 1.26 / 1.34 |
+| programming-fundamentals | 22 / 21 | 0.682 / 0.57 | 2204 / 3197 | 0.004261 / 0.005754 | -0.35 | 0.006715 / 0.007746 | 1.28 / 1.36 |
+| tourism-economics | 10 / 14 | 0.668 / 0.631 | 1679 / 2189 | 0.003355 / 0.004143 | -0.235 | 0.005031 / 0.006015 | 1.29 / 1.25 |
+| **all 6** | | **0.649 / 0.568** (pooled 0.681 / 0.582) | | mean **0.004831 / 0.005854** | **-0.212** | mean **0.006998 / 0.008128** | mean **1.3 / 1.28** (median 1.2 / 1.17) |
+
+- **Verdict: keep the old order.** Conversation cost per session rose by 21.2% (the rule
+  asked for a drop of at least 15%), dearer on 5 of 6 courses. The grounding check found
+  1 issue after against 0 before (programming-fundamentals: a page sentence quoted with
+  "and" turned into "e"), so that condition fails too. Names and summaries held in both
+  arms: Portuguese ESCO names, and every "keep" reply summed up the list in one line.
+  Latency did not change (1.3 / 1.28 s). The change was reverted (`4e64c5e`, reverting
+  `9dbf5ae`); the Langfuse role mapping (`8c6e61c`) stays.
+- Not the list sizes: the first turns kept different numbers of skills in the two arms
+  (the run-to-run spread, 2 Dec), but the new order had the same or a smaller list on 5 of
+  the 6 courses and still cost more on 4 of them.
+- Why the new order loses: with the state last, the state is never cached, on every call,
+  even when it has not changed. With the old order, a call whose state is the same as the
+  previous call's is a pure extension of that prompt and is served almost entirely from
+  the cache; only calls after a change to the list lose the course and the history. With
+  10–35 skills, each with its definition and evidence, the state is likely larger than the
+  course text (not measured), so losing it on every call costs more than losing course and
+  history on some.
+- **Why the first comparison (Compiladores, the entry above) was contaminated.** DeepSeek's
+  prefix cache is shared across requests, not kept per session, so repeating an identical
+  session let later sessions reuse earlier ones' prompts. Two of the three "before"
+  sessions got the same first-turn list as an earlier run, so their whole prompt, state
+  included, was already cached (first call 0.936), and the 1,408-token rules prefix was
+  cached for every session in both arms. That made the means favour the old order by
+  luck, and the "fresh-session" reading that favoured the new order rested on one
+  session, on a course whose lists are small (4–6 skills, a small state). With a tag no
+  session shares a prefix with another, and the courses' lists are of realistic size.
+- Possible next step (not done): keep the state in the system message but cache better
+  within a turn, e.g. a state that changes less often (definitions and evidence only for
+  the skills a reply is about). To be measured with this same protocol.
