@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import statistics
 import sys
 import tempfile
@@ -71,6 +72,10 @@ def figures(data: dict) -> dict:
         "app_version": data["app_version"],
         "courses": [s.get("course", "Compiladores") for s in sessions],
         "conversation_generations_per_session": [len(c) for c in conv],
+        # skills in the first answer ("encontrei N"): the list's size sets CURRENT STATE's
+        "first_turn_skills_per_session": [int(next(m[1] for r in s["replies"]
+                                                   if (m := re.search(r"encontrei (\d+)", r["content"]))))
+                                          for s in sessions],
         "per_generation": [[{"input": _input(g), "cached": g["usage"].get("input_cached_tokens", 0),
                              "hit": round(g["usage"].get("input_cached_tokens", 0) / _input(g), 3),
                              "cost": round(g["cost"], 7), "seconds": g["seconds"]} for g in c]
@@ -117,6 +122,12 @@ def report(before: dict, after: dict) -> dict:
         "mean_conversation_seconds": [b["mean_conversation_seconds"], a["mean_conversation_seconds"]],
         "conversation_cost_drop": round(1 - mean(a["conversation_cost_per_session"])
                                         / mean(b["conversation_cost_per_session"]), 3),
+        # at one price for every call (the runs can cross DeepSeek's peak hours): the rule's figure
+        "conversation_cost_drop_off_peak": round(1 - mean(a["conversation_cost_per_session_off_peak"])
+                                                 / mean(b["conversation_cost_per_session_off_peak"]), 3),
+        "conversation_cost_drop_per_session_off_peak": [
+            round(1 - y / x, 3) for x, y in zip(b["conversation_cost_per_session_off_peak"],
+                                                a["conversation_cost_per_session_off_peak"])],
         "grounding_issues": [sum(b["grounding_issues"]), sum(a["grounding_issues"])],
     }}
 
