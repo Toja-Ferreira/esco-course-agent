@@ -1,0 +1,326 @@
+{
+ "dev": {
+  "labeller": "author",
+  "courses": [
+   "industrial-electronics",
+   "maths-and-statistics",
+   "molecular-cell-biology-labs",
+   "plurilingual-intercultural-education",
+   "programming-fundamentals",
+   "tourism-economics"
+  ],
+  "per_run": [
+   {
+    "right": 113,
+    "borderline": 17,
+    "wrong": 5,
+    "unlabelled": 0
+   },
+   {
+    "right": 113,
+    "borderline": 18,
+    "wrong": 5,
+    "unlabelled": 0
+   },
+   {
+    "right": 111,
+    "borderline": 17,
+    "wrong": 4,
+    "unlabelled": 0
+   }
+  ],
+  "right_per_run": 112.33,
+  "borderline_per_run": 17.33,
+  "wrong_per_run": 4.67,
+  "unlabelled": 0,
+  "precision_strict": 0.836,
+  "precision_strict_ci95": [
+   0.772,
+   0.902
+  ],
+  "precision_lenient": 0.965,
+  "precision_lenient_ci95": [
+   0.933,
+   0.987
+  ],
+  "overlap_mean": 0.976,
+  "by_course": {
+   "industrial-electronics": {
+    "kept_per_run": [
+     23,
+     23,
+     23
+    ],
+    "overlap": 1.0,
+    "precision_strict": 0.957,
+    "precision_lenient": 1.0
+   },
+   "maths-and-statistics": {
+    "kept_per_run": [
+     26,
+     26,
+     26
+    ],
+    "overlap": 1.0,
+    "precision_strict": 0.923,
+    "precision_lenient": 1.0
+   },
+   "molecular-cell-biology-labs": {
+    "kept_per_run": [
+     35,
+     35,
+     33
+    ],
+    "overlap": 0.925,
+    "precision_strict": 0.796,
+    "precision_lenient": 0.971
+   },
+   "plurilingual-intercultural-education": {
+    "kept_per_run": [
+     17,
+     17,
+     16
+    ],
+    "overlap": 0.961,
+    "precision_strict": 0.78,
+    "precision_lenient": 0.9
+   },
+   "programming-fundamentals": {
+    "kept_per_run": [
+     22,
+     23,
+     22
+    ],
+    "overlap": 0.971,
+    "precision_strict": 0.761,
+    "precision_lenient": 0.955
+   },
+   "tourism-economics": {
+    "kept_per_run": [
+     12,
+     12,
+     12
+    ],
+    "overlap": 1.0,
+    "precision_strict": 0.75,
+    "precision_lenient": 0.917
+   }
+  }
+ },
+ "dev_claude": {
+  "labeller": "Claude (blind subagents)",
+  "courses": [
+   "industrial-electronics",
+   "maths-and-statistics",
+   "molecular-cell-biology-labs",
+   "plurilingual-intercultural-education",
+   "programming-fundamentals",
+   "tourism-economics"
+  ],
+  "per_run": [
+   {
+    "right": 75,
+    "borderline": 56,
+    "wrong": 4,
+    "unlabelled": 0
+   },
+   {
+    "right": 75,
+    "borderline": 57,
+    "wrong": 4,
+    "unlabelled": 0
+   },
+   {
+    "right": 75,
+    "borderline": 54,
+    "wrong": 3,
+    "unlabelled": 0
+   }
+  ],
+  "right_per_run": 75,
+  "borderline_per_run": 55.67,
+  "wrong_per_run": 3.67,
+  "unlabelled": 0,
+  "precision_strict": 0.558,
+  "precision_strict_ci95": [
+   0.477,
+   0.625
+  ],
+  "precision_lenient": 0.973,
+  "precision_lenient_ci95": [
+   0.944,
+   0.993
+  ],
+  "overlap_mean": 0.976,
+  "by_course": {
+   "industrial-electronics": {
+    "kept_per_run": [
+     23,
+     23,
+     23
+    ],
+    "overlap": 1.0,
+    "precision_strict": 0.435,
+    "precision_lenient": 1.0
+   },
+   "maths-and-statistics": {
+    "kept_per_run": [
+     26,
+     26,
+     26
+    ],
+    "overlap": 1.0,
+    "precision_strict": 0.654,
+    "precision_lenient": 1.0
+   },
+   "molecular-cell-biology-labs": {
+    "kept_per_run": [
+     35,
+     35,
+     33
+    ],
+    "overlap": 0.925,
+    "precision_strict": 0.583,
+    "precision_lenient": 0.971
+   },
+   "plurilingual-intercultural-education": {
+    "kept_per_run": [
+     17,
+     17,
+     16
+    ],
+    "overlap": 0.961,
+    "precision_strict": 0.48,
+    "precision_lenient": 0.9
+   },
+   "programming-fundamentals": {
+    "kept_per_run": [
+     22,
+     23,
+     22
+    ],
+    "overlap": 0.971,
+    "precision_strict": 0.672,
+    "precision_lenient": 0.955
+   },
+   "tourism-economics": {
+    "kept_per_run": [
+     12,
+     12,
+     12
+    ],
+    "overlap": 1.0,
+    "precision_strict": 0.417,
+    "precision_lenient": 1.0
+   }
+  }
+ },
+ "held_out": {
+  "labeller": "Claude (blind subagents)",
+  "courses": [
+   "energia-nos-edificios",
+   "fundamentos-do-design",
+   "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+   "legislacao-e-administracao-urbanistica",
+   "metodologias-de-avaliacao-em-fisioterapia",
+   "quimica-de-materiais-agro-florestais"
+  ],
+  "per_run": [
+   {
+    "right": 27,
+    "borderline": 68,
+    "wrong": 6,
+    "unlabelled": 0
+   },
+   {
+    "right": 26,
+    "borderline": 58,
+    "wrong": 4,
+    "unlabelled": 0
+   },
+   {
+    "right": 25,
+    "borderline": 56,
+    "wrong": 4,
+    "unlabelled": 0
+   }
+  ],
+  "right_per_run": 26,
+  "borderline_per_run": 60.67,
+  "wrong_per_run": 4.67,
+  "unlabelled": 0,
+  "precision_strict": 0.285,
+  "precision_strict_ci95": [
+   0.2,
+   0.36
+  ],
+  "precision_lenient": 0.949,
+  "precision_lenient_ci95": [
+   0.89,
+   0.983
+  ],
+  "overlap_mean": 0.661,
+  "by_course": {
+   "energia-nos-edificios": {
+    "kept_per_run": [
+     33,
+     33,
+     32
+    ],
+    "overlap": 0.663,
+    "precision_strict": 0.276,
+    "precision_lenient": 0.959
+   },
+   "fundamentos-do-design": {
+    "kept_per_run": [
+     14,
+     11,
+     11
+    ],
+    "overlap": 0.708,
+    "precision_strict": 0.083,
+    "precision_lenient": 0.806
+   },
+   "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+    "kept_per_run": [
+     21,
+     13,
+     15
+    ],
+    "overlap": 0.486,
+    "precision_strict": 0.306,
+    "precision_lenient": 1.0
+   },
+   "legislacao-e-administracao-urbanistica": {
+    "kept_per_run": [
+     18,
+     18,
+     14
+    ],
+    "overlap": 0.667,
+    "precision_strict": 0.36,
+    "precision_lenient": 0.98
+   },
+   "metodologias-de-avaliacao-em-fisioterapia": {
+    "kept_per_run": [
+     5,
+     5,
+     5
+    ],
+    "overlap": 0.778,
+    "precision_strict": 0.2,
+    "precision_lenient": 0.933
+   },
+   "quimica-de-materiais-agro-florestais": {
+    "kept_per_run": [
+     10,
+     8,
+     8
+    ],
+    "overlap": 0.667,
+    "precision_strict": 0.462,
+    "precision_lenient": 0.962
+   }
+  }
+ }
+}
