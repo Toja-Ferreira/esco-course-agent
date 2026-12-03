@@ -385,6 +385,29 @@ class Sessions:
         self.esco = None     # the MCP tools, once the graph has started
         # phrases -> {phrase: Portuguese}, for the missed-topic chips (set with the graph)
         self.translate = None
+        self.warmed: dict | None = None      # the start-up warm-up's outcome (warm_up())
+
+    WARM_UP_TEXT = "Students write and test programs that use regular expressions."
+
+    async def warm_up(self) -> dict:
+        """Start the ESCO server and make one link_text call, before the app accepts
+        sessions: the first call after a start took 35.5 s (loading the data and models
+        in the server's process), against ~1.5 s after (3 Dec audit, finding 4). The
+        server's own reranker warm-up (LinkerRuntime._warm_up) runs inside that start, but
+        the server only started with the first session. Never raises: a failure is
+        logged, and the first session meets it as before."""
+        t0 = time.monotonic()
+        try:
+            await self.graph()
+            t1 = time.monotonic()
+            await self.esco.link(self.WARM_UP_TEXT, 5)
+            self.warmed = {"ok": True, "server_s": round(t1 - t0, 2),
+                           "link_s": round(time.monotonic() - t1, 2)}
+        except Exception as exc:
+            log.warning("ESCO warm-up failed", exc_info=True)
+            self.warmed = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:300],
+                           "seconds": round(time.monotonic() - t0, 2)}
+        return self.warmed
 
     async def linker_status(self) -> dict:
         """The ESCO server's linker state, for /api/health; never raises."""
@@ -1023,6 +1046,8 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
     sessions = sessions or Sessions()
     @asynccontextmanager
     async def lifespan(app):
+        if sessions._graph is None:          # the app starts its own ESCO server: warm it first
+            log.info("ESCO warm-up: %s", await sessions.warm_up())
         yield
         # on exit, send what tracing still holds (a no-op when tracing is off); the SDK's
         # own atexit hook does the same if the process ends another way
@@ -1137,7 +1162,8 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
     @app.get("/api/health", dependencies=[Depends(login)])
     async def health():
         """The linker profile that runs and why (fallbacks), with fallback counts."""
-        return {"app_version": VERSION, "linker": await sessions.linker_status()}
+        return {"app_version": VERSION, "linker": await sessions.linker_status(),
+                "warm_up": sessions.warmed}
 
     @app.get("/", response_class=HTMLResponse, dependencies=[Depends(login)])
     async def page():

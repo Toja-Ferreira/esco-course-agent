@@ -787,3 +787,34 @@ def test_the_sessions_course_name_reaches_the_judge(tmp_path):
     s = sessions.sessions[sid]
     state = asyncio.run(sessions._graph.aget_state(sessions._config(s))).values
     assert s["course_name"] == "Programação" and state["course_name"] == "Programação"
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_the_app_warms_its_esco_server_before_accepting_sessions(tmp_path, monkeypatch, fails):
+    """3 Dec audit, finding 4: the first link_text after a start took 35.5 s. An app that
+    starts its own ESCO server makes one call at start-up; a failure is logged, not fatal."""
+    from types import SimpleNamespace as NS
+    calls = []
+
+    async def link(text, k):
+        calls.append(text)
+        if fails:
+            raise RuntimeError("no ESCO data")
+        return []
+
+    async def graph(self):
+        self.esco = NS(link=link, linker_status=None)
+        self._graph = "started"
+        return self._graph
+    monkeypatch.setattr(Sessions, "graph", graph)
+    sessions = Sessions(results_dir=str(tmp_path))
+    with TestClient(create_app(sessions, oauth_config=False, pof_config=False)) as c:
+        assert calls == [Sessions.WARM_UP_TEXT]           # before any request
+        assert sessions.warmed["ok"] is not fails
+        assert c.get("/api/health").json()["warm_up"] == sessions.warmed
+
+
+def test_an_app_given_its_graph_does_not_warm_up(tmp_path):
+    c, sessions = client(tmp_path, AIMessage("ok"))
+    with c:
+        assert sessions.warmed is None

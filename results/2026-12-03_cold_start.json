@@ -1,0 +1,50 @@
+{
+ "what": "eval/cold_start.py, laptop (RTX 5070 Ti Laptop), LINKER_PROFILE=course_lines_rerank, 3 Dec 2026; arms alternated, one fresh process per run",
+ "before": {
+  "commit": "f1911c3",
+  "runs": [
+   {
+    "startup_s": 0.0,
+    "first_s": 49.03,
+    "second_s": 1.7,
+    "ready_to_first_result_s": 49.03,
+    "warm_up": null
+   },
+   {
+    "startup_s": 0.0,
+    "first_s": 36.3,
+    "second_s": 1.74,
+    "ready_to_first_result_s": 36.3,
+    "warm_up": null
+   }
+  ]
+ },
+ "after": {
+  "commit": "pre-study, startup warm-up",
+  "runs": [
+   {
+    "startup_s": 45.61,
+    "first_s": 1.85,
+    "second_s": 1.58,
+    "ready_to_first_result_s": 47.45,
+    "warm_up": {
+     "ok": true,
+     "server_s": 1.2,
+     "link_s": 44.4
+    }
+   },
+   {
+    "startup_s": 45.72,
+    "first_s": 1.76,
+    "second_s": 1.63,
+    "ready_to_first_result_s": 47.48,
+    "warm_up": {
+     "ok": true,
+     "server_s": 1.23,
+     "link_s": 44.48
+    }
+   }
+  ]
+ },
+ "text": "Students build a lexical analyser with regular expressions and finite automata."
+}
