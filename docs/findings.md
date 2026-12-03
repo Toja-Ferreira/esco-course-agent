@@ -602,3 +602,51 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   1.5–4 s): the ESCO server's first tool call waits for its models to load and the reranker
   to warm up. To check: whether production has it (the server loads at start-up, so a
   teacher's first turn should only pay it if it comes right after a restart).
+
+## 3 Dec 2026 — Prompt caching: CURRENT STATE moved to the end of the conversation's prompt (Compiladores, 3 + 3 live sessions)
+
+- Change (commit `9dbf5ae`): the conversation call sent the rules with CURRENT STATE at the
+  end of the system message, then the course and the history. Each change to the list
+  changed the system message, so DeepSeek's prefix cache stopped after the rules and the
+  course and history were billed uncached. Now: the fixed rules (language included) as the
+  system message, the course, the history, then CURRENT STATE as the last message. No
+  wording changed.
+- Protocol (`eval/prompt_cache.py`, rerunnable): the 2 Dec live check's session
+  (`docs/tracing.md`: the Compiladores page in Portuguese, course_lines_rerank, then keep,
+  occupations, gap check, missed-topic chip, search) 3 times through the real app on each
+  version, every generation read back from Langfuse. Data:
+  `results/2026-12-03_prompt_cache_before.json` (on `78cb0cd`),
+  `results/2026-12-03_prompt_cache_after.json` (on `9dbf5ae`); every figure below is
+  printed by `python eval/prompt_cache.py report <before> <after>`. 10 conversation
+  generations per session in all 6; all billed off-peak.
+
+| per session (3 each) | before | after |
+|---|---|---|
+| mean cache hit rate of the conversation generations | **0.833** (0.946, 0.635, 0.919) | **0.749** (0.717, 0.753, 0.778) |
+| pooled (cached / all input tokens) | 0.837 | 0.755 |
+| first conversation call's hit rate | 0.936, 0.386, 0.936 | 0.268, 0.671, 0.737 |
+| mean uncached input tokens per call | 272, 1759, 403 | 1368, 1290, 1097 |
+| conversation cost, US$ | 0.001164, 0.003423, 0.001345 (mean **0.001977**) | 0.002875, 0.00275, 0.002509 (mean **0.002711**) |
+| total session cost, US$ | 0.002805, 0.005038, 0.002932 (mean **0.003592**) | 0.004453, 0.004415, 0.004172 (mean **0.004347**) |
+| conversation call time, s | mean **1.15**, median 0.92 | mean **1.23**, median 1.12 |
+
+- **The means favour the old order because of the protocol, not the order.** Repeating an
+  identical session lets DeepSeek's cache serve a prompt from an earlier session. Before
+  sessions 1 and 3 got the same first-turn list as an earlier run, so their whole
+  prompt, state included, was already cached (first call 0.936). Session 2 got a different
+  list: it is what a real teacher's session gets. In it, every call after a change to the
+  list cached only the rules prefix (1,408 tokens; hit 0.232–0.386), and the others
+  0.94–0.97. The 3 after sessions all got lists unlike any earlier one, and still hit
+  0.685–0.82 on every call after the first.
+- Fresh sessions only (before session 2 against the 3 after sessions): hit rate 0.635 →
+  0.717–0.778, uncached input per call 1759 → 1097–1368, conversation cost 0.003423 →
+  0.002509–0.002875. One fresh "before" session: a lead, not a result.
+- What stays uncached now is the state itself (about 1.1–1.4k tokens per call, the list
+  with definitions and evidence), even when it did not change since the last call.
+- Replies kept the rules: 0 grounding issues in all 6 sessions (the app's check: names from
+  CURRENT STATE and the tool results, in Portuguese); every "keep" reply summarised the
+  list in one line; the full test suite passes (a new test checks the order and that each
+  call's prompt extends the last one's).
+- **Decision:** to the user. A clean comparison needs sessions that cannot share a cache
+  (a different list each run, or several pages); the fresh-session figures above favour
+  the new order.

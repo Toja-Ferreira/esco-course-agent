@@ -50,3 +50,24 @@ def test_the_tracing_findings_quote_the_traced_session():
         pytest.skip("no traced session")
     phrases = json.loads(session.read_text(encoding="utf-8"))["topic_translations"][0]["phrases"]
     assert f"{phrases}" in (ROOT / "docs/findings.md").read_text(encoding="utf-8")
+
+
+def test_the_prompt_cache_findings_quote_the_files_figures():
+    before, after = (ROOT / f"results/2026-12-03_prompt_cache_{v}.json" for v in ("before", "after"))
+    if not (before.exists() and after.exists()):
+        pytest.skip("no prompt-cache results")
+    from prompt_cache import report
+    r = report(*(json.loads(f.read_text(encoding="utf-8")) for f in (before, after)))
+    text = (ROOT / "docs/findings.md").read_text(encoding="utf-8").split("## 3 Dec 2026 — Prompt caching")[1]
+    for v in ("before", "after"):
+        f = r[v]
+        for key in ("mean_cache_hit_rate_per_session", "first_call_hit_rate_per_session",
+                    "mean_uncached_input_per_session", "conversation_cost_per_session", "session_cost"):
+            assert ", ".join(map(str, f[key])) in text, (v, key)
+        for key in ("mean_cache_hit_rate", "pooled_cache_hit_rate", "mean_conversation_seconds",
+                    "median_conversation_seconds"):
+            assert str(f[key]) in text, (v, key)
+        assert f["prices"] == ["off-peak"] and f["grounding_issues"] == [0, 0, 0]
+        assert f["conversation_generations_per_session"] == [10, 10, 10]
+    for key in ("mean_conversation_cost_per_session", "mean_session_cost"):
+        assert all(f"**{x}**" in text for x in r["change"][key]), key

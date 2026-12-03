@@ -61,6 +61,10 @@ def figures(data: dict) -> dict:
         # per session: identical sessions can hit the cache of an earlier one (same prompt)
         "mean_cache_hit_rate_per_session": [round(statistics.mean(
             g["usage"].get("input_cached_tokens", 0) / _input(g) for g in c), 3) for c in conv],
+        "first_call_hit_rate_per_session": [round(c[0]["usage"].get("input_cached_tokens", 0)
+                                                  / _input(c[0]), 3) for c in conv],
+        "mean_uncached_input_per_session": [round(statistics.mean(g["usage"].get("input", 0) for g in c))
+                                            for c in conv],
         "pooled_cache_hit_rate": round(sum(g["usage"].get("input_cached_tokens", 0) for g in every)
                                        / sum(_input(g) for g in every), 3),
         "conversation_cost_per_session": [round(sum(g["cost"] for g in c), 6) for c in conv],
