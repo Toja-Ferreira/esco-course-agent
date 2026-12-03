@@ -1,4 +1,4 @@
-"""eval/prompt_cache.py's experiment-only parts: the old order rebuilt, the tag, the pages."""
+"""eval/prompt_cache.py's experiment-only parts: both arms from either order, the tag, the pages."""
 
 import sys
 from pathlib import Path
@@ -10,25 +10,32 @@ sys.path.insert(0, str(ROOT / "eval"))
 
 from prompt_cache import COURSES, SEARCH, experiment_messages, page_of  # noqa: E402
 
-from esco_agent.assistant import STATE, SYSTEM  # noqa: E402
+from esco_agent.assistant import SYSTEM  # noqa: E402
 from esco_agent.web.intake import split_page  # noqa: E402
 
-
-def call():
-    return [SystemMessage(SYSTEM.format(language="English")), HumanMessage("<course>"),
-            AIMessage("first answer"), SystemMessage(STATE.format(state="ON THE LIST: none"))]
+RULES = SYSTEM.split("\n\nCURRENT STATE\n")[0].format(language="English")
+STATE = "CURRENT STATE\nON THE LIST: none"
 
 
-def test_after_is_the_call_unchanged_and_before_is_the_old_order():
-    assert experiment_messages(call(), "after", None) == call()
-    before = experiment_messages(call(), "before", None)
-    assert [m.type for m in before] == ["system", "human", "ai"]
-    assert before[0].content == (SYSTEM.format(language="English") + "\n\nCURRENT STATE\nON THE LIST: none")
+def old_order():          # what the app sends
+    return [SystemMessage(SYSTEM.format(language="English", state="ON THE LIST: none")),
+            HumanMessage("<course>"), AIMessage("first answer")]
+
+
+def new_order():          # what 9dbf5ae sent
+    return [SystemMessage(RULES), HumanMessage("<course>"), AIMessage("first answer"), SystemMessage(STATE)]
+
+
+def test_each_arm_is_the_same_from_either_order():
+    for call in (old_order(), new_order()):
+        assert experiment_messages(call, "before", None) == old_order()
+        assert experiment_messages(call, "after", None) == new_order()
+    assert old_order()[0].content == RULES + "\n\n" + STATE
 
 
 def test_the_tag_is_at_the_very_start_of_the_system_prompt_in_both_arms():
     for arm in ("before", "after"):
-        msgs = experiment_messages(call(), arm, "abc123")
+        msgs = experiment_messages(old_order(), arm, "abc123")
         assert msgs[0].content.startswith("[session abc123]\nYou help a teacher")
         assert sum("abc123" in m.content for m in msgs) == 1
 

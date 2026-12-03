@@ -15,9 +15,10 @@ session is then read back from Langfuse, with tokens, cost and time.
 
 courses runs the same session on each of the 6 dev courses (courses/*.json, as a pasted
 page) in both arms, interleaved per course, the arm that goes first alternating:
-"after" is the code as it is (CURRENT STATE last), "before" the old order (78cb0cd),
-rebuilt from the same call by moving CURRENT STATE back to the end of the system message
-(the same bytes as the old template). --tag puts a unique random tag at the very start of
+"before" is the app's order (CURRENT STATE at the end of the system message), "after" the
+order tried in 9dbf5ae and reverted (CURRENT STATE as the last message), rebuilt from the
+same call. (The 3 Dec runs were made while the app had the "after" order; the arms are
+the same bytes either way.) --tag puts a unique random tag at the very start of
 each session's system prompt, so no session can reuse another's cache. Both exist only
 here, as a patch of llm_calls.call: never in the app (docs/prompt_cache_rule.md).
 
@@ -190,16 +191,21 @@ ARM = {"arm": "after", "tag": None}       # set before each session; sessions ru
 
 
 def experiment_messages(messages: list, arm: str, tag: str | None) -> list:
-    """The conversation call's messages for an arm. "before": CURRENT STATE (the last
-    message) back at the end of the system message, as 78cb0cd sent it. tag: put at the
-    very start of the system prompt."""
+    """The conversation call's messages for an arm, from either order the app has had:
+    "before" (the app's, kept by docs/prompt_cache_rule.md): CURRENT STATE at the end of
+    the system message; "after" (9dbf5ae, reverted): CURRENT STATE as the last message.
+    tag: put at the very start of the system prompt."""
     from langchain_core.messages import SystemMessage
     msgs = list(messages)
+    if msgs[-1].type == "system":                 # the call has the state last
+        rules, middle, state = msgs[0].content, msgs[1:-1], msgs[-1].content
+    else:                                         # the state at the end of the system message
+        rules, _, state = msgs[0].content.partition("\n\nCURRENT STATE\n")
+        middle, state = msgs[1:], "CURRENT STATE\n" + state
+    rules = (f"[session {tag}]\n" if tag else "") + rules
     if arm == "before":
-        msgs = [SystemMessage(msgs[0].content + "\n\n" + msgs[-1].content), *msgs[1:-1]]
-    if tag:
-        msgs[0] = SystemMessage(f"[session {tag}]\n" + msgs[0].content)
-    return msgs
+        return [SystemMessage(rules + "\n\n" + state), *middle]
+    return [SystemMessage(rules), *middle, SystemMessage(state)]
 
 
 def patch_conversation_call() -> None:

@@ -260,10 +260,10 @@ def test_every_direct_call_is_a_generation_under_its_graph_node(recorded, tmp_pa
     assert cost["total"] == pytest.approx(cost["input"] + cost["input_cached_tokens"] + cost["output"])
     assert "For EVERY candidate" in g["langfuse.observation.input"]
     assert "judgements" in g["langfuse.observation.output"]
-    # the conversation's messages in Langfuse's roles: the rules, the course, the history, the state
+    # the conversation's messages in Langfuse's roles: the rules and state, the course, the history
     conv = json.loads(spans_of(gens, "conversation")[0].attributes["langfuse.observation.input"])
-    assert [m["role"] for m in conv] == ["system", "user", "assistant", "user", "system"]
-    assert conv[-1]["content"].startswith("CURRENT STATE")
+    assert [m["role"] for m in conv] == ["system", "user", "assistant", "user"]
+    assert "CURRENT STATE\n" in conv[0]["content"]
 
 
 def test_langchain_roles_become_langfuses():

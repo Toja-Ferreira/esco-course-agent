@@ -252,11 +252,9 @@ course unit's page. Say the change was accepted and still has to be applied to t
 unit's page. Never \
 say the text was added to the page or that the page now shows it.
 - Quote the course word for word, in whole sentences.
-- Be brief. After changing the list, say in one line what it now holds."""
+- Be brief. After changing the list, say in one line what it now holds.
 
-# the last message before the model's turn: everything before it stays the same from one
-# call to the next (instructions, course, history), so DeepSeek serves it from its cache
-STATE = """CURRENT STATE
+CURRENT STATE
 {state}"""
 
 TEXT = {
@@ -602,12 +600,11 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
 
     async def agent(state: AssistantState):
         progress("thinking")
-        system = SYSTEM.format(language=LANGUAGES[state["language"]])
-        current = STATE.format(state=render_state(state["known"], state.get("occupations"),
+        system = SYSTEM.format(language=LANGUAGES[state["language"]],
+                               state=render_state(state["known"], state.get("occupations"),
                                                   state.get("text_changes"), state["language"]))
         return {"messages": [await llm_calls.call(
-            llm_with_tools, [SystemMessage(system), *state["messages"], SystemMessage(current)],
-            "conversation", streamed=True)]}
+            llm_with_tools, [SystemMessage(system), *state["messages"]], "conversation", streamed=True)]}
 
     # --- tools. Each takes the working copy `w` of the state, changes it in
     # --- place, and returns (result for the LLM, events for the log). Every ESCO name

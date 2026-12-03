@@ -96,16 +96,14 @@ Judge.prompts = []
 class Agent:
     """Plays the conversation LLM: each reply is scripted, prompts are recorded."""
     def __init__(self, *replies):
-        self.replies, self.systems, self.calls = list(replies), [], []
+        self.replies, self.systems = list(replies), []
 
     def bind_tools(self, tools):
         self.tools = [t["function"]["name"] for t in tools]
         return self
 
     async def ainvoke(self, messages):
-        # systems: the instructions and CURRENT STATE (the first and last messages)
-        self.systems.append(messages[0].content + "\n\n" + messages[-1].content)
-        self.calls.append(messages)
+        self.systems.append(messages[0].content)
         return self.replies.pop(0)
 
 
@@ -594,21 +592,6 @@ def test_an_accepted_change_is_not_on_the_page_and_the_log_marks_each_skills_sou
     assert sources["debug software"] == "accepted change 1"     # the change was for it
     assert sources["Kali Linux"] == "accepted change 1"         # found in the change's text
     assert sources["computer programming"] == "page text"
-
-
-def test_the_prompt_prefix_is_stable_and_the_state_comes_last():
-    """For DeepSeek's prefix cache: fixed instructions, the course, the history, then
-    CURRENT STATE as the last message, so each call's prompt extends the last one's."""
-    agent = Agent(AIMessage("a"), AIMessage("b"))
-    run(agent, ["keep 1", "and now?"])
-    first, second = agent.calls
-    for msgs in agent.calls:
-        assert msgs[0].type == "system" and "Reply in English" in msgs[0].content
-        assert "CURRENT STATE\n" not in msgs[0].content and "ON THE LIST" not in msgs[0].content
-        assert msgs[1].content == "course"
-        assert msgs[-1].type == "system" and msgs[-1].content.startswith("CURRENT STATE\nON THE LIST")
-    same = lambda ms: [(m.type, m.content) for m in ms]
-    assert same(second[:len(first) - 1]) == same(first[:-1])
 
 
 PT = {"prog": ("programação informática", "As técnicas de desenvolvimento de software."),
