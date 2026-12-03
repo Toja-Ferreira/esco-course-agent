@@ -72,13 +72,44 @@ def callbacks() -> list:
     class GraphHandler(CallbackHandler):
         """The graph's nodes, chains and tools; not its model calls, which
         llm_calls.call() records itself as generations (with our cost), so none is
-        counted twice."""
+        counted twice; nor the graph's start and routers (SKIPPED_RUNS: about half the
+        observations, each lasting ~0 s; 3 Dec audit, finding 7), whose children, if
+        any, nest under the skipped run's parent."""
+        def on_chain_start(self, serialized, inputs, *, run_id, parent_run_id=None, **k):
+            if (parent_run_id in self._runs
+                    and self.get_langchain_run_name(serialized, **k) in SKIPPED_RUNS):
+                self._track_run(run_id=run_id, parent_run_id=parent_run_id, metadata=k.get("metadata"))
+                self._runs[run_id] = self._runs[parent_run_id]
+                self._skipped.add(run_id)
+                return None
+            return super().on_chain_start(serialized, inputs, run_id=run_id,
+                                          parent_run_id=parent_run_id, **k)
+
+        def on_chain_end(self, outputs, *, run_id, **k):
+            if run_id in self._skipped:
+                self._skipped.discard(run_id)
+                self._runs.pop(run_id, None)
+                return None
+            return super().on_chain_end(outputs, run_id=run_id, **k)
+
+        def on_chain_error(self, error, *, run_id, **k):
+            if run_id in self._skipped:
+                self._skipped.discard(run_id)
+                self._runs.pop(run_id, None)
+                return None
+            return super().on_chain_error(error, run_id=run_id, **k)
+
         def on_chat_model_start(self, *a, **k): return None
         def on_llm_start(self, *a, **k): return None
         def on_llm_new_token(self, *a, **k): return None
         def on_llm_end(self, *a, **k): return None
         def on_llm_error(self, *a, **k): return None
-    return [GraphHandler(public_key=os.environ["LANGFUSE_PUBLIC_KEY"])]
+    handler = GraphHandler(public_key=os.environ["LANGFUSE_PUBLIC_KEY"])
+    handler._skipped = set()
+    return [handler]
+
+
+SKIPPED_RUNS = {"__start__", "route_start", "route_agent", "tools_condition"}   # graph.py's routers
 
 
 # --- LLM calls as generations (llm_calls.call) ------------------------------------------
@@ -245,7 +276,10 @@ def step_done(span, result, linker_calls: list[dict], extra: dict | None = None)
                 **({"level": "WARNING", "status_message": out["error"]} if "error" in out else {}))
 
 
-def generation_done(gen, reply, started: datetime, retries: list) -> None:
+def generation_done(gen, reply, started: datetime, retries: list,
+                    first_chunk: datetime | None = None) -> None:
+    """first_chunk: when a streamed reply's first piece reached the page (Langfuse's
+    completion start: the time to first token is from the generation's start to it)."""
     if gen is None:
         return
     usage = usage_details(reply)
@@ -255,6 +289,7 @@ def generation_done(gen, reply, started: datetime, retries: list) -> None:
     served = (getattr(reply, "response_metadata", None) or {}).get("model_name")
     gen.update(output=output, usage_details=usage, cost_details=cost_details(usage, started),
                **({"model": served} if served else {}),
+               **({"completion_start_time": first_chunk} if first_chunk else {}),
                metadata={"price": "peak" if peak(started) else "off-peak", "retries": retries})
 
 
@@ -266,17 +301,19 @@ def generation_failed(gen, exc: BaseException, retries: list) -> None:
 
 @contextmanager
 def within(trace_id: str | None, name: str, *, session_id: str, user_id: str, tags: list[str],
-           metadata: dict):
+           metadata: dict, parent_id: str | None = None):
     """A span added to a turn's trace after the turn's own span has ended (e.g. the topic
     translation, made while the reply is sent), with the same session, user, tags and
-    metadata as the turn's spans (without them, filtering by session misses it). Nothing
-    when tracing is off."""
+    metadata as the turn's spans (without them, filtering by session misses it). It is a
+    child of parent_id (the turn's root span); without one the SDK makes up a parent id
+    that is no observation (3 Dec audit, finding 6). Nothing when tracing is off."""
     c = client()
     if c is None or not trace_id:
         yield None
         return
     from langfuse import propagate_attributes
-    with c.start_as_current_observation(trace_context={"trace_id": trace_id}, name=name,
+    context = {"trace_id": trace_id, **({"parent_span_id": parent_id} if parent_id else {})}
+    with c.start_as_current_observation(trace_context=context, name=name,
                                         as_type="span") as span, \
             propagate_attributes(session_id=session_id, user_id=user_id, tags=tags,
                                  metadata={k: str(v)[:200] for k, v in metadata.items()}):

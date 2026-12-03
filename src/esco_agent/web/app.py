@@ -464,7 +464,8 @@ class Sessions:
             counter, t0 = usage.start(), time.monotonic()     # its own call: timed and counted
             try:
                 # made while the reply is sent, after the turn's span: added to its trace
-                with tracing.within(s.get("trace_id"), "topic translation", **self._trace_attributes(s)):
+                with tracing.within(s.get("trace_id"), "topic translation", parent_id=s.get("trace_root"),
+                                    **self._trace_attributes(s)):
                     got = await self.translate(missing)
                 known.update(got)
             except Exception:                # display only: no chip for those topics
@@ -740,6 +741,7 @@ class Sessions:
         start = len(s["chat"])
         with tracing.turn(name, input=input, **self._trace_attributes(s)) as root:
             s["trace_id"] = getattr(root, "trace_id", None)
+            s["trace_root"] = getattr(root, "id", None)      # the parent of spans added later
             state = await work
             if root is not None:
                 shown = [m["content"] for m in s["chat"][start:] if m["role"] == "assistant"]
@@ -838,9 +840,10 @@ class Sessions:
             else:
                 message, meta = chunk
                 text = message.content if isinstance(message.content, str) else ""
-                if text and meta.get("langgraph_node") == "agent":
-                    report({"token": text})
-                    llm_calls.shown(text)       # the teacher has seen part of this reply
+                if meta.get("langgraph_node") == "agent":
+                    if text:
+                        report({"token": text})
+                    llm_calls.shown(text)       # the teacher has seen part of this reply ("": a tool call)
         return (await graph.aget_state(self._config(s))).values
 
     async def log_ui(self, sid: str, event: str, kind: str, number: int | None) -> None:

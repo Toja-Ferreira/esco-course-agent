@@ -248,6 +248,12 @@ def test_every_direct_call_is_a_generation_under_its_graph_node(recorded, tmp_pa
     assert tr and parent(tr[0]) == "topic translation"
     turn_of = {sp.context.trace_id: sp.name for sp in spans if sp.parent is None}
     assert turn_of[tr[0].context.trace_id] == "first turn"
+    # ... as a child of that turn's root span: every parent is a span of the trace (audit, finding 6)
+    assert parent(spans_of(spans, "topic translation")[0]) == "first turn"
+    assert all(sp.parent is None or sp.parent.span_id in by_id for sp in spans)
+    # no graph plumbing: the start and the routers are skipped, the nodes stay (finding 7)
+    assert not {sp.name for sp in spans} & tracing.SKIPPED_RUNS
+    assert {parent(sp) for sp in spans_of(spans, "agent")} == {"LangGraph"}
     # with the session's attributes, like every other span (found by session in Langfuse)
     for sp in spans_of(spans, "topic translation") + tr:
         assert sp.attributes["session.id"] == sid and "lang:pt" in sp.attributes["langfuse.trace.tags"]
@@ -585,3 +591,36 @@ def test_with_tracing_off_exit_makes_no_client(clean_env, tmp_path):
     with TestClient(create_app(sessions)) as c:
         begin(c)
     assert tracing._client is None
+
+
+def test_a_streamed_generation_records_when_its_first_piece_reached_the_page(recorded):
+    """Time to first token (3 Dec audit, finding 5): the completion start is the first
+    piece the app streamed (llm_calls.shown); a call in one piece has none."""
+    import asyncio
+    import json
+    from datetime import datetime
+
+    from langchain_core.messages import AIMessage
+
+    from esco_agent import llm_calls
+
+    class Streams:
+        async def ainvoke(self, messages):
+            await asyncio.sleep(0.05)
+            llm_calls.shown("")            # a tool call's first piece: no text, but the model started
+            llm_calls.shown("Hello")
+            await asyncio.sleep(0.05)
+            return AIMessage("Hello there")
+
+    async def turn():
+        llm_calls.start()
+        await llm_calls.call(Streams(), [("user", "hi")], "conversation", streamed=True)
+        await llm_calls.call(Streams(), [("user", "hi")], "judge")
+    asyncio.run(turn())
+    gens = {sp.name: sp for sp in recorded()
+            if sp.attributes.get("langfuse.observation.type") == "generation"}
+    first = gens["conversation"].attributes["langfuse.observation.completion_start_time"]
+    at = datetime.fromisoformat(json.loads(first)).timestamp() * 1e9
+    span = gens["conversation"]
+    assert span.start_time + 0.04e9 < at < span.end_time - 0.04e9
+    assert "langfuse.observation.completion_start_time" not in gens["judge"].attributes

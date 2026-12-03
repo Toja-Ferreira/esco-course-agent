@@ -36,6 +36,7 @@ from esco_agent import tracing, usage
 
 _current: ContextVar[list | None] = ContextVar("esco_llm_timeouts", default=None)
 _shown: ContextVar[list | None] = ContextVar("esco_llm_shown", default=None)   # text sent to the page
+_shown_at: ContextVar[list | None] = ContextVar("esco_llm_shown_at", default=None)   # and when
 MESSAGE = {"pt": "⚠ O modelo não respondeu a tempo. Tente novamente dentro de momentos.",
            "en": "⚠ The model did not answer in time. Please try again in a moment."}
 
@@ -67,14 +68,18 @@ def start() -> list[dict]:
     log: list[dict] = []
     _current.set(log)
     _shown.set([])
+    _shown_at.set([])
     return log
 
 
 def shown(text: str) -> None:
-    """The web app calls this for each piece of a streamed reply it sends to the page."""
-    sent = _shown.get()
+    """The web app calls this for each piece of a streamed reply as it arrives: text it
+    sends to the page, or "" for a piece of a tool call (the model has started)."""
+    sent, at = _shown.get(), _shown_at.get()
     if sent is not None:
         sent.append(text)
+    if at is not None:
+        at.append(datetime.now(timezone.utc))
 
 
 def _note(call: str, attempt: int, outcome: str) -> None:
@@ -130,6 +135,8 @@ async def call(llm, messages, name: str, streamed: bool = False):
         return await _call(llm, messages, name, streamed)
     log = _current.get()
     before = len(log) if log is not None else 0
+    at = _shown_at.get() if streamed else None
+    first = len(at) if at is not None else 0
     started = datetime.now(timezone.utc)
     with tracing.generation(name, llm, messages) as gen:
         try:
@@ -137,7 +144,8 @@ async def call(llm, messages, name: str, streamed: bool = False):
         except BaseException as exc:
             tracing.generation_failed(gen, exc, (log or [])[before:])
             raise
-        tracing.generation_done(gen, reply, started, (log or [])[before:])
+        tracing.generation_done(gen, reply, started, (log or [])[before:],
+                                first_chunk=at[first] if at is not None and len(at) > first else None)
         return reply
 
 
