@@ -1,0 +1,1940 @@
+{
+ "from": "3 Dec audit sessions, first turn ('suggested' event)",
+ "courses": {
+  "fundamentos-do-design": [
+   {
+    "id": "ac802765-4098-4466-ac1e-4791f192c667",
+    "label": "keep up-to-date to design industry trends",
+    "description": "Stay updated with new trends and developments in the design industry.",
+    "reuse": "occupation-specific",
+    "evidence": [
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Contemporary design trends"
+     }
+    ]
+   },
+   {
+    "id": "a8ea1f32-be7e-48ff-8ef5-7e2847beadb1",
+    "label": "conduct research on trends in design",
+    "description": "Conduct research on present and future evolutions and trends in design, and associated target market features.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Contemporary design trends"
+     }
+    ]
+   },
+   {
+    "id": "efacdaad-ab73-4056-bee3-4eb34b458bf6",
+    "label": "industrial design",
+    "description": "The practice of designing products to be manufactured through techniques of mass production.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Methods for the product design"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Functions of products and design configuration elements"
+     }
+    ]
+   },
+   {
+    "id": "4c58528e-bdaa-43ad-8f5a-8ad0b8cd4bbb",
+    "label": "design principles",
+    "description": "The elements used in design such as unity, scale, proportion, balance, symmetry, space, form, texture, colour, light, shade and congruence and their application into practice.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Functions of products and design configuration elements"
+     }
+    ]
+   },
+   {
+    "id": "2c28fc20-8a60-4311-8899-5ef8729c05b3",
+    "label": "design process",
+    "description": "Identify the workflow and resource requirements for a particular process, using a variety of tools such as process simulation software, flowcharting and scale models.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Methods for the product design"
+     }
+    ]
+   },
+   {
+    "id": "8bbf9c69-ba9d-4e6d-a50a-ba4f666e0d25",
+    "label": "contextualise artistic work",
+    "description": "Identify influences and situate your work within a specific trend which may be of an artistic, aesthetic, or philosophical natures. Analyse the evolution of artistic trends, consult experts in the field, attend events, etc.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "It must to demonstrate understanding and knowledge about the different styles / movements that have occurred in the history of design in articulation with the respective contexts."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "The movements and currents of design in the XX century"
+     }
+    ]
+   },
+   {
+    "id": "59669d0b-30fc-4c29-acb7-c80c96573ce1",
+    "label": "renew artistic practice",
+    "description": "Stay informed on new trends and apply them on artistic experiences.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Contemporary design trends"
+     }
+    ]
+   },
+   {
+    "id": "f5eae448-0e52-4550-b982-9ff108c2ef55",
+    "label": "advise on historical context",
+    "description": "Advise on the historical context of a production, including historical facts, and contemporary styles.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "It must to demonstrate understanding and knowledge about the different styles / movements that have occurred in the history of design in articulation with the respective contexts."
+     },
+     {
+      "sentence": 4,
+      "section": "Contents",
+      "text": "Context historical product concept"
+     }
+    ]
+   },
+   {
+    "id": "d6d3fee7-47e2-47f4-a0ec-6c75f28c6abd",
+    "label": "product comprehension",
+    "description": "The offered products, their functionalities, properties and legal and regulatory requirements.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Functions of products and design configuration elements"
+     }
+    ]
+   },
+   {
+    "id": "1585fc98-bfe4-461f-97fc-734055a2c3ce",
+    "label": "characteristics of products",
+    "description": "The tangible characteristics of a product such as its materials, properties and functions, as well as its different applications, features, use and support requirements.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Functions of products and design configuration elements"
+     }
+    ]
+   },
+   {
+    "id": "dade132a-487b-40fb-9d8e-f20ce5e6c076",
+    "label": "develop design concept",
+    "description": "Research information to develop new ideas and concepts for the design of a specific production. Read scripts and consult directors and other production staff members, in order to develop design concepts and plan productions.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Methods for the product design"
+     }
+    ]
+   },
+   {
+    "id": "8c4c49d4-9708-433f-8ca7-bf2c5211ee49",
+    "label": "develop creative ideas",
+    "description": "Developing new artistic concepts and creative ideas.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Methods for the product design"
+     }
+    ]
+   },
+   {
+    "id": "f08e2bd6-0366-4948-a670-1f03f130126f",
+    "label": "create new concepts",
+    "description": "Come up with new concepts.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Methods for the product design"
+     }
+    ]
+   },
+   {
+    "id": "efda73b4-5212-40a7-b2f8-d2f754ffdf2b",
+    "label": "keep up with trends",
+    "description": "Monitor and follow new trends and developments in specific sectors.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "Design and Globalization: emerging concepts, facts and figures"
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Contemporary design trends"
+     }
+    ]
+   },
+   {
+    "id": "d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47",
+    "label": "make decisions",
+    "description": "Make a choice from several alternative possibilities.",
+    "reuse": "transversal",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices."
+     }
+    ]
+   }
+  ],
+  "legislacao-e-administracao-urbanistica": [
+   {
+    "id": "1f632076-fd9b-4b18-a9a2-b59a59181d3e",
+    "label": "urban planning law",
+    "description": "Investments and urban development agreements. Legislative developments regarding construction in terms of environmental, sustainability, social and financial matters.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Urbanistic tools (overview with reference to several countries): normative referential;"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "urbanistic licensing and promoters’ duties;"
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Portuguese urbanistic legislation."
+     }
+    ]
+   },
+   {
+    "id": "7f18039d-dfae-471b-9daa-507f6b2d2842",
+    "label": "urban planning",
+    "description": "Political and technical process that seeks to design the urban environment and optimize land use by considering various aspects such as infrastructure, water, and green and social spaces.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Contents",
+      "text": "Territory’s urbanization and edification: agents and processes;"
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Urbanistic tools (overview with reference to several countries): normative referential;"
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "formulating executory and equal distribution guidelines, in articulation with urban design."
+     }
+    ]
+   },
+   {
+    "id": "77e1563f-84fb-48dd-98f2-59a4e33908ca",
+    "label": "cadastral taxation",
+    "description": "The taxation legislation concerning real estate and real property's metes-and-bounds of a community.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "real estate taxation policy;"
+     }
+    ]
+   },
+   {
+    "id": "e77cbe19-1830-4c24-b43e-38767929e75a",
+    "label": "perform property market research",
+    "description": "Research properties in order to assess their usefulness for real estate activities, using various methods such as media research and visitation of properties, and identify the potential profitability in the development and trading of the property.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "Practical endeavours in urbanistic execution: contact with real estate markets;"
+     }
+    ]
+   },
+   {
+    "id": "27c7910a-c3b5-4d8d-a713-a6c334929a42",
+    "label": "spatial planning",
+    "description": "An interdisciplinary field of study between engineering and social sciences. It refers to the planning of economic, environmental and social processes for specific aims. These processes are combined with diagrams and visual representation about sociospatial activities.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Contents",
+      "text": "Territory’s urbanization and edification: agents and processes;"
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Urbanistic tools (overview with reference to several countries): normative referential;"
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "formulating executory and equal distribution guidelines, in articulation with urban design."
+     }
+    ]
+   },
+   {
+    "id": "b3a4924a-f793-485c-8dc1-54e12198d95d",
+    "label": "property law",
+    "description": "The law and legislation that regulates all the different ways to handle property, such as the types of property, how to handle property disputes and property contract rules.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Contents",
+      "text": "property rights and landed revenue;"
+     }
+    ]
+   },
+   {
+    "id": "6f6163dc-a801-416c-86e9-ce857d71c24d",
+    "label": "real estate market",
+    "description": "The trends concerning the buying, selling, or renting of property, including the land, buildings, and natural resources encompassed within the property; the categories of residential properties and properties for business purposes which such properties are traded in.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "Practical endeavours in urbanistic execution: contact with real estate markets;"
+     }
+    ]
+   },
+   {
+    "id": "b9bf9e17-ae47-417b-bbb1-e8b7c263ccac",
+    "label": "identify legal requirements",
+    "description": "Conduct research for applicable legal and normative procedures and standards, analyse and derive legal requirements that apply to the organisation, its policies and products.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Urbanistic tools (overview with reference to several countries): normative referential;"
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Portuguese urbanistic legislation."
+     }
+    ]
+   },
+   {
+    "id": "efb523d0-c998-440d-8639-cd14ba841c4c",
+    "label": "public law",
+    "description": "The part of law which governs relationships between individuals and the government, and the relationships between individuals which concern society directly.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Contents",
+      "text": "property rights and landed revenue;"
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Portuguese urbanistic legislation."
+     }
+    ]
+   },
+   {
+    "id": "f698f8df-b473-40aa-a5c9-033cd892467a",
+    "label": "keep up-to-date with regulations",
+    "description": "Maintain up-to-date knowledge of current regulations and apply this knowledge in specific sectors.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Urbanistic tools (overview with reference to several countries): normative referential;"
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Portuguese urbanistic legislation."
+     }
+    ]
+   },
+   {
+    "id": "fe39d4db-4cb5-4299-bb9f-896c8fd6ab13",
+    "label": "perform market research",
+    "description": "Gather, assess and represent data about target market and customers in order to facilitate strategic development and feasibility studies. Identify market trends.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "Practical endeavours in urbanistic execution: contact with real estate markets;"
+     }
+    ]
+   },
+   {
+    "id": "03b9b491-fc9b-4868-914a-bf7cd47b5041",
+    "label": "create solutions to problems",
+    "description": "Solve problems which arise in planning, prioritising, organising, directing/facilitating action and evaluating performance. Use systematic processes of collecting, analysing, and synthesising information to evaluate current practice and generate new understandings about practice.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Thoeretical essays on how to use urbanistic instruments for solving existing problems in Portuguese cities."
+     }
+    ]
+   },
+   {
+    "id": "adc6dc11-3376-467b-96c5-9b0a21edc869",
+    "label": "solve problems",
+    "description": "Find solutions to practical, operational or conceptual problems in a wide range of contexts.",
+    "reuse": "transversal",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Thoeretical essays on how to use urbanistic instruments for solving existing problems in Portuguese cities."
+     }
+    ]
+   }
+  ],
+  "quimica-de-materiais-agro-florestais": [
+   {
+    "id": "16cd7594-f518-45db-bd9a-9cf2b5a59691",
+    "label": "chemistry of wood",
+    "description": "The chemical composition of every wood species, which consists of a certain percentage of cellulose, hemicellulose, and lignin, and contains carbon, oxygen, hydrogen, nitrogen, and other elements.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "to provide students the basic knowledge on the chemistry and structure of wood and its components;"
+     },
+     {
+      "sentence": 6,
+      "section": "Learning outcomes",
+      "text": "know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)"
+     },
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "Structure, Morphology and Chemical Composition of Wood."
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Wood polysaccharides."
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Structure and chemistry of lignin."
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "Extractives."
+     }
+    ]
+   },
+   {
+    "id": "4f012a77-a344-467f-9f54-70f48e090095",
+    "label": "paper chemistry",
+    "description": "The chemical composition of paper and the substances that can be added to the pulp in order to change the paper properties, such as caustic soda, sulfurous acid, and sodium sulfide.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 6,
+      "section": "Learning outcomes",
+      "text": "know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)"
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "Pulping chemistry"
+     },
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Processos de produção de pasta."
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Chemistry of kraft pulping."
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Chemistry of sulphite pulping."
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "Bleaching chemistry."
+     }
+    ]
+   },
+   {
+    "id": "cde9911c-f92e-4de1-811f-336e177ac4ce",
+    "label": "chemistry",
+    "description": "The composition, structure, and properties of substances and the processes and transformations that they undergo; the uses of different chemicals and their interactions, production techniques, risk factors, and disposal methods.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "to provide students the basic knowledge on the chemistry and structure of wood and its components;"
+     },
+     {
+      "sentence": 4,
+      "section": "Learning outcomes",
+      "text": "property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing - sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy."
+     },
+     {
+      "sentence": 6,
+      "section": "Learning outcomes",
+      "text": "know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)"
+     },
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "Structure, Morphology and Chemical Composition of Wood."
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Wood polysaccharides."
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Structure and chemistry of lignin."
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "Extractives."
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "Pulping chemistry"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Chemistry of kraft pulping."
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Chemistry of sulphite pulping."
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "Bleaching chemistry."
+     }
+    ]
+   },
+   {
+    "id": "b115cabc-c030-45b2-ac8e-922d45716183",
+    "label": "biomass conversion",
+    "description": "Conversion process whereby biological material becomes heat through combustion or biofuel through chemical, thermal, and biochemical methods.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 4,
+      "section": "Learning outcomes",
+      "text": "property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing - sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy."
+     }
+    ]
+   },
+   {
+    "id": "929a997b-d56c-4383-b36d-6de9fa0e1721",
+    "label": "work with chemicals",
+    "description": "Handle chemicals and select specific ones for certain processes. Be aware of the reactions which arise from combining them.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 4,
+      "section": "Learning outcomes",
+      "text": "property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing - sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy."
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "Pulping chemistry"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Chemistry of kraft pulping."
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Chemistry of sulphite pulping."
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "Bleaching chemistry."
+     }
+    ]
+   },
+   {
+    "id": "f6cb0d31-b245-4de6-b8dc-b5e11af3f017",
+    "label": "morphology",
+    "description": "The field of study dealing with Earth structures which change through various geographical processes. It is also the study of the general structure of organisms and their features, including size and shape.",
+    "reuse": "occupation-specific",
+    "evidence": [
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "Structure, Morphology and Chemical Composition of Wood."
+     }
+    ]
+   },
+   {
+    "id": "870ac739-6eb1-42ed-8c3e-82af7c9e71d0",
+    "label": "polymer chemistry",
+    "description": "Subfield of chemistry studying the synthesis, properties and modification of natural and artificial polymers, chemical materials composed of macromolecules.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Wood polysaccharides."
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Structure and chemistry of lignin."
+     }
+    ]
+   },
+   {
+    "id": "dc2a04ca-61b6-4e37-a8b1-ff9f6f208c49",
+    "label": "types of pulp",
+    "description": "Kinds of pulp are distinguished based on their fibre type and the specific chemical processes through which they were created.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Processos de produção de pasta."
+     }
+    ]
+   },
+   {
+    "id": "37f621a7-8346-472a-b6fd-a226751a27d8",
+    "label": "organic chemistry",
+    "description": "The chemistry of compounds and substances containing carbon.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Wood Chemistry"
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Wood polysaccharides."
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Structure and chemistry of lignin."
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "Extractives."
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "Pulping chemistry"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Chemistry of kraft pulping."
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Chemistry of sulphite pulping."
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "Bleaching chemistry."
+     }
+    ]
+   },
+   {
+    "id": "608a5d9d-0007-4797-bd51-361e3aa51a48",
+    "label": "paper production processes",
+    "description": "The different steps in the manufacturing of paper and paperboard products, such as pulp production, bleaching, and pressing.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 6,
+      "section": "Learning outcomes",
+      "text": "know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)"
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "Pulping chemistry"
+     },
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Processos de produção de pasta."
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "Bleaching chemistry."
+     }
+    ]
+   }
+  ],
+  "metodologias-de-avaliacao-em-fisioterapia": [
+   {
+    "id": "a3aff665-ab4a-4a9a-9eba-0cd60cba6517",
+    "label": "conduct physiotherapy assessment",
+    "description": "Undertake physiotherapy assessment, incorporating data collected from subjective, physical examinations and information derived from other relevant sources, maintaining clients` safety, comfort and dignity during assessment.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "The contents of this discipline focus on the knowledge of concepts and principles relatively to a set of procedures of assessment in physical therapy."
+     },
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "The objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation."
+     }
+    ]
+   },
+   {
+    "id": "0f551181-e1af-47e2-b2d8-ff9f4e011ecd",
+    "label": "use clinical assessment techniques",
+    "description": "Use clinical reasoning techniques and clinical judgement when applying a range of appropriate assessment techniques, such as mental status assessment, diagnosis, dynamic formulation, and potential treatment planning.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "The contents of this discipline focus on the knowledge of concepts and principles relatively to a set of procedures of assessment in physical therapy."
+     },
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "The objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation."
+     }
+    ]
+   },
+   {
+    "id": "87a708d8-a14d-42ce-8f03-c8a199f999d5",
+    "label": "use clinical reasoning",
+    "description": "Reflect on care situations conceptually and theoretically, think critically and apply nursing models to real situations.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "The objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation."
+     }
+    ]
+   },
+   {
+    "id": "1d7fd6c8-10e3-43cc-b0af-6172eaedf087",
+    "label": "make clinical decisions",
+    "description": "Respond to an information need by collecting and analysing available findings to inform clinical decisions.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "The objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation."
+     }
+    ]
+   }
+  ],
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": [
+   {
+    "id": "77a9c736-154e-4a19-8476-4246ed25fd54",
+    "label": "historic architecture",
+    "description": "The techniques and styles of various periods in history from an architectural standpoint.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "Provide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials, which facilitate the levels of intrusiveness and maintenance of the integrity of Built Heritage:"
+     },
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection"
+     },
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "CHAP II - The evolution of the supporting structures and the Vernacular and Author Architecture"
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "CHAP III - The Evolution of Non-Supporting Structures and Architecture"
+     },
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "CHAP IV - The evolution of the application of coating materials and its value in the characterization by time of Architecture"
+     }
+    ]
+   },
+   {
+    "id": "6c190890-d5ab-46ab-915b-04e995dc0d76",
+    "label": "building construction principles",
+    "description": "The component elements and principles of building construction such as types of wall construction and foundations, defects in walls and roofs and ways to address such defects.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "Provide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials, which facilitate the levels of intrusiveness and maintenance of the integrity of Built Heritage:"
+     },
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection"
+     },
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "CHAP II - The evolution of the supporting structures and the Vernacular and Author Architecture"
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "CHAP III - The Evolution of Non-Supporting Structures and Architecture"
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "CHAP V - Constructive details of built heritage (on-site and archival-based)"
+     }
+    ]
+   },
+   {
+    "id": "30560a8b-e9e9-4988-8192-8bf15bac72b3",
+    "label": "do historical research",
+    "description": "Use scientific methods to research history and culture.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "Understand the relationship between history and the culture of the materials (from vernacular to industry)"
+     },
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection"
+     },
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     }
+    ]
+   },
+   {
+    "id": "d51ca82a-1a70-449d-91b3-9465f7ba905c",
+    "label": "cultural history",
+    "description": "Field that combines historical and anthropological approaches for recording and studying past customs, arts, and manners of a group of people taking into account their political, cultural, and social milieu.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "Understand the relationship between history and the culture of the materials (from vernacular to industry)"
+     },
+     {
+      "sentence": 6,
+      "section": "Learning outcomes",
+      "text": "Identify cultural and patrimonial values of old buildings or structures, as a basis for decision of levels of intrusiveness and maintenance of integrity and authenticity in the intervention"
+     }
+    ]
+   },
+   {
+    "id": "cc173f61-3386-44c5-a048-3889e1ec9114",
+    "label": "construction methods",
+    "description": "The various techniques and methods for erecting buildings and other constructions.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 1,
+      "section": "Learning outcomes",
+      "text": "Provide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials, which facilitate the levels of intrusiveness and maintenance of the integrity of Built Heritage:"
+     },
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection"
+     },
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "CHAP II - The evolution of the supporting structures and the Vernacular and Author Architecture"
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "CHAP III - The Evolution of Non-Supporting Structures and Architecture"
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "CHAP V - Constructive details of built heritage (on-site and archival-based)"
+     }
+    ]
+   },
+   {
+    "id": "49812c2d-3a36-4be8-bd41-8c0be3db7c6d",
+    "label": "develop classification systems",
+    "description": "Organise archive or business records; develop classification systems to facilitate access to all information.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "CHAP I - Forms of registration, codification and standardization of design and information for the database for the construction of old buildings"
+     }
+    ]
+   },
+   {
+    "id": "f2fdd2db-8755-4540-8af8-b46f2c0de95f",
+    "label": "facilitate access to information",
+    "description": "Prepare documents for archiving; ensure that the information can easily be accessed at all times.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "CHAP I - Forms of registration, codification and standardization of design and information for the database for the construction of old buildings"
+     }
+    ]
+   },
+   {
+    "id": "bf05da8d-772a-4423-adb2-df79672f46f7",
+    "label": "organise information",
+    "description": "Arrange information according to a specified set of rules. Catalogue and classify information based on the characteristics of that information.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "CHAP I - Forms of registration, codification and standardization of design and information for the database for the construction of old buildings"
+     }
+    ]
+   },
+   {
+    "id": "96a67da1-881f-4d09-927e-ac75fcff4d93",
+    "label": "compile content",
+    "description": "Retrieve, select and organise content from specific sources, according to the requirements of the output media such as printed materials, online applications, platforms, websites and video.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     }
+    ]
+   },
+   {
+    "id": "0b8da079-f587-403f-a6ad-cd18b8150044",
+    "label": "gather technical information",
+    "description": "Apply systematic research methods and communicate with relevant parties in order to find specific information and evaluate research results to assess the information's relevance, relating technical systems and developments.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "CHAP V - Constructive details of built heritage (on-site and archival-based)"
+     }
+    ]
+   },
+   {
+    "id": "120b9b87-3aad-4a42-b5e7-1b146a672038",
+    "label": "record survey data",
+    "description": "Gather and process descriptive data by using documents such as sketches, drawings and notes.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "CHAP I - Forms of registration, codification and standardization of design and information for the database for the construction of old buildings"
+     }
+    ]
+   },
+   {
+    "id": "0240c5a8-d8ec-4cd5-948f-4649334c01b8",
+    "label": "search historical sources in archives",
+    "description": "Search archives in order to find the sources needed for historical research.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "CHAP V - Constructive details of built heritage (on-site and archival-based)"
+     }
+    ]
+   },
+   {
+    "id": "6b305973-8993-475f-bd8a-daf037c61401",
+    "label": "organise information, objects and resources",
+    "description": "Understand your tasks and the processes that go with them. Organize information, objects and resources using systematic methods and according to given standards and ensure that the task is mastered.",
+    "reuse": "transversal",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Learning outcomes",
+      "text": "Register and analyse buildings, compile information for the systematization of archival information and technical visits to database"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "CHAP I - Forms of registration, codification and standardization of design and information for the database for the construction of old buildings"
+     }
+    ]
+   }
+  ],
+  "energia-nos-edificios": [
+   {
+    "id": "cc0a45a7-4883-4122-af11-7ca6c45a37c2",
+    "label": "design building envelope systems",
+    "description": "Design an envelope system as a part of complete building energy system, taking into account energy saving concepts.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Passive Building Thermal Component"
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "The Opaque and Glazed Envelope"
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "The inertia"
+     }
+    ]
+   },
+   {
+    "id": "4e09e2d2-e317-47d2-bf5e-1d6c66be3efc",
+    "label": "energy performance of buildings",
+    "description": "Factors that contribute to lower energy consumption of buildings. Building and renovation techniques used to achieve this. Legislation and procedures regarding energy performance of buildings.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 4,
+      "section": "Learning outcomes",
+      "text": "relate current regulation (SCE) to the two objectives listed above."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Regulatory Framework (Climatization)"
+     },
+     {
+      "sentence": 17,
+      "section": "Contents",
+      "text": "Minimum Design Requirements (RECS)"
+     },
+     {
+      "sentence": 23,
+      "section": "Contents",
+      "text": "Energy efficiency in buildings"
+     },
+     {
+      "sentence": 26,
+      "section": "Contents",
+      "text": "Existing Buildings"
+     },
+     {
+      "sentence": 27,
+      "section": "Contents",
+      "text": "Energy rehabilitation"
+     }
+    ]
+   },
+   {
+    "id": "ce689fb5-2c21-4f96-a4b0-d02d4af35923",
+    "label": "design passive energy measures",
+    "description": "Design systems that achieve energy performance using passive measures (i.e. natural light and ventilation, control of solar gains), are less prone to failures and without maintenance costs and requirements. Complement passive measures with as few as necessary active measures.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Passive Building Thermal Component"
+     },
+     {
+      "sentence": 24,
+      "section": "Contents",
+      "text": "Solar orientation"
+     },
+     {
+      "sentence": 25,
+      "section": "Contents",
+      "text": "passive and active solutions"
+     }
+    ]
+   },
+   {
+    "id": "9b5aa426-7daa-4143-8d70-c3623e8c7e60",
+    "label": "design window and glazing systems",
+    "description": "Design window/glazing system for optimal comfort and energy performance. Evaluate and design optimal shading system and its control strategy.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "The Opaque and Glazed Envelope"
+     }
+    ]
+   },
+   {
+    "id": "2307b2e5-433d-4168-b486-fddb2b5ce129",
+    "label": "assess heating and cooling systems",
+    "description": "Select heating and cooling systems, specifically in relation with the buildings' architectural design and building functions. Discuss the relation between architectural design and selection of heating and cooling systems in a multidisciplinary team.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Active Building Thermal Component"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Centralized Solutions and Decentralized Solutions"
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Direct expansion systems and hydronic systems;"
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "All air systems and indirect systems;"
+     }
+    ]
+   },
+   {
+    "id": "63f9a5bc-f070-46a6-bea7-c6b9e9dbacc3",
+    "label": "envelope systems for buildings",
+    "description": "The physical characteristics of envelope systems for buildings and their limitations. The heat transfer principle in the envelope systems.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 10,
+      "section": "Contents",
+      "text": "Passive Building Thermal Component"
+     },
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "The Opaque and Glazed Envelope"
+     },
+     {
+      "sentence": 12,
+      "section": "Contents",
+      "text": "The inertia"
+     }
+    ]
+   },
+   {
+    "id": "96d901a6-c931-4e8d-b685-a47e1deaaa1b",
+    "label": "identify energy needs",
+    "description": "Identify the type and amount of energy supply necessary in a building or facility, in order to provide the most beneficial, sustainable, and cost-effective energy services for a consumer.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 2,
+      "section": "Learning outcomes",
+      "text": "Understand a building as an energy system (with particular emphasis on the thermal component, i.e., climate control and its applicable regulatory constraints),"
+     },
+     {
+      "sentence": 19,
+      "section": "Contents",
+      "text": "Specific charges / consumption"
+     },
+     {
+      "sentence": 20,
+      "section": "Contents",
+      "text": "Sensitive and Latent Thermal Loads"
+     }
+    ]
+   },
+   {
+    "id": "ffa1d58b-ba09-49bd-a982-e743b2237006",
+    "label": "perform energy simulations",
+    "description": "Replicate the building's energy performance by running computer based, mathematical models.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "Dynamic Simulation of Building Energy Consumption"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Theoretical principles"
+     },
+     {
+      "sentence": 8,
+      "section": "Contents",
+      "text": "Available Software"
+     },
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Geometry definition, thermal zoning"
+     },
+     {
+      "sentence": 29,
+      "section": "Contents",
+      "text": "The role of dynamic simulation"
+     },
+     {
+      "sentence": 30,
+      "section": "Contents",
+      "text": "Validation of dynamic building models."
+     }
+    ]
+   },
+   {
+    "id": "0ad6d5e8-593f-4191-843c-439b23a468ca",
+    "label": "conduct energy audit",
+    "description": "Analyse and evaluate the energy consumption in a systematic manner in order to improve the energy performance.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 28,
+      "section": "Contents",
+      "text": "Energy audit in buildings"
+     }
+    ]
+   },
+   {
+    "id": "0823ccef-813f-4f22-afef-ac0d68615e8f",
+    "label": "computer simulation",
+    "description": "A programme run on a computer that represents dynamic responses of a system to explore a mathematical model behaviour, using a model of a real system, composed of mathematical equations.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "Dynamic Simulation of Building Energy Consumption"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Theoretical principles"
+     },
+     {
+      "sentence": 29,
+      "section": "Contents",
+      "text": "The role of dynamic simulation"
+     },
+     {
+      "sentence": 30,
+      "section": "Contents",
+      "text": "Validation of dynamic building models."
+     }
+    ]
+   },
+   {
+    "id": "83fc0b2b-6cd2-46af-b1ff-d3fc83604c26",
+    "label": "energy efficiency",
+    "description": "Field of information concerning the reduction of the use of energy. It encompasses calculating the consumption of energy, providing certificates and support measures, saving energy by reducing the demand, encouraging efficient use of fossil fuels, and promoting the use of renewable energy.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 23,
+      "section": "Contents",
+      "text": "Energy efficiency in buildings"
+     },
+     {
+      "sentence": 26,
+      "section": "Contents",
+      "text": "Existing Buildings"
+     },
+     {
+      "sentence": 27,
+      "section": "Contents",
+      "text": "Energy rehabilitation"
+     }
+    ]
+   },
+   {
+    "id": "f698f8df-b473-40aa-a5c9-033cd892467a",
+    "label": "keep up-to-date with regulations",
+    "description": "Maintain up-to-date knowledge of current regulations and apply this knowledge in specific sectors.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 4,
+      "section": "Learning outcomes",
+      "text": "relate current regulation (SCE) to the two objectives listed above."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Regulatory Framework (Climatization)"
+     }
+    ]
+   },
+   {
+    "id": "3d3ee5c3-4286-457f-9f76-1704011f7e11",
+    "label": "comply with legal regulations",
+    "description": "Ensure you are properly informed of the legal regulations that govern a specific activity and adhere to its rules, policies and laws.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 4,
+      "section": "Learning outcomes",
+      "text": "relate current regulation (SCE) to the two objectives listed above."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Regulatory Framework (Climatization)"
+     }
+    ]
+   },
+   {
+    "id": "bb2a71c4-ff2e-47cf-ab44-684797a1ee5d",
+    "label": "computational mechanics",
+    "description": "The use of modelling and simulation to predict complex physical behaviours in science and engineering. It interacts with other areas in mechanics including solid mechanics and fluid mechanics, but also material science, mathematics and numerical methods.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "Dynamic Simulation of Building Energy Consumption"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Theoretical principles"
+     },
+     {
+      "sentence": 29,
+      "section": "Contents",
+      "text": "The role of dynamic simulation"
+     },
+     {
+      "sentence": 30,
+      "section": "Contents",
+      "text": "Validation of dynamic building models."
+     }
+    ]
+   },
+   {
+    "id": "cb304338-3a44-4b6f-802b-dfc6c64de109",
+    "label": "scientific modelling",
+    "description": "Scientific activity consisting in selecting the relevant aspects of a situation and aiming to represent physical processes, empirical objects and phenomena to allow a better understanding, visualisation or quantification, and to enable simulation that shows how this particular subject would behave under given circumstances.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "Dynamic Simulation of Building Energy Consumption"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Theoretical principles"
+     },
+     {
+      "sentence": 29,
+      "section": "Contents",
+      "text": "The role of dynamic simulation"
+     },
+     {
+      "sentence": 30,
+      "section": "Contents",
+      "text": "Validation of dynamic building models."
+     }
+    ]
+   },
+   {
+    "id": "21dfab2e-f954-49ab-8fb6-18cc98cf10bb",
+    "label": "geometry",
+    "description": "Branch of mathematics related to questions of shape, size, relative position of figures and the properties of space.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 9,
+      "section": "Contents",
+      "text": "Geometry definition, thermal zoning"
+     }
+    ]
+   },
+   {
+    "id": "5d3798b0-d3a3-45ef-9df2-8b8756d4d79c",
+    "label": "use thermal analysis",
+    "description": "Use software tools such as Icepak, Fluens and FloTHERM as a means to develop and optimize thermal control designs in order to cope with a wide range of difficult problems regarding thermal products and properties of thermal materials.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "Dynamic Simulation of Building Energy Consumption"
+     },
+     {
+      "sentence": 29,
+      "section": "Contents",
+      "text": "The role of dynamic simulation"
+     },
+     {
+      "sentence": 30,
+      "section": "Contents",
+      "text": "Validation of dynamic building models."
+     }
+    ]
+   },
+   {
+    "id": "3b4f2a64-9884-4f3d-8020-44dc95919a7c",
+    "label": "design the insulation concept",
+    "description": "Design the details of insulation and solutions for thermal bridges. Choose the most appropriate material for insulation, considering the needs of the building.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 11,
+      "section": "Contents",
+      "text": "The Opaque and Glazed Envelope"
+     }
+    ]
+   },
+   {
+    "id": "d80ebb29-7b20-4343-b7c9-0e3ef9f2e1f2",
+    "label": "design heating and cooling emission systems",
+    "description": "Investigate and select the appropriate system according to the heating and cooling generation system. Design and evaluate solutions for different types of rooms and spaces regarding square metres, height, human comfort and occupation, adaptation and control strategies. Design a system taking into account the relation with the heating and cooling generation system.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Active Building Thermal Component"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Centralized Solutions and Decentralized Solutions"
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Direct expansion systems and hydronic systems;"
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "All air systems and indirect systems;"
+     }
+    ]
+   },
+   {
+    "id": "128f318e-1bc8-4921-821f-b0aad1d98922",
+    "label": "determine appropriate heating and cooling system",
+    "description": "Determine the appropriate system in relation to available energy sources (soil, gas, electricity, district etc) and that fit the NZEB demands.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Active Building Thermal Component"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Centralized Solutions and Decentralized Solutions"
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Direct expansion systems and hydronic systems;"
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "All air systems and indirect systems;"
+     }
+    ]
+   },
+   {
+    "id": "aba2e61d-ef78-45bd-a9bc-392a718d4877",
+    "label": "heating, ventilation, air conditioning and refrigeration parts",
+    "description": "The different parts constituing heating, air conditioning and refrigeration systems such as the different valves, fans, compressors, condensers, filters and other components.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Direct expansion systems and hydronic systems;"
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "All air systems and indirect systems;"
+     },
+     {
+      "sentence": 18,
+      "section": "Contents",
+      "text": "Auxiliary systems: ventilation, pumping, filtration and energy accumulation"
+     }
+    ]
+   },
+   {
+    "id": "ab1cb4c3-8a39-4e26-aa53-6e0680eb08dc",
+    "label": "domestic cooling systems",
+    "description": "The modern and traditional cooling systems such as air conditioning, ventilation, or radiant cooling, and their energy saving principles.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Active Building Thermal Component"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Centralized Solutions and Decentralized Solutions"
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Direct expansion systems and hydronic systems;"
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "All air systems and indirect systems;"
+     }
+    ]
+   },
+   {
+    "id": "95013213-ee67-493b-86d0-e383e0f72482",
+    "label": "domestic heating systems",
+    "description": "The modern and traditional heating systems alimented by gas, wood, oil, biomass, solar power and other renewable energy sources and their energy saving principles.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 13,
+      "section": "Contents",
+      "text": "Active Building Thermal Component"
+     },
+     {
+      "sentence": 14,
+      "section": "Contents",
+      "text": "Centralized Solutions and Decentralized Solutions"
+     },
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Direct expansion systems and hydronic systems;"
+     },
+     {
+      "sentence": 16,
+      "section": "Contents",
+      "text": "All air systems and indirect systems;"
+     }
+    ]
+   },
+   {
+    "id": "debd4fe7-58c9-499e-8a7e-b42984afe728",
+    "label": "distribution of heating cooling and hot water",
+    "description": "The design principles of water distribution systems for heating, cooling and domestic hot water and the relation with insulation, energy saving by optimal hydraulic design. The nature of energy loss in these systems caused by heat transfer, pressure loss (resistance of tubes and valves) and electrical power for pumps and valves.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 15,
+      "section": "Contents",
+      "text": "Direct expansion systems and hydronic systems;"
+     },
+     {
+      "sentence": 18,
+      "section": "Contents",
+      "text": "Auxiliary systems: ventilation, pumping, filtration and energy accumulation"
+     }
+    ]
+   },
+   {
+    "id": "615cfc39-797f-4229-8e92-159fcf8f3030",
+    "label": "building codes",
+    "description": "The set of guidelines that determine the minimum standards for buildings and other constructions in order to protect public health and safety.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Regulatory Framework (Climatization)"
+     },
+     {
+      "sentence": 17,
+      "section": "Contents",
+      "text": "Minimum Design Requirements (RECS)"
+     }
+    ]
+   },
+   {
+    "id": "539edd73-5c9b-4498-96f2-68a9cd2e6073",
+    "label": "ventilation systems",
+    "description": "The types of mechanical ventilation systems that permits the exchange and circulation of air.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 18,
+      "section": "Contents",
+      "text": "Auxiliary systems: ventilation, pumping, filtration and energy accumulation"
+     }
+    ]
+   },
+   {
+    "id": "829d1376-41bf-4c41-9bc3-62dce647677c",
+    "label": "artificial lighting systems",
+    "description": "Types of artificial lighting and their power consumption. HF fluorescent lighting, LED lighting, natural daylight and programmed control systems allow an efficient use of energy.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 21,
+      "section": "Contents",
+      "text": "Natural and artificial lighting"
+     },
+     {
+      "sentence": 22,
+      "section": "Contents",
+      "text": "Implications of lighting in climate control"
+     }
+    ]
+   },
+   {
+    "id": "f76eeb55-2ad1-40ef-ba09-fa60e2c28b40",
+    "label": "design an artificial lighting system",
+    "description": "Investigate and design an artificial lighting system based on daylight, timer, or occupation of spaces, taking into account any technical specifications and restrictions, such as power quality and energy efficiency and the influence of used materials in light bulbs or LEDs on environment.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 21,
+      "section": "Contents",
+      "text": "Natural and artificial lighting"
+     },
+     {
+      "sentence": 22,
+      "section": "Contents",
+      "text": "Implications of lighting in climate control"
+     }
+    ]
+   },
+   {
+    "id": "c3ac5c4c-b4b9-4842-b871-43e12cfc0442",
+    "label": "green building practices",
+    "description": "The practices involved in the design and creation of building structures in an environmentally responsible, cost effective and resource-effective way. Green building practices such as using eco-friendly construction materials complement classical building practices seeking a sustainable and high-performance building life cycle.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 23,
+      "section": "Contents",
+      "text": "Energy efficiency in buildings"
+     },
+     {
+      "sentence": 25,
+      "section": "Contents",
+      "text": "passive and active solutions"
+     }
+    ]
+   },
+   {
+    "id": "c214d86e-fbb8-45c0-87d4-f2cefc954057",
+    "label": "select sustainable technologies in design",
+    "description": "Produce a holistic design, which includes passive measures that are complemented by active technologies in a sensible way.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 25,
+      "section": "Contents",
+      "text": "passive and active solutions"
+     }
+    ]
+   },
+   {
+    "id": "0037c821-2898-4919-b96e-7ed1cd89554c",
+    "label": "develop energy saving concepts",
+    "description": "Use current research results and collaborate with experts to optimise or develop concepts, equipment, and production processes which require a lesser amount of energy such as new insulation practices and materials.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 23,
+      "section": "Contents",
+      "text": "Energy efficiency in buildings"
+     },
+     {
+      "sentence": 26,
+      "section": "Contents",
+      "text": "Existing Buildings"
+     },
+     {
+      "sentence": 27,
+      "section": "Contents",
+      "text": "Energy rehabilitation"
+     }
+    ]
+   },
+   {
+    "id": "44d5340c-45df-4478-9e55-2363342a7324",
+    "label": "design building retrofitting solutions",
+    "description": "Providing something with a component or feature not fitted during manufacture or adding something that it did not have when first constructed. used in relation to the installation of new building systems, such as heating systems, but it might also refer to the fabric of a building, for example, retrofitting insulation or double glazing. Design solutions to retrofit existing residential and commercial building space in order to upgrade their performance, for example by reducing energy and water usage. Evaluate the range of retrofit technologies available and select the more suitable ones based on the characteristics of the building.",
+    "reuse": "sector-specific",
+    "evidence": [
+     {
+      "sentence": 26,
+      "section": "Contents",
+      "text": "Existing Buildings"
+     },
+     {
+      "sentence": 27,
+      "section": "Contents",
+      "text": "Energy rehabilitation"
+     }
+    ]
+   },
+   {
+    "id": "60ab2bf7-c812-4a88-86c0-7c81a9b2f77c",
+    "label": "carry out environmental audits",
+    "description": "Use equipment to measure various environmental parameters in order to identify environmental problems and investigate manners in which they can be resolved. Perform inspections in order to ensure compliance with environmental legislation.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 28,
+      "section": "Contents",
+      "text": "Energy audit in buildings"
+     }
+    ]
+   },
+   {
+    "id": "29bfe2cd-f011-4f94-a3aa-f77768e60460",
+    "label": "analyse energy consumption",
+    "description": "Evaluate and analyse the total amount of energy used by a company or an institution by assessing the needs linked to the operative processes and by identifying the causes of superfluous consumption.",
+    "reuse": "cross-sector",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "Dynamic Simulation of Building Energy Consumption"
+     },
+     {
+      "sentence": 29,
+      "section": "Contents",
+      "text": "The role of dynamic simulation"
+     },
+     {
+      "sentence": 30,
+      "section": "Contents",
+      "text": "Validation of dynamic building models."
+     }
+    ]
+   },
+   {
+    "id": "e2887d71-8ff4-4188-9926-22bdaefa7713",
+    "label": "develop predictive models",
+    "description": "Develop simplified descriptions, mainly mathematical descriptions of processes or systems, in order to assist calculations and predictions.",
+    "reuse": "occupation-specific",
+    "evidence": [
+     {
+      "sentence": 3,
+      "section": "Learning outcomes",
+      "text": "Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems."
+     },
+     {
+      "sentence": 6,
+      "section": "Contents",
+      "text": "Dynamic Simulation of Building Energy Consumption"
+     },
+     {
+      "sentence": 7,
+      "section": "Contents",
+      "text": "Theoretical principles"
+     },
+     {
+      "sentence": 29,
+      "section": "Contents",
+      "text": "The role of dynamic simulation"
+     },
+     {
+      "sentence": 30,
+      "section": "Contents",
+      "text": "Validation of dynamic building models."
+     }
+    ]
+   },
+   {
+    "id": "b618584f-6bdf-4d8f-89a7-f28c2c95afc2",
+    "label": "comply with regulations",
+    "description": "Comply with and respect the rules, regulations and guidelines relating to a specific domain or sector and apply them in your daily work.",
+    "reuse": "transversal",
+    "evidence": [
+     {
+      "sentence": 4,
+      "section": "Learning outcomes",
+      "text": "relate current regulation (SCE) to the two objectives listed above."
+     },
+     {
+      "sentence": 5,
+      "section": "Contents",
+      "text": "Regulatory Framework (Climatization)"
+     },
+     {
+      "sentence": 17,
+      "section": "Contents",
+      "text": "Minimum Design Requirements (RECS)"
+     }
+    ]
+   }
+  ]
+ }
+}
