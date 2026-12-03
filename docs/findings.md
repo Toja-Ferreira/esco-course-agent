@@ -766,3 +766,25 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   gpu_s 1.38 of 1.54 s) and the GPU executor runs one call at a time, so concurrency only
   overlaps the small CPU part. 5–8% is not worth changing the validated GPU queue and
   turn-budget logic. A real gain would need the reranker itself to batch phrases.
+
+## 3 Dec 2026 — Judge rule on course-structure sentences: don't add it (negative result)
+
+- Rule, fixed before the runs: `docs/judge_structure_rule.md`. 6 dev courses, cached 1 Dec
+  candidates, batch 30, 3 runs per prompt; every suggestion of both prompts already had a
+  label (`results/2026-12-03_judge_structure_runs.json`, scored by
+  `python eval/score_judge_structure.py`: `results/2026-12-03_judge_structure_scores.json`).
+
+| per run (6 courses) | current prompt | with the rule | needs |
+|---|---|---|---|
+| right | 113, 113, 111 (mean 112.33) | 110, 117, 115 (mean 114) | >= 112.33: pass |
+| borderline | 17, 18, 17 (17.33) | 13, 16, 17 (15.33) | (not in the rule) |
+| wrong | 5, 5, 4 (4.67) | 3, 4, 4 (3.67) | <= 4.67: pass |
+| strict precision | 0.836 [0.772, 0.902] | 0.857 [0.801, 0.911] | >= 0.816: pass |
+| teaching skills kept, runs of 3 | all 5 in 3 | 4 in 3; **pedagogy in 0** | each >= 2: **fail** |
+
+- **Verdict: don't add the rule.** It drops "pedagogy" (labelled right) in every run, and
+  "teach teaching principles" (borderline) with it: both cite learning outcomes on
+  designing teaching strategies, not structure sentences, so the rule reaches past what it
+  was written for. The other gains are within the current prompt's run-to-run spread
+  (right 111-113 in its own 3 runs). It also removed "promote sustainability" (wrong) in
+  tourism economics.

@@ -1,0 +1,457 @@
+{
+ "labels": [
+  "2026-11-26_labels_human.csv",
+  "2026-11-27_replay_new_unlabelled_v3.csv",
+  "2026-12-01_judge_batch_unlabelled.csv",
+  "2026-12-01_judge_prompt_unlabelled.csv"
+ ],
+ "prompts": {
+  "current": {
+   "per_run": [
+    {
+     "right": 113,
+     "borderline": 17,
+     "wrong": 5,
+     "unlabelled": 0
+    },
+    {
+     "right": 113,
+     "borderline": 18,
+     "wrong": 5,
+     "unlabelled": 0
+    },
+    {
+     "right": 111,
+     "borderline": 17,
+     "wrong": 4,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 112.33,
+   "wrong_per_run": 4.67,
+   "precision_strict": 0.836,
+   "precision_strict_ci95": [
+    0.772,
+    0.902
+   ],
+   "precision_lenient": 0.965,
+   "borderline_per_run": 17.33,
+   "teaching_skills_kept_per_run": {
+    "language teaching methods": [
+     true,
+     true,
+     true
+    ],
+    "apply teaching strategies": [
+     true,
+     true,
+     true
+    ],
+    "apply intercultural teaching strategies": [
+     true,
+     true,
+     true
+    ],
+    "adapt teaching to target group": [
+     true,
+     true,
+     true
+    ],
+    "pedagogy": [
+     true,
+     true,
+     true
+    ]
+   },
+   "teaching_skills_runs_kept": {
+    "language teaching methods": 3,
+    "apply teaching strategies": 3,
+    "apply intercultural teaching strategies": 3,
+    "adapt teaching to target group": 3,
+    "pedagogy": 3
+   }
+  },
+  "new": {
+   "per_run": [
+    {
+     "right": 110,
+     "borderline": 13,
+     "wrong": 3,
+     "unlabelled": 0
+    },
+    {
+     "right": 117,
+     "borderline": 16,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 115,
+     "borderline": 17,
+     "wrong": 4,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 114,
+   "wrong_per_run": 3.67,
+   "precision_strict": 0.857,
+   "precision_strict_ci95": [
+    0.801,
+    0.911
+   ],
+   "precision_lenient": 0.972,
+   "borderline_per_run": 15.33,
+   "teaching_skills_kept_per_run": {
+    "language teaching methods": [
+     true,
+     true,
+     true
+    ],
+    "apply teaching strategies": [
+     true,
+     true,
+     true
+    ],
+    "apply intercultural teaching strategies": [
+     true,
+     true,
+     true
+    ],
+    "adapt teaching to target group": [
+     true,
+     true,
+     true
+    ],
+    "pedagogy": [
+     false,
+     false,
+     false
+    ]
+   },
+   "teaching_skills_runs_kept": {
+    "language teaching methods": 3,
+    "apply teaching strategies": 3,
+    "apply intercultural teaching strategies": 3,
+    "adapt teaching to target group": 3,
+    "pedagogy": 0
+   }
+  }
+ },
+ "changed": [
+  {
+   "course": "plurilingual-intercultural-education",
+   "skill": "pedagogy",
+   "label": "right",
+   "runs_current": 3,
+   "runs_new": 0,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Learn about different approaches to language education;",
+     "[Learning outcomes] Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;",
+     "[Contents] Plural approaches and language teaching in the first years of school."
+    ]
+   }
+  },
+  {
+   "course": "plurilingual-intercultural-education",
+   "skill": "teach teaching principles",
+   "label": "borderline",
+   "runs_current": 3,
+   "runs_new": 0,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;"
+    ]
+   }
+  },
+  {
+   "course": "tourism-economics",
+   "skill": "promote sustainability",
+   "label": "wrong",
+   "runs_current": 3,
+   "runs_new": 0,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Understand how tourism can contribute to the Sustainable Development Goals.",
+     "[Contents] Other topics of tourism economics- sustainability and innovation in tourism."
+    ]
+   }
+  },
+  {
+   "course": "industrial-electronics",
+   "skill": "manage instrumentation systems",
+   "label": "right",
+   "runs_current": 3,
+   "runs_new": 1,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Using instrumentation and measurement equipment.",
+     "[Learning outcomes] Perform accurate measurements with appropriate laboratory instruments.",
+     "[Contents] 9 - The function generator and the oscilloscope."
+    ],
+    "new": [
+     "[Learning outcomes] Using instrumentation and measurement equipment.",
+     "[Learning outcomes] Perform accurate measurements with appropriate laboratory instruments.",
+     "[Contents] 9 - The function generator and the oscilloscope."
+    ]
+   }
+  },
+  {
+   "course": "molecular-cell-biology-labs",
+   "skill": "write work-related reports",
+   "label": "borderline",
+   "runs_current": 2,
+   "runs_new": 0,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.",
+     "[Learning outcomes] Produce a structured scientific report for the dissemination of experimental results.",
+     "[Contents] Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7)."
+    ]
+   }
+  },
+  {
+   "course": "molecular-cell-biology-labs",
+   "skill": "biosafety in biomedical laboratory",
+   "label": "borderline",
+   "runs_current": 3,
+   "runs_new": 2,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+    ],
+    "new": [
+     "[Learning outcomes] Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+    ]
+   }
+  },
+  {
+   "course": "molecular-cell-biology-labs",
+   "skill": "calculate chemical concentration",
+   "label": "borderline",
+   "runs_current": 3,
+   "runs_new": 2,
+   "evidence": {
+    "current": [
+     "[Contents] Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+    ],
+    "new": [
+     "[Learning outcomes] Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.",
+     "[Contents] Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+    ]
+   }
+  },
+  {
+   "course": "molecular-cell-biology-labs",
+   "skill": "laboratory-based sciences",
+   "label": "right",
+   "runs_current": 3,
+   "runs_new": 2,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.",
+     "[Learning outcomes] Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.",
+     "[Contents] Review of basic concepts in cell and molecular biology (O1).",
+     "[Contents] Extraction of proteins from biological material (O2, O3, O4).",
+     "[Contents] Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).",
+     "[Contents] Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).",
+     "[Contents] Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).",
+     "[Contents] Conventional PCR and RT-PCR: experimental design, execution and interpretation;",
+     "[Contents] Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+    ],
+    "new": [
+     "[Learning outcomes] Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.",
+     "[Learning outcomes] Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.",
+     "[Contents] Review of basic concepts in cell and molecular biology (O1).",
+     "[Contents] Extraction of proteins from biological material (O2, O3, O4).",
+     "[Contents] Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).",
+     "[Contents] Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).",
+     "[Contents] Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).",
+     "[Contents] Conventional PCR and RT-PCR: experimental design, execution and interpretation;",
+     "[Contents] Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+    ]
+   }
+  },
+  {
+   "course": "programming-fundamentals",
+   "skill": "use object-oriented programming",
+   "label": "borderline",
+   "runs_current": 1,
+   "runs_new": 0,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Knows the syntax, lexicon and semantics of the JAVA programming language;",
+     "[Learning outcomes] Differentiates data types as well as their specific uses;",
+     "[Learning outcomes] Knows and uses selection and repetition structures, adapting them to specific programming situations;",
+     "[Contents] Sequential, conditional, and cyclic instructions",
+     "[Contents] How to code an algorithm"
+    ]
+   }
+  },
+  {
+   "course": "tourism-economics",
+   "skill": "handle touristic quantitative data",
+   "label": "right",
+   "runs_current": 3,
+   "runs_new": 2,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Identifify and interpret a set of indicators related to tourism economics.",
+     "[Contents] Tourism Satellite Account."
+    ],
+    "new": [
+     "[Learning outcomes] Identifify and interpret a set of indicators related to tourism economics.",
+     "[Contents] Tourism Satellite Account."
+    ]
+   }
+  },
+  {
+   "course": "tourism-economics",
+   "skill": "market analysis",
+   "label": "right",
+   "runs_current": 3,
+   "runs_new": 2,
+   "evidence": {
+    "current": [
+     "[Learning outcomes] Apply the key concepts and techniques of economics to the analysis of the tourism market.",
+     "[Contents] The tourism market"
+    ],
+    "new": [
+     "[Learning outcomes] Apply the key concepts and techniques of economics to the analysis of the tourism market.",
+     "[Contents] The tourism market",
+     "[Contents] 1 Economic analysis of tourism demand and supply"
+    ]
+   }
+  },
+  {
+   "course": "maths-and-statistics",
+   "skill": "identify statistical patterns",
+   "label": "borderline",
+   "runs_current": 0,
+   "runs_new": 1,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Collect, organize and define a set of data through exploratory data analysis techniques."
+    ]
+   }
+  },
+  {
+   "course": "maths-and-statistics",
+   "skill": "inspect data",
+   "label": "right",
+   "runs_current": 0,
+   "runs_new": 1,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Collect, organize and define a set of data through exploratory data analysis techniques.",
+     "[Learning outcomes] Determine punctual and interval indicators of population parameters."
+    ]
+   }
+  },
+  {
+   "course": "tourism-economics",
+   "skill": "keep updated on innovations in various business fields",
+   "label": "borderline",
+   "runs_current": 0,
+   "runs_new": 1,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Recognize the importance of innovation in tourism.",
+     "[Contents] Other topics of tourism economics- sustainability and innovation in tourism."
+    ]
+   }
+  },
+  {
+   "course": "tourism-economics",
+   "skill": "socio-economic trends in your sector",
+   "label": "right",
+   "runs_current": 0,
+   "runs_new": 1,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Recognize tourism as one of the key sectors of development in all countries and a major source of income, jobs and wealth creation.",
+     "[Contents] The economic impact of tourism."
+    ]
+   }
+  },
+  {
+   "course": "maths-and-statistics",
+   "skill": "develop predictive models",
+   "label": "right",
+   "runs_current": 0,
+   "runs_new": 2,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Apply the functions in modeling real hypotheses."
+    ]
+   }
+  },
+  {
+   "course": "industrial-electronics",
+   "skill": "use equipment, tools or technology with precision",
+   "label": "right",
+   "runs_current": 0,
+   "runs_new": 3,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Perform accurate measurements with appropriate laboratory instruments."
+    ]
+   }
+  },
+  {
+   "course": "industrial-electronics",
+   "skill": "use laboratory equipment",
+   "label": "right",
+   "runs_current": 0,
+   "runs_new": 3,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Using instrumentation and measurement equipment.",
+     "[Learning outcomes] Perform accurate measurements with appropriate laboratory instruments.",
+     "[Contents] 9 - The function generator and the oscilloscope."
+    ]
+   }
+  },
+  {
+   "course": "industrial-electronics",
+   "skill": "use testing equipment",
+   "label": "right",
+   "runs_current": 0,
+   "runs_new": 3,
+   "evidence": {
+    "new": [
+     "[Learning outcomes] Undertake analysis and testing of electronic circuits."
+    ]
+   }
+  }
+ ],
+ "criteria": {
+  "right": {
+   "value": 114,
+   "needs": ">= 112.33",
+   "pass": true
+  },
+  "precision": {
+   "value": 0.857,
+   "needs": ">= 0.816",
+   "pass": true
+  },
+  "wrong": {
+   "value": 3.67,
+   "needs": "<= 4.67",
+   "pass": true
+  },
+  "teaching": {
+   "value": {
+    "language teaching methods": 3,
+    "apply teaching strategies": 3,
+    "apply intercultural teaching strategies": 3,
+    "adapt teaching to target group": 3,
+    "pedagogy": 0
+   },
+   "needs": "each >= 2 of 3",
+   "pass": false
+  }
+ },
+ "verdict": "don't add the rule: teaching fails"
+}
