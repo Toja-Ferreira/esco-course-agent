@@ -533,7 +533,8 @@ const T = {
     privacy: "A conversa e a forma como usa a ferramenta são registadas, para o estudo. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões.",
     start: "Continuar", send: "Enviar", finish: "Terminar",
     placeholder: "Escreva aqui…",
-    list: "Lista de competências", readDefinition: "Antes de decidir, leia a definição ESCO: o nome da competência, sozinho, pode enganar.", listEmpty: "Ainda vazia. Diga ao assistente quais quer manter, ou use os botões abaixo.",
+    list: "Lista de competências", readDefinition: "Antes de decidir, leia a definição ESCO: o nome da competência, sozinho, pode enganar.",
+    pageOrder: "Pela ordem da página da unidade curricular: primeiro as específicas, depois as transversais; as que se acrescentarem depois ficam no fim.", listEmpty: "Ainda vazia. Diga ao assistente quais quer manter, ou use os botões abaixo.",
     pending: "Sugeridas, por decidir", rejected: "Removidas", changes: "Alterações de texto sugeridas",
     keep: "Manter", remove: "Remover", notInText: "não está no texto", fromChange: n => `alteração ${n} aceite`,
     pillFromChange: n => `Da alteração ${n} (por aplicar na página)`, pillAfterChange: n => `Sugerida após a alteração ${n}`,
@@ -617,7 +618,8 @@ const T = {
     privacy: "Your conversation and how you use the tool are recorded, for the study. Your email is not stored: only a code derived from it, to link your sessions.",
     start: "Continue", send: "Send", finish: "Finish",
     placeholder: "Write here…",
-    list: "Skill list", readDefinition: "Before deciding, read the ESCO definition: a skill's name alone can mislead.", listEmpty: "Empty so far. Tell the assistant which skills to keep, or use the buttons below.",
+    list: "Skill list", readDefinition: "Before deciding, read the ESCO definition: a skill's name alone can mislead.",
+    pageOrder: "In the order of the course page: specific skills first, then transversal ones; skills added later go at the end.", listEmpty: "Empty so far. Tell the assistant which skills to keep, or use the buttons below.",
     pending: "Suggested, not decided", rejected: "Removed", changes: "Suggested text changes",
     keep: "Keep", remove: "Remove", notInText: "not in the text", fromChange: n => `accepted text change ${n}`,
     pillFromChange: n => `From change ${n} (not yet on the page)`, pillAfterChange: n => `Suggested after change ${n}`,
@@ -1254,7 +1256,8 @@ function renderPanel() {
       : "") + `</div>`;
   };
   let h = `<h2>${t().list} <span class="count">${acc.length}</span></h2>`;
-  if (panelState.skills.length) h += `<p class="hint">${esc(t().readDefinition)}</p>`;
+  if (panelState.skills.length) h += `<p class="hint">${esc(t().readDefinition)}</p>` +
+    `<p class="hint pageorder">${esc(t().pageOrder)}</p>`;
   h += acc.length ? cards(acc) : `<p class="empty">${t().listEmpty}</p>`;
   if (pen.length) h += `<h2>${t().pending}</h2>` + cards(pen);
   if (changes.length) h += `<h2>${t().changes} <span class="count">${changes.length}</span></h2>` +

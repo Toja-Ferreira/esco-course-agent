@@ -810,3 +810,25 @@ def test_occupations_need_two_matched_skills_from_three_and_a_short_list_gets_a_
     assert min_seen == [2, 1]                          # none matched 2: the ranking on one
     assert s["events"][-1]["fell_back_to_one"] is True and s["events"][-1]["min_matched"] == 1
     assert [o["label"] for o in last_result(s)["occupations"]][0] == "software developer"
+
+
+def test_first_turn_numbers_follow_the_page_within_each_group(monkeypatch):
+    """Course-specific skills first, then transversal; within each, by the first evidence
+    sentence in the page. Each skill's shown position is logged in the export."""
+    monkeypatch.setattr(Judge, "COVERED", {"computer programming": [3],
+                                           "perform software unit testing": [2]})
+    (s,) = run(Agent(), [])
+    assert [k["label"] for k in s["known"]] == ["perform software unit testing",
+                                                "computer programming"]   # sentence 2 before 3
+    assert [(k["shown_position"], k["first_sentence"]) for k in s["known"]] == [(1, 2), (2, 3)]
+    out = export({**s, "known": [{**k, "status": "pending"} for k in s["known"]]})
+    assert [(x["number"], x["shown_position"]) for x in out["undecided"]] == [(1, 1), (2, 2)]
+    assert s["events"][0]["order"] == "course-specific then transversal, each in page order"
+
+    ESCO["test"]["reuse"] = "transversal"            # earlier in the page, but transversal
+    try:
+        (s,) = run(Agent(), [])
+    finally:
+        ESCO["test"].pop("reuse")
+    assert [k["label"] for k in s["known"]] == ["computer programming",
+                                                "perform software unit testing"]

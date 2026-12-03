@@ -449,6 +449,12 @@ def _entry(skill: dict, origin: str, in_text: bool, status: str = "pending") -> 
             "found_by": [q for q in skill.get("found_by", []) if q != "whole text"]}
 
 
+def page_position(skill: dict) -> int:
+    """Where a skill's evidence starts in the page: its earliest cited sentence (sentences
+    are numbered in page order); after every page position if it has none."""
+    return min((e["sentence"] for e in skill.get("evidence") or [] if e.get("sentence")), default=10**6)
+
+
 def _evidence_text(skill: dict, limit: int = 160) -> str:
     return " | ".join(f"\"{_shorten(e['text'], limit)}\" ({e['section']})"
                       for e in skill["evidence"][:2])
@@ -562,6 +568,8 @@ def export(state: dict) -> dict:
                 "origin": s["origin"], "text_change": s.get("text_change"),
                 # the first turn's search phrases that found it (the missed-topic chips use them)
                 "found_by": s.get("found_by", []),
+                # its place in the list as first shown, and its first evidence sentence's in the page
+                "shown_position": s.get("shown_position"), "first_sentence": s.get("first_sentence"),
                 "reject_reason": s.get("reject_reason"), "reject_note": s.get("reject_note")}
     known = list(enumerate(state.get("known") or [], 1))
     return {"language": state.get("language"), "course": state.get("sections", {}),
@@ -616,12 +624,15 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         result = await suggest_skills(candidates, judge_llm, sections,
                                       course_name=state.get("course_name") or "")
         known = []
-        # generic (transversal) skills after the course-specific ones; the order sets
-        # the numbers, so the list and the first answer agree
-        suggested = sorted(result["suggested"], key=lambda s: s.get("reuse") == "transversal")
-        for s in suggested:
+        # generic (transversal) skills after the course-specific ones, each group in the
+        # page's order (its first evidence sentence); the order sets the numbers, so the
+        # list as first shown runs 1, 2, 3... (logged: shown_position, first_sentence)
+        suggested = sorted(result["suggested"],
+                           key=lambda s: (s.get("reuse") == "transversal", page_position(s)))
+        for n, s in enumerate(suggested, 1):
             via = [q for q in s.get("found_by", []) if q != "whole text"]
-            known.append(_entry(s, f"search '{via[0]}'" if via else "the whole course text", True))
+            known.append({**_entry(s, f"search '{via[0]}'" if via else "the whole course text", True),
+                          "shown_position": n, "first_sentence": page_position(s)})
         language = state.get("language") or "en"
         return {
             "known": known, "offered": {}, "occupations": [], "text_changes": [],
@@ -631,6 +642,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             "events": [{"t": _now(), "type": "suggested", "queries": queries,
                         "n_candidates": result["n_candidates"],
                         "skills": [s["id"] for s in known],
+                        "order": "course-specific then transversal, each in page order",
                         "judge_rejected": [s["id"] for s in result["rejected"]],
                         "first_attempt_valid": result["first_attempt_valid"]}],
         }
