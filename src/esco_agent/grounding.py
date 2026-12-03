@@ -7,7 +7,8 @@ each reply against what the session actually contains:
 
   - every quotation of four or more words must appear (ignoring case, spacing
     and punctuation at the ends) in the course text, a tool result, the
-    session's skills and text changes, the teacher's own messages, or the
+    session's skills (their ESCO definitions in English and in the session's
+    language) and text changes, the teacher's own messages, or the
     assistant's earlier replies (with their own quotations removed, so an
     unsupported quote cannot become supported by being repeated); a quote
     shortened with "…" is checked piece by piece;
@@ -19,7 +20,9 @@ each reply against what the session actually contains:
     page: accepting records a decision, and the teacher still has to apply it;
   - every ESCO skill or occupation name in the reply is the one in the session's
     language: a name of a skill or occupation of this session in another language
-    (the English label in a Portuguese session) is flagged.
+    (the English label in a Portuguese session) is flagged, except inside the
+    session's own proposed text (a text change's page text and what to add to the
+    course), which is written in the page's language.
 
 A reply that fails is still shown, marked, and the issue is logged: the
 share of flagged replies is a reported number.
@@ -66,7 +69,8 @@ def haystack(state: dict, earlier: int | None = None) -> str:
         elif isinstance(m, AIMessage) and earlier is not None and i < earlier:
             parts.append(QUOTE.sub(" ", m.content))
     for s in list(state.get("known") or []) + list((state.get("offered") or {}).values()):
-        parts += [s.get("label", ""), s.get("description", "")]
+        parts += [s.get("label", ""), s.get("description", ""),
+                  names.described(s.get("id"), s.get("description", ""), state.get("language"))]
         parts += [e.get("text", "") for e in s.get("evidence", [])]
     for c in state.get("text_changes") or []:
         parts += [c.get("text", ""), c.get("reason", "")] + list(c.get("add_to_course") or [])
@@ -96,6 +100,11 @@ def check_names(reply: str, state: dict, language: str | None = None,
         names.name(c.get("id"), c["label"], "pt").casefold() for c in concepts}
     text = QUOTE.sub(lambda m: m.group(0) if next(g for g in m.groups() if g).strip().casefold() in every
                      else " ", reply)
+    # the proposed page text, quoted or not, is in the page's language
+    for c in state.get("text_changes") or []:
+        for proposed in [c.get("text", ""), *(c.get("add_to_course") or [])]:
+            if proposed.split():
+                text = re.sub(r"\s+".join(map(re.escape, proposed.split())), " ", text, flags=re.I)
     # every (name in another language, the right name), longest first: a match uses up its
     # text, so "biologia" inside "biologia molecular" is not a second finding
     pairs = {}

@@ -167,3 +167,46 @@ def test_a_name_inside_a_longer_wrong_name_is_not_a_second_finding(monkeypatch):
     assert [i["expected"] for i in check_names("biologia molecular and biologia", state)] == [
         "molecular biology", "biology"]
     assert check_names("The list: molecular biology, biology.", state) == []
+
+
+# the audit of 3 Dec 2026 (results/2026-12-03_audit_report.md, finding 2): every flag was one of these
+PT_DEF = ("Combinar caracteres de um alfabeto específico utilizando regras bem definidas para gerar "
+          "cadeias de caracteres que possam ser utilizadas para descrever uma linguagem.")
+
+
+def test_a_quote_of_the_skills_esco_definition_in_the_session_language_passes(monkeypatch):
+    from esco_agent import names
+    monkeypatch.setattr(names, "pt_names", lambda: {"re": ("utilizar expressões regulares", PT_DEF)})
+    known = [{"id": "re", "label": "utilise regular expressions", "evidence": [],
+              "description": "Combine characters from a specific alphabet according to well-defined rules."}]
+    pt = {**STATE, "known": known, "language": "pt"}
+    assert check_reply(f'definição ESCO: "{PT_DEF}"', pt) == []                          # whole
+    assert check_reply(f'definição ESCO: "{PT_DEF[:150]}…"', pt) == []                   # truncated, "…"
+    assert check_reply('"Combine characters from a specific alphabet according to rules"', pt) != []  # not a quote
+    assert check_reply('"Combine characters from a specific alphabet according to well-defined rules."',
+                       pt) == []                                                          # English still passes
+    assert check_reply('definição ESCO: "Combinar caracteres de um alfabeto inventado agora"', pt)[0][
+        "kind"] == "quote_not_found"                                                       # an invented one fails
+    # in an English session the Portuguese definition is not a source
+    assert check_reply(f'"{PT_DEF}"', {**pt, "language": "en"})[0]["kind"] == "quote_not_found"
+
+
+def test_names_inside_the_proposed_page_text_are_not_flagged(monkeypatch):
+    from esco_agent import names
+    from esco_agent.grounding import check_names
+    monkeypatch.setattr(names, "pt_names", lambda: {"ep": ("política ambiental", ""),
+                                                    "us": ("sustentabilidade urbana", "")})
+    state = {"language": "pt", "known": [{"id": "ep", "label": "environmental policy"},
+                                         {"id": "us", "label": "urban sustainability"}],
+             "text_changes": [{"label": "environmental policy", "text": "Environmental policy in urbanism.",
+                               "add_to_course": ["Environmental policy instruments in urbanism: strategic "
+                                                 "environmental assessment",
+                                                 "Urban sustainability and climate goals"]}]}
+    # the draft of legislação, 3 Dec: the items to add are in the page's language (English)
+    reply = ("Para começar a ensinar **política ambiental**:\n- Environmental policy instruments in "
+             "urbanism: strategic environmental assessment\n- Urban sustainability and climate goals\n"
+             'Texto da página: "Environmental policy in urbanism."')
+    assert check_names(reply, state) == []
+    # the same English name in the reply's own words is still flagged
+    assert [i["text"] for i in check_names(reply + "\nA lista tem agora environmental policy.", state)] == [
+        "environmental policy"]
