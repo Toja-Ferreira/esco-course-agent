@@ -271,7 +271,7 @@ def courses(out_before: Path, out_after: Path, tag: bool, names: list[str]) -> N
         name = course.replace("-", " ").title()
         plan += [{"course": course, "arm": arm, "tag": uuid.uuid4().hex if tag else None,
                   "page": page_of(course),
-                  "args": {"course_name": name, "expected": "", "search": SEARCH[course]}}
+                  "args": {"course_name": name, "expected": SEARCH[course], "search": SEARCH[course]}}
                  for arm in arms]
     runs = _app_sessions(plan)
     meta = {"app_version": app_version(), "linker": "course_lines_rerank", "tagged": tag,
