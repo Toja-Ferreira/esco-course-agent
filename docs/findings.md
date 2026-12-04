@@ -843,3 +843,61 @@ The final system's first turn (production judge prompt, course_lines_rerank; sco
   results/2026-12-03_audit2_observations_slim.json --out results/2026-12-03_audit_compare.json`.
   Check first that every session has its conversation generations (spans were retried
   after one refused connection).
+
+## 4 Dec 2026 — Dev vs held-out under one labeller; the prompt conflict fixed
+
+**Dev vs held-out, Claude's labels on both** (the same blind labeller and rule;
+`results/2026-12-03_final_scores.json`):
+
+| per run | dev | held-out |
+|---|---|---|
+| right / borderline / wrong | 75.0 / 55.7 / 3.7 | 26.0 / 60.7 / 4.7 |
+| strict precision | 0.558 [0.48, 0.62] | 0.285 [0.20, 0.36] |
+| lenient precision | 0.973 [0.94, 0.99] | 0.949 [0.89, 0.98] |
+
+- **Reading: wrong suggestions stay rare on new courses; right shifts to borderline.**
+  Wrong is 3.7 against 4.7 per run and lenient precision is within its intervals, but strict
+  precision halves: most held-out suggestions are related to the course and only partly
+  shown by the cited sentences. The dev courses are what the linker and prompts were tuned on.
+- **Claude against the author on dev** (137 suggestions): agreement 0.64 [0.55, 0.72],
+  κ 0.25 [0.13, 0.38]; 0.96 on wrong-vs-not. Claude is the stricter labeller (41 of the
+  author's 113 right are its borderline), so Claude's strict figures are lower than the
+  author's (dev 0.558 against 0.836) and only like-for-like columns compare
+  (`results/2026-12-03_dev_labels_agreement.json`).
+
+**Audit re-run, the Langfuse figures** (the 3 Dec entry left them pending). Langfuse holds 9 of
+the 13 pre-study sessions; sessions 10-13 (fisioterapia, recursos florestais, construtivas,
+edifícios) sent no traces. The 9 are complete (162 conversation calls, as on 3 Dec), so the
+figures below are on those 9 courses in both runs (`eval/audit_compare.py`, now restricting
+itself to the courses traced in both; `results/2026-12-03_audit_compare.json`,
+`results/2026-12-03_audit2_observations_slim.json`):
+
+| 9 courses | 3 Dec | pre-study (d5c17f5) |
+|---|---|---|
+| cost per session, US$ (off-peak) | mean 0.01107, median 0.01118 | mean 0.01012, median 0.01016 |
+| conversation prompt, input tokens per call | median 7,812, p90 10,217, max 12,776 | median 7,195, p90 9,778, max 10,885 |
+| observations / graph plumbing | 1,463 / 702 (0.48) | 1,110 / 342 (0.31) |
+
+- Cost per session down 9%. The prompt is ~400-600 tokens smaller at every step of the
+  script (e.g. keep and remove 5,495 → 4,999, second draft 9,190 → 8,851); only the
+  English-switch step (2 calls) grew, 5,645 → 5,824.
+- Plumbing roughly halved (702 → 342 observations), so a session's trace is a quarter
+  shorter.
+
+**The prompt conflict of the 3 Dec inventory fixed** (`b3a670d`): suggest_text_change's
+mode description and its invalid-mode error now tell the assistant to choose the mode
+without asking, as rule 12 says (they said "ask the teacher"); rule 17 now reads "If a tool
+result has a note, do what it says" (notes also come from update_skill_list,
+find_occupations and decide_text_change). No other prompt word changed.
+
+**Audit re-run on the fix** (`b3a670d`; the same 13 courses and script;
+`results/2026-12-04_audit3_sessions.json`):
+- Grounding issues: 0 over 169 replies (2 on d5c17f5, both real misquotes; 10 on 3 Dec, all
+  the checker's own false alarms).
+- No reply asked the teacher to choose the mode (searched: every question in a reply that
+  mentions already teaching, starting to teach, or the internal words). One reply asks
+  whether to draft a change that teaches the skill, after a "show" draft failed its check
+  (maths and statistics): that question is the one the failed-check rule prescribes, not a
+  mode question. d5c17f5 had six such offers and no mode question either; the conflict was
+  in the tool text, so the fix removes a contradiction rather than a behaviour seen in this
+  audit.

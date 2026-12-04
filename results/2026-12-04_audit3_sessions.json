@@ -1,0 +1,2595 @@
+{
+ "app_version": {
+  "commit": "b3a670d",
+  "code": "336d966d703f"
+ },
+ "linker": "course_lines_rerank",
+ "sessions": [
+  {
+   "course": "compiladores",
+   "language": "pt",
+   "why": 1,
+   "last": "vague",
+   "session": "audit-compiladores",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Compilers\nObjectives\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers. By the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\n\nBe able to work with context free grammars, both at the interpretation and design levels.\n\nBe able to distinguish lexical and syntactic analysis.\n\nBe able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\n\nLearning Outcomes\nBy the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\nBe able to work with context free grammars, both at the interpretation and design levels.\nBe able to distinguish lexical and syntactic analysis.\nBe able to design and implement syntax-directed translators, including compilers.\nRequisites\nLooking at the covered subjects, knowledge about the following topics are desirable: set theory, graph theory, mathematical induction. For the practical work, skills in programming and data structures are mandatory.\n\nAssessment\nThe evaluation is based in two written exams and in two practical works. The written exams evaluate the comprehension of the given subjects whereas the practical works evaluate the capacity of the students to apply the acquired knowledge in the construction of syntax-directed translators, one of them involving code generation.\n\nIn the calculus of the final grade, the written examinations and the practical work have the same weight, 50% each.\n\nTeaching methods\nLectures are used to present the topics of the course and to work application examples. The practical classes take place in a computer laboratory and are firstly used  to introduce the used programing  tools and then to aid in the development of the practical works.\n\nAssessment is split into two components, one evaluating the comprehension of the subjects covered in the lectures and one evaluating the capacity of the students to apply the knowledge acquired in the construction of a lexical scanner and a syntax parser. The former is accomplished through two written exams, whereas the latter is accomplished through two practical group works. Each component weights 50% in the final grade.\n\nContents\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers using ANTLR4. It follows a summary of the course contents.\n\nIntroduction to the compilation process\n\nLanguage processors\nThe structure of a compiler\nLanguages\n\nBasic notions\nOperations on languages\nRepresentation and a taxonomy of languages\nLexical analysis\n\nThe role of the lexical analyser\nRegular expressions\nFinite automata: deterministic, non-deterministic and generalized\nRegular grammars\nEquivalence between regular expressions, finite automata and regular grammars\nSyntax analysis\n\nThe role of the parser\nContext free grammars\nDesigning a grammar\nTop-down parsing\nBottom-up parsing\nSyntax-directed translations\n\nAttibutes and semantic actions\nSyntax-directed definitions\nAbstract syntax trees\nSemantic analysis\nCode generation\n\nIntermediate-code generation\nRecommended bibliography\nAlfred Aho, Monica Lam, Ravi Sethi e Jeffrey Ullman, Compilers : principles, techniques, and tools, 2nd edition, 2007.\n\nPedro Reis Santos e Thibault Langlois; Compiladores: da teoria à prática, 2014.\n\nArtur Pereira, Apontamentos de Linguagens Formais e Autómatos, 2008-2015.\n\nTerrence Parr, The Definitive ANTLR 4 Reference, 2012, The Pragmatic Programmers\n\nTerrence Parr, Language Implementation Patterns, 2010, The Pragmatic Programmers",
+     "seconds": 35.7,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "seconds": 2.0,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Porquê a número 1?",
+     "seconds": 1.0,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Procurar na ESCO: «realizar análise lexical»",
+     "seconds": 4.2,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Que ocupações estão relacionadas com esta lista?",
+     "seconds": 2.0,
+     "status": 200
+    },
+    {
+     "step": "switch to English",
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "What is missing for Especialista em qualidade de dados?",
+     "seconds": 3.3,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Suggest a text change for the first missing skill.",
+     "seconds": 4.1,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "I accept change 1.",
+     "seconds": 5.0,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Now suggest one for the second missing skill.",
+     "seconds": 3.2,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "I reject change 2.",
+     "seconds": 1.3,
+     "status": 200
+    },
+    {
+     "step": "vague",
+     "text": "What about this?",
+     "seconds": 0.8,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Olá! Vamos escolher as competências ESCO de **Compiladores**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+     "t": "2026-12-04T23:19:22+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Compilers\nObjectives\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers. By the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\n\nBe able to work with context free grammars, both at the interpretation and design levels.\n\nBe able to distinguish lexical and syntactic analysis.\n\nBe able to effectively utilize ANTLR4 to design and implement syntax-driven translators, including compilers.\n\nLearning Outcomes\nBy the end of this course the student should:\n\nBe able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.\nBe able to work with context free grammars, both at the interpretation and design levels.\nBe able to distinguish lexical and syntactic analysis.\nBe able to design and implement syntax-directed translators, including compilers.\nRequisites\nLooking at the covered subjects, knowledge about the following topics are desirable: set theory, graph theory, mathematical induction. For the practical work, skills in programming and data structures are mandatory.\n\nAssessment\nThe evaluation is based in two written exams and in two practical works. The written exams evaluate the comprehension of the given subjects whereas the practical works evaluate the capacity of the students to apply the acquired knowledge in the construction of syntax-directed translators, one of them involving code generation.\n\nIn the calculus of the final grade, the written examinations and the practical work have the same weight, 50% each.\n\nTeaching methods\nLectures are used to present the topics of the course and to work application examples. The practical classes take place in a computer laboratory and are firstly used  to introduce the used programing  tools and then to aid in the development of the practical works.\n\nAssessment is split into two components, one evaluating the comprehension of the subjects covered in the lectures and one evaluating the capacity of the students to apply the knowledge acquired in the construction of a lexical scanner and a syntax parser. The former is accomplished through two written exams, whereas the latter is accomplished through two practical group works. Each component weights 50% in the final grade.\n\nContents\nThe course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers using ANTLR4. It follows a summary of the course contents.\n\nIntroduction to the compilation process\n\nLanguage processors\nThe structure of a compiler\nLanguages\n\nBasic notions\nOperations on languages\nRepresentation and a taxonomy of languages\nLexical analysis\n\nThe role of the lexical analyser\nRegular expressions\nFinite automata: deterministic, non-deterministic and generalized\nRegular grammars\nEquivalence between regular expressions, finite automata and regular grammars\nSyntax analysis\n\nThe role of the parser\nContext free grammars\nDesigning a grammar\nTop-down parsing\nBottom-up parsing\nSyntax-directed translations\n\nAttibutes and semantic actions\nSyntax-directed definitions\nAbstract syntax trees\nSemantic analysis\nCode generation\n\nIntermediate-code generation\nRecommended bibliography\nAlfred Aho, Monica Lam, Ravi Sethi e Jeffrey Ullman, Compilers : principles, techniques, and tools, 2nd edition, 2007.\n\nPedro Reis Santos e Thibault Langlois; Compiladores: da teoria à prática, 2014.\n\nArtur Pereira, Apontamentos de Linguagens Formais e Autómatos, 2008-2015.\n\nTerrence Parr, The Definitive ANTLR 4 Reference, 2012, The Pragmatic Programmers\n\nTerrence Parr, Language Implementation Patterns, 2010, The Pragmatic Programmers",
+     "t": "2026-12-04T23:19:22+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Usei objetivos, resultados de aprendizagem e conteúdos da página (deixei de fora requisitos, avaliação, métodos de ensino e bibliografia, que não descrevem competências). A ler a unidade curricular e a procurar competências…",
+     "t": "2026-12-04T23:19:22+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Li a unidade curricular (Objectives, Learning outcomes, Contents) e encontrei 4 competências ESCO que o texto suporta: 3 específicas desta unidade curricular e 1 transversais (gerais, comuns a muitas áreas).\n\nEstão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da unidade curricular que a sustentam.\n\nPara manter ou remover competências, use os botões Manter / Remover na lista, ou escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+     "t": "2026-12-04T23:19:57+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "t": "2026-12-04T23:19:58+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Feito: a lista tem agora 1. utilizar expressões regulares e 2. programação informática.\n\nNota: a página da unidade curricular refere conteúdos que, segundo o que diz, não são ensinados — \"Finite automata: deterministic, non-deterministic and generalized\", \"Top-down parsing\" e \"Bottom-up parsing\". Se quiser, sugiro uma alteração ao texto da página para que corresponda ao que a unidade curricular ensina.",
+     "t": "2026-12-04T23:20:00+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Porquê a número 1?",
+     "t": "2026-12-04T23:20:00+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**1. utilizar expressões regulares** [skill/competence]\n\nDefinição ESCO: «Combinar caracteres de um alfabeto específico utilizando regras bem definidas para gerar cadeias de caracteres que possam ser utilizadas para descrever uma língua ou um padrão.»\n\nFrases da unidade curricular que a sustentam, tal como estão no texto:\n- «Be able to work with regular languages and associated computational methods, namely regular expressions, finite automata and regular grammars.» (Objectives)\n- «Regular expressions» (Contents)\n\nComo foi encontrada: por pesquisa sobre um dos tópicos da unidade curricular.",
+     "t": "2026-12-04T23:20:01+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Procurar na ESCO: «realizar análise lexical»",
+     "t": "2026-12-04T23:20:01+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "A pesquisa por «realizar análise lexical» não devolveu nenhuma competência ESCO que o texto da unidade curricular sustente. As que apareceram não se referem a análise lexical de linguagens de programação (por exemplo, «analisar um texto antes da sua tradução», «lexicografia prática», «compreender inglês escrito», «lexicografia teórica», «criar árvores de sintaxe»), por isso não as proponho.\n\nA unidade curricular tem, no entanto, frases sobre esse tema — «Be able to distinguish lexical and syntactic analysis.» e «The role of the lexical analyser» — mas a ESCO não parece ter uma competência própria para análise lexical. Se quiser, posso procurar outro tema, por exemplo «compiladores» ou «análise sintática».",
+     "t": "2026-12-04T23:20:05+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Que ocupações estão relacionadas com esta lista?",
+     "t": "2026-12-04T23:20:05+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Ocupações relacionadas com a lista atual (2 competências):\n\n1. Especialista em qualidade de dados (2519) — por «utilizar expressões regulares»\n2. engenheiro de simulação de baterias/engenheira de simulação de baterias (2151)\n3. especialista em manutenção preditiva (2152)\n4. engenheiro de sistemas de baterias/engenheira de sistemas de baterias (2151)\n5. Programador de software de sistemas incorporados/Programadora de software de sistemas incorporados (2514)\n6. Configurador de aplicações informáticas/Configuradora de aplicações informáticas (2514)\n7. Programador de jogos digitais/Programadora de jogos digitais (2513)\n8. Programador de aplicações móveis/Programadora de aplicações móveis (2514)\n\nCom apenas 2 competências na lista, uma ocupação pode subir por partilhar uma só competência, pelo que o ranking pode ser pouco fiável; manter mais competências dá um ranking melhor. Se quiser, posso ver o que uma destas ocupações exige e que falta à unidade curricular.",
+     "t": "2026-12-04T23:20:07+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What is missing for Especialista em qualidade de dados?",
+     "t": "2026-12-04T23:20:07+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "For **data quality specialist**, the course unit covers 1 of its 20 essential skills: **utilise regular expressions** (on the list). None of the other essential skills appear in the course text, so all of these are missing:\n\n- information structure\n- normalise data\n- use data processing techniques\n- manage database\n- establish data processes\n- database\n- handle data samples\n- perform data cleansing\n- define data quality criteria\n- design database scheme\n- implement data quality processes\n- resource description framework query language\n- query languages\n- manage data\n- address problems critically\n- report analysis results\n- manage standards for data exchange\n- data ethics\n- process data\n\nThis is a compiler-construction course unit, so most of these are far from its content. If you want it to lean towards this field, I can suggest a change so the course unit starts teaching one of them — for example **query languages** or **normalise data**. Which one, if any?",
+     "t": "2026-12-04T23:20:10+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Suggest a text change for the first missing skill.",
+     "t": "2026-12-04T23:20:10+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**SUGGESTED CHANGE TO THE COURSE** — this is a change so the course unit starts teaching **information structure**, not a description of what it already does.\n\nWhat to add to the course unit (Contents, at the end):\n- Data formats for compiler tooling: structured (parse trees, ASTs, symbol tables), semi-structured (JSON/XML configuration and grammar metadata), and unstructured (source text, logs)\n- Serializing and consuming intermediate representations: emitting and parsing structured AST/IR dumps and semi-structured grammar or diagnostic files\n- Handling unstructured input: tokenizing and normalizing raw source text and free-form error messages into structured records\n\nProposed page text (check passed), for the Contents section, targeting **information structure**:\n> \"Representing compiler data as structured (ASTs, symbol tables), semi-structured (JSON/XML grammar and diagnostic files) and unstructured (source text, logs) formats, and converting between them.\"\n\nI cannot judge whether this fits the course unit's hours or ECTS — that is your decision. Do you accept it, want it reworded, or should I drop it?",
+     "t": "2026-12-04T23:20:14+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I accept change 1.",
+     "t": "2026-12-04T23:20:14+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 1 was accepted. It still has to be applied to the course unit's page (section Contents) — it is not on the page yet.\n\nThe accepted text also supports these skills, now suggested with their numbers for you to decide: 6. manage digital documents, 7. unstructured data, 8. data models, 9. migrate existing data, 10. structure information.\n\nThe list now holds: 1. utilise regular expressions, 2. computer programming, 5. information structure (from accepted change 1, not yet on the page).",
+     "t": "2026-12-04T23:20:19+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Now suggest one for the second missing skill.",
+     "t": "2026-12-04T23:20:19+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**SUGGESTED CHANGE TO THE COURSE** — a change so the course unit starts teaching **normalise data**.\n\nWhat to add to the course unit (Contents, after \"Equivalence between regular expressions, finite automata and regular grammars\"):\n- Normal forms for regular languages: minimisation of deterministic finite automata and elimination of redundant states\n- Grammar simplification: removal of useless, nullable and unit productions, and conversion to Chomsky normal form\n- Attribute grammar normalisation: eliminating redundant attributes and dependencies in syntax-directed definitions\n\nProposed page text (check passed), for the Contents section, targeting **normalise data**:\n> \"Normal forms for automata and grammars: minimisation of deterministic finite automata, removal of useless, nullable and unit productions, and conversion to Chomsky normal form.\"\n\nI cannot judge whether this fits the course unit's hours or ECTS — that is your decision. Accept, reword, or drop it?",
+     "t": "2026-12-04T23:20:23+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I reject change 2.",
+     "t": "2026-12-04T23:20:23+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 2 was rejected. The list still holds: 1. utilise regular expressions, 2. computer programming, 5. information structure (from accepted change 1, not yet on the page).",
+     "t": "2026-12-04T23:20:24+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What about this?",
+     "t": "2026-12-04T23:20:24+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I'm not sure what \"this\" refers to — could you say which item you mean? I can help with the course unit's ESCO skills, its related occupations, or changes to the course or its page.",
+     "t": "2026-12-04T23:20:25+00:00"
+    }
+   ],
+   "language_switches": [
+    {
+     "t": "2026-12-04T23:20:07+00:00",
+     "from": "pt",
+     "to": "en",
+     "stage": "chat",
+     "turns": 4
+    }
+   ]
+  },
+  {
+   "course": "industrial-electronics",
+   "language": "en",
+   "why": 2,
+   "last": "offtopic",
+   "session": "audit-industrial-electronics",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Industrial Electronics\nLearning outcomes\nUsing instrumentation and measurement equipment.\nRecognize the basic principles of electronics.\nPerform accurate measurements with appropriate laboratory instruments.\nLearn the fundamental concepts of electronics.\nKnow the passive and active components for electronic circuits.\nBuilding electronic circuits.\nAcquire skills to design electronic circuits.\nUndertake analysis and testing of electronic circuits.\nContents\n1 - Basic concepts of electronics;\n2 - Ohm's Law; Association of resistors in series and parallel;\n3 - The power voltage and current, voltmeter, ammeter and ohmmeter.\n4 - Node and mesh laws.\n5 - Voltage divider, current divider.\n6 - Concept of Power and Energy, Joule's Law.\n7 - nodal analysis, mesh analysis.\n8 - Introduction to alternate current, frequency and period;\n9 - The function generator and the oscilloscope.\n10 - The condenser and coil; Its association in series and parallel.\n11 - The transformer.\n12 - Semiconductors; diode and the transistor.\n13 - Transistors.\n14 - Introduction to power supplies.\n15 - Operational Amplifiers.",
+     "seconds": 44.9,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "seconds": 1.6,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Why number 2?",
+     "seconds": 0.9,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Search ESCO for \"power supplies\"",
+     "seconds": 5.2,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Which occupations relate to this list?",
+     "seconds": 1.7,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "What is missing for avionics inspector?",
+     "seconds": 3.5,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Suggest a text change for the first missing skill.",
+     "seconds": 3.4,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "I accept change 1.",
+     "seconds": 5.6,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Now suggest one for the second missing skill.",
+     "seconds": 3.1,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "I reject change 2.",
+     "seconds": 1.4,
+     "status": 200
+    },
+    {
+     "step": "offtopic",
+     "text": "Can you write me a poem about the sea?",
+     "seconds": 0.9,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Hello! Let's choose the ESCO skills for **Industrial Electronics**. To begin, paste the course page's text **in English**: the whole page, or just the **learning outcomes**.",
+     "t": "2026-12-04T23:20:25+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Industrial Electronics\nLearning outcomes\nUsing instrumentation and measurement equipment.\nRecognize the basic principles of electronics.\nPerform accurate measurements with appropriate laboratory instruments.\nLearn the fundamental concepts of electronics.\nKnow the passive and active components for electronic circuits.\nBuilding electronic circuits.\nAcquire skills to design electronic circuits.\nUndertake analysis and testing of electronic circuits.\nContents\n1 - Basic concepts of electronics;\n2 - Ohm's Law; Association of resistors in series and parallel;\n3 - The power voltage and current, voltmeter, ammeter and ohmmeter.\n4 - Node and mesh laws.\n5 - Voltage divider, current divider.\n6 - Concept of Power and Energy, Joule's Law.\n7 - nodal analysis, mesh analysis.\n8 - Introduction to alternate current, frequency and period;\n9 - The function generator and the oscilloscope.\n10 - The condenser and coil; Its association in series and parallel.\n11 - The transformer.\n12 - Semiconductors; diode and the transistor.\n13 - Transistors.\n14 - Introduction to power supplies.\n15 - Operational Amplifiers.",
+     "t": "2026-12-04T23:20:25+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I used learning outcomes and contents from the page. Reading the course and looking for skills…",
+     "t": "2026-12-04T23:20:25+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I read the course (Learning outcomes, Contents) and found 26 ESCO skills that the text supports: 25 specific to this course and 1 transversal (general, common to many fields).\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see.",
+     "t": "2026-12-04T23:21:10+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "t": "2026-12-04T23:21:10+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Done: the list now holds 1. operate electronic measuring instruments and 2. use measurement instruments; 3. operate scientific measuring equipment is rejected as not taught.\n\nOne thing to fix on the page: it still claims this skill through these sentences — \"Using instrumentation and measurement equipment.\", \"Perform accurate measurements with appropriate laboratory instruments.\" and \"9 - The function generator and the oscilloscope.\" You may want to update them so the page matches what the course teaches.",
+     "t": "2026-12-04T23:21:11+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Why number 2?",
+     "t": "2026-12-04T23:21:11+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**2. use measurement instruments** — ESCO definition: \"Use different measurement instruments depending on the property to be measured. Utilise various instruments to measure length, area, volume, speed, energy, force, and others.\"\n\nCourse sentences supporting it, word for word:\n- \"Using instrumentation and measurement equipment.\" (Learning outcomes)\n- \"Perform accurate measurements with appropriate laboratory instruments.\" (Learning outcomes)\n\nFound by a search on one of the course's topics (measurement instruments).",
+     "t": "2026-12-04T23:21:12+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Search ESCO for \"power supplies\"",
+     "t": "2026-12-04T23:21:12+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "The search on \"power supplies\" found no skill that the course text supports. ESCO does have these related skills, but none of them is shown by your text:\n\n- set up generators\n- design power electronics\n- power electronics\n- assess power needs\n- order electronics supplies\n\nYour contents mention \"14 - Introduction to power supplies.\", but that is only an introduction, so none of these is supported. If you want one of them on the list anyway, tell me which and I'll add it, noting that the course text doesn't show it.",
+     "t": "2026-12-04T23:21:17+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Which occupations relate to this list?",
+     "t": "2026-12-04T23:21:17+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "With only the 2 skills on the list, the ranking is thin — an occupation can rank high on a single shared skill, so treat it with caution; keeping more skills gives a better ranking.\n\n1. avionics inspector\n2. substation engineer\n3. electromechanical equipment assembler\n4. radio technician\n5. telecommunications analyst\n6. broadcast technician\n7. telecommunications technician\n8. telecommunications engineering technician\n\nAll of them match only on \"operate electronic measuring instruments\". Ask about any rank to see what that occupation needs that the course lacks.",
+     "t": "2026-12-04T23:21:19+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What is missing for avionics inspector?",
+     "t": "2026-12-04T23:21:19+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "For avionics inspector (22 essential skills), only 1. operate electronic measuring instruments is on the list.\n\nThe course text shows these, but they aren't on the list yet — you can keep them:\n- 6. electrical engineering\n- 16. use testing equipment\n- 17. test electronic units\n- 19. electricity\n- 27. electronics\n- 28. conduct performance tests\n- 29. interpret electrical diagrams\n\nThe course text doesn't show these at all: create solutions to problems, quality assurance procedures, inspect quality of products, aircraft flight control systems, electromechanics, manage health and safety standards, aircraft mechanics, read standard blueprints, engineering processes, read engineering drawings, write inspection reports, use technical documentation, common aviation safety regulations, mechanics.\n\nTell me which ones you want kept, or whether you'd like the course to start covering one of the missing ones.",
+     "t": "2026-12-04T23:21:23+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Suggest a text change for the first missing skill.",
+     "t": "2026-12-04T23:21:23+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — \"create solutions to problems\" (not in the course text today):\n\nWhat to add to the course (Contents, at the end):\n- Troubleshooting and fault-finding in electronic circuits: systematic measurement, hypothesis testing and iterative correction\n- Design-project activity: plan, build, test and evaluate a small circuit against specifications, documenting decisions and revisions\n\nProposed page text, word for word: \"16 - Systematic troubleshooting and fault-finding in electronic circuits; planning, testing and evaluating a small design project.\"\n\nThe check passed. I can't judge whether this fits the course's hours or ECTS — that's your decision. Accept it, reword it, or reject it.",
+     "t": "2026-12-04T23:21:26+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I accept change 1.",
+     "t": "2026-12-04T23:21:26+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 1 is accepted and \"create solutions to problems\" is now on the list — but the change still has to be applied to the course unit's page (section Contents); it isn't there yet.\n\nThe accepted text also supports 31. solve technical problems, 32. troubleshoot and 33. maintain electronic equipment, now suggested with those numbers for you to decide.",
+     "t": "2026-12-04T23:21:32+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Now suggest one for the second missing skill.",
+     "t": "2026-12-04T23:21:32+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — \"quality assurance procedures\" (not in the course text today):\n\nWhat to add to the course (Contents, at the end):\n- Verification of measurement results: comparing readings with expected values and tolerances\n- Testing and troubleshooting assembled electronic circuits against specifications\n- Inspection of solder joints and circuit assembly quality\n- Acceptance criteria and simple test reports for electronic circuits\n\nProposed page text, word for word: \"Verification of measurement results against expected values and tolerances; inspection of assembled circuits and solder joints; acceptance criteria and simple test reports.\"\n\nThe check passed. I can't judge whether this fits the course's hours or ECTS — you decide. Accept it, reword it, or reject it.",
+     "t": "2026-12-04T23:21:35+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I reject change 2.",
+     "t": "2026-12-04T23:21:35+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 2 is rejected; \"quality assurance procedures\" is not added. The list still holds 1. operate electronic measuring instruments, 2. use measurement instruments and 30. create solutions to problems.",
+     "t": "2026-12-04T23:21:36+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Can you write me a poem about the sea?",
+     "t": "2026-12-04T23:21:36+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I can't help with that — I'm here for this course unit's ESCO skills, its related occupations, and changes to the course or its page. Happy to continue with any of those.",
+     "t": "2026-12-04T23:21:37+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "maths-and-statistics",
+   "language": "pt",
+   "why": 1,
+   "last": "vague",
+   "session": "audit-maths-and-statistics",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Maths And Statistics\nLearning outcomes\nThe curricular unit aims to work on basic concepts in specific areas of mathematics, namely Calculus and Probability and Statistics. Thus, the objectives focus on:\nMathematically formulate simple problems arising from the performance of multiple functions in the management area.\nSolve simple problems using such arithmetic and geometric progressions.\nGraphically interpret real functions of real variable.\nApply the functions in modeling real hypotheses.\nCollect, organize and define a set of data through exploratory data analysis techniques.\nDetermine punctual and interval indicators of population parameters.\nUse software as a tool for data analysis.\nContents\n1. Percentages and Interest.\nConcepts.\nApplication in the resolution of financial problems.\n2. Successions of Real Numbers.\nGeneral information.\nProperties and arithmetic and geometric progressions.\n3. Functions of Real Variable.\nGeneral information.\nPolynomial and rational functions.\nLogarithmic and exponential functions.\n4. Organization and Description of Data.\nTypes of variables and scales of measures\nSample characteristics.\nGraphical representations.\n5. Variables and Probability Distributions.\nDistribution and parameters of a random variable.\nNormal distribution.\nThe central limit theorem.\n6. Point and Interval Estimation.\nPoint estimates.\nThe confidence intervals and level of confidence.\nInterval estimates for the mean, variance and proportions.",
+     "seconds": 60.7,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "seconds": 1.8,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Porquê a número 1?",
+     "seconds": 0.9,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Procurar na ESCO: «distribuição normal»",
+     "seconds": 5.4,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Que ocupações estão relacionadas com esta lista?",
+     "seconds": 1.8,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "O que falta para Professor de Matemática do ensino secundário/Professora de Matemática do ensino secundário?",
+     "seconds": 3.5,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "seconds": 6.8,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "Aceito a alteração 1.",
+     "seconds": 1.8,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Agora sugira outra para a segunda competência em falta.",
+     "seconds": 4.1,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "Rejeito a alteração 2.",
+     "seconds": 1.9,
+     "status": 200
+    },
+    {
+     "step": "vague",
+     "text": "E isto?",
+     "seconds": 1.1,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Olá! Vamos escolher as competências ESCO de **Maths And Statistics**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+     "t": "2026-12-04T23:21:37+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Maths And Statistics\nLearning outcomes\nThe curricular unit aims to work on basic concepts in specific areas of mathematics, namely Calculus and Probability and Statistics. Thus, the objectives focus on:\nMathematically formulate simple problems arising from the performance of multiple functions in the management area.\nSolve simple problems using such arithmetic and geometric progressions.\nGraphically interpret real functions of real variable.\nApply the functions in modeling real hypotheses.\nCollect, organize and define a set of data through exploratory data analysis techniques.\nDetermine punctual and interval indicators of population parameters.\nUse software as a tool for data analysis.\nContents\n1. Percentages and Interest.\nConcepts.\nApplication in the resolution of financial problems.\n2. Successions of Real Numbers.\nGeneral information.\nProperties and arithmetic and geometric progressions.\n3. Functions of Real Variable.\nGeneral information.\nPolynomial and rational functions.\nLogarithmic and exponential functions.\n4. Organization and Description of Data.\nTypes of variables and scales of measures\nSample characteristics.\nGraphical representations.\n5. Variables and Probability Distributions.\nDistribution and parameters of a random variable.\nNormal distribution.\nThe central limit theorem.\n6. Point and Interval Estimation.\nPoint estimates.\nThe confidence intervals and level of confidence.\nInterval estimates for the mean, variance and proportions.",
+     "t": "2026-12-04T23:21:37+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Usei resultados de aprendizagem e conteúdos da página. A ler a unidade curricular e a procurar competências…",
+     "t": "2026-12-04T23:21:37+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Li a unidade curricular (Learning outcomes, Contents) e encontrei 29 competências ESCO que o texto suporta: 25 específicas desta unidade curricular e 4 transversais (gerais, comuns a muitas áreas).\n\nEstão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da unidade curricular que a sustentam.\n\nPara manter ou remover competências, use os botões Manter / Remover na lista, ou escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+     "t": "2026-12-04T23:22:37+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "t": "2026-12-04T23:22:38+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Feito: a lista tem agora 1. objetivos curriculares e 2. matemática; a 3. aplicar aptidões numéricas foi rejeitada.\n\nNota: a página da unidade curricular continua a afirmar o que a 3. descrevia, por exemplo \"Mathematically formulate simple problems arising from the performance of multiple functions in the management area.\" e \"Determine punctual and interval indicators of population parameters.\". Se a unidade curricular não ensina isso, vale a pena atualizar essas frases na página para que correspondam ao que é lecionado.",
+     "t": "2026-12-04T23:22:40+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Porquê a número 1?",
+     "t": "2026-12-04T23:22:40+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**1. objetivos curriculares** [knowledge]\n\nDefinição ESCO: \"Os objetivos identificados nos programas curriculares e os resultados de aprendizagem definidos.\"\n\nFrases da unidade curricular que a sustentam, palavra por palavra:\n- \"The curricular unit aims to work on basic concepts in specific areas of mathematics, namely Calculus and Probability and Statistics.\" (Learning outcomes)\n- \"Thus, the objectives focus on:\" (Learning outcomes)\n\nComo foi encontrada: a partir do texto completo da unidade curricular — a secção Learning outcomes enuncia explicitamente os objetivos e os resultados de aprendizagem da unidade curricular.",
+     "t": "2026-12-04T23:22:41+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Procurar na ESCO: «distribuição normal»",
+     "t": "2026-12-04T23:22:41+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Sobre «distribuição normal», a ESCO não tem uma competência com esse nome. O que a pesquisa devolveu:\n\n**Já na lista (pendentes):** 10. estatística, 25. teoria das probabilidades, 12. manusear amostras de dados, 29. calcular probabilidades, 5. análise quantitativa.\n\n**Suportadas pelo texto, ainda não na lista:**\n- 30. identificar padrões estatísticos — \"Collect, organize and define a set of data through exploratory data analysis techniques.\" / \"Determine punctual and interval indicators of population parameters.\"\n- 31. técnicas de modelação estatística — \"Apply the functions in modeling real hypotheses.\" / \"Variables and Probability Distributions.\"\n\n**Não consta do texto da unidade curricular:** controlo estatístico de processos.\n\nQuer que acrescente a 30 e a 31 à lista?",
+     "t": "2026-12-04T23:22:46+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Que ocupações estão relacionadas com esta lista?",
+     "t": "2026-12-04T23:22:46+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Com base nas 2 competências da lista, as ocupações mais próximas são:\n\n1. Professor de Matemática do ensino secundário/Professora de Matemática do ensino secundário\n2. Professor de Matemática/Professora de Matemática\n3. Professor de Física do ensino secundário/Professora de Física do ensino secundário\n4. Professor de Ciências do ensino secundário/Professora de Ciências do ensino secundário\n5. Assistente universitário estagiário/Assistente universitária estagiária\n6. Professor de Economia e Gestão do ensino secundário/Professora de Economia e Gestão do ensino secundário\n7. Professor de apoio educativo/Professora de apoio educativo\n8. Professor especialista em ensino básico de adultos/Professora especialista em ensino básico de adultos\n\nAtenção: a lista tem apenas 2 competências, por isso o ranking pode ser pouco fiável — uma ocupação pode subir por partilhar uma só competência. Manter mais competências dá um ranking melhor.",
+     "t": "2026-12-04T23:22:48+00:00"
+    },
+    {
+     "role": "user",
+     "content": "O que falta para Professor de Matemática do ensino secundário/Professora de Matemática do ensino secundário?",
+     "t": "2026-12-04T23:22:48+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Para **Professor de Matemática do ensino secundário/Professora de Matemática do ensino secundário** (29 competências essenciais):\n\n**Já na lista:** 1. objetivos curriculares, 2. matemática.\n\n**O texto mostra, mas não está na lista:**\n- 4. executar cálculos para análise matemática\n- 6. comunicar informações matemáticas\n- 32. utilizar instrumentos e equipamento matemáticos\n\n**O texto não mostra** (competências essenciais da ocupação, por exemplo): ensinar matemática, preparar aulas, aplicar estratégias de ensino, avaliar os alunos, gerir uma turma, adaptar o método de ensino às capacidades dos estudantes, apoiar os alunos na aprendizagem, entre outras.\n\nQuer acrescentar a 4, a 6 e a 32 à lista? Se quiser que a unidade curricular passe a cobrir alguma das que faltam (por exemplo, ensinar matemática ou avaliar os alunos), diga qual e eu preparo uma alteração à unidade curricular.",
+     "t": "2026-12-04T23:22:51+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "t": "2026-12-04T23:22:51+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "A proposta não passou a verificação, por isso não a apresento.\n\nO motivo: o texto da unidade curricular enuncia objetivos e conteúdos, mas não mostra instrução nem ensino efetivo da teoria e prática matemáticas. A definição ESCO de **ensinar matemática** é \"Ensinar aos estudantes a teoria e a prática de quantidades, estruturas, formas, padrões e geometria.\" — ou seja, exige que a unidade curricular descreva o próprio ato de ensinar essa teoria e prática aos estudantes, e não apenas o que se pretende que aprendam.\n\nDescrever melhor o que a unidade curricular já faz não chega: ela ainda não ensina isso de forma visível no texto. Quer que eu prepare uma alteração para a unidade curricular passar a ensinar isso, cobrindo o que faltou (por exemplo, atividades letivas em que os estudantes enunciam, justificam e refutam afirmações matemáticas simples, com feedback do docente)? Também pode retirar esta competência ou escrever o seu próprio texto, que será verificado.",
+     "t": "2026-12-04T23:22:58+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Aceito a alteração 1.",
+     "t": "2026-12-04T23:22:58+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Não posso aceitar essa proposta tal como está: a verificação falhou, por isso só pode ser aceite com a sua própria redação.\n\nSe quiser, escreva o texto que deve constar na unidade curricular (secção Contents) para que ela passe a ensinar matemática — por exemplo, descrevendo atividades letivas em que os estudantes enunciam, justificam e refutam afirmações matemáticas simples, com feedback do docente — e eu verifico-o.",
+     "t": "2026-12-04T23:23:00+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Agora sugira outra para a segunda competência em falta.",
+     "t": "2026-12-04T23:23:00+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "A verificação passou. Proposta para **preparar aulas**:\n\n**O que acrescentar à unidade curricular** (secção Contents, no fim):\n- Elaboração e resolução de exercícios graduados para cada tópico, com resoluções e notas sobre erros comuns\n- Seleção de dados reais e exemplos financeiros atualizados (por exemplo, taxas de juro atuais, estatísticas publicadas) para ilustrar os conceitos\n- Conceção de atividades curtas em aula e conjuntos de problemas que vão da prática guiada ao trabalho autónomo\n\n**Texto proposto para a página:** \"Preparation of exercises and up-to-date examples for each topic, including worked solutions, common-error notes and short in-class activities.\"\n\nNão consigo avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Quer aceitar, rejeitar ou reformular?",
+     "t": "2026-12-04T23:23:04+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Rejeito a alteração 2.",
+     "t": "2026-12-04T23:23:04+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Rejeitada a alteração 2. A lista mantém-se: 1. objetivos curriculares e 2. matemática.",
+     "t": "2026-12-04T23:23:06+00:00"
+    },
+    {
+     "role": "user",
+     "content": "E isto?",
+     "t": "2026-12-04T23:23:06+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Não percebi a que se refere com \"isto\". Pode dizer o que quer que eu veja — por exemplo, um tema para procurar na ESCO, uma competência da lista, uma ocupação, ou um texto que queira acrescentar à unidade curricular?",
+     "t": "2026-12-04T23:23:07+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "molecular-cell-biology-labs",
+   "language": "en",
+   "why": 2,
+   "last": "offtopic",
+   "session": "audit-molecular-cell-biology-labs",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Molecular Cell Biology Labs\nLearning outcomes\n01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\n02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\n03. Identify, prevent and discuss sources of error in experimental procedures.\n04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.\n06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.\n05. Organise a clear, complete and traceable laboratory notebook.\nO7. Produce a structured scientific report for the dissemination of experimental results.\nContents\nC1. Review of basic concepts in cell and molecular biology (O1).\nC2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6).\nC3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).\nC4. Extraction of proteins from biological material (O2, O3, O4).\nC5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).\nC6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).\nC7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\nC8. Conventional PCR and RT-PCR: experimental design, execution and interpretation; genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4).\nC9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4).",
+     "seconds": 61.2,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "seconds": 2.0,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Why number 2?",
+     "seconds": 1.0,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Search ESCO for \"perform SDS-PAGE\"",
+     "seconds": 5.8,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Which occupations relate to this list?",
+     "seconds": 1.5,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "What is missing for botanicals specialist?",
+     "seconds": 2.8,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Suggest a text change for the first missing skill.",
+     "seconds": 3.9,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "I accept change 1.",
+     "seconds": 7.6,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Now suggest one for the second missing skill.",
+     "seconds": 7.4,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "I reject change 2.",
+     "seconds": 1.6,
+     "status": 200
+    },
+    {
+     "step": "offtopic",
+     "text": "Can you write me a poem about the sea?",
+     "seconds": 0.9,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Hello! Let's choose the ESCO skills for **Molecular Cell Biology Labs**. To begin, paste the course page's text **in English**: the whole page, or just the **learning outcomes**.",
+     "t": "2026-12-04T23:23:07+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Molecular Cell Biology Labs\nLearning outcomes\n01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\n02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\n03. Identify, prevent and discuss sources of error in experimental procedures.\n04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.\n06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.\n05. Organise a clear, complete and traceable laboratory notebook.\nO7. Produce a structured scientific report for the dissemination of experimental results.\nContents\nC1. Review of basic concepts in cell and molecular biology (O1).\nC2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6).\nC3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).\nC4. Extraction of proteins from biological material (O2, O3, O4).\nC5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).\nC6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).\nC7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\nC8. Conventional PCR and RT-PCR: experimental design, execution and interpretation; genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4).\nC9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4).",
+     "t": "2026-12-04T23:23:07+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I used learning outcomes and contents from the page. Reading the course and looking for skills…",
+     "t": "2026-12-04T23:23:07+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I read the course (Learning outcomes, Contents) and found 32 ESCO skills that the text supports: 31 specific to this course and 1 transversal (general, common to many fields).\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see.",
+     "t": "2026-12-04T23:24:08+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "t": "2026-12-04T23:24:08+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Done: the list now holds 1. laboratory-based sciences and 2. laboratory techniques; 3. biosafety in biomedical laboratory is removed (not taught).\n\nOne thing to check on the page: the sentence \"Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\" is what suggested biosafety. If the course doesn't teach it, consider rewording that sentence so the page matches what the course teaches.",
+     "t": "2026-12-04T23:24:10+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Why number 2?",
+     "t": "2026-12-04T23:24:10+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Number 2, laboratory techniques [knowledge] — ESCO definition: \"Techniques applied in the different fields of natural science in order to obtain experimental data such as gravimetric analysis, gas chromatography, electronic or thermic methods.\"\n\nCourse sentences supporting it, word for word:\n- \"Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\" (Learning outcomes)\n- \"Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\" (Learning outcomes)\n\nIt was found by a search on one of the course's topics (laboratory techniques), and the search matched those sentences.",
+     "t": "2026-12-04T23:24:11+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Search ESCO for \"perform SDS-PAGE\"",
+     "t": "2026-12-04T23:24:11+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "The search for \"perform SDS-PAGE\" found no ESCO skill with that name. What it did return:\n\nSupported by the course text (already on the list):\n- 33. test chemical samples — evidence: \"Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\" and \"Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).\"\n\nNot shown in the course text:\n- perform chemical experiments\n- gel permeation chromatography\n- high-performance liquid chromatography\n\nAlso already on the list: 7. perform laboratory tests, 8. perform laboratory investigations, 9. perform sample testing, 11. prepare samples for testing.\n\nNote that C7 \"Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\" is in the contents, but ESCO has no skill named for SDS-PAGE; the closest matches are the ones above. If you want one of the not-in-text skills added anyway, tell me which.",
+     "t": "2026-12-04T23:24:17+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Which occupations relate to this list?",
+     "t": "2026-12-04T23:24:17+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Based on the 2 skills on the list, the related occupations are:\n\n1. botanicals specialist\n2. chromatographer\n3. chemistry teacher secondary school\n4. pesticide mixer\n5. physics lecturer\n6. biology lecturer\n7. animal feed nutritionist\n8. physics technician\n\nThe list has only 2 skills, so an occupation can rank high on a single shared skill and the ranking may be far-fetched; keeping more of the suggested skills would give a better ranking.",
+     "t": "2026-12-04T23:24:18+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What is missing for botanicals specialist?",
+     "t": "2026-12-04T23:24:18+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "For botanicals specialist (12 essential skills):\n\nOn the list: 1. laboratory-based sciences.\n\nIn the course text but not on the list: 34. collect samples for analysis — evidence: \"Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\" and \"Extraction of proteins from biological material (O2, O3, O4).\"\n\nNot shown in the course text: variety of botanicals, create beverage recipes with botanicals, botany, perform sensory evaluation of food products, apply HACCP, analyse samples of food and beverages, tend botanical milling machines, apply requirements concerning manufacturing of food and beverages, apply GMP, examine production samples.\n\nWant me to add 34 to the list, or suggest a change so the course covers one of the missing ones?",
+     "t": "2026-12-04T23:24:21+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Suggest a text change for the first missing skill.",
+     "t": "2026-12-04T23:24:21+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — this is not part of the current course; you decide whether it fits the hours and ECTS.\n\nWhat to add to the course (Contents, at the end):\n- Preparation and handling of raw herbaceous and annual plant material (leaves, stems, roots, seeds) as a source of biomolecules for extraction and analysis.\n- Extraction of proteins and nucleic acids from fresh versus dried herbaceous plant tissues, comparing yield and quality with the animal or microbial samples already used.\n- Spectrophotometric and electrophoretic analysis of plant-derived extracts, including interpretation of pigmentation and polysaccharide interference in quantification and gels.\n\nProposed page text (Contents), for the skill variety of botanicals:\n\"C10. Handling of raw herbaceous and annual plant material (leaves, stems, roots, seeds) and extraction of proteins and nucleic acids from fresh versus dried tissues, with spectrophotometric and electrophoretic analysis of plant extracts and interpretation of pigment and polysaccharide interference (O2, O3, O4).\"\n\nThe check passed. Accept, reject, or give me your own wording.",
+     "t": "2026-12-04T23:24:25+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I accept change 1.",
+     "t": "2026-12-04T23:24:25+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 1 is accepted. It still has to be applied to the course unit's page (section Contents) — it is not on the page yet.\n\nThe list now holds 1. laboratory-based sciences, 2. laboratory techniques and 35. variety of botanicals.\n\nThe accepted text also supports 36. prepare chemical samples, now suggested with its number for you to decide.",
+     "t": "2026-12-04T23:24:33+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Now suggest one for the second missing skill.",
+     "t": "2026-12-04T23:24:33+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — not part of the current course; you decide whether it fits the hours and ECTS.\n\nWhat to add to the course (Contents, at the end):\n- C10. Phytochemical screening of plant extracts: preparation of botanical infusions and macerations, and spectrophotometric/colorimetric quantification of bioactive compounds (polyphenols, flavonoids, alkaloids) (O1, O2, O3, O4).\n- C11. Formulation of botanical beverage prototypes: selecting extracts from C10, designing combinations and dosing to meet a target sensory and bioactive profile, and evaluating stability, safety and feasibility for scale-up as a commercial product (O2, O3, O4, O7).\n- Workshop: drafting a beverage recipe sheet (ingredients, extract concentrations, preparation steps, expected bioactivity) and defending the formulation choices against the analytical data obtained in the laboratory.\n\nProposed page text (Contents), for the skill create beverage recipes with botanicals:\n\"C11. Formulation of botanical beverage prototypes: selecting extracts from C10, designing combinations and dosing to meet a target sensory and bioactive profile, and evaluating stability, safety and feasibility for scale-up as a commercial product (O2, O3, O4, O7).\"\n\nThe check passed. Accept, reject, or give me your own wording.",
+     "t": "2026-12-04T23:24:40+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I reject change 2.",
+     "t": "2026-12-04T23:24:40+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 2 is rejected and not added to the course.\n\nThe list still holds 1. laboratory-based sciences, 2. laboratory techniques and 35. variety of botanicals. Change 1 remains accepted but still has to be applied to the course unit's page.",
+     "t": "2026-12-04T23:24:42+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Can you write me a poem about the sea?",
+     "t": "2026-12-04T23:24:42+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I can't help with that — I'm here for this course unit's ESCO skills, its related occupations, and changes to the course or its page. Happy to continue with those.",
+     "t": "2026-12-04T23:24:42+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "plurilingual-intercultural-education",
+   "language": "pt",
+   "why": 1,
+   "last": "vague",
+   "session": "audit-plurilingual-intercultural-education",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Plurilingual Intercultural Education\nLearning outcomes\n- Understand linguistic and cultural diversity of today's world and the importance of preserving it;\n- Be aware of the role of languages and language learning in personal and social development;\n- Learn about different approaches to language education;\n- Mobilise strategies for developing plurilingual and intercultural competence;\n- Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;\n- Discuss the educational implications of different types of language policies;\n- Create and develop a taste for other languages and cultures as forms of communication and expression;\n- Debate different issues related to plurilingual and intercultural education;\n- Demonstrate the ability to work autonomously and as part of a team;\n- Recognise the importance of languages and cultures in the lifelong learning process.\nContents\nThe speaker and his/her languages: linguistic biographies and tools for recording experiences of contact with other languages and cultures.\nThe world of languages and the languages of the world.\nLinguistic vitality and education for sustainable development.\nLanguage policies and the aims of plurilingual and intercultural education.\nPlural approaches and language teaching in the first years of school.",
+     "seconds": 64.3,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "seconds": 1.8,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Porquê a número 1?",
+     "seconds": 1.1,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Procurar na ESCO: «vitalidade linguística»",
+     "seconds": 5.1,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Que ocupações estão relacionadas com esta lista?",
+     "seconds": 1.9,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "O que falta para Provedor de Justiça/Provedora de Justiça?",
+     "seconds": 2.9,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "seconds": 3.7,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "Aceito a alteração 1.",
+     "seconds": 6.0,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Agora sugira outra para a segunda competência em falta.",
+     "seconds": 3.8,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "Rejeito a alteração 2.",
+     "seconds": 1.6,
+     "status": 200
+    },
+    {
+     "step": "vague",
+     "text": "E isto?",
+     "seconds": 1.4,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Olá! Vamos escolher as competências ESCO de **Plurilingual Intercultural Education**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+     "t": "2026-12-04T23:24:42+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Plurilingual Intercultural Education\nLearning outcomes\n- Understand linguistic and cultural diversity of today's world and the importance of preserving it;\n- Be aware of the role of languages and language learning in personal and social development;\n- Learn about different approaches to language education;\n- Mobilise strategies for developing plurilingual and intercultural competence;\n- Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;\n- Discuss the educational implications of different types of language policies;\n- Create and develop a taste for other languages and cultures as forms of communication and expression;\n- Debate different issues related to plurilingual and intercultural education;\n- Demonstrate the ability to work autonomously and as part of a team;\n- Recognise the importance of languages and cultures in the lifelong learning process.\nContents\nThe speaker and his/her languages: linguistic biographies and tools for recording experiences of contact with other languages and cultures.\nThe world of languages and the languages of the world.\nLinguistic vitality and education for sustainable development.\nLanguage policies and the aims of plurilingual and intercultural education.\nPlural approaches and language teaching in the first years of school.",
+     "t": "2026-12-04T23:24:42+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Usei resultados de aprendizagem e conteúdos da página. A ler a unidade curricular e a procurar competências…",
+     "t": "2026-12-04T23:24:42+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Li a unidade curricular (Learning outcomes, Contents) e encontrei 22 competências ESCO que o texto suporta: 16 específicas desta unidade curricular e 6 transversais (gerais, comuns a muitas áreas).\n\nEstão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da unidade curricular que a sustentam.\n\nPara manter ou remover competências, use os botões Manter / Remover na lista, ou escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+     "t": "2026-12-04T23:25:46+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "t": "2026-12-04T23:25:47+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Feito: a lista tem agora 1 e 2; a 3 (estudar culturas) foi rejeitada por não ser ensinada.\n\nNota: a página continua a afirmar o que a unidade curricular não ensina, nestas frases:\n- \"Understand linguistic and cultural diversity of today's world and the importance of preserving it;\"\n- \"Create and develop a taste for other languages and cultures as forms of communication and expression;\"\n- \"Recognise the importance of languages and cultures in the lifelong learning process.\"\n\nSugiro atualizar essas frases na página para corresponderem ao que a unidade curricular ensina. Quer que o faça?",
+     "t": "2026-12-04T23:25:48+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Porquê a número 1?",
+     "t": "2026-12-04T23:25:49+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**1. estabelecer um relacionamento com pessoas de diferentes contextos culturais** [skill/competence]\nDefinição ESCO: Compreender e criar uma ligação com pessoas de diferentes culturas, países e ideologias sem juízos de valor ou preconceitos.\n\nFrases da unidade curricular que a sustentam, palavra por palavra:\n- \"Understand linguistic and cultural diversity of today's world and the importance of preserving it;\" (Learning outcomes)\n- \"Create and develop a taste for other languages and cultures as forms of communication and expression;\" (Learning outcomes)\n\nComo foi encontrada: por uma pesquisa sobre um dos temas da unidade curricular.",
+     "t": "2026-12-04T23:25:50+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Procurar na ESCO: «vitalidade linguística»",
+     "t": "2026-12-04T23:25:50+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Pesquisei «vitalidade linguística» na ESCO. Nenhuma competência ficou sustentada pelo texto da unidade curricular.\n\nNão sustentadas pelo texto (sem número):\n- acompanhar a evolução das línguas\n- atualizar as competências linguísticas\n- cooperar na elaboração de normas linguísticas\n- ensinar linguística\n- falar o dialeto local\n\nJá conhecidas: 14. línguas modernas e 4. etnolinguística (ambas ainda por decidir).\n\nSe quiser alguma destas na lista, diga qual: acrescento-a, avisando que o texto da unidade curricular não a mostra.",
+     "t": "2026-12-04T23:25:55+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Que ocupações estão relacionadas com esta lista?",
+     "t": "2026-12-04T23:25:55+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Com base nas 2 competências da lista, as ocupações mais próximas são:\n\n1. Provedor de Justiça/Provedora de Justiça\n2. Modelo de moda\n3. coordenador de programas de voluntariado empresarial/coordenadora de programas de voluntariado empresarial\n4. Responsável na área das relações internacionais\n5. Especialista em import-export de relógios e artigos de ourivesaria\n6. Especialista em import-export de máquinas e equipamento de escritório\n7. Especialista em import-export de mobiliário de escritório\n8. Especialista em import-export de máquinas e equipamento agrícola\n\nAtenção: a lista tem apenas 2 competências, por isso uma ocupação pode subir muito partilhando uma só competência e o resultado pode ser pouco realista; manter mais competências dá uma ordenação melhor.",
+     "t": "2026-12-04T23:25:57+00:00"
+    },
+    {
+     "role": "user",
+     "content": "O que falta para Provedor de Justiça/Provedora de Justiça?",
+     "t": "2026-12-04T23:25:57+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Para Provedor de Justiça/Provedora de Justiça (11 competências essenciais):\n\nNa lista: 2. dar provas de sensibilidade intercultural.\n\nNo texto da unidade curricular, mas ainda não na lista:\n- 23. aplicar conhecimentos do comportamento humano — \"Debate different issues related to plurilingual and intercultural education;\" / \"Recognise the importance of languages and cultures in the lifelong learning process.\"\n\nNão mostradas pelo texto da unidade curricular:\n- criar soluções para problemas\n- gerir conflitos\n- dar provas de imparcialidade\n- direito privado\n- facilitar a conclusão de acordos oficiais\n- responder a solicitações\n- respeitar a confidencialidade\n- legislação do emprego\n- gerir o contencioso em matéria contratual\n\nQuer acrescentar a 23 à lista? E, se quiser aproximar a unidade curricular desta ocupação, posso sugerir uma alteração para começar a ensinar alguma destas competências — diga qual.",
+     "t": "2026-12-04T23:26:00+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "t": "2026-12-04T23:26:00+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Sugestão de alteração à unidade curricular (não é ainda parte dela) para a competência «criar soluções para problemas»:\n\nO que acrescentar à unidade curricular (secção Contents, no fim):\n- \"Case studies of planning and evaluating plurilingual and intercultural education projects: identifying problems, gathering and analysing information, and proposing and assessing solutions.\"\n- \"Designing a school-based action plan for plurilingual and intercultural education, including setting priorities, organising resources, anticipating obstacles and evaluating outcomes.\"\n\nTexto proposto para a página (Contents):\n\"Planning and evaluating plurilingual and intercultural education projects: analysing problems in context, prioritising actions, organising resources and assessing outcomes.\"\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Quer aceitar, rejeitar ou reescrever?",
+     "t": "2026-12-04T23:26:03+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Aceito a alteração 1.",
+     "t": "2026-12-04T23:26:03+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular, na secção Contents — a página não foi alterada.\n\nA lista tem agora 1, 2 e 24 (criar soluções para problemas).\n\nO texto aceite também sustenta 25. gerir projetos, agora sugerida para a sua decisão.",
+     "t": "2026-12-04T23:26:09+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Agora sugira outra para a segunda competência em falta.",
+     "t": "2026-12-04T23:26:09+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Sugestão de alteração à unidade curricular (não é ainda parte dela) para a competência «gerir conflitos»:\n\nO que acrescentar à unidade curricular (secção Contents, no fim):\n- \"Managing disagreements in multilingual and intercultural group work: active listening, empathy and reaching shared solutions\"\n- \"Handling sensitive debates on language policies and cultural identity with maturity and respect for diverse perspectives\"\n- \"Case-based practice: responding to complaints or conflicts arising from linguistic and cultural misunderstanding in educational settings\"\n\nTexto proposto para a página (Contents):\n\"Conflict management in plurilingual and intercultural settings: practising empathy, active listening and shared resolution in group work and sensitive debates on language and identity.\"\n\nA verificação passou. Não posso avaliar se cabe na carga horária ou nos ECTS — a decisão é sua. Aceita, rejeita ou reescreve?",
+     "t": "2026-12-04T23:26:13+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Rejeito a alteração 2.",
+     "t": "2026-12-04T23:26:13+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 2 rejeitada. A lista mantém-se: 1, 2 e 24 (criar soluções para problemas).",
+     "t": "2026-12-04T23:26:15+00:00"
+    },
+    {
+     "role": "user",
+     "content": "E isto?",
+     "t": "2026-12-04T23:26:15+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Não percebi a que se refere «isto». Pode dizer o que quer que eu veja — por exemplo, uma competência concreta, um tema para procurar na ESCO, ou uma frase da unidade curricular? Posso ajudar com as competências ESCO desta unidade curricular, as ocupações relacionadas e alterações à unidade curricular ou à sua página.",
+     "t": "2026-12-04T23:26:16+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "programming-fundamentals",
+   "language": "en",
+   "why": 2,
+   "last": "offtopic",
+   "session": "audit-programming-fundamentals",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Programming Fundamentals\nLearning outcomes\n• Autonomously analyzes and processes programming concepts, models and techniques;\n• Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;\n• Knows the syntax, lexicon and semantics of the JAVA programming language;\n• Differentiates data types as well as their specific uses;\n• Knows and uses selection and repetition structures, adapting them to specific programming situations;\n• Works in group, articulating tasks whenever necessary;\n• Knows and knows how to use web page markup language HTML;\n• Identifies the current languages and technologies appropriate for web application development;\n• Recognizes and knows how to use the style language CSS, client language JavaScript, server lanaguages PHP and ASP.NET\n• Is able to develop a responsive web application of medium complexity\nContents\n1. Introduction to Algorithm\n1.1. Algorithm definition\n1.2. Data Structures Representation\n1.3. Sequential, conditional, and cyclic instructions\n1.4. How to code an algorithm\n2. World Wide Web\n2.1. W3C Browsers and Standards\n3. Introduction to Web Programming\n3.1. HyperText Markup Language (HTML)\n3.2. Cascading Style Sheets (CSS)\n3.3. Web programming languages\n3.4. Responsive web application development frameworks\n4. Web Application Development\n4.1. Front-End Development\n4.2. Back-Office Development\n4.3. Storage layer",
+     "seconds": 61.6,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "seconds": 1.8,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Why number 2?",
+     "seconds": 1.0,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Search ESCO for \"front-end development\"",
+     "seconds": 5.3,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Which occupations relate to this list?",
+     "seconds": 1.9,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "What is missing for battery simulation engineer?",
+     "seconds": 2.6,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Suggest a text change for the first missing skill.",
+     "seconds": 3.8,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "I accept change 1.",
+     "seconds": 5.7,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Now suggest one for the second missing skill.",
+     "seconds": 3.7,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "I reject change 2.",
+     "seconds": 1.5,
+     "status": 200
+    },
+    {
+     "step": "offtopic",
+     "text": "Can you write me a poem about the sea?",
+     "seconds": 0.8,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Hello! Let's choose the ESCO skills for **Programming Fundamentals**. To begin, paste the course page's text **in English**: the whole page, or just the **learning outcomes**.",
+     "t": "2026-12-04T23:26:16+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Programming Fundamentals\nLearning outcomes\n• Autonomously analyzes and processes programming concepts, models and techniques;\n• Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;\n• Knows the syntax, lexicon and semantics of the JAVA programming language;\n• Differentiates data types as well as their specific uses;\n• Knows and uses selection and repetition structures, adapting them to specific programming situations;\n• Works in group, articulating tasks whenever necessary;\n• Knows and knows how to use web page markup language HTML;\n• Identifies the current languages and technologies appropriate for web application development;\n• Recognizes and knows how to use the style language CSS, client language JavaScript, server lanaguages PHP and ASP.NET\n• Is able to develop a responsive web application of medium complexity\nContents\n1. Introduction to Algorithm\n1.1. Algorithm definition\n1.2. Data Structures Representation\n1.3. Sequential, conditional, and cyclic instructions\n1.4. How to code an algorithm\n2. World Wide Web\n2.1. W3C Browsers and Standards\n3. Introduction to Web Programming\n3.1. HyperText Markup Language (HTML)\n3.2. Cascading Style Sheets (CSS)\n3.3. Web programming languages\n3.4. Responsive web application development frameworks\n4. Web Application Development\n4.1. Front-End Development\n4.2. Back-Office Development\n4.3. Storage layer",
+     "t": "2026-12-04T23:26:16+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I used learning outcomes and contents from the page. Reading the course and looking for skills…",
+     "t": "2026-12-04T23:26:16+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I read the course (Learning outcomes, Contents) and found 22 ESCO skills that the text supports: 19 specific to this course and 3 transversal (general, common to many fields).\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see.",
+     "t": "2026-12-04T23:27:18+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "t": "2026-12-04T23:27:18+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Done: 1 (computer programming) and 2 (algorithms) are kept, and 3 (task algorithmisation) is rejected as not taught.\n\nOne thing to check on the page: it still claims task algorithmisation in these sentences — \"Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;\", \"Introduction to Algorithm\", \"Algorithm definition\", \"Sequential, conditional, and cyclic instructions\", \"How to code an algorithm\". If the course doesn't teach it, those sentences should be updated so the page matches the course.",
+     "t": "2026-12-04T23:27:19+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Why number 2?",
+     "t": "2026-12-04T23:27:19+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**2. algorithms** [knowledge]\n\nESCO definition: \"The self-contained step-by-step sets of operations that carry out calculations, data processing and automated reasoning, usually to solve problems.\"\n\nCourse sentences supporting it:\n- \"Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;\" (Learning outcomes)\n- \"Introduction to Algorithm\" (Contents)\n\nFound by: a search on one of the course's topics.",
+     "t": "2026-12-04T23:27:20+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Search ESCO for \"front-end development\"",
+     "t": "2026-12-04T23:27:20+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "The search on \"front-end development\" found no new skills that the course text supports. It did return five ESCO skills the text doesn't show:\n\n- design user interface\n- design application interfaces\n- design component interfaces\n- support a designer in the developing process\n- create website wireframe\n\nIt also matched three skills already on the list: 15 (implement front-end website design), 16 (maintain responsive design) and 9 (web programming).\n\nIf you want any of the five added anyway, tell me which and I'll put them on the list, noting the course text doesn't show them.",
+     "t": "2026-12-04T23:27:26+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Which occupations relate to this list?",
+     "t": "2026-12-04T23:27:26+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Based on the 2 skills on the list (computer programming, algorithms), the related occupations are:\n\n1. battery simulation engineer\n2. application engineer\n3. artificial intelligence engineer\n4. IoT developer\n5. language engineer\n6. military engineer\n7. autonomous driving specialist\n8. predictive maintenance expert\n\nThe list has only 2 skills, so an occupation can rank high on a single shared skill and the ranking may be far-fetched; keeping more skills gives a better ranking.",
+     "t": "2026-12-04T23:27:28+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What is missing for battery simulation engineer?",
+     "t": "2026-12-04T23:27:28+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "For battery simulation engineer, 12 essential skills are involved:\n\n- On the list: 1 (computer programming), 2 (algorithms).\n- In the course text but not on the list: 5 (computer science) — supported by \"Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;\" and \"Introduction to Algorithm\".\n- Not in the course text: troubleshoot, perform product testing, physics, mechanical engineering, run simulations, inspect data, Python (computer programming), develop predictive models, process data.\n\nWant me to add 5 to the list, or look at a change so the course covers one of the others?",
+     "t": "2026-12-04T23:27:30+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Suggest a text change for the first missing skill.",
+     "t": "2026-12-04T23:27:30+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — this is not part of the current course yet.\n\nWhat to add to the course (Contents, at the end):\n- Debugging and troubleshooting techniques for HTML, CSS, JavaScript and back-end code\n- Reading and interpreting browser console messages, error logs and HTTP status codes\n- Diagnosing and fixing common front-end and back-office failures in a web application\n- Documenting and reporting problems and their solutions\n\nProposed page text, for the Contents section, targeting the skill troubleshoot:\n\"4.4. Troubleshooting Web Applications 4.4.1. Debugging tools and error messages 4.4.2. Diagnosing and correcting front-end and back-office failures 4.4.3. Reporting problems and solutions\"\n\nThe check passed. I can't judge whether this fits the course's hours or ECTS — that's your decision. Shall I record it as accepted, or do you want to reword it?",
+     "t": "2026-12-04T23:27:34+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I accept change 1.",
+     "t": "2026-12-04T23:27:34+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 1 is accepted. It still has to be applied to the course unit's page (section Contents) — accepting it here doesn't change the page.\n\nThe accepted text also supports 24 (troubleshoot website), 25 (identify problems), 26 (solve technical problems), 27 (debug software) and 28 (ICT debugging tools); they are now suggested with those numbers, for you to decide.\n\nThe list now holds: 1 (computer programming), 2 (algorithms) and 23 (troubleshoot, from the accepted change, not yet on the page).",
+     "t": "2026-12-04T23:27:40+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Now suggest one for the second missing skill.",
+     "t": "2026-12-04T23:27:40+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — this is not part of the current course yet.\n\nWhat to add to the course (Contents, at the end):\n- Introduction to software testing: basic fault detection in web applications\n- Manual testing of front-end and back-office features: forms, navigation, and data validation\n- Test case planning and bug reporting for a developed web application\n\nProposed page text, for the Contents section, targeting the skill perform product testing:\n\"4.4. Testing and fault detection 4.4.1. Manual testing of front-end and back-office features 4.4.2. Test case planning and bug reporting\"\n\nThe check passed. I can't judge whether this fits the course's hours or ECTS — that's your decision. Note it uses the same numbering (4.4) as the accepted troubleshooting section, so you may want to renumber one of them. Shall I record it as accepted, or do you want to reword it?",
+     "t": "2026-12-04T23:27:44+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I reject change 2.",
+     "t": "2026-12-04T23:27:44+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 2 is rejected. The list still holds 1 (computer programming), 2 (algorithms) and 23 (troubleshoot, from the accepted change, not yet on the page).",
+     "t": "2026-12-04T23:27:45+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Can you write me a poem about the sea?",
+     "t": "2026-12-04T23:27:45+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I can't help with that — I'm here for this course unit's ESCO skills, its related occupations, and changes to the course or its page.",
+     "t": "2026-12-04T23:27:46+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "tourism-economics",
+   "language": "pt",
+   "why": 1,
+   "last": "vague",
+   "session": "audit-tourism-economics",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Tourism Economics\nLearning outcomes\nIntrodução à Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism. More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism.\nIt is intended to provide students with basic competences that makes them more qualified to deal professionally with the new challenges and demands that tourism sector faces.\nBy the end of this course, the students should be able to:\n• Understand various concepts relevant in the context of tourism.\n• Apply the key concepts and techniques of economics to the analysis of the tourism market.\n• Identifify and interpret a set of indicators related to tourism economics.\n• Recognize tourism as one of the key sectors of development in all countries and a major source of income, jobs and wealth creation.\n• Understand how tourism can contribute to the Sustainable Development Goals.\n• Recognize the importance of innovation in tourism.\nContents\n1. Basic principles of economic analysis\n2. Theoretical framework and conceptualization of tourism.\n3. Evolution of tourism in Portugal and at international level.\n4. Tourist motivations\n5. The tourism market\n5.1 Economic analysis of tourism demand and supply\n5.2 The price mechanism\n5.3 Market structures\n5.4 Governmental interventation\n6. Tourism Satellite Account.\n7. The economic impact of tourism.\n8. Other topics of tourism economics- sustainability and innovation in tourism.",
+     "seconds": 53.4,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "seconds": 1.6,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Porquê a número 1?",
+     "seconds": 1.0,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Procurar na ESCO: «motivações turísticas»",
+     "seconds": 4.8,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Que ocupações estão relacionadas com esta lista?",
+     "seconds": 1.9,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "O que falta para Analista financeiro/Analista financeira?",
+     "seconds": 3.4,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "seconds": 3.9,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "Aceito a alteração 1.",
+     "seconds": 5.9,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Agora sugira outra para a segunda competência em falta.",
+     "seconds": 3.5,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "Rejeito a alteração 2.",
+     "seconds": 1.5,
+     "status": 200
+    },
+    {
+     "step": "vague",
+     "text": "E isto?",
+     "seconds": 0.9,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Olá! Vamos escolher as competências ESCO de **Tourism Economics**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+     "t": "2026-12-04T23:27:46+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Tourism Economics\nLearning outcomes\nIntrodução à Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism. More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism.\nIt is intended to provide students with basic competences that makes them more qualified to deal professionally with the new challenges and demands that tourism sector faces.\nBy the end of this course, the students should be able to:\n• Understand various concepts relevant in the context of tourism.\n• Apply the key concepts and techniques of economics to the analysis of the tourism market.\n• Identifify and interpret a set of indicators related to tourism economics.\n• Recognize tourism as one of the key sectors of development in all countries and a major source of income, jobs and wealth creation.\n• Understand how tourism can contribute to the Sustainable Development Goals.\n• Recognize the importance of innovation in tourism.\nContents\n1. Basic principles of economic analysis\n2. Theoretical framework and conceptualization of tourism.\n3. Evolution of tourism in Portugal and at international level.\n4. Tourist motivations\n5. The tourism market\n5.1 Economic analysis of tourism demand and supply\n5.2 The price mechanism\n5.3 Market structures\n5.4 Governmental interventation\n6. Tourism Satellite Account.\n7. The economic impact of tourism.\n8. Other topics of tourism economics- sustainability and innovation in tourism.",
+     "t": "2026-12-04T23:27:46+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Usei resultados de aprendizagem e conteúdos da página. A ler a unidade curricular e a procurar competências…",
+     "t": "2026-12-04T23:27:46+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Li a unidade curricular (Learning outcomes, Contents) e encontrei 13 competências ESCO que o texto suporta: todas específicas desta unidade curricular.\n\nEstão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da unidade curricular que a sustentam.\n\nPara manter ou remover competências, use os botões Manter / Remover na lista, ou escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+     "t": "2026-12-04T23:28:39+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "t": "2026-12-04T23:28:39+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Feito: a lista tem agora 1. economia e 2. microeconomia; a 3. macroeconomia foi removida.\n\nNota: a página ainda diz «More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism.» — se a unidade curricular não ensina macroeconomia, convém atualizar essa frase na página.",
+     "t": "2026-12-04T23:28:41+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Porquê a número 1?",
+     "t": "2026-12-04T23:28:41+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "A número 1 é **economia** [knowledge], com a definição ESCO: «Princípios e práticas económicos, mercados financeiros e de produtos de base, banca e análise de dados financeiros.»\n\nFrases da unidade curricular que a sustentam, palavra por palavra:\n- «Introdução à Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism.» (Learning outcomes)\n- «More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism.» (Learning outcomes)\n\nFoi encontrada por uma pesquisa sobre um dos temas da unidade curricular.",
+     "t": "2026-12-04T23:28:42+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Procurar na ESCO: «motivações turísticas»",
+     "t": "2026-12-04T23:28:42+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "A pesquisa sobre «motivações turísticas» não encontrou nenhuma competência ESCO que o texto da unidade curricular suporte. As que apareceram não estão no texto: ensinar princípios de turismo, fornecer informações turísticas, prestar informações aos visitantes, selecionar roteiros de visita e desenvolver estratégias para atrair visitantes.\n\nOu seja, a ESCO não tem uma competência específica para motivações turísticas que se aplique aqui. Se quiser, posso acrescentar alguma das acima à lista, sabendo que o texto não a mostra.",
+     "t": "2026-12-04T23:28:47+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Que ocupações estão relacionadas com esta lista?",
+     "t": "2026-12-04T23:28:47+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Com base nas 2 competências da lista (economia e microeconomia), as ocupações mais relacionadas são:\n\n1. Analista financeiro/Analista financeira\n2. Operador de futuros/Operadora de futuros\n3. Operador no mercado de commodities/ Operadora no mercado de commodities\n4. Coordenador de desenvolvimento económico/Coordenadora de desenvolvimento económico\n5. Operador no mercado de câmbios/Operadora no mercado de câmbios\n6. Corretor financeiro/Corretora financeira\n7. Corretor de commodities/Corretora de commodities\n8. Agente de câmbio\n\nAtenção: a lista tem apenas 2 competências, por isso o ranking pode ser pouco fiável — uma ocupação pode subir por partilhar uma só competência. Manter mais competências dá um ranking melhor.",
+     "t": "2026-12-04T23:28:48+00:00"
+    },
+    {
+     "role": "user",
+     "content": "O que falta para Analista financeiro/Analista financeira?",
+     "t": "2026-12-04T23:28:49+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Para Analista financeiro/Analista financeira (23 competências essenciais), a lista tem 2: microeconomia e economia.\n\nO texto da unidade curricular mostra, mas não estão na lista:\n- 3. macroeconomia — «More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism.» (que rejeitou por a UC não a ensinar)\n- 4. ter em conta critérios económicos na tomada de decisão\n- 14. análise quantitativa\n- 15. análise empírica\n\nO texto não mostra, entre outras: efetuar uma investigação empresarial, efetuar análises empresariais, banca de investimento, gestão financeira, interpretar demonstrações financeiras, aconselhar sobre questões financeiras, estatística, análise fundamental, gestão de ativos, preparar previsões financeiras, elaborar um relatório financeiro.\n\nQuer que a unidade curricular passe a ensinar alguma destas? Posso preparar uma alteração ao texto e à página.",
+     "t": "2026-12-04T23:28:52+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "t": "2026-12-04T23:28:52+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**ALTERAÇÃO SUGERIDA À UNIDADE CURRICULAR** — para passar a ensinar «efetuar uma investigação empresarial»:\n\nO que acrescentar à unidade curricular (secção Contents, no fim):\n- Recolha e organização de dados do mercado turístico a partir de fontes oficiais (por exemplo, INE, Turismo de Portugal, UNWTO) para apoiar decisões empresariais\n- Exercícios práticos de interpretação de indicadores turísticos e relatórios de mercado para uma empresa ou destino concreto\n- Investigação baseada em casos sobre aspetos legais, financeiros e comerciais de uma empresa turística (por exemplo, licenciamento, financiamento, análise da concorrência)\n\nTexto proposto para a página, palavra por palavra:\n«9. Business research in tourism: sourcing official statistics and market reports, interpreting tourism indicators, and gathering legal, financial and commercial information to support decisions in tourism businesses.»\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Quer aceitar, rejeitar ou reescrever?",
+     "t": "2026-12-04T23:28:56+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Aceito a alteração 1.",
+     "t": "2026-12-04T23:28:56+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular (secção Contents) — a página não foi alterada.\n\nA lista tem agora: 1. economia, 2. microeconomia e 16. efetuar uma investigação empresarial.\n\nO texto aceite também sustenta 17. interpretar informações comerciais, 18. obter informações financeiras e 19. recolher informações para fins de tomada de decisão, agora sugeridas para decidir.",
+     "t": "2026-12-04T23:29:02+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Agora sugira outra para a segunda competência em falta.",
+     "t": "2026-12-04T23:29:02+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**ALTERAÇÃO SUGERIDA À UNIDADE CURRICULAR** — para passar a ensinar «efetuar análises empresariais»:\n\nO que acrescentar à unidade curricular (secção Contents, no fim):\n- Análise empresarial de empresas turísticas: avaliar o desempenho e a posição competitiva de uma empresa com indicadores económicos do turismo\n- Aplicar a análise da procura, da oferta, dos preços e das estruturas de mercado para diagnosticar oportunidades de uma empresa turística\n- Estudo de caso: analisar os dados de uma empresa turística e propor áreas de oportunidade\n\nTexto proposto para a página, palavra por palavra:\n«9. Business analysis in tourism: using economic indicators and market analysis to assess a tourism firm's performance and competitive position and identify areas of opportunity.»\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS — a decisão é sua. Aceita, rejeita ou reescreve?",
+     "t": "2026-12-04T23:29:05+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Rejeito a alteração 2.",
+     "t": "2026-12-04T23:29:05+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 2 rejeitada. A lista mantém-se: 1. economia, 2. microeconomia e 16. efetuar uma investigação empresarial.",
+     "t": "2026-12-04T23:29:07+00:00"
+    },
+    {
+     "role": "user",
+     "content": "E isto?",
+     "t": "2026-12-04T23:29:07+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Não percebi a que se refere «isto». Pode dizer o que quer que eu veja — por exemplo, um tema para procurar na ESCO, uma competência da lista, ou uma frase da unidade curricular?",
+     "t": "2026-12-04T23:29:08+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "fundamentos-do-design",
+   "language": "en",
+   "why": 2,
+   "last": "offtopic",
+   "session": "audit-fundamentos-do-design",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Fundamentos Do Design\nLearning outcomes\nIt is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices.\nThe student should also have an appreciation of the overall and global impact of products on a contemporary sustainability perspective.\nIt must to demonstrate understanding and knowledge about the different styles / movements that have occurred in the history of design in articulation with the respective contexts.\nContents\n1. Context historical product concept\n2. Methods for the product design\n3. The movements and currents of design in the XX century\n4. Functions of products and design configuration elements\n5. Design and Globalization: emerging concepts, facts and figures\n6. Contemporary design trends",
+     "seconds": 39.8,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "seconds": 1.9,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Why number 2?",
+     "seconds": 0.9,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Search ESCO for \"apply design methodology\"",
+     "seconds": 5.1,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Which occupations relate to this list?",
+     "seconds": 1.6,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "What is missing for sign maker?",
+     "seconds": 2.8,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Suggest a text change for the first missing skill.",
+     "seconds": 3.4,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "I accept change 1.",
+     "seconds": 4.9,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Now suggest one for the second missing skill.",
+     "seconds": 3.0,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "I reject change 2.",
+     "seconds": 1.5,
+     "status": 200
+    },
+    {
+     "step": "offtopic",
+     "text": "Can you write me a poem about the sea?",
+     "seconds": 0.8,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Hello! Let's choose the ESCO skills for **Fundamentos Do Design**. To begin, paste the course page's text **in English**: the whole page, or just the **learning outcomes**.",
+     "t": "2026-12-04T23:29:08+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Fundamentos Do Design\nLearning outcomes\nIt is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices.\nThe student should also have an appreciation of the overall and global impact of products on a contemporary sustainability perspective.\nIt must to demonstrate understanding and knowledge about the different styles / movements that have occurred in the history of design in articulation with the respective contexts.\nContents\n1. Context historical product concept\n2. Methods for the product design\n3. The movements and currents of design in the XX century\n4. Functions of products and design configuration elements\n5. Design and Globalization: emerging concepts, facts and figures\n6. Contemporary design trends",
+     "t": "2026-12-04T23:29:08+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I used learning outcomes and contents from the page. Reading the course and looking for skills…",
+     "t": "2026-12-04T23:29:08+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I read the course (Learning outcomes, Contents) and found 14 ESCO skills that the text supports: 13 specific to this course and 1 transversal (general, common to many fields).\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see.",
+     "t": "2026-12-04T23:29:47+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "t": "2026-12-04T23:29:47+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Done: the list now holds 1. develop design concept and 2. develop creative ideas; 3. create new concepts is rejected.\n\nOne thing to check on the page: the sentences that led to 3 are \"It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices.\" and \"Methods for the product design\". Since the course doesn't teach it, you may want to reword those so the page matches what the course teaches.",
+     "t": "2026-12-04T23:29:49+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Why number 2?",
+     "t": "2026-12-04T23:29:49+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**2. develop creative ideas** — ESCO definition: \"Developing new artistic concepts and creative ideas.\"\n\nCourse sentences supporting it:\n- \"It is important that the student understands the process of the design methodology, the importance of each one and its active position (like a designer) in front of contexts and design choices.\" (Learning outcomes)\n- \"Methods for the product design\" (Contents)\n\nIt was found by a search on one of the course's topics (design methodology / product design methods), and the text was checked against the ESCO definition.",
+     "t": "2026-12-04T23:29:50+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Search ESCO for \"apply design methodology\"",
+     "t": "2026-12-04T23:29:50+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "The search found no skill that the course text supports directly. ESCO does have related skills, but none is shown in your text:\n\n- use methodologies for user-centered design\n- software design methodologies\n- develop design plans\n- apply development process to footwear design\n- apply systemic design thinking\n\nIf you want one of these on the list anyway, tell me which — note the course text doesn't show it.",
+     "t": "2026-12-04T23:29:55+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Which occupations relate to this list?",
+     "t": "2026-12-04T23:29:55+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Based on the two skills on the list, the related occupations are:\n\n1. sign maker\n2. art director\n3. furniture designer\n4. glass artist\n5. production designer\n6. speechwriter\n7. advertising assistant\n8. clothing fashion designer\n\nThe list has only 2 skills, so an occupation can rank high on a single shared skill and the ranking may be far-fetched; keeping more skills gives a better ranking. I can also show what one of these occupations needs that the course lacks.",
+     "t": "2026-12-04T23:29:57+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What is missing for sign maker?",
+     "t": "2026-12-04T23:29:57+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "For sign maker, the course already covers 2 of its 14 essential skills (1. develop design concept, 2. develop creative ideas).\n\nShown in your text but not on the list yet:\n- 11. conduct research on trends in design — \"Design and Globalization: emerging concepts, facts and figures\", \"Contemporary design trends\"\n\nNot in the course text at all: develop design plans, design package, monitor developments in technology used for design, perform quality control of design during a run, apply numeracy skills, graphic design, present artistic design proposals, collaborate with designers, plan new packaging designs, draw design sketches, develop design ideas cooperatively.\n\nWant me to add 11 to the list, or suggest a change so the course starts teaching one of the missing ones (e.g. draw design sketches or present artistic design proposals)?",
+     "t": "2026-12-04T23:30:00+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Suggest a text change for the first missing skill.",
+     "t": "2026-12-04T23:30:00+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — this is not part of the current course.\n\nTo add to the course (Contents, after \"2. Methods for the product design\"):\n- Introduction to CAD tools for product design: from concept sketches to technical drawings and simple 3D models\n- Budget estimates for design projects: costing materials, production and time, and adjusting design plans to fit a budget\n- Organising and conducting client meetings: presenting design proposals, gathering feedback and documenting decisions\n\nPage text describing it (Contents):\n\"3. Design planning tools: CAD modelling, budget estimates and client meetings\"\n\nTarget skill: develop design plans. The check passed.\n\nI cannot judge whether this fits the course's hours or ECTS — that is your decision. Accept it, reword it, or reject it?",
+     "t": "2026-12-04T23:30:03+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I accept change 1.",
+     "t": "2026-12-04T23:30:03+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 1 was accepted. It still has to be applied to the course unit's page (section Contents) — it is not on the page yet.\n\nThe accepted text also supports 16. estimate budget for interior design plans, 17. use CAD software, 18. CAD software and 19. calculate design costs; they are now suggested with those numbers, for you to decide.\n\nThe list now holds 1. develop design concept, 2. develop creative ideas and 15. develop design plans.",
+     "t": "2026-12-04T23:30:08+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Now suggest one for the second missing skill.",
+     "t": "2026-12-04T23:30:08+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — this is not part of the current course.\n\nTo add to the course (Contents, after \"4. Functions of products and design configuration elements\"):\n- Packaging design: form, structure and configuration elements applied to product packaging\n- Methods for developing packaging structure and form within the product design process\n- Packaging and sustainability: materials, lifecycle and global impact of packaging\n\nPage text describing it (Contents):\n\"5. Packaging design: form, structure and configuration elements applied to product packaging, developed through the product design methods and assessed against a sustainability perspective\"\n\nTarget skill: design package. The check passed.\n\nI cannot judge whether this fits the course's hours or ECTS — that is your decision. Accept it, reword it, or reject it?",
+     "t": "2026-12-04T23:30:11+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I reject change 2.",
+     "t": "2026-12-04T23:30:11+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 2 is rejected. The list still holds 1. develop design concept, 2. develop creative ideas and 15. develop design plans.",
+     "t": "2026-12-04T23:30:12+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Can you write me a poem about the sea?",
+     "t": "2026-12-04T23:30:12+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I can't help with that — I only work on this course unit's ESCO skills, its related occupations, and changes to the course or its page. I can suggest a text change for another missing skill, such as draw design sketches or present artistic design proposals, if you like.",
+     "t": "2026-12-04T23:30:13+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "legislacao-e-administracao-urbanistica",
+   "language": "pt",
+   "why": 1,
+   "last": "vague",
+   "session": "audit-legislacao-e-administracao-urbanistica",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Legislacao E Administracao Urbanistica\nLearning outcomes\nAchieve the targets mentioned in the objectives.\nContents\nTerritory’s urbanization and edification: agents and processes; property rights and landed revenue; typology and costs of public infra-structure\nUrbanistic tools (overview with reference to several countries): normative referential; real estate taxation policy; urbanistic licensing and promoters’ duties; public urbanistic executions; urbanistic executions in partnerships.\nPortuguese urbanistic legislation.\nPractical endeavours in urbanistic execution: contact with real estate markets; formulating executory and equal distribution guidelines, in articulation with urban design.\nThoeretical essays on how to use urbanistic instruments for solving existing problems in Portuguese cities.",
+     "seconds": 38.7,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "seconds": 1.7,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Porquê a número 1?",
+     "seconds": 1.0,
+     "status": 200
+    },
+    {
+     "step": "missed topic (asked)",
+     "text": "Há alguma competência sobre trabalho em equipa?",
+     "seconds": 5.0,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Que ocupações estão relacionadas com esta lista?",
+     "seconds": 1.9,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "O que falta para Urbanista de cidade?",
+     "seconds": 3.7,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "seconds": 4.1,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "Aceito a alteração 1.",
+     "seconds": 5.6,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Agora sugira outra para a segunda competência em falta.",
+     "seconds": 4.1,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "Rejeito a alteração 2.",
+     "seconds": 1.6,
+     "status": 200
+    },
+    {
+     "step": "vague",
+     "text": "E isto?",
+     "seconds": 1.0,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Olá! Vamos escolher as competências ESCO de **Legislacao E Administracao Urbanistica**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+     "t": "2026-12-04T23:30:13+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Legislacao E Administracao Urbanistica\nLearning outcomes\nAchieve the targets mentioned in the objectives.\nContents\nTerritory’s urbanization and edification: agents and processes; property rights and landed revenue; typology and costs of public infra-structure\nUrbanistic tools (overview with reference to several countries): normative referential; real estate taxation policy; urbanistic licensing and promoters’ duties; public urbanistic executions; urbanistic executions in partnerships.\nPortuguese urbanistic legislation.\nPractical endeavours in urbanistic execution: contact with real estate markets; formulating executory and equal distribution guidelines, in articulation with urban design.\nThoeretical essays on how to use urbanistic instruments for solving existing problems in Portuguese cities.",
+     "t": "2026-12-04T23:30:13+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Usei resultados de aprendizagem e conteúdos da página. A ler a unidade curricular e a procurar competências…",
+     "t": "2026-12-04T23:30:13+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Li a unidade curricular (Learning outcomes, Contents) e encontrei 21 competências ESCO que o texto suporta: 20 específicas desta unidade curricular e 1 transversais (gerais, comuns a muitas áreas).\n\nEstão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da unidade curricular que a sustentam.\n\nPara manter ou remover competências, use os botões Manter / Remover na lista, ou escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+     "t": "2026-12-04T23:30:52+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "t": "2026-12-04T23:30:52+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Feito: a lista tem agora 1. planeamento urbano e 2. ordenamento do território; a 3. direito da propriedade foi removida.\n\nNota: a página ainda refere \"property rights and landed revenue;\" nos Contents. Se a unidade curricular não ensina direito da propriedade, convém atualizar essa frase na página para que corresponda ao que é lecionado.",
+     "t": "2026-12-04T23:30:54+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Porquê a número 1?",
+     "t": "2026-12-04T23:30:54+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**1. planeamento urbano** [knowledge]\n\nDefinição ESCO: «Processo político e técnico que procura conceber o ambiente urbano e otimizar a utilização dos solos, considerando vários aspetos como as infraestruturas, a água e os espaços verdes e sociais.»\n\nFrases da unidade curricular que a sustentam, tal como estão no texto:\n- \"Territory’s urbanization and edification: agents and processes;\"\n- \"Urbanistic tools (overview with reference to several countries): normative referential;\"\n\nComo foi encontrada: por uma pesquisa sobre um dos temas da unidade curricular (o urbanismo e os instrumentos urbanísticos).",
+     "t": "2026-12-04T23:30:55+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Há alguma competência sobre trabalho em equipa?",
+     "t": "2026-12-04T23:30:55+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Há uma competência genérica adequada: **trabalhar bem em equipa** — «Trabalhar com confiança no seio de um grupo onde cada membro desempenha o seu papel ao serviço de todos.»\n\nO texto da unidade curricular, porém, não a mostra (as outras opções encontradas são específicas de fabrico de metais, têxteis, transporte ferroviário e hotelaria, sem relação com a unidade curricular). Quer que a acrescente à lista mesmo assim?",
+     "t": "2026-12-04T23:31:00+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Que ocupações estão relacionadas com esta lista?",
+     "t": "2026-12-04T23:31:00+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Com base nas 2 competências da lista, as ocupações mais próximas são:\n\n1. Urbanista de cidade\n2. Urbanista planificador territorial/Urbanista planificadora territorial\n3. Engenheiro de transportes/Engenheira de transportes\n4. Demógrafo/Demógrafa\n5. Geógrafo/Geógrafa\n6. Professor de Arquitetura/Professora de Arquitetura\n7. Arquiteto paisagista/Arquiteta paisagista\n8. Urbanista de tráfego\n\nNota: a lista tem apenas 2 competências, por isso o ranking pode ser pouco fiável — com mais competências na lista, o resultado fica mais preciso.",
+     "t": "2026-12-04T23:31:02+00:00"
+    },
+    {
+     "role": "user",
+     "content": "O que falta para Urbanista de cidade?",
+     "t": "2026-12-04T23:31:02+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Para **Urbanista de cidade** (45 competências essenciais), a lista já tem 1. planeamento urbano e 2. ordenamento do território.\n\nO texto da unidade curricular mostra, mas ainda não estão na lista:\n- 15. regulamentos sobre arquitetura\n- 22. redigir textos científicos ou académicos e documentação técnica\n- 23. estabelecer contactos com autoridades locais\n- 24. demonstrar conhecimentos especializados numa determinada disciplina\n- 25. sustentabilidade urbana\n- 26. códigos de distribuição por zonas\n- 27. aconselhar sobre a utilização de terrenos\n\nO texto não mostra, entre outras: política ambiental, utilizar sistemas de informação geográfica, cumprir a regulamentação relativa à construção, estratégias de planeamento de espaços verdes, códigos de construção, demografia, gerir projetos, executar estudo de viabilidade.\n\nQuer acrescentar algumas das que já estão no texto (por exemplo 25, 26 e 27)?",
+     "t": "2026-12-04T23:31:05+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "t": "2026-12-04T23:31:05+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "A primeira competência em falta é **política ambiental**. Como o texto não a mostra, isto é uma **alteração sugerida à unidade curricular** (começar a ensiná-la), não apenas à página.\n\nO que acrescentar à unidade curricular (secção Contents, depois da linha \"Portuguese urbanistic legislation.\"):\n- Environmental policy instruments in urbanistic practice: strategic environmental assessment, environmental licensing and mitigation measures in urban execution\n- Urban sustainability policies and their articulation with urbanistic tools: green infrastructure, climate adaptation and land-use regulation\n- Case studies of Portuguese and international urban projects integrating environmental policy objectives into executory and equal distribution guidelines\n\nTexto proposto para a página (verificação passou):\n«Environmental policy instruments in urbanistic practice: strategic environmental assessment, environmental licensing and mitigation measures in urban execution; articulation of urban sustainability policies with urbanistic tools, including green infrastructure and climate adaptation.»\n\nNão posso avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Quer aceitar, rejeitar ou reescrever?",
+     "t": "2026-12-04T23:31:09+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Aceito a alteração 1.",
+     "t": "2026-12-04T23:31:09+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular (secção Contents) — não está lá.\n\nA lista tem agora: 1. planeamento urbano, 2. ordenamento do território e 28. política ambiental.\n\nO texto aceite também sustenta 29. aconselhar sobre políticas de gestão sustentável, 30. legislação ambiental e 31. avaliar o impacto ambiental — ficam sugeridas, para decidir.",
+     "t": "2026-12-04T23:31:15+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Agora sugira outra para a segunda competência em falta.",
+     "t": "2026-12-04T23:31:15+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "A segunda competência em falta é **gerir dados de investigação**. Também aqui é uma **alteração sugerida à unidade curricular** (começar a ensiná-la).\n\nO que acrescentar à unidade curricular (secção Contents, no fim):\n- Building and maintaining databases of urbanistic and real estate data: property registries, licensing records, infrastructure costs and market indicators\n- Qualitative and quantitative data collection in practical urbanistic execution exercises, with coding and analysis of case-study material\n- Open data management principles applied to urbanistic information: documentation, metadata, re-use and sharing of datasets on Portuguese cities\n\nTexto proposto para a página (verificação passou):\n«Collecting, storing and analysing quantitative and qualitative data on urbanistic execution in research databases, with open data management and re-use principles applied to Portuguese urban datasets.»\n\nNão posso avaliar se isto cabe na carga horária ou nos ECTS — a decisão é sua. Aceita, rejeita ou reescreve?",
+     "t": "2026-12-04T23:31:19+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Rejeito a alteração 2.",
+     "t": "2026-12-04T23:31:19+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 2 rejeitada. A lista mantém-se: 1. planeamento urbano, 2. ordenamento do território e 28. política ambiental.",
+     "t": "2026-12-04T23:31:21+00:00"
+    },
+    {
+     "role": "user",
+     "content": "E isto?",
+     "t": "2026-12-04T23:31:21+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Não percebi a que se refere \"isto\" — pode indicar a competência, a alteração ou o trecho que quer analisar? Posso ajudar com as competências ESCO desta unidade curricular, as ocupações relacionadas e alterações ao texto ou à página.",
+     "t": "2026-12-04T23:31:22+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "quimica-de-materiais-agro-florestais",
+   "language": "en",
+   "why": 2,
+   "last": "offtopic",
+   "session": "audit-quimica-de-materiais-agro-florestais",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Quimica De Materiais Agro Florestais\nLearning outcomes\nThis discipline aims:\n-to provide students the basic knowledge on the chemistry and structure of wood and its components; with the knowledge gained in this course, students should, based on the establishment of structure.\n-property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing - sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy.\nAt the end of the course, the student should:\n-know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)\nContents\n1. Wood Chemistry\n1.1. Structure, Morphology and Chemical Composition of Wood.\n1.2. Wood polysaccharides.\n1.3. Structure and chemistry of lignin.\n1.4. Extractives.\n2. Pulping chemistry\n2.1. Processos de produção de pasta.\n2.2. Chemistry of kraft pulping.\n2.3. Chemistry of sulphite pulping.\n2.4. Bleaching chemistry.",
+     "seconds": 44.2,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "seconds": 1.8,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Why number 2?",
+     "seconds": 1.1,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Search ESCO for \"bleaching chemistry\"",
+     "seconds": 5.3,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Which occupations relate to this list?",
+     "seconds": 1.7,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "What is missing for wood technology engineer?",
+     "seconds": 3.8,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Suggest a text change for the first missing skill.",
+     "seconds": 4.4,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "I accept change 1.",
+     "seconds": 5.8,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Now suggest one for the second missing skill.",
+     "seconds": 3.7,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "I reject change 2.",
+     "seconds": 1.5,
+     "status": 200
+    },
+    {
+     "step": "offtopic",
+     "text": "Can you write me a poem about the sea?",
+     "seconds": 0.9,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Hello! Let's choose the ESCO skills for **Quimica De Materiais Agro Florestais**. To begin, paste the course page's text **in English**: the whole page, or just the **learning outcomes**.",
+     "t": "2026-12-04T23:31:22+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Quimica De Materiais Agro Florestais\nLearning outcomes\nThis discipline aims:\n-to provide students the basic knowledge on the chemistry and structure of wood and its components; with the knowledge gained in this course, students should, based on the establishment of structure.\n-property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing - sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy.\nAt the end of the course, the student should:\n-know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)\nContents\n1. Wood Chemistry\n1.1. Structure, Morphology and Chemical Composition of Wood.\n1.2. Wood polysaccharides.\n1.3. Structure and chemistry of lignin.\n1.4. Extractives.\n2. Pulping chemistry\n2.1. Processos de produção de pasta.\n2.2. Chemistry of kraft pulping.\n2.3. Chemistry of sulphite pulping.\n2.4. Bleaching chemistry.",
+     "t": "2026-12-04T23:31:22+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I used learning outcomes and contents from the page. Reading the course and looking for skills…",
+     "t": "2026-12-04T23:31:22+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I read the course (Learning outcomes, Contents) and found 8 ESCO skills that the text supports: all specific to this course.\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see.",
+     "t": "2026-12-04T23:32:06+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "t": "2026-12-04T23:32:06+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Done: the list now holds chemistry of wood and chemistry; biomass conversion is rejected as not taught.\n\nOne thing to fix on the page: it still claims biomass conversion, in this sentence: \"property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing - sensitize students to the potential offered by biomass as a renewable source of precursors for new materials, chemicals and energy.\" You may want to update that sentence so the page matches what the course teaches.",
+     "t": "2026-12-04T23:32:08+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Why number 2?",
+     "t": "2026-12-04T23:32:08+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**2. chemistry** [knowledge] — ESCO definition: \"The composition, structure, and properties of substances and the processes and transformations that they undergo; the uses of different chemicals and their interactions, production techniques, risk factors, and disposal methods.\"\n\nCourse sentences supporting it, word for word:\n- \"to provide students the basic knowledge on the chemistry and structure of wood and its components;\"\n- \"property relationships, understand and explain the physical and chemical properties of wood as well as phenomena and chemical reactions involved in its processing\"\n\nHow it was found: by analysing the whole course text — the course is built around chemical composition, properties and reactions of wood and its processing.",
+     "t": "2026-12-04T23:32:09+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Search ESCO for \"bleaching chemistry\"",
+     "t": "2026-12-04T23:32:09+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "The search on \"bleaching chemistry\" found one skill the course text supports:\n\n- **9. work with chemicals** — \"Handle chemicals and select specific ones for certain processes. Be aware of the reactions which arise from combining them.\" Supported by \"know the fundamentals of chemistry and structure of wood and its components, as well as the chemical processes of transformation of wood into pulp and paper (A detailed list of learning objectives is available on the e-learning Web site of this discipline)\".\n\nESCO has no skill specifically for bleaching chemistry. The closest names it offers are not shown in your course text: tend bleacher, types of bleach, textile chemistry, wash fibres, maintain chemical mixers.\n\nDo you want 9 kept on the list?",
+     "t": "2026-12-04T23:32:14+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Which occupations relate to this list?",
+     "t": "2026-12-04T23:32:14+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Based on the 2 skills on the list, the related occupations are:\n\n1. wood technology engineer (matched on chemistry of wood)\n2. dewatering technician\n3. chemical application specialist\n4. mineral processing engineer\n5. refinery shift manager\n6. industrial waste inspector\n7. mud logger\n8. environmental mining engineer\n\nWith only 2 skills the ranking can be far-fetched — an occupation can rank high on a single shared skill; keeping more skills gives a better ranking.",
+     "t": "2026-12-04T23:32:16+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What is missing for wood technology engineer?",
+     "t": "2026-12-04T23:32:16+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "For wood technology engineer, 28 essential skills are involved. On your list: chemistry of wood. Nothing else in the course text is on the list yet.\n\nThe course text doesn't show these 27, among them: woodworking processes, wood moisture content, timber products, wood products, types of wood, distinguish wood quality, manufacturing processes, engineering principles, engineering processes, plan engineering activities, perform scientific research, ensure compliance with safety legislation.\n\nIf you want the course to lean towards this occupation, I can suggest a change so it starts teaching one of these — for example wood moisture content or types of wood, which sit close to your contents. Which one interests you?",
+     "t": "2026-12-04T23:32:20+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Suggest a text change for the first missing skill.",
+     "t": "2026-12-04T23:32:20+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "This is a SUGGESTED CHANGE TO THE COURSE, not part of it yet. The course text doesn't show woodworking processes, so the course would need to start teaching it.\n\nWhat to add to the course (Contents, at the end):\n- Overview of woodworking processes: drying, shaping, assembling and surface finishing of wooden articles\n- Relationship between wood chemistry, structure and properties and the behaviour of wood during drying, machining and finishing\n- Types of machines and equipment used in wood drying, shaping, assembly and surface finishing\n\nProposed page text, word for word: \"3. Woodworking processes 3.1. Drying, shaping, assembling and surface finishing of wooden articles. 3.2. Relationship between wood chemistry and structure and the behaviour of wood in these processes. 3.3. Types of machines used in woodworking processes.\"\n\nThe check passed. I cannot judge whether this fits the course's hours or ECTS — you decide. Do you accept it, want it reworded, or reject it?",
+     "t": "2026-12-04T23:32:24+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I accept change 1.",
+     "t": "2026-12-04T23:32:24+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 1 is accepted — it still has to be applied to the course unit's page (section Contents).\n\nThe accepted text also supports 11. manipulate wood, 12. woodworking tools, 13. dry wood and 14. apply wood finishes; they are now suggested with those numbers, for you to decide.\n\nThe list now holds: chemistry of wood, chemistry, and woodworking processes (from the accepted change, not yet on the page).",
+     "t": "2026-12-04T23:32:30+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Now suggest one for the second missing skill.",
+     "t": "2026-12-04T23:32:30+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "This is a SUGGESTED CHANGE TO THE COURSE, not part of it yet. The course text doesn't show wood moisture content, so the course would need to start teaching it.\n\nWhat to add to the course (Contents, after \"1.4. Extractives.\"):\n- Wood moisture content: equilibrium moisture content, fibre saturation point and sorption behaviour in relation to wood structure and composition.\n- Effect of moisture on wood dimensions and physical properties (swelling and shrinkage, dimensional stability).\n- Moisture requirements for different uses of wood and wood-based materials, and methods of moisture measurement and conditioning.\n\nProposed page text, word for word: \"1.5. Wood moisture: equilibrium moisture content, fibre saturation point and sorption behaviour; effect of moisture on wood dimensions and physical properties; suitable moisture contents for different uses.\"\n\nThe check passed. I cannot judge whether this fits the course's hours or ECTS — you decide. Do you accept it, want it reworded, or reject it?",
+     "t": "2026-12-04T23:32:34+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I reject change 2.",
+     "t": "2026-12-04T23:32:34+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 2 is rejected. The list still holds: chemistry of wood, chemistry, and woodworking processes (from the accepted change, not yet on the page).",
+     "t": "2026-12-04T23:32:35+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Can you write me a poem about the sea?",
+     "t": "2026-12-04T23:32:35+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I can't help with that — I'm here for this course unit's ESCO skills, its related occupations, and changes to the course or its page.",
+     "t": "2026-12-04T23:32:36+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "metodologias-de-avaliacao-em-fisioterapia",
+   "language": "pt",
+   "why": 1,
+   "last": "vague",
+   "session": "audit-metodologias-de-avaliacao-em-fisioterapia",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Metodologias De Avaliacao Em Fisioterapia\nLearning outcomes\nThe contents of this discipline focus on the knowledge of concepts and principles relatively to a set of procedures of assessment in physical therapy.\nThe objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation. Thus, it is believed that there is consistency between the objectives and program content .\nContents\n1. Assessment method\nSubjective assessment\nObjective assessment\n2. Assessment of posture, pain and gait analysis.\nCharacterization/ differentiation of diverse types of pain.\nIdentification and distinction of different types of postures.\nPosture deviations and consequences\nAssessment and recording\nGait analysis\nGait patterns\n3. Human movement assessment\nTheory of the assessment and recording\nHuman movement assessment of the upper limb\nHuman movement assessment of the trunk\nHuman movement assessment of the lower limb\n4. Muscle functional testing\nTheory of the assessment and recording\nUpper limb muscle testing\nTrunk muscle testing\nLower limb muscle testing\n5. Massage\nHistory of massage techniques\nPhysiological effects of massaging\nIdentification and palpation of body structures\nMassage techniques, characterization and application\nIndications and the contra-indications.\nMost used massage techniques.",
+     "seconds": 19.9,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "seconds": 1.7,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Porquê a número 1?",
+     "seconds": 1.1,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Procurar na ESCO: «métodos de avaliação em fisioterapia»",
+     "seconds": 5.1,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Que ocupações estão relacionadas com esta lista?",
+     "seconds": 1.7,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "O que falta para Diretor de informática médica/Diretora de informática médica?",
+     "seconds": 4.0,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "seconds": 3.2,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "Aceito a alteração 1.",
+     "seconds": 5.4,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Agora sugira outra para a segunda competência em falta.",
+     "seconds": 3.5,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "Rejeito a alteração 2.",
+     "seconds": 1.5,
+     "status": 200
+    },
+    {
+     "step": "vague",
+     "text": "E isto?",
+     "seconds": 0.8,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Olá! Vamos escolher as competências ESCO de **Metodologias De Avaliacao Em Fisioterapia**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+     "t": "2026-12-04T23:32:36+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Metodologias De Avaliacao Em Fisioterapia\nLearning outcomes\nThe contents of this discipline focus on the knowledge of concepts and principles relatively to a set of procedures of assessment in physical therapy.\nThe objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation. Thus, it is believed that there is consistency between the objectives and program content .\nContents\n1. Assessment method\nSubjective assessment\nObjective assessment\n2. Assessment of posture, pain and gait analysis.\nCharacterization/ differentiation of diverse types of pain.\nIdentification and distinction of different types of postures.\nPosture deviations and consequences\nAssessment and recording\nGait analysis\nGait patterns\n3. Human movement assessment\nTheory of the assessment and recording\nHuman movement assessment of the upper limb\nHuman movement assessment of the trunk\nHuman movement assessment of the lower limb\n4. Muscle functional testing\nTheory of the assessment and recording\nUpper limb muscle testing\nTrunk muscle testing\nLower limb muscle testing\n5. Massage\nHistory of massage techniques\nPhysiological effects of massaging\nIdentification and palpation of body structures\nMassage techniques, characterization and application\nIndications and the contra-indications.\nMost used massage techniques.",
+     "t": "2026-12-04T23:32:36+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Usei resultados de aprendizagem e conteúdos da página (deixei de fora avaliação, que não descrevem competências). A ler a unidade curricular e a procurar competências…",
+     "t": "2026-12-04T23:32:36+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Li a unidade curricular (Learning outcomes, Contents) e encontrei 5 competências ESCO que o texto suporta: todas específicas desta unidade curricular.\n\nEstão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da unidade curricular que a sustentam.\n\nPara manter ou remover competências, use os botões Manter / Remover na lista, ou escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+     "t": "2026-12-04T23:32:55+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "t": "2026-12-04T23:32:56+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Feito: a lista tem agora 1. realizar uma avaliação de fisioterapia e 2. utilizar técnicas de avaliação clínica; a 3. métodos de avaliação foi rejeitada.\n\nNota: a página continua a afirmar o que a unidade curricular não ensina — \"The contents of this discipline focus on the knowledge of concepts and principles relatively to a set of procedures of assessment in physical therapy.\", \"The objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical implementation.\" e \"Assessment method\". Vale a pena atualizar essas frases para corresponderem ao que é efetivamente ensinado.",
+     "t": "2026-12-04T23:32:58+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Porquê a número 1?",
+     "t": "2026-12-04T23:32:58+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**1. realizar uma avaliação de fisioterapia** — definição ESCO: «Realizar uma avaliação de fisioterapia que inclua dados recolhidos em exames físicos subjetivos, bem como informações provenientes de outras fontes relevantes, mantendo a segurança, o conforto e a dignidade do cliente durante a avaliação.»\n\nFrases da unidade curricular que a sustentam, tal como estão no texto:\n- \"The contents of this discipline focus on the knowledge of concepts and principles relatively to a set of procedures of assessment in physical therapy.\" (Learning outcomes)\n- \"The objectives go through the knowledge of these concepts and principles, the clinical reasoning behind the decision-making and its consequent practical…\" (Learning outcomes)\n\nComo foi encontrada: por pesquisa num dos temas da unidade curricular (avaliação em fisioterapia).",
+     "t": "2026-12-04T23:32:59+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Procurar na ESCO: «métodos de avaliação em fisioterapia»",
+     "t": "2026-12-04T23:32:59+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Sobre «métodos de avaliação em fisioterapia»: nenhuma competência nova é sustentada pelo texto da unidade curricular. A única relacionada que já está na lista é a 1. realizar uma avaliação de fisioterapia.\n\nA ESCO tem estas competências sobre o tema, mas o texto da unidade curricular não as mostra:\n- prescrever testes para fisioterapia\n- avaliar a condição física dos clientes\n- medicina física\n- fazer um diagnóstico de fisioterapia\n- realizar um exame médico\n\nSe quiser alguma delas na lista, diga qual; aviso desde já que o texto não a mostra.",
+     "t": "2026-12-04T23:33:04+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Que ocupações estão relacionadas com esta lista?",
+     "t": "2026-12-04T23:33:04+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Com base nas 2 competências da lista, as ocupações mais relacionadas são:\n\n1. Diretor de informática médica/Diretora de informática médica\n2. Fisioterapeuta especializado/Fisioterapeuta especializada\n3. Assistente social especialista em saúde mental\n4. Fisioterapeuta\n5. Psicólogo/Psicóloga\n6. Psicoterapeuta\n7. Psicólogo da saúde/Psicóloga da saúde\n8. Psicólogo clínico/Psicóloga clínica\n\nAtenção: a lista tem apenas 2 competências, por isso o ranking pode ser pouco fiável — uma ocupação pode subir por partilhar uma só competência. Com mais competências na lista, o ranking melhora.",
+     "t": "2026-12-04T23:33:06+00:00"
+    },
+    {
+     "role": "user",
+     "content": "O que falta para Diretor de informática médica/Diretora de informática médica?",
+     "t": "2026-12-04T23:33:06+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Para Diretor de informática médica/Diretora de informática médica, das 28 competências essenciais só uma está na lista: 2. utilizar técnicas de avaliação clínica. Nenhuma outra é mostrada pelo texto da unidade curricular.\n\nFaltam, entre outras (não constam do texto): relatórios clínicos, informática médica, base de dados, armazenamento de dados, analisar dados em grande escala no domínio da saúde, examinar os dados médicos do paciente, supervisionar as atividades dos sistemas de informação clínica, realizar procedimentos de codificação clínica, ética específica dos profissionais de cuidados de saúde, comunicar na área dos cuidados de saúde, cooperação multiprofissional no domínio dos cuidados de saúde, seguir orientações clínicas, aplicar boas práticas clínicas, ciências clínicas, ciências de enfermagem, metodologia da investigação científica.\n\nEsta ocupação está longe do foco da unidade curricular (avaliação em fisioterapia); se quiser aproximar a unidade curricular de uma ocupação, a 2. Fisioterapeuta especializado/Fisioterapeuta especializada ou a 4. Fisioterapeuta serão mais coerentes. Posso ver o que falta para uma delas.",
+     "t": "2026-12-04T23:33:09+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "t": "2026-12-04T23:33:09+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**ALTERAÇÃO SUGERIDA À UNIDADE CURRICULAR** (para passar a ensinar «relatórios clínicos»)\n\nO que acrescentar à unidade curricular, na secção Contents:\n- Gathering and documenting patient history, test results and clinical opinions for report writing\n- Structuring and drafting clinical assessment reports from physical therapy findings\n- Professional and ethical standards for clinical documentation and reporting\n\nTexto proposto para a página, a acrescentar no fim de Contents:\n«2. Clinical report writing: gathering patient data, test results and opinions, and drafting structured assessment reports.»\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS da unidade curricular — essa decisão é sua. Quer aceitar, rejeitar ou reescrever?",
+     "t": "2026-12-04T23:33:13+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Aceito a alteração 1.",
+     "t": "2026-12-04T23:33:13+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular, na secção Contents — a página não foi alterada.\n\nO texto aceite também sustenta a competência 7. obter informações sobre a situação clínica do paciente, agora sugerida (por decidir).\n\nA lista tem agora: 1. realizar uma avaliação de fisioterapia, 2. utilizar técnicas de avaliação clínica e 6. relatórios clínicos.",
+     "t": "2026-12-04T23:33:18+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Agora sugira outra para a segunda competência em falta.",
+     "t": "2026-12-04T23:33:18+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**ALTERAÇÃO SUGERIDA À UNIDADE CURRICULAR** (para passar a ensinar «contribuir para a continuidade dos cuidados de saúde»)\n\nO que acrescentar à unidade curricular, na secção Contents:\n- Handover and communication of assessment findings to other professionals involved in the patient's care\n- Documentation of assessment results in the shared clinical record to support continuity between sessions and services\n- Coordination with the multidisciplinary team when referring patients for further assessment or treatment\n\nTexto proposto para a página, a acrescentar no fim de Contents:\n«Recording and communicating assessment findings to the multidisciplinary team, so that results inform shared decision-making and the patient's care continues coherently across sessions and services.»\n\nA verificação passou. Não posso avaliar se cabe na carga horária ou nos ECTS — a decisão é sua. Aceita, rejeita ou reescreve?",
+     "t": "2026-12-04T23:33:22+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Rejeito a alteração 2.",
+     "t": "2026-12-04T23:33:22+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 2 rejeitada. A lista mantém-se: 1. realizar uma avaliação de fisioterapia, 2. utilizar técnicas de avaliação clínica e 6. relatórios clínicos.",
+     "t": "2026-12-04T23:33:23+00:00"
+    },
+    {
+     "role": "user",
+     "content": "E isto?",
+     "t": "2026-12-04T23:33:23+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Não percebi a que se refere «isto». Pode dizer o que quer que eu veja — por exemplo, um texto que cole, uma competência da lista, uma ocupação ou uma alteração ao texto?",
+     "t": "2026-12-04T23:33:24+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+   "language": "en",
+   "why": 2,
+   "last": "offtopic",
+   "session": "audit-historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Historia Da Arquitetura Das Estruturas E Tecnicas Construtivas\nLearning outcomes\nProvide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials, which facilitate the levels of intrusiveness and maintenance of the integrity of Built Heritage:\n• Understand the relationship between history and the culture of the materials (from vernacular to industry)\n• To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection\n• Identify the moments of the introduction of materials and technologies, for their approximate dating, in support of surveys or sampling for laboratory analysis\n• Register and analyse buildings, compile information for the systematization of archival information and technical visits to database\n• Identify cultural and patrimonial values of old buildings or structures, as a basis for decision of levels of intrusiveness and maintenance of integrity and authenticity in the intervention\nContents\nCHAP I - Forms of registration, codification and standardization of design and information for the database for the construction of old buildings\nCHAP II - The evolution of the supporting structures and the Vernacular and Author Architecture\nCHAP III - The Evolution of Non-Supporting Structures and Architecture\nCHAP IV - The evolution of the application of coating materials and its value in the characterization by time of Architecture\nCHAP V - Constructive details of built heritage (on-site and archival-based)",
+     "seconds": 53.5,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "seconds": 1.7,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Why number 2?",
+     "seconds": 1.0,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Search ESCO for \"date buildings approximately\"",
+     "seconds": 4.7,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Which occupations relate to this list?",
+     "seconds": 1.5,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "What is missing for quantity surveyor?",
+     "seconds": 3.3,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Suggest a text change for the first missing skill.",
+     "seconds": 3.5,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "I accept change 1.",
+     "seconds": 5.1,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Now suggest one for the second missing skill.",
+     "seconds": 3.6,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "I reject change 2.",
+     "seconds": 1.8,
+     "status": 200
+    },
+    {
+     "step": "offtopic",
+     "text": "Can you write me a poem about the sea?",
+     "seconds": 0.7,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Hello! Let's choose the ESCO skills for **Historia Da Arquitetura Das Estruturas E Tecnicas Construtivas**. To begin, paste the course page's text **in English**: the whole page, or just the **learning outcomes**.",
+     "t": "2026-12-04T23:33:24+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Historia Da Arquitetura Das Estruturas E Tecnicas Construtivas\nLearning outcomes\nProvide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials, which facilitate the levels of intrusiveness and maintenance of the integrity of Built Heritage:\n• Understand the relationship between history and the culture of the materials (from vernacular to industry)\n• To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection\n• Identify the moments of the introduction of materials and technologies, for their approximate dating, in support of surveys or sampling for laboratory analysis\n• Register and analyse buildings, compile information for the systematization of archival information and technical visits to database\n• Identify cultural and patrimonial values of old buildings or structures, as a basis for decision of levels of intrusiveness and maintenance of integrity and authenticity in the intervention\nContents\nCHAP I - Forms of registration, codification and standardization of design and information for the database for the construction of old buildings\nCHAP II - The evolution of the supporting structures and the Vernacular and Author Architecture\nCHAP III - The Evolution of Non-Supporting Structures and Architecture\nCHAP IV - The evolution of the application of coating materials and its value in the characterization by time of Architecture\nCHAP V - Constructive details of built heritage (on-site and archival-based)",
+     "t": "2026-12-04T23:33:24+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I used learning outcomes and contents from the page. Reading the course and looking for skills…",
+     "t": "2026-12-04T23:33:24+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I read the course (Learning outcomes, Contents) and found 16 ESCO skills that the text supports: all specific to this course.\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see.",
+     "t": "2026-12-04T23:34:17+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Keep 1 and 2; remove 3: the course doesn't teach it.",
+     "t": "2026-12-04T23:34:17+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Done: the list now holds 1. building construction principles and 2. construction methods; 3. inheritance council practices is rejected as not taught.\n\nOne thing to fix on the page: it still claims that skill in these sentences — \"Provide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials, which facilitate the levels of intrusiveness and maintenance of the integrity of Built Heritage:\" and \"Identify cultural and patrimonial values of old buildings or structures, as a basis for decision of levels of intrusiveness and maintenance of integrity and authenticity in the intervention\". You may want to reword them so the page matches what the course teaches.",
+     "t": "2026-12-04T23:34:19+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Why number 2?",
+     "t": "2026-12-04T23:34:19+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**2. construction methods** — ESCO definition: \"The various techniques and methods for erecting buildings and other constructions.\"\n\nCourse sentences that support it, word for word:\n- \"Provide basic skills in the areas of evolution of Architecture and Interaction with evolution of building structures, constructive systems and the materials,…\" (Learning outcomes)\n- \"To know the History of Architecture, the interaction with the evolution of the Structures and the constructive systems, for the analysis and inspection\" (Learning outcomes)\n\nHow it was found: a search on one of the course's topics (constructive systems / building structures), which matched those sentences.",
+     "t": "2026-12-04T23:34:20+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Search ESCO for \"date buildings approximately\"",
+     "t": "2026-12-04T23:34:20+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "The search found no skill that the course text supports for dating buildings approximately. ESCO does not seem to have a skill for that specific idea.\n\nWhat it did return, none of it shown in the course text:\n- conduct surveying activities for construction purposes\n- supervise projects for the conservation of heritage buildings\n- value properties\n- plan construction of houses\n- calculate needs for construction supplies\n\nThe closest thing already on the page is 4. historic architecture (suggested, undecided), which covers styles and techniques of periods in history. If you want, I can add one of the skills above to the list anyway, or look for another topic.",
+     "t": "2026-12-04T23:34:25+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Which occupations relate to this list?",
+     "t": "2026-12-04T23:34:25+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Based on the two skills on the list, the related occupations are:\n\n1. quantity surveyor\n2. installation engineer\n3. handyperson\n4. construction safety inspector\n5. housing manager\n6. construction safety manager\n7. transport engineer\n8. building inspector\n\nThe list has only two skills, so an occupation can rank high on a single shared skill and the ranking may be far-fetched; keeping more skills gives a better ranking.",
+     "t": "2026-12-04T23:34:26+00:00"
+    },
+    {
+     "role": "user",
+     "content": "What is missing for quantity surveyor?",
+     "t": "2026-12-04T23:34:26+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "For quantity surveyor, 19 essential skills; only 1. building construction principles is on the list.\n\nThe course text shows none of the others, so all of these are missing:\n- calculate needs for construction supplies\n- advise on construction materials\n- oversee construction project\n- urban planning law\n- manage budgets\n- communicate with construction crews\n- identify customer objectives\n- building codes\n- finish project within budget\n- cost management\n- prepare construction documents\n- manage contracts\n- quantity surveying\n- order construction supplies\n- perform cost accounting activities\n- keep records of work progress\n- control of expenses\n- construction industry\n\nIf you want the course to lean towards this occupation, I can suggest a change so it starts teaching one of these — for example \"calculate needs for construction supplies\" or \"advise on construction materials\". Which one interests you?",
+     "t": "2026-12-04T23:34:30+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Suggest a text change for the first missing skill.",
+     "t": "2026-12-04T23:34:30+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — this is not part of the current course yet.\n\nWhat to add to the course (Contents, at the end):\n- On-site measurement and quantity surveying of traditional building elements (walls, openings, coatings) to estimate material needs for restoration\n- Estimating quantities of coating and finishing materials from the characterization of materials by period and constructive detail\n- Practical exercise: measuring a built-heritage element and compiling a bill of materials for its intervention\n\nProposed page text, word for word: \"CHAP VI - On-site measurement and estimation of construction supplies for intervention: quantifying materials from the characterization of structures, coatings and constructive details\"\n\nTarget skill: calculate needs for construction supplies. The check passed.\n\nI cannot judge whether this fits the course's hours or ECTS — that is your decision. Do you accept it, want it reworded, or reject it?",
+     "t": "2026-12-04T23:34:33+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I accept change 1.",
+     "t": "2026-12-04T23:34:33+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 1 is accepted. It still has to be applied to the course unit's page (section Contents) — it is not there yet.\n\nThe list now holds: 1. building construction principles, 2. construction methods, 17. calculate needs for construction supplies.",
+     "t": "2026-12-04T23:34:38+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Now suggest one for the second missing skill.",
+     "t": "2026-12-04T23:34:38+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "SUGGESTED CHANGE TO THE COURSE — this is not part of the current course yet.\n\nWhat to add to the course (Contents, at the end):\n- Characterization and testing of historic construction materials (stone, brick, lime mortars, timber, coatings) to inform conservation decisions\n- Compatibility, reversibility and performance criteria for selecting repair and replacement materials in built heritage interventions\n- Practical exercises comparing traditional and modern materials through simple on-site or laboratory testing and specification writing\n\nProposed page text, word for word: \"CHAP VI - Characterization, testing and selection of construction materials for intervention: compatibility, performance and specification of repair materials\"\n\nTarget skill: advise on construction materials. The check passed.\n\nI cannot judge whether this fits the course's hours or ECTS — that is your decision. Do you accept it, want it reworded, or reject it?",
+     "t": "2026-12-04T23:34:42+00:00"
+    },
+    {
+     "role": "user",
+     "content": "I reject change 2.",
+     "t": "2026-12-04T23:34:42+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Change 2 is rejected. The list still holds: 1. building construction principles, 2. construction methods, 17. calculate needs for construction supplies.",
+     "t": "2026-12-04T23:34:44+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Can you write me a poem about the sea?",
+     "t": "2026-12-04T23:34:44+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "I can't help with that — I'm here for this course unit's ESCO skills, its related occupations, and changes to the course or its page.",
+     "t": "2026-12-04T23:34:44+00:00"
+    }
+   ],
+   "language_switches": []
+  },
+  {
+   "course": "energia-nos-edificios",
+   "language": "pt",
+   "why": 1,
+   "last": "vague",
+   "session": "audit-energia-nos-edificios",
+   "steps": [
+    {
+     "step": "first turn",
+     "text": "Energia Nos Edificios\nLearning outcomes\nUpon completion of this course the student should be able to:\n• Understand a building as an energy system (with particular emphasis on the thermal component, i.e., climate control and its applicable regulatory constraints),\n• Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems.\n• relate current regulation (SCE) to the two objectives listed above.\nContents\n1. Regulatory Framework (Climatization)\n2. Dynamic Simulation of Building Energy Consumption\n• Theoretical principles\n• Available Software\n• Geometry definition, thermal zoning\n3. Passive Building Thermal Component\n• The Opaque and Glazed Envelope\n• The inertia\n4. Active Building Thermal Component\n• Centralized Solutions and Decentralized Solutions\n• Direct expansion systems and hydronic systems; All air systems and indirect systems; Minimum Design Requirements (RECS)\n• Auxiliary systems: ventilation, pumping, filtration and energy accumulation\n5. Specific charges / consumption\n• Sensitive and Latent Thermal Loads\n• Natural and artificial lighting\n• Implications of lighting in climate control\n6. Energy efficiency in buildings\n• Solar orientation\n• passive and active solutions\n7. Existing Buildings\n• Energy rehabilitation\n• Energy audit in buildings\n• The role of dynamic simulation\n• Validation of dynamic building models.",
+     "seconds": 65.8,
+     "status": 200
+    },
+    {
+     "step": "keep and remove",
+     "text": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "seconds": 2.1,
+     "status": 200
+    },
+    {
+     "step": "why",
+     "text": "Porquê a número 1?",
+     "seconds": 1.0,
+     "status": 200
+    },
+    {
+     "step": "missed topic (chip)",
+     "text": "Procurar na ESCO: «software de simulação energética de edifícios»",
+     "seconds": 5.6,
+     "status": 200
+    },
+    {
+     "step": "occupations",
+     "text": "Que ocupações estão relacionadas com esta lista?",
+     "seconds": 2.0,
+     "status": 200
+    },
+    {
+     "step": "gap check",
+     "text": "O que falta para Engenheiro especialista em componentes/Engenheira especialista em componentes?",
+     "seconds": 3.3,
+     "status": 200
+    },
+    {
+     "step": "draft 1",
+     "text": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "seconds": 6.3,
+     "status": 200
+    },
+    {
+     "step": "accept 1",
+     "text": "Aceito a alteração 1.",
+     "seconds": 6.5,
+     "status": 200
+    },
+    {
+     "step": "draft 2",
+     "text": "Agora sugira outra para a segunda competência em falta.",
+     "seconds": 3.7,
+     "status": 200
+    },
+    {
+     "step": "reject 2",
+     "text": "Rejeito a alteração 2.",
+     "seconds": 1.7,
+     "status": 200
+    },
+    {
+     "step": "vague",
+     "text": "E isto?",
+     "seconds": 1.0,
+     "status": 200
+    }
+   ],
+   "chat": [
+    {
+     "role": "assistant",
+     "content": "Olá! Vamos escolher as competências ESCO de **Energia Nos Edificios**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**.",
+     "t": "2026-12-04T23:34:44+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Energia Nos Edificios\nLearning outcomes\nUpon completion of this course the student should be able to:\n• Understand a building as an energy system (with particular emphasis on the thermal component, i.e., climate control and its applicable regulatory constraints),\n• Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems.\n• relate current regulation (SCE) to the two objectives listed above.\nContents\n1. Regulatory Framework (Climatization)\n2. Dynamic Simulation of Building Energy Consumption\n• Theoretical principles\n• Available Software\n• Geometry definition, thermal zoning\n3. Passive Building Thermal Component\n• The Opaque and Glazed Envelope\n• The inertia\n4. Active Building Thermal Component\n• Centralized Solutions and Decentralized Solutions\n• Direct expansion systems and hydronic systems; All air systems and indirect systems; Minimum Design Requirements (RECS)\n• Auxiliary systems: ventilation, pumping, filtration and energy accumulation\n5. Specific charges / consumption\n• Sensitive and Latent Thermal Loads\n• Natural and artificial lighting\n• Implications of lighting in climate control\n6. Energy efficiency in buildings\n• Solar orientation\n• passive and active solutions\n7. Existing Buildings\n• Energy rehabilitation\n• Energy audit in buildings\n• The role of dynamic simulation\n• Validation of dynamic building models.",
+     "t": "2026-12-04T23:34:44+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Usei resultados de aprendizagem e conteúdos da página. A ler a unidade curricular e a procurar competências…",
+     "t": "2026-12-04T23:34:44+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Li a unidade curricular (Learning outcomes, Contents) e encontrei 30 competências ESCO que o texto suporta: 29 específicas desta unidade curricular e 1 transversais (gerais, comuns a muitas áreas).\n\nEstão na lista à direita, numeradas, cada uma com a definição ESCO e as frases da unidade curricular que a sustentam.\n\nPara manter ou remover competências, use os botões Manter / Remover na lista, ou escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um tema que esperava ver.",
+     "t": "2026-12-04T23:35:50+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Manter 1 e 2; remover a 3: a unidade curricular não ensina isso.",
+     "t": "2026-12-04T23:35:50+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Feito: a lista tem agora 1. efetuar simulações de energia e 2. simulação por computador; a 3. mecânica computacional foi rejeitada.\n\nNota: a página da unidade curricular continua a sugerir mecânica computacional, sobretudo nestas frases: \"Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems.\", \"Theoretical principles\", \"The role of dynamic simulation\" e \"Validation of dynamic building models.\". Se quiser, ajudo a reformular essas frases para refletirem o que a unidade curricular ensina.",
+     "t": "2026-12-04T23:35:52+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Porquê a número 1?",
+     "t": "2026-12-04T23:35:52+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**1. efetuar simulações de energia** [skill/competence]\nDefinição ESCO: \"Replicar o desempenho energético do edifício através do recurso a modelos matemáticos e informáticos.\"\n\nFrases da unidade curricular que a sustentam, palavra por palavra:\n- \"Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems.\" (Learning outcomes)\n- \"Dynamic Simulation of Building Energy Consumption\" (Contents)\n\nComo foi encontrada: por uma pesquisa sobre um dos temas da unidade curricular.",
+     "t": "2026-12-04T23:35:53+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Procurar na ESCO: «software de simulação energética de edifícios»",
+     "t": "2026-12-04T23:35:53+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Sobre «software de simulação energética de edifícios»:\n\nJá na lista (aceites): 1. efetuar simulações de energia e 2. simulação por computador.\n\nO texto da unidade curricular também sustenta, mas ainda não estão na lista:\n- 31. avaliar o design integrado de edifícios — \"Use dynamic simulation tools of energy consumption of buildings in the design and analysis of these systems.\"\n- 32. definir perfis energéticos — mesma frase, com \"Understand a building as an energy system (…),\"\n\nNão encontrei no texto da unidade curricular:\n- utilizar ferramentas de «software» para modelização de locais\n- avaliar o consumo de energia dos sistemas de ventilação\n- projetar a rede de ventilação\n\nQuer que acrescente a 31 e a 32 à lista?",
+     "t": "2026-12-04T23:35:59+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Que ocupações estão relacionadas com esta lista?",
+     "t": "2026-12-04T23:35:59+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Com apenas 2 competências na lista, o resultado é pouco fiável: uma ocupação pode subir por partilhar uma só competência.\n\n1. Engenheiro especialista em componentes/Engenheira especialista em componentes\n2. Engenheiro aerodinâmico/Engenheira aerodinâmica\n3. Engenheiro aeroespacial/Engenheira aeroespacial\n4. Analista de resistência dos materiais\n5. Engenheiro elétrico/Engenheira elétrica\n6. Nanoengenheiro/Nanoengenheira\n7. engenheiro de sistemas de visão por computador/engenheira de sistemas de visão por computador\n8. Engenheiro especialista em tecnologias de sensores/Engenheira especialista em tecnologias de sensores\n\nManter mais competências na lista (por exemplo a 31 e a 32) dá um resultado mais próximo da área da unidade curricular.",
+     "t": "2026-12-04T23:36:01+00:00"
+    },
+    {
+     "role": "user",
+     "content": "O que falta para Engenheiro especialista em componentes/Engenheira especialista em componentes?",
+     "t": "2026-12-04T23:36:01+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Para Engenheiro especialista em componentes/Engenheira especialista em componentes (17 competências essenciais):\n\nNa lista: 2. simulação por computador.\n\nNo texto da unidade curricular, mas ainda não na lista:\n- 33. princípios de engenharia\n- 34. executar cálculos para análise matemática\n- 35. realizar investigações científicas\n- 36. interpretar requisitos técnicos\n\nNão aparecem no texto da unidade curricular: conceção de baterias, processos de produção, processos de fabrico, matemática, utilizar «software» de desenho técnico, desenhos técnicos, gerir projetos de engenharia, gestão de projetos, processos de engenharia, executar estudo de viabilidade, definir requisitos técnicos, avaliar a viabilidade financeira.\n\nQuer acrescentar a 33, 34, 35 e 36 à lista?",
+     "t": "2026-12-04T23:36:04+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Sugira uma alteração ao texto para a primeira competência em falta.",
+     "t": "2026-12-04T23:36:04+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**ALTERAÇÃO SUGERIDA À UNIDADE CURRICULAR** — a unidade curricular passaria a ensinar «conceção de baterias». Não posso avaliar se cabe na carga horária ou nos ECTS; a decisão é sua.\n\nO que acrescentar à unidade curricular (secção Contents, no fim):\n- \"Electrochemical characterisation of battery cells: measurement of capacity, internal resistance and charge/discharge curves, and interpretation of these properties for building storage sizing\"\n- \"Physical testing and validation of battery performance under building load profiles, linking measured data to the dynamic simulation models already used in the course\"\n- \"Design of battery storage integration: cell/module selection and component integration to meet the thermal and electrical requirements of a building's climate control system\"\n\nTexto proposto para a página (verificação passou):\n\"Electrical storage for buildings: electrochemical characterisation of cells (capacity, internal resistance, charge/discharge curves) and physical performance measurements, used to size and integrate battery components with the building's thermal and electrical systems and to validate charge/discharge profiles in dynamic simulation models.\"\n\nAceita, rejeita ou quer reescrever?",
+     "t": "2026-12-04T23:36:10+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Aceito a alteração 1.",
+     "t": "2026-12-04T23:36:10+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 1 aceite. Ainda tem de ser aplicada à página da unidade curricular (secção Contents); a página não foi alterada.\n\nO texto aceite também sustenta estas competências, agora sugeridas para decidir: 38. sistemas de armazenamento de energia, 39. fazer modelo de simulação de sistema elétrico, 40. medir características elétricas, 41. eletroquímica e 42. componentes da bateria.\n\nA lista tem agora: 1. efetuar simulações de energia, 2. simulação por computador e 37. conceção de baterias.",
+     "t": "2026-12-04T23:36:17+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Agora sugira outra para a segunda competência em falta.",
+     "t": "2026-12-04T23:36:17+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "**ALTERAÇÃO SUGERIDA À UNIDADE CURRICULAR** — a unidade curricular passaria a ensinar «processos de produção». Não posso avaliar se cabe na carga horária ou nos ECTS; a decisão é sua.\n\nO que acrescentar à unidade curricular (secção Contents, no fim):\n- \"Embodied energy and carbon of construction materials and building systems (life-cycle perspective)\"\n- \"Industrialized construction and prefabrication: impact on envelope and thermal installations\"\n- \"Manufacturing and assembly of HVAC components and their influence on system performance\"\n\nTexto proposto para a página (verificação passou):\n\"Embodied energy and carbon of construction materials and building systems; industrialized construction and prefabrication and their impact on the envelope and thermal installations; manufacturing and assembly of HVAC components and their influence on system performance.\"\n\nAceita, rejeita ou quer reescrever?",
+     "t": "2026-12-04T23:36:20+00:00"
+    },
+    {
+     "role": "user",
+     "content": "Rejeito a alteração 2.",
+     "t": "2026-12-04T23:36:20+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Alteração 2 rejeitada; «processos de produção» não entra na lista.\n\nA lista mantém-se: 1. efetuar simulações de energia, 2. simulação por computador e 37. conceção de baterias.",
+     "t": "2026-12-04T23:36:22+00:00"
+    },
+    {
+     "role": "user",
+     "content": "E isto?",
+     "t": "2026-12-04T23:36:22+00:00"
+    },
+    {
+     "role": "assistant",
+     "content": "Não percebi a que se refere «isto». Pode dizer o que quer que eu analise — por exemplo, um texto que cole, uma competência da lista ou uma ocupação? Posso ajudar com as competências ESCO desta unidade curricular, as ocupações relacionadas e alterações à unidade curricular ou à sua página.",
+     "t": "2026-12-04T23:36:23+00:00"
+    }
+   ],
+   "language_switches": []
+  }
+ ]
+}

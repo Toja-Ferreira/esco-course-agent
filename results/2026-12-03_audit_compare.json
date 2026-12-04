@@ -1,0 +1,477 @@
+{
+ "before": {
+  "app_version": {
+   "commit": "5a05af9",
+   "code": "73b9403f2265"
+  },
+  "sessions": 13,
+  "replies": 169,
+  "grounding_issues": 10,
+  "grounding_issues_per_reply": 0.059,
+  "cost_per_session_usd": {
+   "mean": 0.010978,
+   "median": 0.011181
+  },
+  "conversation_input_tokens_by_step": {
+   "vague": {
+    "n": 6,
+    "median": 10064.5,
+    "p90": 11089,
+    "max": 13258
+   },
+   "reject 2": {
+    "n": 24,
+    "median": 9505.5,
+    "p90": 12510,
+    "max": 13190
+   },
+   "draft 2": {
+    "n": 26,
+    "median": 9003.5,
+    "p90": 11835,
+    "max": 12756
+   },
+   "accept 1": {
+    "n": 26,
+    "median": 8560.5,
+    "p90": 11278,
+    "max": 12227
+   },
+   "draft 1": {
+    "n": 26,
+    "median": 7792.5,
+    "p90": 10576,
+    "max": 11191
+   },
+   "gap check": {
+    "n": 26,
+    "median": 7187.5,
+    "p90": 9985,
+    "max": 10592
+   },
+   "occupations": {
+    "n": 26,
+    "median": 6357.5,
+    "p90": 9258,
+    "max": 9993
+   },
+   "missed topic (chip)": {
+    "n": 26,
+    "median": 5728.5,
+    "p90": 8183,
+    "max": 9079
+   },
+   "why": {
+    "n": 13,
+    "median": 5397,
+    "p90": 6674,
+    "max": 8366
+   },
+   "keep and remove": {
+    "n": 26,
+    "median": 5175.0,
+    "p90": 7738,
+    "max": 8247
+   },
+   "offtopic": {
+    "n": 6,
+    "median": 9436.0,
+    "p90": 10217,
+    "max": 12776
+   },
+   "switch to English": {
+    "n": 2,
+    "median": 5645.0,
+    "p90": 5547,
+    "max": 5743
+   }
+  },
+  "conversation_input_tokens_all": {
+   "n": 233,
+   "median": 7760,
+   "p90": 10383,
+   "max": 13258
+  },
+  "first_turn_s": {
+   "n": 13,
+   "median": 35.7,
+   "p90": 40.0,
+   "max": 71.6
+  },
+  "first_turn_s_per_course": {
+   "compiladores": 71.6,
+   "industrial-electronics": 39.5,
+   "maths-and-statistics": 36.0,
+   "molecular-cell-biology-labs": 36.0,
+   "plurilingual-intercultural-education": 40.0,
+   "programming-fundamentals": 35.7,
+   "tourism-economics": 35.4,
+   "fundamentos-do-design": 25.9,
+   "legislacao-e-administracao-urbanistica": 25.5,
+   "quimica-de-materiais-agro-florestais": 25.2,
+   "metodologias-de-avaliacao-em-fisioterapia": 11.9,
+   "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": 33.7,
+   "energia-nos-edificios": 43.8
+  },
+  "observations": 2087,
+  "plumbing": 1011,
+  "plumbing_share": 0.484
+ },
+ "after": {
+  "app_version": {
+   "commit": "d5c17f5",
+   "code": "6beedd0fb299"
+  },
+  "sessions": 13,
+  "replies": 169,
+  "grounding_issues": 2,
+  "grounding_issues_per_reply": 0.012,
+  "cost_per_session_usd": {
+   "mean": 0.01012,
+   "median": 0.010158
+  },
+  "conversation_input_tokens_by_step": {
+   "vague": {
+    "n": 4,
+    "median": 10088.0,
+    "p90": 10601,
+    "max": 10737
+   },
+   "reject 2": {
+    "n": 17,
+    "median": 9369,
+    "p90": 10653,
+    "max": 10834
+   },
+   "draft 2": {
+    "n": 18,
+    "median": 8851.0,
+    "p90": 10161,
+    "max": 10373
+   },
+   "accept 1": {
+    "n": 18,
+    "median": 8446.5,
+    "p90": 9778,
+    "max": 9879
+   },
+   "draft 1": {
+    "n": 18,
+    "median": 7558.0,
+    "p90": 9102,
+    "max": 9527
+   },
+   "gap check": {
+    "n": 18,
+    "median": 6804.0,
+    "p90": 8258,
+    "max": 8872
+   },
+   "occupations": {
+    "n": 18,
+    "median": 6034.0,
+    "p90": 7555,
+    "max": 8058
+   },
+   "missed topic (chip)": {
+    "n": 18,
+    "median": 5457.0,
+    "p90": 6811,
+    "max": 7339
+   },
+   "why": {
+    "n": 9,
+    "median": 5170,
+    "p90": 6350,
+    "max": 6616
+   },
+   "keep and remove": {
+    "n": 18,
+    "median": 4998.5,
+    "p90": 6208,
+    "max": 6498
+   },
+   "offtopic": {
+    "n": 4,
+    "median": 9240.0,
+    "p90": 9276,
+    "max": 10885
+   },
+   "switch to English": {
+    "n": 2,
+    "median": 5824.0,
+    "p90": 5726,
+    "max": 5922
+   }
+  },
+  "conversation_input_tokens_all": {
+   "n": 162,
+   "median": 7195.0,
+   "p90": 9778,
+   "max": 10885
+  },
+  "first_turn_s": {
+   "n": 13,
+   "median": 30.1,
+   "p90": 32.9,
+   "max": 44.6
+  },
+  "first_turn_s_per_course": {
+   "compiladores": 44.6,
+   "industrial-electronics": 10.7,
+   "maths-and-statistics": 30.5,
+   "molecular-cell-biology-labs": 30.0,
+   "plurilingual-intercultural-education": 32.9,
+   "programming-fundamentals": 30.1,
+   "tourism-economics": 30.3,
+   "fundamentos-do-design": 20.1,
+   "legislacao-e-administracao-urbanistica": 22.8,
+   "quimica-de-materiais-agro-florestais": 26.1,
+   "metodologias-de-avaliacao-em-fisioterapia": 12.9,
+   "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": 31.1,
+   "energia-nos-edificios": 39.0
+  },
+  "observations": 1110,
+  "plumbing": 342,
+  "plumbing_share": 0.308
+ },
+ "traced_in_both": [
+  "compiladores",
+  "fundamentos-do-design",
+  "industrial-electronics",
+  "legislacao-e-administracao-urbanistica",
+  "maths-and-statistics",
+  "molecular-cell-biology-labs",
+  "plurilingual-intercultural-education",
+  "programming-fundamentals",
+  "tourism-economics"
+ ],
+ "before_traced": {
+  "app_version": {
+   "commit": "5a05af9",
+   "code": "73b9403f2265"
+  },
+  "sessions": 9,
+  "replies": 117,
+  "grounding_issues": 8,
+  "grounding_issues_per_reply": 0.068,
+  "cost_per_session_usd": {
+   "mean": 0.011065,
+   "median": 0.011181
+  },
+  "conversation_input_tokens_by_step": {
+   "vague": {
+    "n": 4,
+    "median": 10064.5,
+    "p90": 10457,
+    "max": 11089
+   },
+   "reject 2": {
+    "n": 17,
+    "median": 9624,
+    "p90": 11017,
+    "max": 12696
+   },
+   "draft 2": {
+    "n": 18,
+    "median": 9190.0,
+    "p90": 10603,
+    "max": 12232
+   },
+   "accept 1": {
+    "n": 18,
+    "median": 8730.0,
+    "p90": 10169,
+    "max": 11741
+   },
+   "draft 1": {
+    "n": 18,
+    "median": 7996.0,
+    "p90": 9834,
+    "max": 10995
+   },
+   "gap check": {
+    "n": 18,
+    "median": 7279.0,
+    "p90": 9189,
+    "max": 10336
+   },
+   "occupations": {
+    "n": 18,
+    "median": 6458.5,
+    "p90": 8390,
+    "max": 9739
+   },
+   "missed topic (chip)": {
+    "n": 18,
+    "median": 5973.0,
+    "p90": 7463,
+    "max": 9079
+   },
+   "why": {
+    "n": 9,
+    "median": 5713,
+    "p90": 6674,
+    "max": 8366
+   },
+   "keep and remove": {
+    "n": 18,
+    "median": 5494.5,
+    "p90": 6545,
+    "max": 8247
+   },
+   "offtopic": {
+    "n": 4,
+    "median": 9795.0,
+    "p90": 10217,
+    "max": 12776
+   },
+   "switch to English": {
+    "n": 2,
+    "median": 5645.0,
+    "p90": 5547,
+    "max": 5743
+   }
+  },
+  "conversation_input_tokens_all": {
+   "n": 162,
+   "median": 7811.5,
+   "p90": 10217,
+   "max": 12776
+  },
+  "first_turn_s": {
+   "n": 9,
+   "median": 36.0,
+   "p90": 40.0,
+   "max": 71.6
+  },
+  "first_turn_s_per_course": {
+   "compiladores": 71.6,
+   "industrial-electronics": 39.5,
+   "maths-and-statistics": 36.0,
+   "molecular-cell-biology-labs": 36.0,
+   "plurilingual-intercultural-education": 40.0,
+   "programming-fundamentals": 35.7,
+   "tourism-economics": 35.4,
+   "fundamentos-do-design": 25.9,
+   "legislacao-e-administracao-urbanistica": 25.5
+  },
+  "observations": 1463,
+  "plumbing": 702,
+  "plumbing_share": 0.48
+ },
+ "after_traced": {
+  "app_version": {
+   "commit": "d5c17f5",
+   "code": "6beedd0fb299"
+  },
+  "sessions": 9,
+  "replies": 117,
+  "grounding_issues": 2,
+  "grounding_issues_per_reply": 0.017,
+  "cost_per_session_usd": {
+   "mean": 0.01012,
+   "median": 0.010158
+  },
+  "conversation_input_tokens_by_step": {
+   "vague": {
+    "n": 4,
+    "median": 10088.0,
+    "p90": 10601,
+    "max": 10737
+   },
+   "reject 2": {
+    "n": 17,
+    "median": 9369,
+    "p90": 10653,
+    "max": 10834
+   },
+   "draft 2": {
+    "n": 18,
+    "median": 8851.0,
+    "p90": 10161,
+    "max": 10373
+   },
+   "accept 1": {
+    "n": 18,
+    "median": 8446.5,
+    "p90": 9778,
+    "max": 9879
+   },
+   "draft 1": {
+    "n": 18,
+    "median": 7558.0,
+    "p90": 9102,
+    "max": 9527
+   },
+   "gap check": {
+    "n": 18,
+    "median": 6804.0,
+    "p90": 8258,
+    "max": 8872
+   },
+   "occupations": {
+    "n": 18,
+    "median": 6034.0,
+    "p90": 7555,
+    "max": 8058
+   },
+   "missed topic (chip)": {
+    "n": 18,
+    "median": 5457.0,
+    "p90": 6811,
+    "max": 7339
+   },
+   "why": {
+    "n": 9,
+    "median": 5170,
+    "p90": 6350,
+    "max": 6616
+   },
+   "keep and remove": {
+    "n": 18,
+    "median": 4998.5,
+    "p90": 6208,
+    "max": 6498
+   },
+   "offtopic": {
+    "n": 4,
+    "median": 9240.0,
+    "p90": 9276,
+    "max": 10885
+   },
+   "switch to English": {
+    "n": 2,
+    "median": 5824.0,
+    "p90": 5726,
+    "max": 5922
+   }
+  },
+  "conversation_input_tokens_all": {
+   "n": 162,
+   "median": 7195.0,
+   "p90": 9778,
+   "max": 10885
+  },
+  "first_turn_s": {
+   "n": 9,
+   "median": 30.1,
+   "p90": 32.9,
+   "max": 44.6
+  },
+  "first_turn_s_per_course": {
+   "compiladores": 44.6,
+   "industrial-electronics": 10.7,
+   "maths-and-statistics": 30.5,
+   "molecular-cell-biology-labs": 30.0,
+   "plurilingual-intercultural-education": 32.9,
+   "programming-fundamentals": 30.1,
+   "tourism-economics": 30.3,
+   "fundamentos-do-design": 20.1,
+   "legislacao-e-administracao-urbanistica": 22.8
+  },
+  "observations": 1110,
+  "plumbing": 342,
+  "plumbing_share": 0.308
+ }
+}

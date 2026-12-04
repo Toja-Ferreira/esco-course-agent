@@ -42,10 +42,19 @@ def dist(v: list[float]) -> dict:
             "max": round(v[-1], 1)} if v else {"n": 0}
 
 
-def one(sessions_file: Path, obs_file: Path) -> dict:
+def traced(sessions_file: Path, obs_file: Path) -> set[str]:
+    """Courses whose session has observations in Langfuse."""
+    runs = json.loads(sessions_file.read_text(encoding="utf-8"))
+    seen = {o.get("sessionId") for o in json.loads(obs_file.read_text(encoding="utf-8"))["observations"]}
+    return {r["course"] for r in runs["sessions"] if r["session"] in seen}
+
+
+def one(sessions_file: Path, obs_file: Path, courses: set[str] | None = None) -> dict:
     from esco_agent.tracing import cost_details
     from prompt_cache import OFF_PEAK
     runs = json.loads(sessions_file.read_text(encoding="utf-8"))
+    if courses is not None:
+        runs["sessions"] = [r for r in runs["sessions"] if r["course"] in courses]
     obs = json.loads(obs_file.read_text(encoding="utf-8"))["observations"]
     sessions = {r["session"] for r in runs["sessions"]}
     mine = [o for o in obs if o.get("sessionId") in sessions]
@@ -89,6 +98,13 @@ def main() -> None:
     a.add_argument("--out", type=Path, required=True)
     args = a.parse_args()
     out = {"before": one(*args.before), "after": one(*args.after)}
+    both = traced(*args.before) & traced(*args.after)
+    if len(both) < out["before"]["sessions"] or len(both) < out["after"]["sessions"]:
+        # sessions missing from Langfuse would skew cost, prompt size and plumbing: compare those
+        # on the courses traced in both runs
+        out["traced_in_both"] = sorted(both)
+        out["before_traced"] = one(*args.before, both)
+        out["after_traced"] = one(*args.after, both)
     args.out.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
