@@ -159,7 +159,8 @@ TOOLS = [
         "course to start teaching this; the result also lists what to add to the course.",
         {"skill": {"type": "string", "description": "The skill's exact name."},
          "mode": {"type": "string", "enum": ["show", "teach"],
-                  "description": "Ask the teacher if it isn't clear from the conversation."},
+                  "description": "Choose it yourself, without asking: 'show' only if the teacher said "
+                                 "the course already teaches it; otherwise 'teach'."},
          "section": {"type": "string",
                      "description": "Optional: the course section to add to. Omit to let "
                                     "the draft choose."}},
@@ -246,7 +247,7 @@ They can also drop the skill, or write their own wording, which will be checked.
 - "show", "teach" and "mode" are internal words: never use them with the teacher. Say \
 "text that describes what the course already does" or "a change so the course starts \
 teaching it".
-- If a suggest_text_change result has a note, do what it says.
+- If a tool result has a note, do what it says.
 - When the teacher accepts, rejects or rewords a suggested text, call decide_text_change. \
 If its result lists also_supported, say in one line that the accepted text also \
 supports those skills, now suggested with their numbers, for the teacher to decide.
@@ -933,7 +934,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             raise ToolProblem(
                 "mode must be 'show' (the course already teaches this; the page just doesn't "
                 "say so) or 'teach' (the teacher wants the course to start teaching it). "
-                "Ask the teacher if it isn't clear.")
+                "Choose it yourself, without asking: 'show' only if the teacher said the "
+                "course already teaches it; otherwise 'teach'.")
         wanted = None
         if section:
             wanted = _section(sections, section)

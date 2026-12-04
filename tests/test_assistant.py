@@ -393,7 +393,16 @@ def test_text_change_needs_a_mode_and_a_skill_missing_from_the_text():
     agent = gap_then(call("suggest_text_change", skill="debug software"), AIMessage("."))
     *_, s = run(agent, ["keep 1", "jobs?", "gap?", "cover debugging"])
     assert "mode must be 'show'" in last_result(s)["error"]
+    assert "without asking" in last_result(s)["error"]
     assert s["text_changes"] == []
+
+
+def test_prompt_and_tool_text_agree_that_the_assistant_chooses_the_mode():
+    from esco_agent.assistant import SYSTEM, TOOLS
+    tool = next(t for t in TOOLS if t["function"]["name"] == "suggest_text_change")
+    assert "Choose the mode yourself, do not ask" in SYSTEM
+    assert "Ask the teacher" not in json.dumps(tool) and "without asking" in json.dumps(tool)
+    assert "- If a tool result has a note, do what it says." in SYSTEM
 
 
 def test_mistakes_are_reported_to_the_llm_and_change_nothing():
