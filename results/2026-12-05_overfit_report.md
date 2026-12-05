@@ -20,7 +20,7 @@ Analysis only: no change to the app, its prompts or its decisions.
 | per run | original, dev | final, dev | original, held-out | final, held-out |
 |---|---|---|---|---|
 | right / borderline / wrong | 60.0 / 36.0 / 3.3 | 75.0 / 55.7 / 3.7 | 22.0 / 37.3 / 6.0 | 26.0 / 60.7 / 4.7 |
-| strict precision | 0.604 [0.47, 0.74] | 0.558 [0.48, 0.63] | 0.337 [0.21, 0.44] | 0.285 [0.20, 0.36] |
+| strict precision | 0.604 [0.47, 0.74] | 0.558 [0.48, 0.62] | 0.337 [0.21, 0.44] | 0.285 [0.20, 0.36] |
 | lenient precision | 0.966 [0.94, 0.99] | 0.973 [0.94, 0.99] | 0.908 [0.78, 0.98] | 0.949 [0.89, 0.98] |
 
 - **The final system does not beat the original on strict precision, even on dev.** What

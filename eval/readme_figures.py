@@ -1,4 +1,4 @@
-"""The README's figures from the 3 Dec final round, computed from the results files, and a
+"""The README's figures from the 3 Dec final round, the audits and the 5 Dec overfitting check, computed from the results files, and a
 check that the README quotes each one as computed.
 
     python eval/readme_figures.py           # print them
@@ -46,16 +46,33 @@ def figures() -> dict[str, str]:
     cmp_file = RES / "2026-12-03_audit_compare.json"
     if cmp_file.exists():
         c = json.loads(cmp_file.read_text(encoding="utf-8"))
-        b, a = c["before"], c["after"]
+        # cost, prompt and plumbing need Langfuse: on the courses traced in both runs (9 of 13)
+        b, a = c.get("before_traced", c["before"]), c.get("after_traced", c["after"])
+        fixed = json.loads((RES / "2026-12-04_audit3_sessions.json").read_text(encoding="utf-8"))
+        replies = [m for r in fixed["sessions"] for m in r["chat"] if m["role"] == "assistant"]
+        issues = sum(len(m.get("grounding_issues") or []) for m in replies)
         out.update({
-            "audit grounding": f"grounding issues {b['grounding_issues']} → {a['grounding_issues']}",
+            "audit grounding": f"{issues} grounding issues over {len(replies)} replies",
+            "audit traced": f"{a['sessions']} courses traced in both runs",
             "audit cost": f"US$ {b['cost_per_session_usd']['mean']:.4f} → {a['cost_per_session_usd']['mean']:.4f} per session",
             "audit prompt": f"median conversation prompt {b['conversation_input_tokens_all']['median']:,.0f} → "
                             f"{a['conversation_input_tokens_all']['median']:,.0f} tokens",
-            "audit first turn": f"first turn median {b['first_turn_s']['median']} → {a['first_turn_s']['median']} s, "
-                                f"max {b['first_turn_s']['max']} → {a['first_turn_s']['max']} s",
+            "audit first turn": f"first turn median {c['before']['first_turn_s']['median']} → "
+                                f"{c['after']['first_turn_s']['median']} s, max {c['before']['first_turn_s']['max']} "
+                                f"→ {c['after']['first_turn_s']['max']} s",
             "audit plumbing": f"graph plumbing {b['plumbing_share']:.0%} → {a['plumbing_share']:.0%} of observations",
         })
+    o = json.loads((RES / "2026-12-05_overfit_check.json").read_text(encoding="utf-8"))["cells"]
+    od, oh, fd, fh = o["original/dev"], o["original/held-out"], o["final/dev"], o["final/held-out"]
+    out.update({
+        "overfit original": f"original system strict {od['precision_strict']:.3f} (dev) and "
+                            f"{oh['precision_strict']:.3f} (held-out)",
+        "overfit gain": f"{fd['right_per_run'] / od['right_per_run'] - 1:+.0%} right suggestions per run on dev, "
+                        f"{fh['right_per_run'] / oh['right_per_run'] - 1:+.0%} on held-out",
+        "overfit drop": "strict precision falls " + " and ".join(dict.fromkeys(
+            f"{x['precision_strict'] - y['precision_strict']:.2f}" for x, y in ((od, oh), (fd, fh))))
+            + " from dev to held-out for both systems",
+    })
     return out
 
 

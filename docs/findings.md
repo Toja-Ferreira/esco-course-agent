@@ -901,3 +901,51 @@ find_occupations and decide_text_change). No other prompt word changed.
   mode question. d5c17f5 had six such offers and no mode question either; the conflict was
   in the tool text, so the fix removes a contradiction rather than a behaviour seen in this
   audit.
+
+## 5 Dec 2026 — Overfitting check: the original system vs the final one, dev and held-out
+
+`python eval/overfit_check.py score`; `results/2026-12-05_overfit_check.json`, report
+`results/2026-12-05_overfit_report.md`. Analysis only, nothing in the app changed.
+- **Original system:** the default linker and the judge prompt from before abd4037.
+  - Dev: the 27 Nov replay (k=6, cached phrases).
+  - Held-out: 3 new first turns per course through the app on pre-study, with the prompt
+    set from the script.
+- **Final system:** the runs of `results/2026-12-03_final_scores.json`, reproduced exactly.
+- **Labels:** Claude's in all four cells (blind subagents, the 3 Dec rule). The 30
+  suggestions without one were labelled into `results/2026-12-05_overfit_labels_claude.csv`.
+
+| per run, Claude's labels | original, dev | final, dev | original, held-out | final, held-out |
+|---|---|---|---|---|
+| right / borderline / wrong | 60.0 / 36.0 / 3.3 | 75.0 / 55.7 / 3.7 | 22.0 / 37.3 / 6.0 | 26.0 / 60.7 / 4.7 |
+| strict precision | 0.604 [0.47, 0.74] | 0.558 [0.48, 0.62] | 0.337 [0.21, 0.44] | 0.285 [0.20, 0.36] |
+| lenient precision | 0.966 [0.94, 0.99] | 0.973 [0.94, 0.99] | 0.908 [0.78, 0.98] | 0.949 [0.89, 0.98] |
+
+- **No overfitting.** The final system does not beat the original on dev precision, so the
+  reading set in advance (better on dev, not on held-out) does not apply.
+  - The tuning adds suggestions at about the same precision: +25% right per run on dev
+    (60.0 → 75.0) and +18% on held-out (22.0 → 26.0), with more borderline ones in both.
+  - The author's labels say the same about dev: original 86.0 right per run, strict 0.866
+    [0.81, 0.91]; final 112.3, 0.836 [0.77, 0.90].
+  - Both systems drop about 0.27 in strict precision from dev to held-out (0.604 → 0.337
+    and 0.558 → 0.285), so the held-out gap belongs to the courses, not the tuning.
+  - Wrong suggestions stay rare in every cell (3.3–6.0 per run).
+- **No single course drives it.** Without energia nos edifícios, the final system's
+  held-out strict is 0.290 [0.16, 0.39] and the original's 0.326 [0.15, 0.46].
+- **Why held-out suggestions are borderline** (reason codes from the same labeller, distinct
+  suggestions; `results/2026-12-05_overfit_reasons_claude.csv`):
+  - On held-out, "only the topic is named, with no student activity shown" accounts for 47
+    of 91 borderline suggestions, then "broader than the course shows" for 19.
+  - On dev, "broader than the course" leads with 25 of 58 borderline suggestions;
+    topic-only is 11.
+  - Held-out wrong suggestions are mostly a different sense that only shares words (6 of 8).
+- **Thin pages:**
+  - 5 of the 6 held-out pages have 4–16 sentences; the dev pages have 15–30. Over the 12
+    courses, page length goes with strict precision (Spearman 0.61) and against the
+    borderline share (−0.67).
+  - The share of bare topic lines in the contents shows no pattern (0.12 and −0.13).
+  - Limit: with 12 courses, page length can't be separated from dev versus held-out.
+- **Implication:** the remedy for a topic-only suggestion is already in the study: the text
+  change, which asks the teacher to describe what students do. A "supported only by a topic
+  name" marker on such suggestions comes after the study, measured the same way.
+- Whose labels: Claude's throughout; it is stricter than the author (agreement 0.64, κ 0.25
+  on dev). The teachers' decisions in the study remain the primary measure.
