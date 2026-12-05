@@ -949,3 +949,12 @@ find_occupations and decide_text_change). No other prompt word changed.
   name" marker on such suggestions comes after the study, measured the same way.
 - Whose labels: Claude's throughout; it is stricter than the author (agreement 0.64, κ 0.25
   on dev). The teachers' decisions in the study remain the primary measure.
+
+**5 Dec — Final system on the VM (1608711)** (RTX 3080, torch 2.14.0+cu126):
+- Parity: 8 passed (the VM's pytest output); course_lines_rerank 119 of 123 lines exact, the
+  other 4 near-ties (gaps 0.001–0.004); peak 8,411 MiB allocated, 9,098 MiB reserved
+  (`results/2026-12-05_parity_odyssey-server.json`).
+- Warm-up ok, link 39.95 s at start-up (`/api/health` on the VM).
+- One first turn: 33.5 s. Three at once: two reranked, 28.8 s and 54.5 s. The third ran on
+  default: the estimate was 91 s against the 90 s turn limit (22 phrases behind 41 queued),
+  and it was logged as degraded (`results/2026-12-05_vm_first_turn_timing_prestudy.json`).
