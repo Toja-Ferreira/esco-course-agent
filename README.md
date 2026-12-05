@@ -88,7 +88,7 @@ python -m esco_agent.web          # web assistant on http://localhost:8000 (no l
 python -m esco_agent.suggest --course course.json --repeat 3   # suggestions only, with stability
 ```
 
-**Data:** `data/` is not in the repo. It holds ESCO v1.2.1 as parquet files and the precomputed skill embeddings, built by the ingest step of the skill-linker project: `skills`, `texts`, `labels`, `occupations`, `occupation_skill_relations` `.parquet` + `embeddinggemma_en_labels_desc_e4d6efad9018.npy`. ESCO is published by the European Commission and free to reuse.
+**Data:** `data/` is not in the repo. It holds ESCO v1.2.1 as parquet files and the precomputed skill embeddings, built by the ingest step of the skill-linker project: `skills`, `texts`, `labels`, `occupations`, `occupation_skill_relations` `.parquet` + `embeddinggemma_en_labels_desc_e4d6efad9018.npy`. ESCO is published by the European Commission and free to reuse. This service uses the [ESCO classification](https://esco.ec.europa.eu/) of the European Commission.
 
 **Course files** are JSON: `{"Learning outcomes": "...", "Contents": "..."}`.
 
