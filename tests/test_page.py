@@ -10,16 +10,19 @@ from pathlib import Path
 
 import pytest
 
+from pt_spelling import NOT_PORTUGUESE
+
 PAGE = Path(__file__).parent.parent / "src/esco_agent/web/static/index.html"
 sync_api = pytest.importorskip("playwright.sync_api")
 
 
 @pytest.fixture(scope="module")
 def page():
+    pw = sync_api.sync_playwright().start()
     try:
-        pw = sync_api.sync_playwright().start()
         browser = pw.chromium.launch()
     except Exception as exc:          # no browser installed
+        pw.stop()                     # else its event loop stays running and later asyncio tests fail
         pytest.skip(f"Chromium not available: {exc}")
     pg = browser.new_page()
     # served from a made-up address: the page itself, and an error for every API call
@@ -378,8 +381,6 @@ def test_finish_names_the_skills_listed_before_starting(page, lang, heading):
 
 # spellings that are never Portuguese: ç before e or i, and common Spanish or Catalan
 # forms that slip into Portuguese text ("començar" for "começar")
-NOT_PORTUGUESE = (r"ç[eiéíêî]|\b(?:començ\w*|también|usted|habilidad\w*|competencia|ocupaciones|añadir"
-                  r"|contenido|aquí)\b")
 
 
 def test_the_portuguese_interface_has_no_non_portuguese_spellings(page):

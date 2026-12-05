@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 ROOT = Path(__file__).parent.parent
@@ -40,7 +42,10 @@ def test_the_tag_is_at_the_very_start_of_the_system_prompt_in_both_arms():
         assert sum("abc123" in m.content for m in msgs) == 1
 
 
+@pytest.mark.local
 def test_each_dev_course_page_splits_into_its_sections_and_has_a_search_topic():
+    if not COURSES:
+        pytest.skip("needs the 6 dev course pages in courses/ (not in git)")
     assert len(COURSES) == 6 and set(SEARCH) == set(COURSES)
     for course in COURSES:
         kept, _ = split_page(page_of(course))

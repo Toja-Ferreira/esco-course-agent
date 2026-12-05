@@ -1,0 +1,182 @@
+{
+ "course_name": "Genetics",
+ "chat": [
+  {
+   "role": "assistant",
+   "content": "Olá! Vamos escolher as competências ESCO de **Genetics**. Para começar, cole o texto da página da unidade curricular **em inglês**: a página inteira, ou só os **resultados de aprendizagem**."
+  },
+  {
+   "role": "assistant",
+   "content": "Usei objetivos, resultados de aprendizagem e conteúdos da página (deixei de fora requisitos, avaliação, métodos de ensino e bibliografia, que não descrevem competências). A ler a unidade curricular e a procurar competências…"
+  },
+  {
+   "role": "assistant",
+   "content": "Li a unidade curricular (Objectives, Learning outcomes, Contents) e encontrei 6 competências ESCO que o texto suporta:\n\n1. **genetics** - \"This course consists in a general introduction to modern genetics.\" (Objectives) | \"To get acquainted to fundamental concepts in genetics\" (Objectives)\n2. **molecular biology** - \"To understand cellular and molecular processes involved in transmission of genetic traits\" (Objectives) | \"To understand and use basic concepts in classical and molecular genetics.\" (Learning outcomes)\n3. **analyse experimental laboratory data** - \"To execute analytical procedures in genetics.\" (Learning outcomes) | \"To interpret experimental results.\" (Learning outcomes)\n4. **follow code of ethics for biomedical practices** - \"To act with responsibility and ethical sense in what concerns the use of knowledge in genetics.\" (Learning outcomes)\n5. **evolutionary biology** - \"Evolutionary genetics\" (Contents)\n6. **work in teams** - \"To work on a team and to communicate with others about relevant topics in genetics.\" (Learning outcomes)\n\nDiga-me quais quer manter (por exemplo \"manter 1, 2 e 4\") ou use os botões Manter / Remover na lista, pergunte \"porquê a número 3?\", ou pergunte \"há alguma coisa sobre …?\" para um tema que esperava ver."
+  },
+  {
+   "role": "assistant",
+   "content": "A pesquisa por «manipulate DNA» deu uma competência que o texto da UC suporta:\n\n**7. genetic engineering** [knowledge] - \"Manipulation of the genetic material of an organism using methods that insert new DNA into or remove heritable material from the genome.\"\n- \"To manipulate DNA and to analyze nucleotide sequences\" (Objectives)\n- \"To plan activities and procedures to manipulate DNA.\" (Learning outcomes)\n\nAs restantes sugestões da ESCO para este tema não têm relação com a UC (por exemplo, \"manipulate puppets\", \"manipulate plastic\", \"manipulate metal\", \"manipulate wicker material\", \"manipulate sails on vessels\").\n\nQuer manter a 7 na lista?"
+  },
+  {
+   "role": "assistant",
+   "content": "Com base nas 4 competências atualmente na lista (genetics, molecular biology, work in teams, genetic engineering), as ocupações ESCO mais relacionadas são:\n\n1. **geneticist** (2131) - genetics, molecular biology, genetic engineering\n2. **biochemist** (2131) - genetics, molecular biology\n3. **biology lecturer** (2310) - genetics, molecular biology\n4. **bioinformatics scientist** (2131) - genetics, molecular biology, genetic engineering\n5. **biomedical engineer** (2149) - genetics\n6. **biochemistry technician** (3141) - genetics\n7. **biology teacher secondary school** (2330) - genetics, molecular biology\n8. **bioengineer** (2149) - genetics\n\nSe quiser, posso ver o que uma destas ocupações exige e que a UC ainda não mostra (por exemplo \"o que falta para geneticist?\")."
+  },
+  {
+   "role": "assistant",
+   "content": "Para **geneticist** (53 competências essenciais), a lista atual cobre apenas **genetics** (1) e **genetic engineering** (7).\n\n**O texto da UC já mostra, mas não estão na lista** (pode adicioná-las):\n- 8. life sciences\n- 9. perform laboratory tests\n- 10. microbiology-bacteriology\n- 11. interact professionally in research and professional environments\n- 12. demonstrate disciplinary expertise\n- 13. genomics\n- 14. biotechnology\n- 15. scientific literature\n- 16. apply scientific methods\n- 17. conduct genome research\n- 18. laboratory techniques\n- 19. apply research ethics and scientific integrity principles in research activities\n- 20. biology\n- 21. evaluate genetic data\n- 22. scientific research methodology\n\n**O texto da UC não mostra** (exemplos): medical genetics, interpret pedigree charts, interpret laboratory data in medical genetics, decide on type of genetic testing, tissue cytogenetics, neoplasia, stem cells, perform scientific research, manage research data, write scientific publications, report analysis results, communicate with a non-scientific audience, entre outras.\n\nQuer que acrescente à lista as competências de 8 a 22? Ou prefere escolher algumas?"
+  },
+  {
+   "role": "assistant",
+   "content": "**ALTERAÇÃO SUGERIDA À UC** (a UC passaria a ensinar \"stem cells\"):\n\nO que acrescentar à UC, em Contents:\n- THEME VII. Stem cells and pluripotency: embryonic stem cells, induced pluripotent stem cells, and their differentiation potential\n- Practical activity: analysis of gene expression markers of pluripotency in stem cell cultures (e.g., by PCR or gel electrophoresis)\n- Seminar on the ethical and legal frameworks governing human embryonic stem cell research and its clinical applications\n\nTexto proposto para a página, em Contents (no fim):\n> \"THEME VII. Stem cells and pluripotency: the biological properties of human embryonic stem cells, their differentiation and genetic manipulation, and the ethical concerns and legal requirements that regulate their use in research and therapy.\"\n\nA verificação passou. Não posso avaliar se isto cabe na carga horária ou nos ECTS da UC - essa decisão é sua. Aceita, rejeita ou reescreve?"
+  },
+  {
+   "role": "assistant",
+   "content": "Alteração 1 aceite: o texto foi acrescentado a Contents e **stem cells** (23) está agora na lista.\n\nO texto aceite também suporta **24. bioethics**, que fica sugerida para a sua decisão. A lista tem agora: genetics (1), molecular biology (2), work in teams (6), genetic engineering (7) e stem cells (23)."
+  }
+ ],
+ "agent": {
+  "course": {
+   "Contents": "THEORETICAL CONTENTS\n\nTHEME I: Analysis of genetic transmission\n\nTHEME II. DNA and phenotype\n\nTHEME III. Nature of the genetic alteration\n\nTHEME IV. From genes to cellular processes\n\nTHEME V. Particularities of the prokaryotic genome\n\nTHEME VI. Evolutionary genetics\n\nPRACTICAL CONTENT\n\nTHEME I. Extraction of genomic DNA and plasmid DNA\n\nTHEME II. DNA Quantification and Digestion\n\nTHEME III. DNA amplification by PCR\n\nTHEME IV. Agarose gel electrophoresis\n\nTOPIC V. Mutagenesis - Ames Test"
+  },
+  "skills": [
+   {
+    "number": 1,
+    "uri": "http://data.europa.eu/esco/skill/54b2c5ea-4475-4bf5-a433-b0dc5442e691",
+    "label": "genetics"
+   },
+   {
+    "number": 2,
+    "uri": "http://data.europa.eu/esco/skill/8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+    "label": "molecular biology"
+   },
+   {
+    "number": 6,
+    "uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+    "label": "work in teams"
+   },
+   {
+    "number": 7,
+    "uri": "http://data.europa.eu/esco/skill/e3423f86-0e6b-4bec-a354-1d21fe8597b6",
+    "label": "genetic engineering"
+   },
+   {
+    "number": 23,
+    "uri": "http://data.europa.eu/esco/skill/7b85473a-d609-4da4-92b7-a66cfaa86302",
+    "label": "stem cells"
+   }
+  ],
+  "rejected": [
+   {
+    "number": 3,
+    "uri": "http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+    "label": "analyse experimental laboratory data"
+   },
+   {
+    "number": 4,
+    "uri": "http://data.europa.eu/esco/skill/e94712c3-6135-4f2d-a169-8b1b0760a741",
+    "label": "follow code of ethics for biomedical practices"
+   },
+   {
+    "number": 5,
+    "uri": "http://data.europa.eu/esco/skill/74b89bd4-3490-401b-8be0-f1324f062793",
+    "label": "evolutionary biology"
+   },
+   {
+    "number": 8,
+    "uri": "http://data.europa.eu/esco/skill/055192dc-f16c-4855-835d-19cac6ff20aa",
+    "label": "life sciences"
+   },
+   {
+    "number": 9,
+    "uri": "http://data.europa.eu/esco/skill/0b917c3e-e49f-40d9-8f95-3bc8e9c06fd2",
+    "label": "perform laboratory tests"
+   },
+   {
+    "number": 10,
+    "uri": "http://data.europa.eu/esco/skill/0bc42cda-a6f0-4cac-9b34-7911faba0bd4",
+    "label": "microbiology-bacteriology"
+   },
+   {
+    "number": 11,
+    "uri": "http://data.europa.eu/esco/skill/20a8fe89-d4eb-4698-8521-8881c13377e0",
+    "label": "interact professionally in research and professional environments"
+   },
+   {
+    "number": 12,
+    "uri": "http://data.europa.eu/esco/skill/4134622c-c3fb-4a41-beb6-6d58ba5107db",
+    "label": "demonstrate disciplinary expertise"
+   },
+   {
+    "number": 13,
+    "uri": "http://data.europa.eu/esco/skill/50431cf0-3b03-40fe-82aa-0b3a55ff7f9b",
+    "label": "genomics"
+   },
+   {
+    "number": 14,
+    "uri": "http://data.europa.eu/esco/skill/61bef658-d7f9-4759-b1b0-0f9cb3bc581a",
+    "label": "biotechnology"
+   },
+   {
+    "number": 15,
+    "uri": "http://data.europa.eu/esco/skill/74e49482-75e8-4637-bdb1-fff868d02f7a",
+    "label": "scientific literature"
+   },
+   {
+    "number": 16,
+    "uri": "http://data.europa.eu/esco/skill/7a34b3d9-bd3b-4f4e-a0f6-f97439901cb7",
+    "label": "apply scientific methods"
+   },
+   {
+    "number": 17,
+    "uri": "http://data.europa.eu/esco/skill/7abd0821-f3ba-4946-a79a-310edb85471f",
+    "label": "conduct genome research"
+   },
+   {
+    "number": 18,
+    "uri": "http://data.europa.eu/esco/skill/8259c2c0-2749-41e2-a4a8-4a64a76eab37",
+    "label": "laboratory techniques"
+   },
+   {
+    "number": 19,
+    "uri": "http://data.europa.eu/esco/skill/833289fa-3646-4010-9d9e-93ba8c9ef2d8",
+    "label": "apply research ethics and scientific integrity principles in research activities"
+   },
+   {
+    "number": 20,
+    "uri": "http://data.europa.eu/esco/skill/9433da85-70fa-4a25-8f96-71fa59dd1989",
+    "label": "biology"
+   },
+   {
+    "number": 21,
+    "uri": "http://data.europa.eu/esco/skill/e135f4ad-2eed-448c-8f39-beb44238177c",
+    "label": "evaluate genetic data"
+   },
+   {
+    "number": 22,
+    "uri": "http://data.europa.eu/esco/skill/ed3f3dba-3a35-4ed5-b113-67f4d10ef4c8",
+    "label": "scientific research methodology"
+   },
+   {
+    "number": 24,
+    "uri": "http://data.europa.eu/esco/skill/1d1b0108-3d56-45e2-bf0a-dca06a8ee5e3",
+    "label": "bioethics"
+   }
+  ],
+  "undecided": [],
+  "events": [
+   {
+    "type": "occupations",
+    "occupations": [
+     "6140be85-2d45-44b2-b0ba-412aadcead1e",
+     "6df6c5cb-c1a2-42c8-acd0-1ee5563c36c1",
+     "5fdfa822-c1ba-477e-87cc-3d742e59310d",
+     "68d973df-bf10-4bf7-9a1b-fbd9f604b9db",
+     "01ffb917-98dc-48c1-91ad-93c4104e791d",
+     "95324a4a-a5ea-4d89-8ede-4422ccb46a28",
+     "8d315e32-73f6-463d-a335-c200e0bac97d",
+     "f9433fdb-dde1-46cf-9e91-b49d243946a7"
+    ]
+   }
+  ]
+ }
+}

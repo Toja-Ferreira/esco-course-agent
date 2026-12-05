@@ -422,6 +422,7 @@ def show(title, results, capsys):
                   f"{r['per_call_timeouts']} per-call timeouts" + (f" ({r['why']})" if r["why"] else ""))
 
 
+@pytest.mark.slow
 def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
     """The default: the first turn to plan reranks all its phrases; the others,
     which could not finish within 90 s behind it, run whole on default."""
@@ -440,6 +441,7 @@ def test_three_concurrent_first_turns_all_or_nothing(monkeypatch, capsys):
             assert r["whole_text_ran"] == []                  # the whole text ran on default too
 
 
+@pytest.mark.slow
 def test_three_concurrent_first_turns_without_all_or_nothing(monkeypatch, capsys):
     """With all or nothing off: each turn starts reranking; one that cannot finish
     (90 s spent, or a call over its limit) is run again whole on default. No turn

@@ -116,9 +116,9 @@ def _genetics_state():
 
     from esco_agent import names
     from esco_core.linker import data_dir
-    session = Path.home() / "genetics_session.json"
-    if not session.exists() or not names.pt_names():
-        pytest.skip("needs ~/genetics_session.json and the ESCO data")
+    session = Path(__file__).parent / "fixtures" / "genetics_session.json"
+    if not names.pt_names():
+        pytest.skip("needs the ESCO data")
     d = json.loads(session.read_text(encoding="utf-8"))
     a = d["agent"]
     known = sorted((s for k in ("skills", "rejected", "undecided") for s in a[k]), key=lambda s: s["number"])
@@ -133,6 +133,7 @@ def _genetics_state():
     return state, replies, d["course_name"]
 
 
+@pytest.mark.data
 def test_every_esco_name_in_a_reply_is_in_the_session_language_genetics():
     from esco_agent.grounding import check_names
     state, replies, course = _genetics_state()

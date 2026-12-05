@@ -17,6 +17,8 @@ import pytest
 from parity_record import record
 
 from esco_core.linker import EMBEDDINGS_FILE, SkillLinker, data_dir
+
+pytestmark = [pytest.mark.data, pytest.mark.model]
 from esco_core.retrieval import clean
 
 REFERENCE = Path(__file__).parent / "reference" / "linker_3645d54f_en.json"

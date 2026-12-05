@@ -22,8 +22,8 @@ COURSE = ("Students design relational database schemas, apply normalisation and 
           "write SQL queries with joins and aggregation, and build small data "
           "pipelines in Python.")
 
-pytestmark = pytest.mark.skipif(not (data_dir() / EMBEDDINGS_FILE).exists(),
-                                reason=f"no data in {data_dir()}")
+pytestmark = [pytest.mark.data, pytest.mark.model,
+              pytest.mark.skipif(not (data_dir() / EMBEDDINGS_FILE).exists(), reason=f"no data in {data_dir()}")]
 
 
 def call(session, name, **args):

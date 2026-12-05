@@ -11,6 +11,8 @@ import pandas as pd
 import pytest
 
 from esco_core.linker import data_dir
+
+pytestmark = pytest.mark.data
 from esco_core.occupations import OccupationIndex
 
 # First row of occupation_skill_relations.parquet, as printed on 12 Nov 2026.

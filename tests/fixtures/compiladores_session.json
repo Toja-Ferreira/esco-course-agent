@@ -1,0 +1,7 @@
+{
+ "agent": {
+  "course": {
+   "Contents": "The course addresses theory of languages targeting the design of syntax-directed translators, focusing the construction of compilers using ANTLR4. It follows a summary of the course contents.\n\nIntroduction to the compilation process\n\nLanguage processors\nThe structure of a compiler\nLanguages\n\nBasic notions\nOperations on languages\nRepresentation and a taxonomy of languages\nLexical analysis\n\nThe role of the lexical analyser\nRegular expressions\nFinite automata: deterministic, non-deterministic and generalized\nRegular grammars\nEquivalence between regular expressions, finite automata and regular grammars\nSyntax analysis\n\nThe role of the parser\nContext free grammars\nDesigning a grammar\nTop-down parsing\nBottom-up parsing\nSyntax-directed translations\n\nAttibutes and semantic actions\nSyntax-directed definitions\nAbstract syntax trees\nSemantic analysis\nCode generation\n\nIntermediate-code generation"
+  }
+ }
+}

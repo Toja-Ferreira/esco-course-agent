@@ -24,6 +24,8 @@ import pytest
 from parity_record import record
 
 from esco_core.linker import EMBEDDINGS_FILE, NAMES_FILE, SkillLinker, data_dir
+
+pytestmark = [pytest.mark.data, pytest.mark.model]
 from esco_core.retrieval import clean
 
 REFERENCE = Path(__file__).parent / "reference" / "linker_35512d0_course_lines_top3.json"
@@ -70,6 +72,7 @@ def test_default_unchanged_by_loaded_extras(linker):
 
 
 @pytest.mark.gpu
+@pytest.mark.slow
 def test_course_lines_rerank_matches_linker(fixture):
     torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():

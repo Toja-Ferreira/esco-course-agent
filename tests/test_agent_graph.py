@@ -7,8 +7,8 @@ Skipped when data/ is missing. Run:  pytest tests/test_agent_graph.py -v -s
 import pytest
 from esco_core.linker import EMBEDDINGS_FILE, data_dir
 
-pytestmark = pytest.mark.skipif(not (data_dir() / EMBEDDINGS_FILE).exists(),
-                                reason=f"no data in {data_dir()}")
+pytestmark = [pytest.mark.data, pytest.mark.model,
+              pytest.mark.skipif(not (data_dir() / EMBEDDINGS_FILE).exists(), reason=f"no data in {data_dir()}")]
 import asyncio, json, os, re, sys
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_mcp_adapters.client import MultiServerMCPClient

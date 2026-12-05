@@ -586,6 +586,7 @@ def test_portuguese_sessions_show_esco_names_in_portuguese(monkeypatch):
     assert state["known"][0]["label"] == "genetics"
 
 
+@pytest.mark.data
 def test_portuguese_esco_names_come_from_the_esco_data():
     from esco_agent.names import pt_names
     names = pt_names()
@@ -757,7 +758,7 @@ def test_no_missed_topic_chip_for_a_topic_a_skill_on_the_list_covers():
 def test_the_portuguese_server_texts_have_no_non_portuguese_spellings():
     import re
 
-    from test_page import NOT_PORTUGUESE
+    from pt_spelling import NOT_PORTUGUESE
 
     from esco_agent.assistant import TEXT
     from esco_agent.web.app import CHIPS, REASON_WORDS, RETRY_FIRST_TURN
