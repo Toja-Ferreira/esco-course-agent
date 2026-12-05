@@ -471,6 +471,7 @@
       <div class="privacy" id="t-privacy"></div>
       <button class="btn" id="start" disabled></button>
     </div>
+    <p class="hint" id="t-esco-credit"></p>
   </div>
 </section>
 
@@ -531,6 +532,7 @@ const T = {
     expectedHint: "Pelas suas palavras, uma competência por campo. Escreva antes de ver qualquer sugestão (cerca de 10 minutos). O assistente não vê esta lista.",
     expectedAdd: "+ Adicionar competência", expectedPh: "ex.: programar em C", expectedRemove: "Remover",
     privacy: "A conversa e a forma como usa a ferramenta são registadas, para o estudo. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões.",
+    escoCredit: "Este serviço utiliza a classificação ESCO da Comissão Europeia.",
     start: "Continuar", send: "Enviar", finish: "Terminar",
     placeholder: "Escreva aqui…",
     list: "Lista de competências", readDefinition: "Antes de decidir, leia a definição ESCO: o nome da competência, sozinho, pode enganar.",
@@ -616,6 +618,7 @@ const T = {
     expectedHint: "In your own words, one skill per field. Write them before you see any suggestion (about 10 minutes). The assistant does not see this list.",
     expectedAdd: "+ Add a skill", expectedPh: "e.g. programming in C", expectedRemove: "Remove",
     privacy: "Your conversation and how you use the tool are recorded, for the study. Your email is not stored: only a code derived from it, to link your sessions.",
+    escoCredit: "This service uses the ESCO classification of the European Commission.",
     start: "Continue", send: "Send", finish: "Finish",
     placeholder: "Write here…",
     list: "Skill list", readDefinition: "Before deciding, read the ESCO definition: a skill's name alone can mislead.",
@@ -802,7 +805,7 @@ function applyLang() {
   $("expected-add").textContent = s.expectedAdd;
   document.querySelectorAll("#expected-list input").forEach(i => i.placeholder = s.expectedPh);
   document.querySelectorAll("#expected-list .row button").forEach(b => b.title = b.ariaLabel = s.expectedRemove);
-  $("t-privacy").textContent = s.privacy; $("start").textContent = s.start;
+  $("t-privacy").textContent = s.privacy; $("start").textContent = s.start; $("t-esco-credit").textContent = s.escoCredit;
   $("send").setAttribute("aria-label", s.send); $("send").title = s.send;
   $("finish").textContent = s.finish; $("help").textContent = s.help; $("box").placeholder = s.placeholder;
   $("t-login-title").textContent = s.loginTitle; $("t-login-lead").textContent = s.loginLead;

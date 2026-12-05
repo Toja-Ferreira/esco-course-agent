@@ -395,3 +395,11 @@ def test_the_portuguese_interface_has_no_non_portuguese_spellings(page):
     assert bad == []
     assert not re.search(NOT_PORTUGUESE, "Antes de começar", re.I)       # the right spelling passes
     assert re.search(NOT_PORTUGUESE, "Antes de començar", re.I)          # the typo is caught
+
+
+@pytest.mark.parametrize("lang,credit", [("pt", "Este serviço utiliza a classificação ESCO da Comissão Europeia."),
+                                         ("en", "This service uses the ESCO classification of the European Commission.")])
+def test_the_start_screen_credits_esco(page, lang, credit):
+    """ESCO's reuse terms ask services to publish this statement (esco.ec.europa.eu, FAQ)."""
+    assert page.evaluate("""l => { lang = l; applyLang();
+        return document.querySelector("#s1 #t-esco-credit").textContent; }""", lang) == credit
