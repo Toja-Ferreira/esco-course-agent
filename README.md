@@ -1,5 +1,7 @@
 # esco-course-agent
 
+[![CI](https://github.com/Toja-Ferreira/esco-course-agent/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Toja-Ferreira/esco-course-agent/actions/workflows/ci.yml)
+
 **A chat assistant that helps university teachers describe a course unit with [ESCO](https://esco.ec.europa.eu/) skills, and shows, sentence by sentence, why each skill fits.** The teacher pastes the course page; the assistant suggests ESCO skills, each with the course sentence that supports it; the teacher keeps or removes them in conversation, asks which occupations the course leads to and what it lacks for one, and gets proposed text for the course page, checked before it is shown.
 
 - **Why it needs tools:** asked directly, the same LLM gets the exact ESCO name right for only **19%** of the skills it lists [95% CI 9–29%] and never gives an ESCO identifier. With tools, every suggestion is a real ESCO entry with a sentence from the text, and, labelled by the author with a fixed rule, **87%** of the judge's suggestions are fully right and 4 of 93 wrong; two LLM raters, as checks, give 79–84% fully right (measured with the default linker and the previous judge prompt; the study runs on course_lines_rerank with the current prompt).
@@ -99,5 +101,5 @@ python -m esco_agent.suggest --course course.json --repeat 3   # suggestions onl
 - `src/esco_core/`: skill linker (hybrid BM25 + EmbeddingGemma, ported from the linker project and checked for identical rankings), occupation search, smoke test.
 - `src/esco_mcp/`: MCP server over the ESCO data.
 - `src/esco_agent/`: the assistant (`assistant.py`, LangGraph), suggestion pipeline and judge (`suggest.py`, `coverage.py`), grounding check, baseline and labelling scripts, and the web app (`web/`).
-- `tests/`: 78 tests; those needing `data/` are skipped without it. `pytest -q`.
+- `tests/`: `pytest -q`; the markers `data`, `model`, `gpu`, `local` and `slow` say what a test needs, and tests skip without it. What CI runs, and how to run it locally: `docs/ci.md`.
 - `docs/findings.md`: dated findings, decisions and every number above.
