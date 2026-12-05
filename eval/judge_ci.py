@@ -34,6 +34,17 @@ LABELS = (RES / "2026-11-26_labels_human.csv", RES / "2026-11-27_replay_new_unla
           RES / "2026-12-01_judge_batch_unlabelled.csv", RES / "2026-12-01_judge_prompt_unlabelled.csv")
 # docs/eval_ci_rule.md (bd748ad), summed over the 2 courses
 RIGHT_MIN, WRONG_OR_UNLABELLED_MAX = 32, 4
+BALANCE = "DeepSeek balance exhausted: top up or replace the key; not a regression."
+
+
+def balance_exhausted(exc: BaseException | None) -> bool:
+    """DeepSeek's 402 "Insufficient Balance" (api-docs.deepseek.com/quick_start/error_codes),
+    however deep in the exception chain."""
+    while exc is not None:
+        if getattr(exc, "status_code", None) == 402 or "insufficient balance" in str(exc).lower():
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
 
 
 def verdict(total: dict) -> tuple[bool, str]:
@@ -83,7 +94,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out")
     a = ap.parse_args()
-    out = asyncio.run(main())
+    try:
+        out = asyncio.run(main())
+    except Exception as exc:
+        if balance_exhausted(exc):
+            sys.exit(BALANCE)          # exit 1, with this message instead of a traceback
+        raise
     text = json.dumps(out, indent=1, ensure_ascii=False)
     if a.out:
         Path(a.out).write_text(text + "\n", encoding="utf-8")
