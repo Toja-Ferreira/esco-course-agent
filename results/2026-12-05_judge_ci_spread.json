@@ -1,0 +1,340 @@
+{
+ "made": "5 Dec 2026, laptop, python eval/judge_ci.py, 5 runs in a row (docs/eval_ci_rule.md)",
+ "runs": [
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "plurilingual-intercultural-education",
+     "candidates": 76,
+     "suggested": 17,
+     "right": 13,
+     "borderline": 2,
+     "wrong": 2,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "foster dialogue in society",
+      "demonstrate willingness to learn"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 1.8,
+     "cost_usd": 0.00207,
+     "calls": 3,
+     "input_tokens": 4484,
+     "output_tokens": 1544,
+     "cached_input_tokens": 3840
+    },
+    {
+     "course": "programming-fundamentals",
+     "candidates": 85,
+     "suggested": 24,
+     "right": 17,
+     "borderline": 5,
+     "wrong": 1,
+     "unlabelled": 1,
+     "wrong_skills": [
+      "semantics"
+     ],
+     "unlabelled_skills": [
+      "design application interfaces"
+     ],
+     "seconds": 1.8,
+     "cost_usd": 0.00244,
+     "calls": 3,
+     "input_tokens": 5162,
+     "output_tokens": 1873,
+     "cached_input_tokens": 4608
+    }
+   ],
+   "total": {
+    "right": 30,
+    "borderline": 7,
+    "wrong": 3,
+    "unlabelled": 1,
+    "suggested": 41,
+    "cost_usd": 0.00451
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "plurilingual-intercultural-education",
+     "candidates": 76,
+     "suggested": 17,
+     "right": 13,
+     "borderline": 2,
+     "wrong": 2,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "foster dialogue in society",
+      "demonstrate willingness to learn"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 1.8,
+     "cost_usd": 0.00207,
+     "calls": 3,
+     "input_tokens": 4484,
+     "output_tokens": 1547,
+     "cached_input_tokens": 3840
+    },
+    {
+     "course": "programming-fundamentals",
+     "candidates": 85,
+     "suggested": 23,
+     "right": 17,
+     "borderline": 5,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "semantics"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 2.0,
+     "cost_usd": 0.00237,
+     "calls": 3,
+     "input_tokens": 5162,
+     "output_tokens": 1814,
+     "cached_input_tokens": 4608
+    }
+   ],
+   "total": {
+    "right": 30,
+    "borderline": 7,
+    "wrong": 3,
+    "unlabelled": 0,
+    "suggested": 40,
+    "cost_usd": 0.00444
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "plurilingual-intercultural-education",
+     "candidates": 76,
+     "suggested": 17,
+     "right": 13,
+     "borderline": 2,
+     "wrong": 2,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "foster dialogue in society",
+      "demonstrate willingness to learn"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 1.7,
+     "cost_usd": 0.00208,
+     "calls": 3,
+     "input_tokens": 4484,
+     "output_tokens": 1550,
+     "cached_input_tokens": 3840
+    },
+    {
+     "course": "programming-fundamentals",
+     "candidates": 85,
+     "suggested": 22,
+     "right": 17,
+     "borderline": 4,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "semantics"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 2.0,
+     "cost_usd": 0.00242,
+     "calls": 3,
+     "input_tokens": 5162,
+     "output_tokens": 1857,
+     "cached_input_tokens": 4608
+    }
+   ],
+   "total": {
+    "right": 30,
+    "borderline": 6,
+    "wrong": 3,
+    "unlabelled": 0,
+    "suggested": 39,
+    "cost_usd": 0.0045
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "plurilingual-intercultural-education",
+     "candidates": 76,
+     "suggested": 17,
+     "right": 13,
+     "borderline": 2,
+     "wrong": 2,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "foster dialogue in society",
+      "demonstrate willingness to learn"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 1.7,
+     "cost_usd": 0.00208,
+     "calls": 3,
+     "input_tokens": 4484,
+     "output_tokens": 1550,
+     "cached_input_tokens": 3840
+    },
+    {
+     "course": "programming-fundamentals",
+     "candidates": 85,
+     "suggested": 22,
+     "right": 17,
+     "borderline": 4,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "semantics"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 2.0,
+     "cost_usd": 0.00241,
+     "calls": 3,
+     "input_tokens": 5162,
+     "output_tokens": 1845,
+     "cached_input_tokens": 4608
+    }
+   ],
+   "total": {
+    "right": 30,
+    "borderline": 6,
+    "wrong": 3,
+    "unlabelled": 0,
+    "suggested": 39,
+    "cost_usd": 0.00449
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "plurilingual-intercultural-education",
+     "candidates": 76,
+     "suggested": 16,
+     "right": 13,
+     "borderline": 2,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "demonstrate willingness to learn"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 1.8,
+     "cost_usd": 0.00206,
+     "calls": 3,
+     "input_tokens": 4484,
+     "output_tokens": 1536,
+     "cached_input_tokens": 3840
+    },
+    {
+     "course": "programming-fundamentals",
+     "candidates": 85,
+     "suggested": 23,
+     "right": 17,
+     "borderline": 5,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "semantics"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 1.9,
+     "cost_usd": 0.0024,
+     "calls": 3,
+     "input_tokens": 5162,
+     "output_tokens": 1838,
+     "cached_input_tokens": 4608
+    }
+   ],
+   "total": {
+    "right": 30,
+    "borderline": 7,
+    "wrong": 2,
+    "unlabelled": 0,
+    "suggested": 39,
+    "cost_usd": 0.00446
+   }
+  }
+ ],
+ "summary": {
+  "right": [
+   30,
+   30,
+   30,
+   30,
+   30
+  ],
+  "borderline": [
+   7,
+   7,
+   6,
+   6,
+   7
+  ],
+  "wrong": [
+   3,
+   3,
+   3,
+   3,
+   2
+  ],
+  "unlabelled": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "suggested": [
+   41,
+   40,
+   39,
+   39,
+   39
+  ],
+  "cost_usd": [
+   0.00451,
+   0.00444,
+   0.0045,
+   0.00449,
+   0.00446
+  ]
+ }
+}

@@ -6,7 +6,7 @@ data/
 .pytest_cache/
 results/sessions/
 results/.salt
-courses/
+/courses/
 *:Zone.Identifier
 demo/out/
 # linker profiles: model weights and indexes are copied in, never committed
