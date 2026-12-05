@@ -1,0 +1,800 @@
+{
+ "author_labels_dev_check": {
+  "original": {
+   "right_per_run": 86,
+   "borderline_per_run": 9.33,
+   "wrong_per_run": 4,
+   "precision_strict": 0.866,
+   "precision_strict_ci95": [
+    0.806,
+    0.905
+   ],
+   "unlabelled": 0
+  },
+  "final": {
+   "right_per_run": 112.33,
+   "borderline_per_run": 17.33,
+   "wrong_per_run": 4.67,
+   "precision_strict": 0.836,
+   "precision_strict_ci95": [
+    0.772,
+    0.902
+   ],
+   "unlabelled": 0
+  }
+ },
+ "labeller": "Claude (blind subagents, the 3 Dec rule); new rows: results/2026-12-05_overfit_labels_claude.csv",
+ "systems": {
+  "original": "default linker, judge prompt before abd4037 (dev: 2026-11-27_replay_k6_default.json; held-out: 2026-12-05_overfit_heldout_original.json)",
+  "final": "course_lines_rerank, production judge prompt (as in results/2026-12-03_final_scores.json)"
+ },
+ "cells": {
+  "final/dev": {
+   "per_run": [
+    {
+     "right": 75,
+     "borderline": 56,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 75,
+     "borderline": 57,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 75,
+     "borderline": 54,
+     "wrong": 3,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 75,
+   "borderline_per_run": 55.67,
+   "wrong_per_run": 3.67,
+   "precision_strict": 0.558,
+   "precision_strict_ci95": [
+    0.477,
+    0.625
+   ],
+   "precision_lenient": 0.973,
+   "precision_lenient_ci95": [
+    0.944,
+    0.993
+   ],
+   "by_course": {
+    "industrial-electronics": {
+     "kept_per_run": [
+      23,
+      23,
+      23
+     ],
+     "overlap": 1.0,
+     "precision_strict": 0.435,
+     "precision_lenient": 1.0
+    },
+    "maths-and-statistics": {
+     "kept_per_run": [
+      26,
+      26,
+      26
+     ],
+     "overlap": 1.0,
+     "precision_strict": 0.654,
+     "precision_lenient": 1.0
+    },
+    "molecular-cell-biology-labs": {
+     "kept_per_run": [
+      35,
+      35,
+      33
+     ],
+     "overlap": 0.925,
+     "precision_strict": 0.583,
+     "precision_lenient": 0.971
+    },
+    "plurilingual-intercultural-education": {
+     "kept_per_run": [
+      17,
+      17,
+      16
+     ],
+     "overlap": 0.961,
+     "precision_strict": 0.48,
+     "precision_lenient": 0.9
+    },
+    "programming-fundamentals": {
+     "kept_per_run": [
+      22,
+      23,
+      22
+     ],
+     "overlap": 0.971,
+     "precision_strict": 0.672,
+     "precision_lenient": 0.955
+    },
+    "tourism-economics": {
+     "kept_per_run": [
+      12,
+      12,
+      12
+     ],
+     "overlap": 1.0,
+     "precision_strict": 0.417,
+     "precision_lenient": 1.0
+    }
+   }
+  },
+  "final/held-out": {
+   "per_run": [
+    {
+     "right": 27,
+     "borderline": 68,
+     "wrong": 6,
+     "unlabelled": 0
+    },
+    {
+     "right": 26,
+     "borderline": 58,
+     "wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "right": 25,
+     "borderline": 56,
+     "wrong": 4,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 26,
+   "borderline_per_run": 60.67,
+   "wrong_per_run": 4.67,
+   "precision_strict": 0.285,
+   "precision_strict_ci95": [
+    0.2,
+    0.36
+   ],
+   "precision_lenient": 0.949,
+   "precision_lenient_ci95": [
+    0.89,
+    0.983
+   ],
+   "by_course": {
+    "energia-nos-edificios": {
+     "kept_per_run": [
+      33,
+      33,
+      32
+     ],
+     "overlap": 0.663,
+     "precision_strict": 0.276,
+     "precision_lenient": 0.959
+    },
+    "fundamentos-do-design": {
+     "kept_per_run": [
+      14,
+      11,
+      11
+     ],
+     "overlap": 0.708,
+     "precision_strict": 0.083,
+     "precision_lenient": 0.806
+    },
+    "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+     "kept_per_run": [
+      21,
+      13,
+      15
+     ],
+     "overlap": 0.486,
+     "precision_strict": 0.306,
+     "precision_lenient": 1.0
+    },
+    "legislacao-e-administracao-urbanistica": {
+     "kept_per_run": [
+      18,
+      18,
+      14
+     ],
+     "overlap": 0.667,
+     "precision_strict": 0.36,
+     "precision_lenient": 0.98
+    },
+    "metodologias-de-avaliacao-em-fisioterapia": {
+     "kept_per_run": [
+      5,
+      5,
+      5
+     ],
+     "overlap": 0.778,
+     "precision_strict": 0.2,
+     "precision_lenient": 0.933
+    },
+    "quimica-de-materiais-agro-florestais": {
+     "kept_per_run": [
+      10,
+      8,
+      8
+     ],
+     "overlap": 0.667,
+     "precision_strict": 0.462,
+     "precision_lenient": 0.962
+    }
+   }
+  },
+  "original/dev": {
+   "per_run": [
+    {
+     "right": 60,
+     "borderline": 34,
+     "wrong": 3,
+     "unlabelled": 0
+    },
+    {
+     "right": 60,
+     "borderline": 37,
+     "wrong": 3,
+     "unlabelled": 0
+    },
+    {
+     "right": 60,
+     "borderline": 37,
+     "wrong": 4,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 60,
+   "borderline_per_run": 36,
+   "wrong_per_run": 3.33,
+   "precision_strict": 0.604,
+   "precision_strict_ci95": [
+    0.47,
+    0.742
+   ],
+   "precision_lenient": 0.966,
+   "precision_lenient_ci95": [
+    0.944,
+    0.988
+   ],
+   "by_course": {
+    "industrial-electronics": {
+     "kept_per_run": [
+      19,
+      19,
+      21
+     ],
+     "overlap": 0.937,
+     "precision_strict": 0.458,
+     "precision_lenient": 0.949
+    },
+    "maths-and-statistics": {
+     "kept_per_run": [
+      21,
+      23,
+      21
+     ],
+     "overlap": 0.942,
+     "precision_strict": 0.692,
+     "precision_lenient": 1.0
+    },
+    "molecular-cell-biology-labs": {
+     "kept_per_run": [
+      22,
+      22,
+      22
+     ],
+     "overlap": 0.889,
+     "precision_strict": 0.591,
+     "precision_lenient": 0.955
+    },
+    "plurilingual-intercultural-education": {
+     "kept_per_run": [
+      14,
+      14,
+      13
+     ],
+     "overlap": 0.952,
+     "precision_strict": 0.366,
+     "precision_lenient": 0.927
+    },
+    "programming-fundamentals": {
+     "kept_per_run": [
+      16,
+      15,
+      15
+     ],
+     "overlap": 0.958,
+     "precision_strict": 0.913,
+     "precision_lenient": 1.0
+    },
+    "tourism-economics": {
+     "kept_per_run": [
+      5,
+      7,
+      9
+     ],
+     "overlap": 0.683,
+     "precision_strict": 0.571,
+     "precision_lenient": 0.952
+    }
+   }
+  },
+  "original/held-out": {
+   "per_run": [
+    {
+     "right": 21,
+     "borderline": 38,
+     "wrong": 7,
+     "unlabelled": 0
+    },
+    {
+     "right": 23,
+     "borderline": 37,
+     "wrong": 6,
+     "unlabelled": 0
+    },
+    {
+     "right": 22,
+     "borderline": 37,
+     "wrong": 5,
+     "unlabelled": 0
+    }
+   ],
+   "right_per_run": 22,
+   "borderline_per_run": 37.33,
+   "wrong_per_run": 6,
+   "precision_strict": 0.337,
+   "precision_strict_ci95": [
+    0.209,
+    0.442
+   ],
+   "precision_lenient": 0.908,
+   "precision_lenient_ci95": [
+    0.78,
+    0.983
+   ],
+   "by_course": {
+    "energia-nos-edificios": {
+     "kept_per_run": [
+      21,
+      23,
+      23
+     ],
+     "overlap": 0.763,
+     "precision_strict": 0.358,
+     "precision_lenient": 0.955
+    },
+    "fundamentos-do-design": {
+     "kept_per_run": [
+      13,
+      12,
+      13
+     ],
+     "overlap": 0.81,
+     "precision_strict": 0.079,
+     "precision_lenient": 0.658
+    },
+    "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+     "kept_per_run": [
+      7,
+      8,
+      8
+     ],
+     "overlap": 0.547,
+     "precision_strict": 0.435,
+     "precision_lenient": 0.957
+    },
+    "legislacao-e-administracao-urbanistica": {
+     "kept_per_run": [
+      11,
+      10,
+      10
+     ],
+     "overlap": 0.833,
+     "precision_strict": 0.484,
+     "precision_lenient": 0.968
+    },
+    "metodologias-de-avaliacao-em-fisioterapia": {
+     "kept_per_run": [
+      4,
+      4,
+      4
+     ],
+     "overlap": 1.0,
+     "precision_strict": 0.25,
+     "precision_lenient": 1.0
+    },
+    "quimica-de-materiais-agro-florestais": {
+     "kept_per_run": [
+      10,
+      9,
+      6
+     ],
+     "overlap": 0.568,
+     "precision_strict": 0.44,
+     "precision_lenient": 1.0
+    }
+   }
+  }
+ },
+ "held_out_without_largest": {
+  "final": {
+   "without": "energia-nos-edificios",
+   "precision_strict": 0.29,
+   "precision_strict_ci95": [
+    0.161,
+    0.386
+   ]
+  },
+  "original": {
+   "without": "energia-nos-edificios",
+   "precision_strict": 0.326,
+   "precision_strict_ci95": [
+    0.152,
+    0.459
+   ]
+  }
+ },
+ "reason_codes": {
+  "dev/industrial-electronics": {
+   "a": 1,
+   "b": 11,
+   "c": 0,
+   "d": 1,
+   "e": 0,
+   "f": 0
+  },
+  "dev/maths-and-statistics": {
+   "a": 4,
+   "b": 2,
+   "c": 1,
+   "d": 2,
+   "e": 0,
+   "f": 0
+  },
+  "dev/molecular-cell-biology-labs": {
+   "a": 1,
+   "b": 5,
+   "c": 0,
+   "d": 2,
+   "e": 1,
+   "f": 6
+  },
+  "dev/plurilingual-intercultural-education": {
+   "a": 3,
+   "b": 2,
+   "c": 0,
+   "d": 2,
+   "e": 0,
+   "f": 0
+  },
+  "dev/programming-fundamentals": {
+   "a": 0,
+   "b": 2,
+   "c": 2,
+   "d": 1,
+   "e": 0,
+   "f": 2
+  },
+  "dev/tourism-economics": {
+   "a": 2,
+   "b": 3,
+   "c": 2,
+   "d": 0,
+   "e": 0,
+   "f": 0
+  },
+  "held-out/energia-nos-edificios": {
+   "a": 16,
+   "b": 4,
+   "c": 1,
+   "d": 3,
+   "e": 2,
+   "f": 8
+  },
+  "held-out/fundamentos-do-design": {
+   "a": 7,
+   "b": 1,
+   "c": 1,
+   "d": 2,
+   "e": 4,
+   "f": 0
+  },
+  "held-out/historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+   "a": 12,
+   "b": 5,
+   "c": 0,
+   "d": 1,
+   "e": 2,
+   "f": 1
+  },
+  "held-out/legislacao-e-administracao-urbanistica": {
+   "a": 8,
+   "b": 3,
+   "c": 1,
+   "d": 1,
+   "e": 1,
+   "f": 2
+  },
+  "held-out/metodologias-de-avaliacao-em-fisioterapia": {
+   "a": 2,
+   "b": 2,
+   "c": 0,
+   "d": 0,
+   "e": 1,
+   "f": 0
+  },
+  "held-out/quimica-de-materiais-agro-florestais": {
+   "a": 2,
+   "b": 4,
+   "c": 0,
+   "d": 0,
+   "e": 1,
+   "f": 1
+  },
+  "held-out/all": {
+   "a": 47,
+   "b": 19,
+   "c": 3,
+   "d": 7,
+   "e": 11,
+   "f": 12
+  },
+  "dev/all": {
+   "a": 11,
+   "b": 25,
+   "c": 5,
+   "d": 8,
+   "e": 1,
+   "f": 8
+  },
+  "held-out/all borderline": {
+   "a": 47,
+   "b": 19,
+   "d": 7,
+   "f": 10,
+   "c": 3,
+   "e": 5
+  },
+  "held-out/all wrong": {
+   "e": 6,
+   "f": 2
+  }
+ },
+ "reason_code_meaning": {
+  "a": "only the topic is named, no student activity",
+  "b": "broader than the course shows",
+  "c": "narrower than, or a specific case of, the course",
+  "d": "generic or transversal",
+  "e": "different sense, shared words only",
+  "f": "other"
+ },
+ "course_properties": {
+  "industrial-electronics": {
+   "set": "dev",
+   "sentences": 26,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 15,
+   "bare_topic_lines": 12,
+   "bare_share": 0.8,
+   "suggestions_per_run_final": 23.0,
+   "suggestions_per_run_original": 19.7,
+   "borderline_share_final": 0.565,
+   "strict_final": 0.435,
+   "strict_original": 0.458,
+   "lenient_final": 1.0,
+   "lenient_original": 0.949
+  },
+  "maths-and-statistics": {
+   "set": "dev",
+   "sentences": 30,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 22,
+   "bare_topic_lines": 22,
+   "bare_share": 1.0,
+   "suggestions_per_run_final": 26.0,
+   "suggestions_per_run_original": 21.7,
+   "borderline_share_final": 0.346,
+   "strict_final": 0.654,
+   "strict_original": 0.692,
+   "lenient_final": 1.0,
+   "lenient_original": 1.0
+  },
+  "molecular-cell-biology-labs": {
+   "set": "dev",
+   "sentences": 27,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 9,
+   "bare_topic_lines": 4,
+   "bare_share": 0.44,
+   "suggestions_per_run_final": 34.3,
+   "suggestions_per_run_original": 22.0,
+   "borderline_share_final": 0.388,
+   "strict_final": 0.583,
+   "strict_original": 0.591,
+   "lenient_final": 0.971,
+   "lenient_original": 0.955
+  },
+  "plurilingual-intercultural-education": {
+   "set": "dev",
+   "sentences": 15,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 5,
+   "bare_topic_lines": 1,
+   "bare_share": 0.2,
+   "suggestions_per_run_final": 16.7,
+   "suggestions_per_run_original": 13.7,
+   "borderline_share_final": 0.42,
+   "strict_final": 0.48,
+   "strict_original": 0.366,
+   "lenient_final": 0.9,
+   "lenient_original": 0.927
+  },
+  "programming-fundamentals": {
+   "set": "dev",
+   "sentences": 26,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 16,
+   "bare_topic_lines": 16,
+   "bare_share": 1.0,
+   "suggestions_per_run_final": 22.3,
+   "suggestions_per_run_original": 15.3,
+   "borderline_share_final": 0.284,
+   "strict_final": 0.672,
+   "strict_original": 0.913,
+   "lenient_final": 0.955,
+   "lenient_original": 1.0
+  },
+  "tourism-economics": {
+   "set": "dev",
+   "sentences": 22,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 12,
+   "bare_topic_lines": 10,
+   "bare_share": 0.83,
+   "suggestions_per_run_final": 12.0,
+   "suggestions_per_run_original": 7.0,
+   "borderline_share_final": 0.583,
+   "strict_final": 0.417,
+   "strict_original": 0.571,
+   "lenient_final": 1.0,
+   "lenient_original": 0.952
+  },
+  "fundamentos-do-design": {
+   "set": "held-out",
+   "sentences": 9,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 6,
+   "bare_topic_lines": 5,
+   "bare_share": 0.83,
+   "suggestions_per_run_final": 12.0,
+   "suggestions_per_run_original": 12.7,
+   "borderline_share_final": 0.722,
+   "strict_final": 0.083,
+   "strict_original": 0.079,
+   "lenient_final": 0.806,
+   "lenient_original": 0.658
+  },
+  "legislacao-e-administracao-urbanistica": {
+   "set": "held-out",
+   "sentences": 13,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 5,
+   "bare_topic_lines": 1,
+   "bare_share": 0.2,
+   "suggestions_per_run_final": 16.7,
+   "suggestions_per_run_original": 10.3,
+   "borderline_share_final": 0.62,
+   "strict_final": 0.36,
+   "strict_original": 0.484,
+   "lenient_final": 0.98,
+   "lenient_original": 0.968
+  },
+  "quimica-de-materiais-agro-florestais": {
+   "set": "held-out",
+   "sentences": 16,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 10,
+   "bare_topic_lines": 10,
+   "bare_share": 1.0,
+   "suggestions_per_run_final": 8.7,
+   "suggestions_per_run_original": 8.3,
+   "borderline_share_final": 0.5,
+   "strict_final": 0.462,
+   "strict_original": 0.44,
+   "lenient_final": 0.962,
+   "lenient_original": 1.0
+  },
+  "metodologias-de-avaliacao-em-fisioterapia": {
+   "set": "held-out",
+   "sentences": 4,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 1,
+   "bare_topic_lines": 1,
+   "bare_share": 1.0,
+   "suggestions_per_run_final": 5.0,
+   "suggestions_per_run_original": 4.0,
+   "borderline_share_final": 0.733,
+   "strict_final": 0.2,
+   "strict_original": 0.25,
+   "lenient_final": 0.933,
+   "lenient_original": 1.0
+  },
+  "historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+   "set": "held-out",
+   "sentences": 11,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 5,
+   "bare_topic_lines": 2,
+   "bare_share": 0.4,
+   "suggestions_per_run_final": 16.3,
+   "suggestions_per_run_original": 7.7,
+   "borderline_share_final": 0.694,
+   "strict_final": 0.306,
+   "strict_original": 0.435,
+   "lenient_final": 1.0,
+   "lenient_original": 0.957
+  },
+  "energia-nos-edificios": {
+   "set": "held-out",
+   "sentences": 30,
+   "sections": [
+    "Learning outcomes",
+    "Contents"
+   ],
+   "contents_lines": 24,
+   "bare_topic_lines": 23,
+   "bare_share": 0.96,
+   "suggestions_per_run_final": 32.7,
+   "suggestions_per_run_original": 22.3,
+   "borderline_share_final": 0.684,
+   "strict_final": 0.276,
+   "strict_original": 0.358,
+   "lenient_final": 0.959,
+   "lenient_original": 0.955
+  }
+ },
+ "bare_topic_rule": "a Contents line of at most 8 words once numbering, bullets and parenthetical references are removed",
+ "spearman_over_12_courses": {
+  "bare_share vs strict_final": 0.12,
+  "bare_share vs borderline_share_final": -0.13,
+  "sentences vs strict_final": 0.61,
+  "sentences vs borderline_share_final": -0.67,
+  "suggestions_per_run_final vs strict_final": 0.48,
+  "suggestions_per_run_final vs borderline_share_final": -0.54
+ }
+}
