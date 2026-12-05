@@ -26,6 +26,7 @@ def test_metrics_and_bootstrap():
     assert 0 < lo <= m["mrr"] <= hi <= 1
 
 
+@pytest.mark.data
 def test_tfidf_rank_matches_the_assistants_search():
     if not (data_dir() / "occupations.parquet").exists():
         pytest.skip(f"no data in {data_dir()}")
@@ -43,6 +44,7 @@ def test_tfidf_rank_matches_the_assistants_search():
     assert set(res["scorers"]) == {"tfidf", "tfidf_min2", "overlap", "coverage"}
 
 
+@pytest.mark.data
 def test_the_min2_rule_never_ranks_the_target_lower():
     """The target lists every query skill (at least 2), so it always qualifies: only
     occupations matching one skill are removed above it."""

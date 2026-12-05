@@ -33,4 +33,10 @@ esco_agent = ["web/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["gpu: needs a CUDA GPU and the reranker weights; skips cleanly without them"]
+markers = [
+    "gpu: needs a CUDA GPU and the reranker weights; skips cleanly without them",
+    "data: needs the ESCO files in ESCO_DATA_DIR (default ./data); skips without them",
+    "model: needs the EmbeddingGemma weights (Hugging Face cache, or HF_TOKEN to download them)",
+    "local: needs files that are not in git (courses/); skips without them",
+    "slow: takes over 30 s without a GPU",
+]

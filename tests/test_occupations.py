@@ -11,6 +11,8 @@ import pandas as pd
 import pytest
 
 from esco_core.linker import data_dir
+
+pytestmark = pytest.mark.data
 from esco_core.occupations import OccupationIndex
 
 # First row of occupation_skill_relations.parquet, as printed on 12 Nov 2026.
@@ -78,6 +80,7 @@ def test_self_retrieval_full_essentials(index, relations):
     assert top3 >= 0.9
 
 
+@pytest.mark.model   # the linker encodes the course text
 def test_end_to_end_database_course(index):
     """Linker -> occupation search on a database course text."""
     from esco_core.linker import SkillLinker

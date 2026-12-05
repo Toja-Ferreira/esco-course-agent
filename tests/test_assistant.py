@@ -656,9 +656,7 @@ def test_find_skills_shows_the_topic_in_the_session_language_and_searches_in_eng
 
 def _contents(path):
     from pathlib import Path
-    f = Path.home() / path
-    if not f.exists():
-        pytest.skip(f"needs ~/{path}")
+    f = Path(__file__).parent / "fixtures" / path        # trimmed from the session files of 27 Nov and 1 Dec
     return json.loads(f.read_text(encoding="utf-8"))["agent"]["course"]["Contents"]
 
 
