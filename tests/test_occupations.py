@@ -80,6 +80,7 @@ def test_self_retrieval_full_essentials(index, relations):
     assert top3 >= 0.9
 
 
+@pytest.mark.model   # the linker encodes the course text
 def test_end_to_end_database_course(index):
     """Linker -> occupation search on a database course text."""
     from esco_core.linker import SkillLinker
