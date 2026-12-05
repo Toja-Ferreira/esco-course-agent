@@ -119,6 +119,79 @@ Add:
 Keep the salt with the sessions: without it, a teacher's sessions can no longer
 be linked to each other.
 
+## 7. Pre-study release on the VM (master after the pre-study merge, 5 Dec 2026)
+
+Run in order, in `<base-dir>/esco-course-agent`. `C` keeps both compose files in every
+command; with basic auth set, add `-u user:password` to each `curl`.
+
+```bash
+cd <base-dir>/esco-course-agent
+C="docker compose -f docker-compose.yml -f docker-compose.gpu.yml"
+```
+
+**1. Session guard.** No teacher in a session; run it again right before each restart:
+```bash
+find results/sessions -mmin -30 -type f | wc -l     # must print 0; if not, wait
+```
+
+**2. Pull, build and start** (both compose files):
+```bash
+git checkout master && git pull --ff-only
+git log --oneline -1                                # the pushed master commit
+sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d --build
+docker exec esco-assistant printenv ESCO_VERSION    # prints that commit
+```
+
+**3. Wait for the warm-up, then check health.** The port does not answer for about 45 s:
+```bash
+sleep 60
+curl -s 127.0.0.1:8090/api/health | python3 -m json.tool
+```
+Check that:
+- `warm_up` is `ok`;
+- `linker.server_profile` and `linker.active_profile` are `course_lines_rerank`;
+- `linker.fallback_reason` is null and `linker.unavailable` is `{}`;
+- `linker.rerank_mean_s` is set.
+
+If not, wait 30 s more and check again before looking further.
+
+**4. Stop the app, run parity and the timing in one-off containers, start again.** The
+tests and the timing each load their own reranker, and GPU 0 holds only one. Guard first:
+```bash
+find results/sessions -mmin -30 -type f | wc -l     # must print 0
+sudo $C stop
+sudo $C run --rm --no-deps \
+    -e PARITY_WRITE=1 -e PARITY_HOST=odyssey-server -v "$PWD/tests:/app/tests:ro" esco-assistant \
+    python -m pytest -q tests/test_parity.py tests/test_parity_profiles.py
+sudo $C run --rm --no-deps -v "$PWD/courses:/app/courses:ro" esco-assistant \
+    python -m esco_agent.first_turn_timing \
+      courses/industrial-electronics.json courses/maths-and-statistics.json courses/programming-fundamentals.json \
+      --profiles course_lines_rerank \
+      --out results/$(date +%F)_vm_first_turn_timing.json
+sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d
+sleep 60
+curl -s 127.0.0.1:8090/api/health | python3 -m json.tool   # the same checks as in 3
+```
+- Parity: all 8 pass, and `results/<date>_parity_odyssey-server.json` shows
+  course_lines_rerank exact ≥ 111 of 123 (119 on 30 Nov).
+- Timing: one first turn, then 3 at once, on course_lines_rerank. Read each session's
+  time, `ran` and `degraded`. It costs about 4 first turns of DeepSeek tokens.
+- `courses/` is not in the repo; copy the dev course files first, if they aren't on the VM.
+- Copy both result files to the laptop and commit them there.
+
+**5. One Portuguese session in POF.** Log in with your UA account → Assistente ESCO →
+Português. Paste a course page, go through the first answer and one more turn, and
+check that:
+- the first turn ends in about 40 s or less;
+- the reply is in European Portuguese, and the sentences it quotes are the page's;
+- the session file has `linker.turns[0].turn_profile` set to `course_lines_rerank` and
+  `linker.degraded` false:
+  ```bash
+  ls -t results/sessions/*.json | head -1 | xargs python3 -c "import json,sys; s=json.load(open(sys.argv[1])); print(s['linker']['turns'][0]['turn_profile'], s['linker']['degraded'])"
+  ```
+
+Delete that test session before the study starts.
+
 ## Later
 
 > **The linker runs on the GPU (since 30 Nov 2026; `deploy/LINKER_PROFILES.md`, step 9).**
