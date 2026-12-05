@@ -431,6 +431,17 @@ Labels and one-line reasons in results/2026-11-20_labels_claude.csv. 95% bootstr
   (`results/2026-11-20_labels.csv`, made with `PER_QUERY_K = 6`). The retriever-vs-retriever part
   does not use candidates per phrase: the bare linker's top 3 on each line.
 - Audit of this comparison and the changes it led to: `results/2026-11-26_comparison_audit.md`.
+- **How Claude's labels here were made.** The prompt shortened each ESCO definition to about
+  100 characters (90–110) and each evidence line to about 230 (220–240), under an earlier
+  wording of the rule. The labelling sheet itself has the full text. A later blind relabel of
+  the same 608 rows, with full definitions and one prompt (6 fresh Claude subagents,
+  `claude-uniform`, linker repo `esco-skill-linker`, branch course-lines, 500a168), agrees
+  with them on 0.83 of rows, κ 0.73. Its right-or-borderline share is 0.535 → 0.503. The
+  scores above use the original labels and were not recomputed. Copied from the linker repo
+  (course-lines at e90409f):
+  - `results/2026-11-26_linker_course_lines_eval.csv`: 1,713 rows, set `original 608` for
+    these; columns `claude-orig` and `claude-uniform`;
+  - `results/2026-11-26_linker_conditions_uniform.out`: the agreement and confusion table.
 - Files: `results/2026-11-26_tool_vs_linker.csv` (Gemini) and `_claude.csv` (Claude), key with the
   top-3 rule `results/2026-11-26_tool_vs_linker.top3.key.json`, scores
   `results/2026-11-26_tool_vs_linker_score_top3_{gemini,claude}.json`, coverage
