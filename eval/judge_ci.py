@@ -4,7 +4,7 @@ The judge only, as production runs it (suggest_skills, its prompt and batch size
 cached candidates of 1 Dec (results/2026-12-01_judge_batch_candidates.json) for 2 dev courses
 (pages in tests/fixtures/courses/), scored with the author's labels. Needs DEEPSEEK_API_KEY.
 
-    python eval/judge_ci.py [--out result.json]
+    python eval/judge_ci.py [--out result.json]     # exit 1 if the rule fails
 """
 
 from __future__ import annotations
@@ -27,11 +27,20 @@ from esco_agent import usage  # noqa: E402
 from esco_agent.suggest import load_sections, suggest_skills  # noqa: E402
 
 RES = ROOT / "results"
-COURSES = ("plurilingual-intercultural-education", "programming-fundamentals")
+COURSES = ("molecular-cell-biology-labs", "tourism-economics")
 PAGES = ROOT / "tests" / "fixtures" / "courses"
 CANDIDATES = RES / "2026-12-01_judge_batch_candidates.json"
 LABELS = (RES / "2026-11-26_labels_human.csv", RES / "2026-11-27_replay_new_unlabelled_v3.csv",
           RES / "2026-12-01_judge_batch_unlabelled.csv", RES / "2026-12-01_judge_prompt_unlabelled.csv")
+# docs/eval_ci_rule.md (bd748ad), summed over the 2 courses
+RIGHT_MIN, WRONG_OR_UNLABELLED_MAX = 32, 4
+
+
+def verdict(total: dict) -> tuple[bool, str]:
+    doubtful = total["wrong"] + total["unlabelled"]
+    ok = total["right"] >= RIGHT_MIN and doubtful <= WRONG_OR_UNLABELLED_MAX
+    return ok, (f"{'PASS' if ok else 'FAIL'}: right {total['right']} (needs >= {RIGHT_MIN}), wrong or unlabelled "
+                f"{doubtful} (needs <= {WRONG_OR_UNLABELLED_MAX}); docs/eval_ci_rule.md")
 
 
 def course_name(course: str) -> str:
@@ -78,6 +87,12 @@ if __name__ == "__main__":
     text = json.dumps(out, indent=1, ensure_ascii=False)
     if a.out:
         Path(a.out).write_text(text + "\n", encoding="utf-8")
+    for c in out["courses"]:
+        print(f"{c['course']}: right {c['right']}, borderline {c['borderline']}, wrong {c['wrong']} "
+              f"{c['wrong_skills']}, unlabelled {c['unlabelled']} {c['unlabelled_skills']}")
     t = out["total"]
-    print(f"right {t['right']}, borderline {t['borderline']}, wrong {t['wrong']}, unlabelled {t['unlabelled']}"
+    print(f"total: right {t['right']}, borderline {t['borderline']}, wrong {t['wrong']}, unlabelled {t['unlabelled']}"
           f" of {t['suggested']} suggested; US$ {t['cost_usd']}")
+    ok, line = verdict(t)
+    print(line)
+    sys.exit(0 if ok else 1)

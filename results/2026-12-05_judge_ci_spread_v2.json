@@ -1,0 +1,330 @@
+{
+ "made": "5 Dec 2026, laptop, python eval/judge_ci.py, 5 runs in a row, molecular-cell-biology-labs and tourism-economics (docs/eval_ci_rule.md, revised)",
+ "runs": [
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "molecular-cell-biology-labs",
+     "candidates": 86,
+     "suggested": 33,
+     "right": 27,
+     "borderline": 5,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "compile content"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 2.1,
+     "cost_usd": 0.00258,
+     "calls": 3,
+     "input_tokens": 5212,
+     "output_tokens": 1976,
+     "cached_input_tokens": 4608
+    },
+    {
+     "course": "tourism-economics",
+     "candidates": 57,
+     "suggested": 14,
+     "right": 10,
+     "borderline": 3,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "promote sustainability"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 1.8,
+     "cost_usd": 0.00159,
+     "calls": 2,
+     "input_tokens": 3221,
+     "output_tokens": 1212,
+     "cached_input_tokens": 2816
+    }
+   ],
+   "total": {
+    "right": 37,
+    "borderline": 8,
+    "wrong": 2,
+    "unlabelled": 0,
+    "suggested": 47,
+    "cost_usd": 0.00417
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "molecular-cell-biology-labs",
+     "candidates": 86,
+     "suggested": 35,
+     "right": 28,
+     "borderline": 6,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "compile content"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 2.0,
+     "cost_usd": 0.00257,
+     "calls": 3,
+     "input_tokens": 5212,
+     "output_tokens": 1965,
+     "cached_input_tokens": 4608
+    },
+    {
+     "course": "tourism-economics",
+     "candidates": 57,
+     "suggested": 14,
+     "right": 10,
+     "borderline": 3,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "promote sustainability"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 3.0,
+     "cost_usd": 0.00157,
+     "calls": 2,
+     "input_tokens": 3221,
+     "output_tokens": 1194,
+     "cached_input_tokens": 2816
+    }
+   ],
+   "total": {
+    "right": 38,
+    "borderline": 9,
+    "wrong": 2,
+    "unlabelled": 0,
+    "suggested": 49,
+    "cost_usd": 0.00414
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "molecular-cell-biology-labs",
+     "candidates": 86,
+     "suggested": 35,
+     "right": 28,
+     "borderline": 6,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "compile content"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 2.1,
+     "cost_usd": 0.00258,
+     "calls": 3,
+     "input_tokens": 5212,
+     "output_tokens": 1977,
+     "cached_input_tokens": 4608
+    },
+    {
+     "course": "tourism-economics",
+     "candidates": 57,
+     "suggested": 13,
+     "right": 10,
+     "borderline": 3,
+     "wrong": 0,
+     "unlabelled": 0,
+     "wrong_skills": [],
+     "unlabelled_skills": [],
+     "seconds": 1.9,
+     "cost_usd": 0.00159,
+     "calls": 2,
+     "input_tokens": 3221,
+     "output_tokens": 1207,
+     "cached_input_tokens": 2816
+    }
+   ],
+   "total": {
+    "right": 38,
+    "borderline": 9,
+    "wrong": 1,
+    "unlabelled": 0,
+    "suggested": 48,
+    "cost_usd": 0.00417
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "molecular-cell-biology-labs",
+     "candidates": 86,
+     "suggested": 36,
+     "right": 28,
+     "borderline": 6,
+     "wrong": 1,
+     "unlabelled": 1,
+     "wrong_skills": [
+      "compile content"
+     ],
+     "unlabelled_skills": [
+      "proteomics"
+     ],
+     "seconds": 2.0,
+     "cost_usd": 0.00258,
+     "calls": 3,
+     "input_tokens": 5212,
+     "output_tokens": 1976,
+     "cached_input_tokens": 4608
+    },
+    {
+     "course": "tourism-economics",
+     "candidates": 57,
+     "suggested": 10,
+     "right": 8,
+     "borderline": 2,
+     "wrong": 0,
+     "unlabelled": 0,
+     "wrong_skills": [],
+     "unlabelled_skills": [],
+     "seconds": 1.8,
+     "cost_usd": 0.00158,
+     "calls": 2,
+     "input_tokens": 3221,
+     "output_tokens": 1201,
+     "cached_input_tokens": 2816
+    }
+   ],
+   "total": {
+    "right": 36,
+    "borderline": 8,
+    "wrong": 1,
+    "unlabelled": 1,
+    "suggested": 46,
+    "cost_usd": 0.00416
+   }
+  },
+  {
+   "judge_model": "deepseek-chat",
+   "prices": {
+    "cached_input": 0.006,
+    "input": 0.3,
+    "output": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash, peak), as given by the author on 1 Dec 2026"
+   },
+   "courses": [
+    {
+     "course": "molecular-cell-biology-labs",
+     "candidates": 86,
+     "suggested": 35,
+     "right": 28,
+     "borderline": 6,
+     "wrong": 1,
+     "unlabelled": 0,
+     "wrong_skills": [
+      "compile content"
+     ],
+     "unlabelled_skills": [],
+     "seconds": 2.1,
+     "cost_usd": 0.00258,
+     "calls": 3,
+     "input_tokens": 5212,
+     "output_tokens": 1977,
+     "cached_input_tokens": 4608
+    },
+    {
+     "course": "tourism-economics",
+     "candidates": 57,
+     "suggested": 13,
+     "right": 10,
+     "borderline": 3,
+     "wrong": 0,
+     "unlabelled": 0,
+     "wrong_skills": [],
+     "unlabelled_skills": [],
+     "seconds": 1.6,
+     "cost_usd": 0.00158,
+     "calls": 2,
+     "input_tokens": 3221,
+     "output_tokens": 1201,
+     "cached_input_tokens": 2816
+    }
+   ],
+   "total": {
+    "right": 38,
+    "borderline": 9,
+    "wrong": 1,
+    "unlabelled": 0,
+    "suggested": 48,
+    "cost_usd": 0.00416
+   }
+  }
+ ],
+ "summary": {
+  "right": [
+   37,
+   38,
+   38,
+   36,
+   38
+  ],
+  "borderline": [
+   8,
+   9,
+   9,
+   8,
+   9
+  ],
+  "wrong": [
+   2,
+   2,
+   1,
+   1,
+   1
+  ],
+  "unlabelled": [
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "suggested": [
+   47,
+   49,
+   48,
+   46,
+   48
+  ],
+  "cost_usd": [
+   0.00417,
+   0.00414,
+   0.00417,
+   0.00416,
+   0.00416
+  ]
+ }
+}
