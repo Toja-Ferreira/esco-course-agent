@@ -6,6 +6,7 @@ reply in the chat and look at what the page draws. Skipped without Playwright's
 Chromium.
 """
 
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -403,3 +404,54 @@ def test_the_start_screen_credits_esco(page, lang, credit):
     """ESCO's reuse terms ask services to publish this statement (esco.ec.europa.eu, FAQ)."""
     assert page.evaluate("""l => { lang = l; applyLang();
         return document.querySelector("#s1 #t-esco-credit").textContent; }""", lang) == credit
+    # "ESCO" links to ESCO's site, in a new tab, and is the footer's only link
+    assert page.evaluate("""() => [...document.querySelectorAll("#t-esco-credit a")].map(a =>
+        [a.textContent, a.href, a.target, a.rel])""") == [
+        ["ESCO", "https://esco.ec.europa.eu/", "_blank", "noopener noreferrer"]]
+    # the questions about ESCO (familiarity) stay plain text
+    assert page.evaluate("""() => document.querySelectorAll("#s1 fieldset a").length""") == 0
+
+
+@contextmanager
+def pof_page(page, width: int, height: int):
+    """The start screen as teachers see it: inside POF (?embed=1), logged in."""
+    pg = page.context.browser.new_page(viewport={"width": width, "height": height})
+    pg.route("http://page.test/**", lambda route: route.fulfill(
+        json={"mode": "ua", "login_required": True, "logged_in": True, "allowed": True})
+        if route.request.url.endswith("/api/me") else route.fulfill(status=503, body="{}")
+        if "/api/" in route.request.url else route.fulfill(
+        body=PAGE.read_text(encoding="utf-8"), content_type="text/html"))
+    try:
+        pg.goto("http://page.test/?embed=1")
+        pg.wait_for_selector("#s1.on")
+        yield pg
+    finally:
+        pg.close()
+
+
+@pytest.mark.parametrize("width", [1366, 1536])
+def test_the_start_screen_fits_a_laptop_window(page, width):
+    """700 px high, with the 3 empty skill fields: Continuar and the footer show without scrolling."""
+    with pof_page(page, width, 700) as pg:
+        assert pg.evaluate("""() => document.querySelectorAll("#expected-list input").length""") == 3
+        bottoms = pg.evaluate("""() => ["start", "t-esco-credit"].map(id =>
+            document.getElementById(id).getBoundingClientRect().bottom)""")
+        assert max(bottoms) <= 700
+        assert pg.evaluate("document.documentElement.scrollHeight") <= 700
+
+
+def test_the_add_skill_button_is_readable_in_the_dark_theme(page):
+    """POF's dark theme: '+ Adicionar competência' keeps WCAG AA contrast (4.5:1) with its background."""
+    with pof_page(page, 1366, 700) as pg:
+        # measured after the switch's colour transition (.btn animates its background) has ended
+        fg, bg, ratio = pg.evaluate("""async () => {
+            document.body.classList.add("dark");
+            await Promise.all(document.getAnimations().map(a => a.finished));
+            const s = getComputedStyle(document.getElementById("expected-add"));
+            const lum = c => { const [r, g, b] = c.match(/[\\d.]+/g).slice(0, 3).map(v => { v /= 255;
+                return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+                return .2126 * r + .7152 * g + .0722 * b; };
+            const [hi, lo] = [lum(s.color), lum(s.backgroundColor)].sort((x, y) => y - x);
+            return [s.color, s.backgroundColor, (hi + .05) / (lo + .05)]; }""")
+        assert fg != bg
+        assert ratio >= 4.5, (fg, bg, ratio)
