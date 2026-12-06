@@ -92,6 +92,29 @@
   .dialog h3 { margin: 14px 22px 2px; font-size: 15px; }
   .row { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 24px; }
   .privacy { color: var(--grey-3); font-size: 12.5px; }
+  /* the start screen fits a laptop window (650 px high or more) without scrolling: the
+     steps are folded under "How it works" (also in the Help dialog), and on wide screens
+     the introduction sits beside the form */
+  .card.start { margin: 16px auto; padding: 22px 32px; }
+  .card.start .lead { margin-bottom: 10px; }
+  .card.start fieldset.choice { margin-top: 12px; }
+  .card.start label.field { margin: 10px 0 4px; }
+  .card.start .row { margin-top: 10px; }
+  .card.start #expected-list { gap: 4px; margin-bottom: 6px; }
+  .how-steps summary { cursor: pointer; font-weight: 600; color: var(--grey-2); width: fit-content; }
+  .how-steps .how { margin: 8px 0 0; }
+  @media (min-width: 1000px) {
+    .card.start { max-width: 1040px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+                  column-gap: 48px; align-items: start; }
+    .card.start .form-side > fieldset.choice:first-child { margin-top: 0; }
+  }
+  /* ESCO's attribution: one line, wrapping only on narrow screens */
+  #t-esco-credit { margin: 8px 0 0; }
+  @media (min-width: 640px) { #t-esco-credit { white-space: nowrap; } }
+  #t-esco-credit a { color: inherit; text-underline-offset: 2px; }
+  #t-esco-credit a:hover { color: var(--text); }
+  /* the text colour, not lime: lime on white is too faint for a focus ring */
+  #t-esco-credit a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 2px; }
 
   /* --- screen 2 --- */
   /* The chat screen fills the window: the chat scrolls, the list stays in view. */
@@ -371,10 +394,12 @@
   /* larger text, in line with POF's pages */
   body.embed { font-size: 17px; line-height: 1.55; }
   body.embed .eyebrow { font-size: 13px; }
-  body.embed .embedbar h1 { font-size: 36px; line-height: 42px; }
-  body.embed { --bar: 116px; }
+  body.embed .embedbar h1 { font-size: 28px; line-height: 34px; }
+  body.embed { --bar: 88px; }
   body.embed .card { padding: 36px 40px; }
+  body.embed .card.start { margin-top: 16px; margin-bottom: 16px; padding: 22px 32px; }
   body.embed .card h1 { font-size: 30px; }
+  body.embed .card.start h1 { font-size: 26px; }
   #expected-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
   #expected-list .row { display: flex; gap: 6px; align-items: center; justify-content: flex-start; margin: 0; }
   #expected-list .row .num { width: 22px; text-align: right; color: var(--grey-3); font-size: 13px; }
@@ -441,7 +466,8 @@
 
 <!-- 1. before you start -->
 <section class="screen" id="s1">
-  <div class="card">
+  <div class="card start">
+    <div class="intro">
     <div class="row" style="margin-top:0">
       <h1 id="t-s1-title"></h1>
       <div class="langs" id="langs">
@@ -449,7 +475,9 @@
       </div>
     </div>
     <p class="lead" id="t-s1-lead"></p>
-    <ol class="how" id="t-s1-steps"></ol>
+    <details class="how-steps"><summary id="t-how"></summary><ol class="how" id="t-s1-steps"></ol></details>
+    </div>
+    <div class="form-side">
     <div id="email-block"><label class="field" for="email"><span id="t-email"></span></label>
     <input type="email" id="email" autocomplete="email"></div>
     <fieldset class="choice"><legend id="t-esco-used"></legend>
@@ -472,6 +500,7 @@
       <button class="btn" id="start" disabled></button>
     </div>
     <p class="hint" id="t-esco-credit"></p>
+    </div>
   </div>
 </section>
 
@@ -509,7 +538,7 @@
 <script>
 const T = {
   pt: {
-    title: "Assistente de competências", eyebrow: "Estudo · Competências ESCO", s1Title: "Antes de começar",
+    title: "Assistente de competências", eyebrow: "Estudo · Competências ESCO", s1Title: "Antes de começar", how: "Como funciona",
     loginTitle: "Assistente de competências ESCO", loginBtn: "Entrar com a conta da Universidade de Aveiro",
     loginLead: "Para participar, entre com as credenciais da Universidade de Aveiro. O seu email não é guardado: apenas um código derivado dele.",
     logout: "Sair", hello: n => `Olá, ${n}`, backToPof: "Voltar ao POF",
@@ -595,7 +624,7 @@ const T = {
     you: "Eu", assistant: "Assistente",
   },
   en: {
-    title: "Skill assistant", eyebrow: "Study · ESCO skills", s1Title: "Before you start",
+    title: "Skill assistant", eyebrow: "Study · ESCO skills", s1Title: "Before you start", how: "How it works",
     loginTitle: "ESCO skill assistant", loginBtn: "Sign in with your University of Aveiro account",
     loginLead: "To take part, sign in with your University of Aveiro credentials. Your email is not stored: only a code derived from it.",
     logout: "Sign out", hello: n => `Hello, ${n}`, backToPof: "Back to POF",
@@ -799,13 +828,14 @@ function applyLang() {
   document.documentElement.lang = lang;
   const s = t();
   $("t-title").textContent = s.title; $("t-eyebrow").textContent = s.eyebrow; $("t-embed-title").textContent = s.title; $("t-s1-title").textContent = s.s1Title; $("t-s1-lead").textContent = s.s1Lead;
+  $("t-how").textContent = s.how;
   $("t-s1-steps").innerHTML = s.s1Steps.map(x => `<li>${x}</li>`).join("");   // fixed text, not user input
   $("t-email").textContent = s.email; $("t-uc-name").textContent = s.ucName;
   for (const k of ["Used", "No", "Yes", "Level", "Low", "Medium", "High"]) $(`t-esco-${k.toLowerCase()}`).textContent = s[`esco${k}`]; $("uc-name").placeholder = s.ucNamePh; $("t-expected").textContent = s.expected; $("t-expected-hint").textContent = s.expectedHint;
   $("expected-add").textContent = s.expectedAdd;
   document.querySelectorAll("#expected-list input").forEach(i => i.placeholder = s.expectedPh);
   document.querySelectorAll("#expected-list .row button").forEach(b => b.title = b.ariaLabel = s.expectedRemove);
-  $("t-privacy").textContent = s.privacy; $("start").textContent = s.start; $("t-esco-credit").textContent = s.escoCredit;
+  $("t-privacy").textContent = s.privacy; $("start").textContent = s.start; escoCredit(s.escoCredit);
   $("send").setAttribute("aria-label", s.send); $("send").title = s.send;
   $("finish").textContent = s.finish; $("help").textContent = s.help; $("box").placeholder = s.placeholder;
   $("t-login-title").textContent = s.loginTitle; $("t-login-lead").textContent = s.loginLead;
@@ -865,6 +895,15 @@ function addExpected(focus = true) {
 }
 $("expected-add").addEventListener("click", () => addExpected());
 for (let i = 0; i < 3; i++) addExpected(false);
+
+// The attribution's wording as it is, with "ESCO" linked to ESCO's site (a new tab: the
+// teacher's answers on this page stay where they are)
+function escoCredit(text) {
+  const [before, ...after] = text.split("ESCO");
+  const a = document.createElement("a");
+  a.href = "https://esco.ec.europa.eu/"; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "ESCO";
+  $("t-esco-credit").replaceChildren(before, a, after.join("ESCO"));
+}
 
 // "Have you used ESCO before?" -> none, or low / medium / high
 function familiarity() {
