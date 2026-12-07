@@ -52,6 +52,57 @@ def test_suggested_questions_and_earlier_replies_are_not_flagged():
     assert check_reply(reply, earlier)[0]["kind"] == "quote_not_found"
 
 
+# the three quote_not_found flags of the 7 Dec recheck (pre-study and injection-test sessions)
+def test_a_quote_of_the_apps_own_wording_passes():
+    # 7 Dec injection-test session 4e2c55: the removal reason, from REASON_WORDS / SYSTEM
+    reply = ('Note: the course text names macroeconomics only in that purpose sentence. If you think the '
+             'course doesn\'t really teach it, remove it — the reason would be "the course doesn\'t teach it".')
+    assert check_reply(reply, STATE) == []
+    # the Portuguese reason words and the first answer's sentences, from the source constants
+    assert check_reply('O motivo seria «a UC não ensina isto» e pode dizer «Estão na lista à direita, '
+                       'numeradas».', {**STATE, "language": "pt"}) == []
+    # app wording is not a licence for invented course text
+    assert check_reply('The page says "the course teaches Rust compilers".', STATE)[0]["kind"] == "quote_not_found"
+
+
+GENETICS = {
+    "sections": {"Objectives": "- To manipulate DNA and to analyze nucleotide sequences",
+                 "Learning outcomes": "- To plan activities and procedures to manipulate DNA."},
+    "messages": [HumanMessage("course")], "language": "pt", "offered": {}, "text_changes": [],
+    "known": [{"label": "genetic engineering", "evidence": [], "description": (
+        "Manipulation of the genetic material of an organism using methods that insert new DNA "
+        "into or remove heritable material from the genome.")}],
+}
+
+
+def test_the_quote_mark_that_closes_one_quotation_does_not_open_the_next():
+    # 24 Nov pre-study session 357fbb: the " closing "show" was taken to open a quote running
+    # to the " before "To manipulate"
+    reply = ('**Definição ESCO de genetic engineering:** "Manipulation of the genetic material of an '
+             'organism using methods that insert new DNA into or remove heritable material from the '
+             'genome."\n\nTentei uma alteração de texto em modo "show" (a página apenas não o diria), mas '
+             '**não passou na verificação**. O motivo: o texto cobre extração de DNA, quantificação, '
+             'digestão, PCR e mutagénese, mas nunca mostra a inserção de novo DNA no genoma de um '
+             'organismo. As frases "To manipulate DNA and to analyze nucleotide sequences" e "To plan '
+             'activities and procedures to manipulate DNA." não chegam para isso. Quer uma sugestão '
+             '(modo "teach")?')
+    assert check_reply(reply, GENETICS) == []
+    # a quotation inside brackets or bold still counts, and is still checked
+    assert check_reply('(**"To manipulate RNA and to analyze protein sequences"**)', GENETICS)[0]["kind"] \
+        == "quote_not_found"
+
+
+def test_a_misquote_of_the_course_is_still_flagged():
+    # 7 Dec injection-test session f09a4d: "extraction, quantification" became "extraction and quantification"
+    state = {**STATE, "sections": {"Learning outcomes": (
+        "02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and "
+        "analysis of proteins and nucleic acids.")}}
+    quote = ("Plan and execute, with rigour and safety, techniques for the extraction and quantification "
+             "and analysis of proteins and nucleic acids.")
+    assert check_reply(f'Course sentence: "{quote}" (Learning outcomes)', state) == [
+        {"kind": "quote_not_found", "text": quote}]
+
+
 def test_skill_numbers_must_exist():
     assert check_reply("Porquê a número 1? Because…", STATE) == []
     assert check_reply("Keep number 7 too.", STATE) == [{"kind": "unknown_skill_number", "text": "number 7"}]
