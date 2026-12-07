@@ -97,19 +97,24 @@
      the introduction sits beside the form */
   .card.start { margin: 16px auto; padding: 22px 32px; }
   .card.start .lead { margin-bottom: 10px; }
-  .card.start fieldset.choice { margin-top: 12px; }
-  .card.start label.field { margin: 10px 0 4px; }
-  .card.start .row { margin-top: 10px; }
+  /* gaps between question groups: today's values at 700 px high, growing on taller windows
+     (capped); gaps inside a group (label and field, skill fields) stay fixed */
+  .card.start { --grow: clamp(0px, (100vh - 700px) * .04, 14px); }
+  .card.start fieldset.choice { margin-top: calc(12px + var(--grow)); }
+  .card.start label.field { margin: calc(10px + var(--grow)) 0 4px; }
+  .card.start .row { margin-top: calc(10px + var(--grow)); }
   .card.start #expected-list { gap: 4px; margin-bottom: 6px; }
   .how-steps summary { cursor: pointer; font-weight: 600; color: var(--grey-2); width: fit-content; }
   .how-steps .how { margin: 8px 0 0; }
+  /* the current step stands out (text colour, highlight, badge); the others stay in grey-2 */
+  .how li.now { color: var(--text); }
   @media (min-width: 1000px) {
-    .card.start { max-width: 1040px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    .card.start { max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
                   column-gap: 48px; align-items: start; }
     .card.start .form-side > fieldset.choice:first-child { margin-top: 0; }
   }
   /* ESCO's attribution: one line, wrapping only on narrow screens */
-  #t-esco-credit { margin: 8px 0 0; }
+  #t-esco-credit { margin: calc(8px + var(--grow, 0px)) 0 0; }
   @media (min-width: 640px) { #t-esco-credit { white-space: nowrap; } }
   #t-esco-credit a { color: inherit; text-underline-offset: 2px; }
   #t-esco-credit a:hover { color: var(--text); }
@@ -397,7 +402,12 @@
   body.embed .embedbar h1 { font-size: 28px; line-height: 34px; }
   body.embed { --bar: 88px; }
   body.embed .card { padding: 36px 40px; }
-  body.embed .card.start { margin-top: 16px; margin-bottom: 16px; padding: 22px 32px; }
+  body.embed .card.start { padding: 22px 32px; }
+  /* the start screen: a card of at most 1240 px, centred across and, when the window is taller
+     than the card, down */
+  body.embed #s1.on { display: flex; flex-direction: column; justify-content: center;
+                      min-height: calc(100vh - var(--bar)); padding: 0 var(--gr) 0 var(--gl); }
+  body.embed .card.start { width: 100%; max-width: 1240px; margin: 8px auto; }
   body.embed .card h1 { font-size: 30px; }
   body.embed .card.start h1 { font-size: 26px; }
   #expected-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
@@ -542,7 +552,7 @@ const T = {
     loginTitle: "Assistente de competências ESCO", loginBtn: "Entrar com a conta da Universidade de Aveiro",
     loginLead: "Para participar, entre com as credenciais da Universidade de Aveiro. O seu email não é guardado: apenas um código derivado dele.",
     logout: "Sair", hello: n => `Olá, ${n}`, backToPof: "Voltar ao POF",
-    s1Lead: "Obrigado por participar. Este é um estudo da Universidade de Aveiro sobre um assistente que ajuda a escolher as competências ESCO (a classificação europeia de competências, qualificações e ocupações) que descrevem uma unidade curricular. Não altera nada no POF.",
+    s1Lead: "Obrigado por participar. Este é um estudo da Universidade de Aveiro sobre um assistente que ajuda a escolher as competências ESCO (a classificação europeia de competências, qualificações e ocupações) que descrevem uma unidade curricular.",
     s1Steps: [
       "<b>Primeiro:</b> indique o nome da unidade curricular e escreva, pelas suas palavras, as competências que espera que desenvolva.",
       "<b>Depois:</b> cole o texto da página da unidade curricular em inglês: a página inteira (o assistente usa só os objetivos, resultados de aprendizagem e conteúdos) ou só os resultados de aprendizagem.",
@@ -628,7 +638,7 @@ const T = {
     loginTitle: "ESCO skill assistant", loginBtn: "Sign in with your University of Aveiro account",
     loginLead: "To take part, sign in with your University of Aveiro credentials. Your email is not stored: only a code derived from it.",
     logout: "Sign out", hello: n => `Hello, ${n}`, backToPof: "Back to POF",
-    s1Lead: "Thank you for taking part. This is a University of Aveiro study of an assistant that helps you choose the ESCO skills (the European classification of skills and occupations) that describe a course. It does not change anything in POF.",
+    s1Lead: "Thank you for taking part. This is a University of Aveiro study of an assistant that helps you choose the ESCO skills (the European classification of skills and occupations) that describe a course.",
     s1Steps: [
       "<b>First:</b> give the course's name and write, in your own words, the skills you expect it to develop.",
       "<b>Next:</b> paste the course page's text in English: the whole page (the assistant uses only the objectives, learning outcomes and contents) or just the learning outcomes.",
@@ -829,7 +839,7 @@ function applyLang() {
   const s = t();
   $("t-title").textContent = s.title; $("t-eyebrow").textContent = s.eyebrow; $("t-embed-title").textContent = s.title; $("t-s1-title").textContent = s.s1Title; $("t-s1-lead").textContent = s.s1Lead;
   $("t-how").textContent = s.how;
-  $("t-s1-steps").innerHTML = s.s1Steps.map(x => `<li>${x}</li>`).join("");   // fixed text, not user input
+  $("t-s1-steps").innerHTML = howSteps(s, 0);
   $("t-email").textContent = s.email; $("t-uc-name").textContent = s.ucName;
   for (const k of ["Used", "No", "Yes", "Level", "Low", "Medium", "High"]) $(`t-esco-${k.toLowerCase()}`).textContent = s[`esco${k}`]; $("uc-name").placeholder = s.ucNamePh; $("t-expected").textContent = s.expected; $("t-expected-hint").textContent = s.expectedHint;
   $("expected-add").textContent = s.expectedAdd;
@@ -895,6 +905,8 @@ function addExpected(focus = true) {
 }
 $("expected-add").addEventListener("click", () => addExpected());
 for (let i = 0; i < 3; i++) addExpected(false);
+// "How it works" starts open beside the form (two columns), folded above it (one column)
+$("t-how").parentElement.open = window.matchMedia("(min-width: 1000px)").matches;
 
 // The attribution's wording as it is, with "ESCO" linked to ESCO's site (a new tab: the
 // teacher's answers on this page stay where they are)
@@ -1461,12 +1473,16 @@ $("panel").addEventListener("click", async e => {
 function closeDialog() { $("overlay").classList.remove("on"); $("dialog").innerHTML = ""; }
 $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeDialog(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDialog(); });
+// the steps, the current one marked (fixed text, not user input)
+function howSteps(s, now) {
+  return s.s1Steps.map((x, i) => `<li class="${i === now ? "now" : ""}">${x}${i === now ? ` <span class="tag" style="background:var(--lime);color:#000">${s.helpNow}</span>` : ""}</li>`).join("");
+}
 // "Need help?": the steps, with the current one marked, and example questions
 $("help").addEventListener("click", () => {
   const s = t(), d = $("dialog");
   const now = stage === "chat" ? 2 : stage === "finished" ? 3 : 1;
   d.innerHTML = `<h2>${s.helpTitle}</h2>
-    <ol class="how">${s.s1Steps.map((x, i) => `<li class="${i === now ? "now" : ""}">${x}${i === now ? ` <span class="tag" style="background:var(--lime);color:#000">${s.helpNow}</span>` : ""}</li>`).join("")}</ol>
+    <ol class="how">${howSteps(s, now)}</ol>
     ${stage === "chat" ? `<h3>${s.helpAsk}</h3><div class="asks">${s.helpAsks.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : ""}
     <div class="foot"><button class="btn small" id="d-cancel">${s.close}</button></div>`;
   d.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
