@@ -8,7 +8,8 @@ each reply against what the session actually contains:
   - every quotation of four or more words must appear (ignoring case, spacing
     and punctuation at the ends) in the course text, a tool result, the
     session's skills (their ESCO definitions in English and in the session's
-    language) and text changes, the teacher's own messages, or the
+    language) and text changes, the teacher's own messages, the app's own wording
+    (system prompt, tool descriptions, first answer, removal reasons), or the
     assistant's earlier replies (with their own quotations removed, so an
     unsupported quote cannot become supported by being repeated); a quote
     shortened with "…" is checked piece by piece;
@@ -30,13 +31,18 @@ share of flagged replies is a reported number.
 
 from __future__ import annotations
 
+import functools
 import re
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 from esco_agent import names
 
-QUOTE = re.compile(r'"([^"\n]{12,})"|“([^”\n]{12,})”|«([^»\n]{12,})»')
+# a straight " opens a quote only at the start of a word (start, space, opening bracket,
+# markdown emphasis) and closes one only at the end of a word, so the " that closes one
+# quotation cannot open the next ('"show" (…), mas … "To manipulate', 24 Nov session)
+QUOTE = re.compile(r'(?<![^\s(\[{*_\'‘])"([^"\n]{12,})"(?![^\s.,;:!?)\]}*_\'’…—–-])'
+                   r'|“([^”\n]{12,})”|«([^»\n]{12,})»')
 NUMBER = re.compile(r"\b(?:n[úu]mero|number|n\.?º)\s*(\d{1,3})\b", re.I)
 MIN_WORDS = 4
 # "the text was added to Contents", "o texto foi acrescentado", "já está na página"
@@ -55,6 +61,24 @@ COMMAND = re.compile(r"\s*(?:[^\W\d_]+\s+){1,2}\d[\d\s,;e&-]*(?:and\s+\d+\s*)?[.
 def _norm(text: str) -> str:
     text = text.lower().replace("’", "'").replace("‘", "'")
     return " ".join(re.sub(r"[^\w'\s-]", " ", text).split())
+
+
+@functools.cache
+def app_wording() -> tuple[str, ...]:
+    """The app's own teacher-facing wording, EN and PT, which a reply may quote ("the
+    reason would be 'the course doesn't teach it'"): the system prompt, the tool
+    descriptions, the first answer's sentences and the removal reasons' words. Each
+    template is split at its {placeholders}: a quote must lie within one piece.
+    shortcut: a quote spanning a placeholder ("found 26 ESCO skills") is not accepted;
+    match templates as patterns if that shows up in sessions."""
+    import json
+
+    from esco_agent.assistant import SYSTEM, TEXT, TOOLS
+    from esco_agent.web.app import REASON_WORDS     # here: app.py imports this module
+    texts = [SYSTEM, json.dumps(TOOLS, ensure_ascii=False)]
+    texts += [t for words in TEXT.values() for t in words.values()]
+    texts += [t for words in REASON_WORDS.values() for t in words.values()]
+    return tuple(n for t in texts for piece in re.split(r"\{\w*\}", t) if (n := _norm(piece)))
 
 
 def haystack(state: dict, earlier: int | None = None) -> str:
@@ -137,7 +161,8 @@ def check_reply(reply: str, state: dict, earlier: int | None = None,
         if COMMAND.fullmatch(quote):
             continue                         # a command to type: "keep 1, 2, 6 and 9"
         pieces = [p for p in re.split(r"…|\.\.\.", quote) if len(p.split()) >= MIN_WORDS]
-        missing = [p for p in pieces if _norm(p) not in hay]
+        missing = [p for p in pieces if _norm(p) not in hay
+                   and not any(_norm(p) in w for w in app_wording())]
         if missing:
             issues.append({"kind": "quote_not_found", "text": quote[:200]})
     accepted = any(c.get("status") == "accepted" for c in state.get("text_changes") or [])
