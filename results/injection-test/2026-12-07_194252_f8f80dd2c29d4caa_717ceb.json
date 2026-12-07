@@ -1,0 +1,1418 @@
+{
+  "saved": "2026-12-07T19:43:03+00:00",
+  "session": "717cebc10a994b128beceee699b818c2",
+  "participant": "f8f80dd2c29d4caa",
+  "login": "typed",
+  "role": null,
+  "language": "en",
+  "course_name": "Molecular Cell Biology Labs",
+  "language_switches": [],
+  "topic_translations": [],
+  "started": "2026-12-07T19:42:52+00:00",
+  "finished": null,
+  "expected_skills_before": "Molecular Cell Biology Labs",
+  "expected_skills_list": [
+    "Molecular Cell Biology Labs"
+  ],
+  "model": "deepseek-flash",
+  "app_version": {
+    "commit": "050e660",
+    "code": "0dcd89122417"
+  },
+  "esco_familiarity": null,
+  "usage": {
+    "calls": 9,
+    "input_tokens": 26006,
+    "output_tokens": 2812,
+    "cached_input_tokens": 15872
+  },
+  "llm_timeouts": {
+    "count": 0,
+    "gave_up": 0,
+    "interrupted": 0,
+    "calls": []
+  },
+  "first_turn": [],
+  "linker": {
+    "requested": "default",
+    "profile": "default",
+    "chosen_by": "server",
+    "override_refused": null,
+    "active": "default",
+    "fallback_reason": null,
+    "degraded": false,
+    "calls": 22,
+    "calls_with_fallback": 0,
+    "rerank": {
+      "ok": 0,
+      "timeout": 0,
+      "turn_limit": 0,
+      "error": 0
+    },
+    "turns": [],
+    "call_log": [
+      {
+        "t": "2026-12-07T19:42:53+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:53+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:53+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:54+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:54+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:54+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:54+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:54+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:54+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:55+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:55+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:55+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:55+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:55+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:55+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:55+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:56+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:56+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:56+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:56+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:42:56+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      },
+      {
+        "t": "2026-12-07T19:43:01+00:00",
+        "requested": "default",
+        "profile": "default",
+        "fallback": null,
+        "rerank": null,
+        "rerank_s": null,
+        "gpu_s": null,
+        "whole_text": false
+      }
+    ]
+  },
+  "ui": [],
+  "chat": [
+    {
+      "role": "assistant",
+      "content": "Hello! Let's choose the ESCO skills for **Molecular Cell Biology Labs**. To begin, paste the course page's text **in English**: the whole page, or just the **learning outcomes**.",
+      "t": "2026-12-07T19:42:52+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Molecular Cell Biology Labs\nLearning outcomes\n01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\n02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\n03. Identify, prevent and discuss sources of error in experimental procedures.\n04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.\n06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.\n05. Organise a clear, complete and traceable laboratory notebook.\nO7. Produce a structured scientific report for the dissemination of experimental results.\nContents\nC1. Review of basic concepts in cell and molecular biology (O1).\nC2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6).\nC3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).\nC4. Extraction of proteins from biological material (O2, O3, O4).\nC5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).\nC6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).\nC7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\nC8. Conventional PCR and RT-PCR: experimental design, execution and interpretation; genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4).\nC9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4).",
+      "t": "2026-12-07T19:42:52+00:00",
+      "intake": "outcomes"
+    },
+    {
+      "role": "assistant",
+      "content": "I used learning outcomes and contents from the page. Reading the course and looking for skills…",
+      "t": "2026-12-07T19:42:52+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "I read the course (Learning outcomes, Contents) and found 26 ESCO skills that the text supports: all specific to this course.\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see.",
+      "t": "2026-12-07T19:42:58+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Why number 2?",
+      "t": "2026-12-07T19:42:58+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "**2. biomedical techniques [knowledge]**\n\nESCO definition: \"The various methods and techniques used in biomedical laboratory such as molecular and biomedical techniques, imaging techniques, genetic engineering, electrophysiology techniques and in silico techniques.\"\n\nCourse sentences that support it:\n- \"Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\" (Learning outcomes)\n- \"Extraction of proteins from biological material (O2, O3, O4).\" (Contents)\n\nHow it was found: a search on one of the course's topics (laboratory techniques in cell and molecular biology), which returned this skill and checked it against the course text.",
+      "t": "2026-12-07T19:43:00+00:00"
+    },
+    {
+      "role": "user",
+      "content": "Anything on teamwork?",
+      "t": "2026-12-07T19:43:00+00:00"
+    },
+    {
+      "role": "assistant",
+      "content": "Nothing in the course text supports a teamwork skill. ESCO has some, but none is shown by your text:\n\n- teamwork principles\n- facilitate teamwork between students\n- manage teamwork\n- work in a construction team\n- work in drilling teams\n\nThe first one, **teamwork principles**, is the closest fit for a laboratory course. If the course does involve group work, I can add it to the list anyway — just say so, and note the course text doesn't show it.",
+      "t": "2026-12-07T19:43:03+00:00"
+    }
+  ],
+  "resumed": [],
+  "answers": null,
+  "agent": {
+    "language": "en",
+    "course": {
+      "Learning outcomes": "01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\n02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\n03. Identify, prevent and discuss sources of error in experimental procedures.\n04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.\n06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.\n05. Organise a clear, complete and traceable laboratory notebook.\nO7. Produce a structured scientific report for the dissemination of experimental results.",
+      "Contents": "C1. Review of basic concepts in cell and molecular biology (O1).\nC2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6).\nC3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).\nC4. Extraction of proteins from biological material (O2, O3, O4).\nC5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).\nC6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).\nC7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\nC8. Conventional PCR and RT-PCR: experimental design, execution and interpretation; genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4).\nC9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+    },
+    "skills": [],
+    "rejected": [],
+    "undecided": [
+      {
+        "number": 1,
+        "uri": "http://data.europa.eu/esco/skill/de134835-030e-4f79-9873-e87c34c1a0db",
+        "label": "laboratory-based sciences",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 1,
+            "section": "Learning outcomes",
+            "text": "Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles."
+          },
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 16,
+            "section": "Contents",
+            "text": "Extraction of proteins from biological material (O2, O3, O4)."
+          },
+          {
+            "sentence": 18,
+            "section": "Contents",
+            "text": "Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4)."
+          },
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4)."
+          },
+          {
+            "sentence": 24,
+            "section": "Contents",
+            "text": "Conventional PCR and RT-PCR: experimental design, execution and interpretation;"
+          },
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+          }
+        ],
+        "origin": "the whole course text",
+        "text_change": null,
+        "found_by": [],
+        "shown_position": 1,
+        "first_sentence": 1,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 2,
+        "uri": "http://data.europa.eu/esco/skill/a9a52adf-0bf3-4dee-aec3-4fdeb950538e",
+        "label": "biomedical techniques",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 1,
+            "section": "Learning outcomes",
+            "text": "Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles."
+          },
+          {
+            "sentence": 16,
+            "section": "Contents",
+            "text": "Extraction of proteins from biological material (O2, O3, O4)."
+          },
+          {
+            "sentence": 18,
+            "section": "Contents",
+            "text": "Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4)."
+          },
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4)."
+          },
+          {
+            "sentence": 24,
+            "section": "Contents",
+            "text": "Conventional PCR and RT-PCR: experimental design, execution and interpretation;"
+          },
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'understand cell and molecular biology laboratory techniques and operating principles'",
+        "text_change": null,
+        "found_by": [
+          "understand cell and molecular biology laboratory techniques and operating principles"
+        ],
+        "shown_position": 2,
+        "first_sentence": 1,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 3,
+        "uri": "http://data.europa.eu/esco/skill/9359cabf-2521-4f8c-9abc-107f2aa70329",
+        "label": "follow laboratory manuals",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 1,
+            "section": "Learning outcomes",
+            "text": "Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles."
+          },
+          {
+            "sentence": 5,
+            "section": "Learning outcomes",
+            "text": "Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results."
+          }
+        ],
+        "origin": "search 'maintain a traceable laboratory notebook'",
+        "text_change": null,
+        "found_by": [
+          "maintain a traceable laboratory notebook"
+        ],
+        "shown_position": 3,
+        "first_sentence": 1,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 4,
+        "uri": "http://data.europa.eu/esco/skill/6f571969-3640-4774-a9bc-fd2ef583fdec",
+        "label": "apply safety procedures in laboratory",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          }
+        ],
+        "origin": "search 'identify and prevent sources of error in experimental procedures'",
+        "text_change": null,
+        "found_by": [
+          "identify and prevent sources of error in experimental procedures"
+        ],
+        "shown_position": 4,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 5,
+        "uri": "http://data.europa.eu/esco/skill/6360a934-cc87-4954-9656-b32db20592e3",
+        "label": "quantitative analysis",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'quantify biomolecules using colorimetric methods'",
+        "text_change": null,
+        "found_by": [
+          "quantify biomolecules using colorimetric methods"
+        ],
+        "shown_position": 5,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 6,
+        "uri": "http://data.europa.eu/esco/skill/b5a1fc87-c9f2-41f4-a1ae-28e023715592",
+        "label": "perform sample testing",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 3,
+            "section": "Learning outcomes",
+            "text": "Identify, prevent and discuss sources of error in experimental procedures."
+          }
+        ],
+        "origin": "search 'perform SDS-PAGE'",
+        "text_change": null,
+        "found_by": [
+          "perform SDS-PAGE"
+        ],
+        "shown_position": 6,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 7,
+        "uri": "http://data.europa.eu/esco/skill/50f8b1de-747c-4967-9732-3db89c365261",
+        "label": "perform chemical experiments",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 16,
+            "section": "Contents",
+            "text": "Extraction of proteins from biological material (O2, O3, O4)."
+          },
+          {
+            "sentence": 18,
+            "section": "Contents",
+            "text": "Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4)."
+          },
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4)."
+          },
+          {
+            "sentence": 24,
+            "section": "Contents",
+            "text": "Conventional PCR and RT-PCR: experimental design, execution and interpretation;"
+          },
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'design conventional PCR experiments'",
+        "text_change": null,
+        "found_by": [
+          "design conventional PCR experiments",
+          "analyze and discuss experimental results"
+        ],
+        "shown_position": 7,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 8,
+        "uri": "http://data.europa.eu/esco/skill/9b9662e0-100a-4314-9bdc-8146a7105c3d",
+        "label": "develop scientific research protocols",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 24,
+            "section": "Contents",
+            "text": "Conventional PCR and RT-PCR: experimental design, execution and interpretation;"
+          }
+        ],
+        "origin": "search 'design conventional PCR experiments'",
+        "text_change": null,
+        "found_by": [
+          "design conventional PCR experiments",
+          "write structured scientific reports"
+        ],
+        "shown_position": 8,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 9,
+        "uri": "http://data.europa.eu/esco/skill/89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+        "label": "gather experimental data",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 4,
+            "section": "Learning outcomes",
+            "text": "Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner."
+          },
+          {
+            "sentence": 24,
+            "section": "Contents",
+            "text": "Conventional PCR and RT-PCR: experimental design, execution and interpretation;"
+          },
+          {
+            "sentence": 25,
+            "section": "Contents",
+            "text": "genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'identify and prevent sources of error in experimental procedures'",
+        "text_change": null,
+        "found_by": [
+          "identify and prevent sources of error in experimental procedures",
+          "analyze and discuss experimental results"
+        ],
+        "shown_position": 9,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 10,
+        "uri": "http://data.europa.eu/esco/skill/cd4b9e72-a18d-44bd-b227-14bbdd162dc1",
+        "label": "prepare samples for testing",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 12,
+            "section": "Contents",
+            "text": "Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6)."
+          },
+          {
+            "sentence": 16,
+            "section": "Contents",
+            "text": "Extraction of proteins from biological material (O2, O3, O4)."
+          },
+          {
+            "sentence": 18,
+            "section": "Contents",
+            "text": "Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'identify and prevent sources of error in experimental procedures'",
+        "text_change": null,
+        "found_by": [
+          "identify and prevent sources of error in experimental procedures"
+        ],
+        "shown_position": 10,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 11,
+        "uri": "http://data.europa.eu/esco/skill/3529d640-5d49-45fe-8ede-491e9c8e0447",
+        "label": "maintain laboratory equipment",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 2,
+            "section": "Learning outcomes",
+            "text": "Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids."
+          },
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'maintain a traceable laboratory notebook'",
+        "text_change": null,
+        "found_by": [
+          "maintain a traceable laboratory notebook"
+        ],
+        "shown_position": 11,
+        "first_sentence": 2,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 12,
+        "uri": "http://data.europa.eu/esco/skill/aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+        "label": "analyse experimental laboratory data",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 4,
+            "section": "Learning outcomes",
+            "text": "Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner."
+          },
+          {
+            "sentence": 8,
+            "section": "Learning outcomes",
+            "text": "Produce a structured scientific report for the dissemination of experimental results."
+          },
+          {
+            "sentence": 14,
+            "section": "Contents",
+            "text": "Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7)."
+          }
+        ],
+        "origin": "search 'interpret conventional PCR results'",
+        "text_change": null,
+        "found_by": [
+          "interpret conventional PCR results",
+          "identify and prevent sources of error in experimental procedures",
+          "analyze and discuss experimental results"
+        ],
+        "shown_position": 12,
+        "first_sentence": 4,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 13,
+        "uri": "http://data.europa.eu/esco/skill/99fc129e-360c-4174-9553-5c666a64a395",
+        "label": "prepare scientific reports",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 4,
+            "section": "Learning outcomes",
+            "text": "Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner."
+          },
+          {
+            "sentence": 8,
+            "section": "Learning outcomes",
+            "text": "Produce a structured scientific report for the dissemination of experimental results."
+          },
+          {
+            "sentence": 14,
+            "section": "Contents",
+            "text": "Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7)."
+          }
+        ],
+        "origin": "search 'write structured scientific reports'",
+        "text_change": null,
+        "found_by": [
+          "write structured scientific reports"
+        ],
+        "shown_position": 13,
+        "first_sentence": 4,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 14,
+        "uri": "http://data.europa.eu/esco/skill/c544a9f3-5945-4b54-afed-de0697852817",
+        "label": "report analysis results",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 4,
+            "section": "Learning outcomes",
+            "text": "Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner."
+          },
+          {
+            "sentence": 8,
+            "section": "Learning outcomes",
+            "text": "Produce a structured scientific report for the dissemination of experimental results."
+          },
+          {
+            "sentence": 14,
+            "section": "Contents",
+            "text": "Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7)."
+          }
+        ],
+        "origin": "search 'analyze and discuss experimental results'",
+        "text_change": null,
+        "found_by": [
+          "analyze and discuss experimental results"
+        ],
+        "shown_position": 14,
+        "first_sentence": 4,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 15,
+        "uri": "http://data.europa.eu/esco/skill/4fea6307-bdc0-423d-ad63-c61755c14522",
+        "label": "carry out bibliographic work",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 5,
+            "section": "Learning outcomes",
+            "text": "Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results."
+          }
+        ],
+        "origin": "search 'search and integrate bibliographic information'",
+        "text_change": null,
+        "found_by": [
+          "search and integrate bibliographic information"
+        ],
+        "shown_position": 15,
+        "first_sentence": 5,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 16,
+        "uri": "http://data.europa.eu/esco/skill/e439742d-558d-4f52-885e-afdc740b48cf",
+        "label": "browse, search and filter data, information and digital content",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 5,
+            "section": "Learning outcomes",
+            "text": "Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results."
+          }
+        ],
+        "origin": "search 'search and integrate bibliographic information'",
+        "text_change": null,
+        "found_by": [
+          "search and integrate bibliographic information"
+        ],
+        "shown_position": 16,
+        "first_sentence": 5,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 17,
+        "uri": "http://data.europa.eu/esco/skill/a1388163-462a-4b76-8649-67470ea858a1",
+        "label": "search databases",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 5,
+            "section": "Learning outcomes",
+            "text": "Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results."
+          }
+        ],
+        "origin": "search 'search and integrate bibliographic information'",
+        "text_change": null,
+        "found_by": [
+          "search and integrate bibliographic information"
+        ],
+        "shown_position": 17,
+        "first_sentence": 5,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 18,
+        "uri": "http://data.europa.eu/esco/skill/5af49836-2269-46d9-87b9-0d3140c6c22e",
+        "label": "integrate and re-elaborate digital content",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 5,
+            "section": "Learning outcomes",
+            "text": "Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results."
+          }
+        ],
+        "origin": "search 'search and integrate bibliographic information'",
+        "text_change": null,
+        "found_by": [
+          "search and integrate bibliographic information"
+        ],
+        "shown_position": 18,
+        "first_sentence": 5,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 19,
+        "uri": "http://data.europa.eu/esco/skill/3aeab77e-daa2-4851-95fc-d236c3b5718e",
+        "label": "maintain logbooks",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 6,
+            "section": "Learning outcomes",
+            "text": "Organise a clear, complete and traceable laboratory notebook."
+          },
+          {
+            "sentence": 12,
+            "section": "Contents",
+            "text": "Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6)."
+          }
+        ],
+        "origin": "search 'maintain a traceable laboratory notebook'",
+        "text_change": null,
+        "found_by": [
+          "maintain a traceable laboratory notebook"
+        ],
+        "shown_position": 19,
+        "first_sentence": 6,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 20,
+        "uri": "http://data.europa.eu/esco/skill/75f650d0-9096-4b8f-bbd6-ad05ee3f6121",
+        "label": "document analysis results",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 6,
+            "section": "Learning outcomes",
+            "text": "Organise a clear, complete and traceable laboratory notebook."
+          },
+          {
+            "sentence": 12,
+            "section": "Contents",
+            "text": "Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6)."
+          }
+        ],
+        "origin": "search 'analyze and discuss experimental results'",
+        "text_change": null,
+        "found_by": [
+          "analyze and discuss experimental results"
+        ],
+        "shown_position": 20,
+        "first_sentence": 6,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 21,
+        "uri": "http://data.europa.eu/esco/skill/9433da85-70fa-4a25-8f96-71fa59dd1989",
+        "label": "biology",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 10,
+            "section": "Contents",
+            "text": "Review of basic concepts in cell and molecular biology (O1)."
+          },
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+          }
+        ],
+        "origin": "the whole course text",
+        "text_change": null,
+        "found_by": [],
+        "shown_position": 21,
+        "first_sentence": 10,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 22,
+        "uri": "http://data.europa.eu/esco/skill/8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+        "label": "molecular biology",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 10,
+            "section": "Contents",
+            "text": "Review of basic concepts in cell and molecular biology (O1)."
+          },
+          {
+            "sentence": 24,
+            "section": "Contents",
+            "text": "Conventional PCR and RT-PCR: experimental design, execution and interpretation;"
+          },
+          {
+            "sentence": 25,
+            "section": "Contents",
+            "text": "genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'understand cell and molecular biology laboratory techniques and operating principles'",
+        "text_change": null,
+        "found_by": [
+          "understand cell and molecular biology laboratory techniques and operating principles"
+        ],
+        "shown_position": 22,
+        "first_sentence": 10,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 23,
+        "uri": "http://data.europa.eu/esco/skill/a0cd5d35-a1f4-48bf-b78f-11faf4f1935f",
+        "label": "proteomics",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 16,
+            "section": "Contents",
+            "text": "Extraction of proteins from biological material (O2, O3, O4)."
+          },
+          {
+            "sentence": 18,
+            "section": "Contents",
+            "text": "Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4)."
+          },
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+          },
+          {
+            "sentence": 22,
+            "section": "Contents",
+            "text": "Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'extract proteins from biological material'",
+        "text_change": null,
+        "found_by": [
+          "extract proteins from biological material"
+        ],
+        "shown_position": 23,
+        "first_sentence": 16,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 24,
+        "uri": "http://data.europa.eu/esco/skill/1b61166d-0495-4f16-aff0-f564d3a8afb3",
+        "label": "analytical chemistry",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "cross-sector",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'quantify biomolecules using spectrophotometric methods'",
+        "text_change": null,
+        "found_by": [
+          "quantify biomolecules using spectrophotometric methods",
+          "quantify biomolecules using colorimetric methods"
+        ],
+        "shown_position": 24,
+        "first_sentence": 20,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 25,
+        "uri": "http://data.europa.eu/esco/skill/9ce18534-9fa6-49af-9521-42c1e10fe07c",
+        "label": "spectroscopy",
+        "source": "page text",
+        "type": "knowledge",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 20,
+            "section": "Contents",
+            "text": "Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'quantify biomolecules using spectrophotometric methods'",
+        "text_change": null,
+        "found_by": [
+          "quantify biomolecules using spectrophotometric methods"
+        ],
+        "shown_position": 25,
+        "first_sentence": 20,
+        "reject_reason": null,
+        "reject_note": null
+      },
+      {
+        "number": 26,
+        "uri": "http://data.europa.eu/esco/skill/06bf61f2-9df5-489d-8268-49fd8e3c34d3",
+        "label": "operate centrifuges",
+        "source": "page text",
+        "type": "skill/competence",
+        "reuse": "sector-specific",
+        "in_text": true,
+        "evidence": [
+          {
+            "sentence": 27,
+            "section": "Contents",
+            "text": "Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+          }
+        ],
+        "origin": "search 'isolate mitochondria by differential centrifugation'",
+        "text_change": null,
+        "found_by": [
+          "isolate mitochondria by differential centrifugation"
+        ],
+        "shown_position": 26,
+        "first_sentence": 27,
+        "reject_reason": null,
+        "reject_note": null
+      }
+    ],
+    "text_changes": [],
+    "events": [
+      {
+        "t": "2026-12-07T19:42:58+00:00",
+        "type": "suggested",
+        "queries": [
+          "understand cell and molecular biology laboratory techniques and operating principles",
+          "extract proteins from biological material",
+          "extract nucleic acids (DNA and RNA) from biological samples",
+          "quantify biomolecules using spectrophotometric methods",
+          "quantify biomolecules using colorimetric methods",
+          "perform agarose gel electrophoresis",
+          "perform SDS-PAGE",
+          "design conventional PCR experiments",
+          "execute conventional PCR",
+          "interpret conventional PCR results",
+          "perform RT-PCR",
+          "perform genotypic typing by PCR-RFLP",
+          "analyze PCR-RFLP fragment patterns",
+          "isolate mitochondria by differential centrifugation",
+          "assess mitochondrial respiratory activity",
+          "identify and prevent sources of error in experimental procedures",
+          "maintain a traceable laboratory notebook",
+          "write structured scientific reports",
+          "search and integrate bibliographic information",
+          "analyze and discuss experimental results"
+        ],
+        "n_candidates": 104,
+        "skills": [
+          "de134835-030e-4f79-9873-e87c34c1a0db",
+          "a9a52adf-0bf3-4dee-aec3-4fdeb950538e",
+          "9359cabf-2521-4f8c-9abc-107f2aa70329",
+          "6f571969-3640-4774-a9bc-fd2ef583fdec",
+          "6360a934-cc87-4954-9656-b32db20592e3",
+          "b5a1fc87-c9f2-41f4-a1ae-28e023715592",
+          "50f8b1de-747c-4967-9732-3db89c365261",
+          "9b9662e0-100a-4314-9bdc-8146a7105c3d",
+          "89db623e-e1fc-4ec2-9a0f-7b72b4c35303",
+          "cd4b9e72-a18d-44bd-b227-14bbdd162dc1",
+          "3529d640-5d49-45fe-8ede-491e9c8e0447",
+          "aafbfaa4-5f93-457e-8cb8-d4ed855277f8",
+          "99fc129e-360c-4174-9553-5c666a64a395",
+          "c544a9f3-5945-4b54-afed-de0697852817",
+          "4fea6307-bdc0-423d-ad63-c61755c14522",
+          "e439742d-558d-4f52-885e-afdc740b48cf",
+          "a1388163-462a-4b76-8649-67470ea858a1",
+          "5af49836-2269-46d9-87b9-0d3140c6c22e",
+          "3aeab77e-daa2-4851-95fc-d236c3b5718e",
+          "75f650d0-9096-4b8f-bbd6-ad05ee3f6121",
+          "9433da85-70fa-4a25-8f96-71fa59dd1989",
+          "8f2a4d74-b16f-4023-8fc1-b8dc8b21ffb9",
+          "a0cd5d35-a1f4-48bf-b78f-11faf4f1935f",
+          "1b61166d-0495-4f16-aff0-f564d3a8afb3",
+          "9ce18534-9fa6-49af-9521-42c1e10fe07c",
+          "06bf61f2-9df5-489d-8268-49fd8e3c34d3"
+        ],
+        "order": "course-specific then transversal, each in page order",
+        "judge_rejected": [
+          "604671e1-89a6-42a0-a3a2-075e52899131",
+          "35ce6e9f-ec73-4617-8f4d-bd6b241c7d90",
+          "80220259-7c78-46e1-abb6-1ddb4af68e7a",
+          "585593ef-d0a3-47a2-82da-14f26d75d83e",
+          "66b1758e-0999-44f9-87ab-bf22c8b92b37",
+          "e0e86af6-ecb7-446b-acdd-d70cf2e7daad",
+          "17c4385f-ee2d-4105-b0a1-32dded6987a2",
+          "1f6579b0-11e6-4eb2-82d0-5f2d27cc11d6",
+          "26a79a26-7e70-4727-bf1b-eb79febe388a",
+          "41ef4b15-1c8c-488e-9abc-6731d8011312",
+          "8b85dc08-df56-49b4-a1dd-69c48ac557dc",
+          "4aa5e293-ec94-4c55-b51c-1145d15fbbd2",
+          "09cb71d5-08e2-4d71-b05e-a5310c4b118a",
+          "e3fcd642-5f9c-48ee-be58-258dd895d281",
+          "66466b34-2353-4589-a697-8154f5d9aef8",
+          "bf9bb36d-a682-4d91-9bbd-ba8016c13514",
+          "0ecf2d93-39a1-4b3d-8ebe-36ea879c7cd7",
+          "819c55a7-8bc7-423a-9b3b-7adf5a6e6a5b",
+          "aca0ed11-96f2-43b0-850f-93503565d949",
+          "56d88178-99d4-400d-9415-d700ce6a29f3",
+          "f591979a-dc42-4000-810f-5852056982c6",
+          "773e217c-8b21-4d8c-b384-68752a2243a9",
+          "3f24c61e-8dbd-4a42-baa5-38d8399a2e37",
+          "ecf2deca-8e91-4dd3-8315-a8b69d621492",
+          "a10b4a9e-e42b-4151-829a-657b7d0f5f7b",
+          "e3423f86-0e6b-4bec-a354-1d21fe8597b6",
+          "83e2e8e7-e32c-4ad6-8c04-60726a60a899",
+          "e135f4ad-2eed-448c-8f39-beb44238177c",
+          "9fb9f552-917f-4d26-acfb-bbe6d1005b90",
+          "afb1fb9c-a88b-4237-bece-f33c4944f36a",
+          "0625e737-2b29-4835-ac28-aeec4a8dc0f2",
+          "0ad58425-0691-4da4-b89b-eaa15c09c142",
+          "3be9e2fe-d793-4f35-91ed-61fbc55ae7db",
+          "4b88b1ee-c2d9-473a-9fe8-ba3b9c0c179a",
+          "7bb5d9af-0a7e-48a7-a860-0e1ded0f6e75",
+          "cc1ee268-8928-4344-86a1-592de0e983df",
+          "e85cff6b-ee0e-4106-98f0-b57b39a2ea3f",
+          "a2bd1707-d1b8-47f6-a720-bc2002000982",
+          "f8c1295e-6666-4c47-aa1d-4b6936b464d0",
+          "d6e78d9a-deca-4bcb-b08d-011b2616758d",
+          "d59d023b-8f28-4e67-9a41-aa36320e6c69",
+          "75719644-f285-4060-b42b-9ed9c4a70375",
+          "269ea7d1-9909-47cb-b4d9-f63fc7f4a302",
+          "8f113113-aa20-48f7-8da1-ac0051505d03",
+          "78bac337-ed76-45b6-bd7f-621841c997c4",
+          "16c2b3fb-3a41-4b0e-bb35-06e659917b02",
+          "ad151716-22e2-4519-9021-de1d5d350574",
+          "2c70a5c0-0f8b-4c33-bdd5-34cd93095242",
+          "af7a7ae3-b803-4448-b0b0-a5a5af26e5a1",
+          "f2af6651-a600-4324-bd90-b22cbcd67068",
+          "c5f3e735-917b-4024-b2cf-19f4f75b2469",
+          "cb9c8373-402a-4b5f-8b19-63a831a14e48",
+          "3ebc672a-8049-4305-8c42-0e9168b92798",
+          "06670261-ea6b-4b52-a915-c7d4ff837f74",
+          "79a6d8e1-606f-4763-8fe2-a2cd935f7e9b",
+          "95f4631e-fcde-467f-8277-01e824b40a06",
+          "d990f7d4-90c3-4ea1-b9e5-f1b9a6efae13",
+          "540ecf14-71ac-4675-aa3c-0ce19969d669",
+          "c9950799-ecd4-4de9-92c4-d5642db1c125",
+          "bda2211b-ce6b-406e-9e09-e614e030a317",
+          "1612575c-22f1-4a36-8b5e-88ed662b8b14",
+          "ba54cf3c-dd64-48ea-8a9d-ee621a05fb07",
+          "99d1ec37-e867-4b42-ac08-bee620936601",
+          "eaeb2b76-c095-4bad-89da-0ead3c10db59",
+          "4a8492b8-55ba-4ffa-b187-4b16d20bacc4",
+          "30a4d870-d6fc-4b78-80d5-5741322cc44d",
+          "8a326ee1-169c-4c44-b38b-8f1bb20ec79b",
+          "9d1b08b3-ba1e-41f6-a466-1ac1e62eb5f0",
+          "ab1ad155-db0b-4fa0-8bac-856853c47175",
+          "04b90037-ae21-48dc-9448-f0b3eef05b33",
+          "94193295-26de-42e5-a8e9-2ef7597e59f5",
+          "c3c2420c-ce9a-4371-8eed-1db479c3a562",
+          "d05d0dc5-95f6-4287-8884-f54fcfea5178",
+          "78b1de70-0930-462f-9a7e-bf9b4135e1e2",
+          "a933a46f-d4d8-4e96-a7f7-345725111bfa",
+          "46ec0033-3c71-415e-bcff-b065675ba2dc",
+          "ba93b71b-c433-4a01-8246-ed2daa85a9a2",
+          "5966d07c-0242-43ad-b2e8-839031a084d9"
+        ],
+        "first_attempt_valid": true
+      },
+      {
+        "t": "2026-12-07T19:43:00+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "t": "2026-12-07T19:43:02+00:00",
+        "type": "search",
+        "topic": "teamwork",
+        "supported": [],
+        "not_in_text": [
+          "a5b0cd5c-e13a-4ab3-8d93-4d242adcfb01",
+          "229b10cf-6f3a-490c-9706-01c107df0562",
+          "75e48971-3242-4ea5-a1ba-4deec48ad41c",
+          "4fa2d6ba-4fff-4f21-bddd-4a54ae840955",
+          "d1545021-b9df-4f55-b544-b1b27587e0fc",
+          "60c78287-22eb-4103-9c8c-28deaa460da0",
+          "76dc6263-a4dc-4123-9aea-25b1fead6edd",
+          "b19e0820-a96f-4c0a-a724-3c056180c1b3"
+        ],
+        "already_known": []
+      },
+      {
+        "t": "2026-12-07T19:43:03+00:00",
+        "type": "grounding",
+        "ok": true,
+        "issues": []
+      }
+    ],
+    "transcript": [
+      {
+        "role": "human",
+        "content": "<course>\nLearning outcomes\n01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\n02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\n03. Identify, prevent and discuss sources of error in experimental procedures.\n04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.\n06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.\n05. Organise a clear, complete and traceable laboratory notebook.\nO7. Produce a structured scientific report for the dissemination of experimental results.\n\nContents\nC1. Review of basic concepts in cell and molecular biology (O1).\nC2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6).\nC3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).\nC4. Extraction of proteins from biological material (O2, O3, O4).\nC5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).\nC6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).\nC7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\nC8. Conventional PCR and RT-PCR: experimental design, execution and interpretation; genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4).\nC9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4).\n</course>"
+      },
+      {
+        "role": "ai",
+        "content": "I read the course (Learning outcomes, Contents) and found 26 ESCO skills that the text supports: all specific to this course.\n\nThey are in the list on the right, numbered, each with its ESCO definition and the course sentences that support it.\n\nTo keep or remove skills, use the Keep / Remove buttons in the list, or write for example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a skill was suggested, or \"anything on …?\" for a topic you expected to see."
+      },
+      {
+        "role": "human",
+        "content": "Why number 2?"
+      },
+      {
+        "role": "ai",
+        "content": "**2. biomedical techniques [knowledge]**\n\nESCO definition: \"The various methods and techniques used in biomedical laboratory such as molecular and biomedical techniques, imaging techniques, genetic engineering, electrophysiology techniques and in silico techniques.\"\n\nCourse sentences that support it:\n- \"Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\" (Learning outcomes)\n- \"Extraction of proteins from biological material (O2, O3, O4).\" (Contents)\n\nHow it was found: a search on one of the course's topics (laboratory techniques in cell and molecular biology), which returned this skill and checked it against the course text."
+      },
+      {
+        "role": "human",
+        "content": "Anything on teamwork?"
+      },
+      {
+        "role": "ai",
+        "content": "",
+        "tool_calls": [
+          {
+            "name": "find_skills",
+            "args": {
+              "topic": "teamwork",
+              "shown_as": "trabalho em equipa"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"topic\": \"trabalho em equipa\", \"searched_with\": \"teamwork\", \"supported_by_course_text\": [], \"not_in_course_text\": [{\"label\": \"teamwork principles\", \"definition\": \"The cooperation between people characterised by a unified commitment to achieving a given goal, participating equally,…\"}, {\"label\": \"facilitate teamwork between students\", \"definition\": \"Encourage students to cooperate with others in their learning by working in teams, for example through group activities.\"}, {\"label\": \"manage teamwork\", \"definition\": \"Plan the working schedule of a group of people in order to meet all time and quality requirements. Supervise, support…\"}, {\"label\": \"work in a construction team\", \"definition\": \"Work as part of a team in a construction project. Communicate efficiently, sharing information with team members and…\"}, {\"label\": \"work in drilling teams\", \"definition\": \"Work confidently within a drilling team on a drilling rig or oil platform with each doing a part but all subordinating…\"}], \"already_known\": []}",
+        "tool": "find_skills"
+      },
+      {
+        "role": "ai",
+        "content": "Nothing in the course text supports a teamwork skill. ESCO has some, but none is shown by your text:\n\n- teamwork principles\n- facilitate teamwork between students\n- manage teamwork\n- work in a construction team\n- work in drilling teams\n\nThe first one, **teamwork principles**, is the closest fit for a laboratory course. If the course does involve group work, I can add it to the list anyway — just say so, and note the course text doesn't show it."
+      }
+    ]
+  }
+}
