@@ -412,32 +412,116 @@ def test_the_start_screen_credits_esco(page, lang, credit):
     assert page.evaluate("""() => document.querySelectorAll("#s1 fieldset a").length""") == 0
 
 
+# The font teachers see on Windows. Linux has no font of that name (Chromium falls back to the
+# wider DejaVu Sans), so where Windows' copy is reachable (WSL) it is served under that name.
+WINDOWS_FONT = Path("/mnt/c/Windows/Fonts/SegUIVar.ttf")
+FONT_FACE = """<style>@font-face { font-family: "Segoe UI Variable Display"; src: url(/font.ttf);
+    font-weight: 300 700; } body.embed { font-variation-settings: "opsz" 36; }</style>"""
+
+
 @contextmanager
-def pof_page(page, width: int, height: int):
-    """The start screen as teachers see it: inside POF (?embed=1), logged in."""
-    pg = page.context.browser.new_page(viewport={"width": width, "height": height})
-    pg.route("http://page.test/**", lambda route: route.fulfill(
-        json={"mode": "ua", "login_required": True, "logged_in": True, "allowed": True})
-        if route.request.url.endswith("/api/me") else route.fulfill(status=503, body="{}")
-        if "/api/" in route.request.url else route.fulfill(
-        body=PAGE.read_text(encoding="utf-8"), content_type="text/html"))
+def pof_page(page, width: int, height: int, scale: int = 1, segoe: bool = True):
+    """The start screen as teachers see it: inside POF (?embed=1), logged in, its font loaded
+    (segoe=False: the fallback font, as in CI)."""
+    html = PAGE.read_text(encoding="utf-8")
+    if segoe and WINDOWS_FONT.exists():
+        html = html.replace("</head>", FONT_FACE + "</head>")
+
+    def serve(route):
+        url = route.request.url
+        if url.endswith("/font.ttf"):
+            return route.fulfill(body=WINDOWS_FONT.read_bytes(), content_type="font/ttf")
+        if url.endswith("/api/me"):
+            return route.fulfill(json={"mode": "ua", "login_required": True, "logged_in": True, "allowed": True})
+        if "/api/" in url:
+            return route.fulfill(status=503, body="{}")
+        return route.fulfill(body=html, content_type="text/html")
+    pg = page.context.browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=scale)
+    pg.route("http://page.test/**", serve)
     try:
         pg.goto("http://page.test/?embed=1")
         pg.wait_for_selector("#s1.on")
+        pg.evaluate("document.fonts.ready.then(() => null)")
         yield pg
     finally:
         pg.close()
 
 
-@pytest.mark.parametrize("width", [1366, 1536])
-def test_the_start_screen_fits_a_laptop_window(page, width):
-    """700 px high, with the 3 empty skill fields: Continuar and the footer show without scrolling."""
-    with pof_page(page, width, 700) as pg:
+@pytest.mark.parametrize("lang", ["pt", "en"])
+@pytest.mark.parametrize("width,height,scale", [(1104, 895, 2), (1366, 700, 1), (1536, 768, 1), (1920, 1080, 1)])
+def test_the_start_screen_fits_a_laptop_window(page, width, height, scale, lang):
+    """With the 3 empty skill fields and the steps open beside the form, Continuar and the
+    footer show without scrolling; at 1366x700 the steps are no taller than the form."""
+    if not WINDOWS_FONT.exists():
+        pytest.skip("measured in the font teachers see (Segoe UI Variable), not a fallback")
+    with pof_page(page, width, height, scale) as pg:
+        pg.evaluate(f"lang = '{lang}'; applyLang()")
+        assert pg.evaluate("""() => document.querySelectorAll("#expected-list input").length""") == 3
+        assert pg.evaluate("document.querySelector('.how-steps').open")
+        bottoms = pg.evaluate("""() => ["start", "t-esco-credit"].map(id =>
+            document.getElementById(id).getBoundingClientRect().bottom)""")
+        assert max(bottoms) <= height
+        assert pg.evaluate("document.documentElement.scrollHeight") <= height
+        if (width, height) == (1366, 700):
+            left, right = pg.evaluate("""() => ["#s1 .intro", "#s1 .form-side"].map(s =>
+                document.querySelector(s).getBoundingClientRect().height)""")
+            assert left <= right
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_the_start_screen_fits_with_the_fallback_font(page, lang):
+    """Without Segoe (CI), in the wider fallback font (DejaVu Sans) and with "Sim" answered (the
+    familiarity question shown), Continuar and the footer show without scrolling from 1536x864 up.
+    Measured on 7 Dec 2026, PT page height: 914 at 1104x895, 810 at 1366x768, 864 at 1536x864."""
+    with pof_page(page, 1536, 864, segoe=False) as pg:
+        pg.evaluate(f"lang = '{lang}'; applyLang()")
+        pg.check("input[name=esco-used][value=yes]")
+        assert pg.is_visible("#esco-level-set")
         assert pg.evaluate("""() => document.querySelectorAll("#expected-list input").length""") == 3
         bottoms = pg.evaluate("""() => ["start", "t-esco-credit"].map(id =>
             document.getElementById(id).getBoundingClientRect().bottom)""")
-        assert max(bottoms) <= 700
-        assert pg.evaluate("document.documentElement.scrollHeight") <= 700
+        assert max(bottoms) <= 864
+        assert pg.evaluate("document.documentElement.scrollHeight") <= 864
+
+
+def test_the_start_card_is_capped_and_centred(page):
+    """At most 1240 px wide, centred across, and centred down when the window is taller than it."""
+    with pof_page(page, 1920, 1080) as pg:
+        card, bar = pg.evaluate("""() => [document.querySelector(".card.start").getBoundingClientRect().toJSON(),
+            document.getElementById("embedbar").getBoundingClientRect().bottom]""")
+        assert card["width"] <= 1240
+        assert abs(card["left"] - (1920 - card["right"])) <= 1
+        assert abs((card["top"] - bar) - (1080 - card["bottom"])) <= 1
+
+
+def test_all_steps_use_the_intro_text_size(page):
+    with pof_page(page, 1366, 700) as pg:
+        sizes = pg.evaluate("""() => [document.getElementById("t-s1-lead"), ...document.querySelectorAll("#t-s1-steps li")]
+            .map(e => getComputedStyle(e).fontSize)""")
+        assert len(set(sizes)) == 1, sizes
+
+
+def test_the_steps_start_folded_in_one_column_and_mark_the_current_one(page):
+    with pof_page(page, 900, 700) as pg:
+        assert not pg.evaluate("document.querySelector('.how-steps').open")
+        assert pg.evaluate("""() => [...document.querySelectorAll("#t-s1-steps li")].map(li => li.className)""") \
+            == ["now", "", "", ""]
+        assert "Está aqui" in pg.text_content("#t-s1-steps li.now")
+        assert "POF" not in pg.inner_text("#t-s1-lead")
+        pg.evaluate("lang = 'en'; applyLang()")
+        assert "POF" not in pg.inner_text("#t-s1-lead")
+
+
+def test_the_gaps_between_question_groups_grow_on_taller_windows_up_to_a_cap(page):
+    """Between groups: today's 10 px at 700 px high, more when taller, at most 24 px;
+    inside a group (label to field) it stays 4 px."""
+    gaps = {}
+    for h in (700, 900, 1463):
+        with pof_page(page, 1536, h) as pg:
+            gaps[h] = pg.evaluate("""() => { const s = getComputedStyle(document.querySelector("label[for=uc-name]"));
+                return [parseFloat(s.marginTop), parseFloat(s.marginBottom)]; }""")
+    assert gaps[700] == [10, 4]
+    assert 10 < gaps[900][0] < 24 and gaps[1463] == [24, 4]
 
 
 def test_the_add_skill_button_is_readable_in_the_dark_theme(page):
