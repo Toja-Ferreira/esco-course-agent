@@ -484,14 +484,17 @@ def test_the_start_screen_fits_with_the_fallback_font(page, lang):
         assert pg.evaluate("document.documentElement.scrollHeight") <= 864
 
 
-def test_the_start_card_is_capped_and_centred(page):
-    """At most 1240 px wide, centred across, and centred down when the window is taller than it."""
-    with pof_page(page, 1920, 1080) as pg:
+@pytest.mark.parametrize("width,height,card_width", [(1366, 700, 1240), (1920, 1080, 1600), (2560, 1440, 1600)])
+def test_the_start_card_grows_to_a_cap_and_is_centred(page, width, height, card_width):
+    """The full width up to 1240 px, then 90% of it up to 1600 px; centred across, and centred
+    down when the window is taller than the card."""
+    with pof_page(page, width, height) as pg:
         card, bar = pg.evaluate("""() => [document.querySelector(".card.start").getBoundingClientRect().toJSON(),
             document.getElementById("embedbar").getBoundingClientRect().bottom]""")
-        assert card["width"] <= 1240
-        assert abs(card["left"] - (1920 - card["right"])) <= 1
-        assert abs((card["top"] - bar) - (1080 - card["bottom"])) <= 1
+        assert card["width"] == card_width
+        assert abs(card["left"] - (width - card["right"])) <= 1
+        if height >= 1080:            # at 700 the card fills the window (or overflows, in the fallback font)
+            assert abs((card["top"] - bar) - (height - card["bottom"])) <= 1
 
 
 def test_all_steps_use_the_intro_text_size(page):
@@ -513,15 +516,17 @@ def test_the_steps_start_folded_in_one_column_and_mark_the_current_one(page):
 
 
 def test_the_gaps_between_question_groups_grow_on_taller_windows_up_to_a_cap(page):
-    """Between groups: today's 10 px at 700 px high, more when taller, at most 24 px;
-    inside a group (label to field) it stays 4 px."""
+    """Between groups: 10 px at 700 px high, more when taller, at most 58 px; inside a group
+    (label to field) it stays 4 px. The steps' spacing grows by half as much."""
     gaps = {}
     for h in (700, 900, 1463):
         with pof_page(page, 1536, h) as pg:
             gaps[h] = pg.evaluate("""() => { const s = getComputedStyle(document.querySelector("label[for=uc-name]"));
                 return [parseFloat(s.marginTop), parseFloat(s.marginBottom)]; }""")
-    assert gaps[700] == [10, 4]
-    assert 10 < gaps[900][0] < 24 and gaps[1463] == [24, 4]
+            gaps[h].append(pg.evaluate("""() => parseFloat(getComputedStyle(document.querySelector("#t-s1-steps li")).marginTop)"""))
+    assert gaps[700] == [10, 4, 6]
+    assert 10 < gaps[900][0] < 58 and 6 < gaps[900][2] < 30
+    assert gaps[1463] == [58, 4, 30]
 
 
 def test_the_add_skill_button_is_readable_in_the_dark_theme(page):
