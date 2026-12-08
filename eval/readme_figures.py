@@ -28,7 +28,7 @@ def figures() -> dict[str, str]:
     out = {
         "dev per run": f"{dev['right_per_run']:.1f} right, {dev['borderline_per_run']:.1f} borderline and "
                        f"{dev['wrong_per_run']:.1f} wrong",
-        "dev strict": f"strict precision {dev['precision_strict']:.3f} {ci(dev['precision_strict_ci95'])}",
+        "dev strict": f"strict precision **{dev['precision_strict']:.3f}** {ci(dev['precision_strict_ci95'])}",
         "dev lenient": f"lenient {dev['precision_lenient']:.3f}",
         "held-out per run": f"{ho['right_per_run']:.1f} right, {ho['borderline_per_run']:.1f} borderline and "
                             f"{ho['wrong_per_run']:.1f} wrong",
@@ -74,7 +74,144 @@ def figures() -> dict[str, str]:
             + " from dev to held-out for both systems",
     })
     out.update(injection_figures())
+    out.update(more_figures(f, dev, dc, ho, ag))
     return out
+
+
+def load(name: str):
+    return json.loads((RES / name).read_text(encoding="utf-8"))
+
+
+def pm(x: float) -> str:
+    """+0.06 / −0.01, as the README writes differences."""
+    return f"{x:+.2f}".replace("-", "−")
+
+
+def more_figures(f, dev, dc, ho, ag) -> dict[str, str]:
+    """Every other figure the README quotes: the study system's details, the occupation
+    search, and the earlier systems ("How the system got here")."""
+    import csv
+    import re
+    out = {}
+    # the study system, final round and overfitting check
+    out["final courses"] = f"On the {len(dev['courses'])} dev courses"
+    out["held-out courses"] = f"On {len(ho['courses'])} held-out courses"
+    out["held-out runs"] = f"{len(ho['per_run'])} whole first turns per course"
+    out["final wrong claude"] = f"wrong per run {dc['wrong_per_run']:.1f} vs {ho['wrong_per_run']:.1f}"
+    out["final agreement n"] = f"the {ag['n']} dev suggestions"
+    with (RES / "2026-12-05_overfit_reasons_claude.csv").open(encoding="utf-8-sig") as fh:
+        held = [r for r in csv.DictReader(fh) if r["set"] == "held-out" and r["verdict"] == "borderline"]
+    out["topic only"] = f"({sum(r['reason'] == 'a' for r in held)} of {len(held)})"
+    props = load("2026-12-05_overfit_check.json")["course_properties"].values()
+    dev_n = sorted(p["sentences"] for p in props if p["set"] == "dev")
+    thin = sorted(p["sentences"] for p in props if p["set"] == "held-out" and p["sentences"] < max(dev_n))
+    n_held = sum(p["set"] == "held-out" for p in props)
+    out["thin pages"] = (f"{len(thin)} of {n_held} have {thin[0]}–{thin[-1]} sentences; "
+                         f"dev pages {dev_n[0]}–{dev_n[-1]}")
+    replay = load("2026-11-27_replay_k6_scores.json")["profiles"]
+    out["overfit author"] = (f"({dev['precision_strict']:.3f} vs "
+                             f"{replay['default']['precision_strict']:.3f})")
+    # stability (also checked by tests/test_first_turn_spread.py)
+    sys.path.insert(0, str(ROOT / "eval"))
+    from first_turn_spread import report
+    sp = report(load("2026-12-02_compiladores_spread.json"))
+    k, j = sp["kept_per_run"], sp["jaccard"]
+    out["stability runs"] = f"suggested **{', '.join(map(str, k))}** skills"
+    out["stability overlap"] = (f"overlap of the suggested-skill lists **{j['kept']:.3f}** (of the search phrases "
+                                f"{j['phrases']:.3f}, of the candidates {j['candidates']:.3f})")
+    out["stability core"] = f"the {len(sp['core'])} core skills suggested in {len(k)} of {len(k)} runs"
+    out["stability live"] = f"Compiladores, {len(k)} live first turns"
+    out["stability range"] = f"{len(k)} runs suggested {min(k)} to {max(k)} skills"
+    # occupation search
+    sm = load("2026-11-20_smoke_occupations_seed0.json")
+    t = sm["scorers"]["tfidf"]
+    out["occupation search"] = (f"rank 1: **{t['rank1']['value']:.3f}** {ci3(t['rank1']['ci95'])}; top 10: "
+                                f"{t['top10']['value']:.3f}. Simpler scorers: overlap "
+                                f"{sm['scorers']['overlap']['rank1']['value']:.3f}, coverage "
+                                f"{sm['scorers']['coverage']['rank1']['value']:.3f}")
+    out["occupations"] = f"{sm['n_occupations']:,} ESCO occupations"
+    # no-tools baseline
+    b = load("2026-11-20_baseline_notools.json")
+    o, c = b["overall"], b["ci95_over_courses"]["label_preferred"]
+    out["baseline top"] = f"**{o['label_preferred']:.0%}** of the skills it lists [95% CI {c[0]:.0%}–{c[1]:.0%}]".replace("%–", "–")
+    out["baseline row"] = (f"exact ESCO label **{o['label_preferred']:.3f}** {ci3(c)}; any ESCO label "
+                           f"{o['label_any']:.3f}; URI given {o['uri_given']:.3f}; sentence really in the text "
+                           f"{o['quote_found']:.3f}")
+    out["baseline size"] = f"{b['courses']} real course pages × {b['runs']} runs, {o['items']} items"
+    # S0 judge precision, first labels
+    h, g, cl = (load(x)["all"] for x in ("2026-11-26_labels_human_score.json", "2026-11-23_labels_score.json",
+                                         "2026-11-20_labels_claude_score.json"))
+    out["first labels"] = (f"strict {h['strict']:.3f} {ci3(h['strict_ci95'])}, lenient {h['lenient']:.3f} "
+                           f"{ci3(h['lenient_ci95'])}, {h['wrong']} of {h['labelled']} wrong")
+    out["first labels n"] = f"all {h['labelled']} first-turn suggestions on 6 courses"
+    out["first labels checks"] = (f"Gemini strict {g['strict']:.3f}, Claude strict {cl['strict']:.3f} (Claude: "
+                                  f"{cl['wrong']} of {cl['labelled']} wrong")
+    # candidates per phrase
+    k_now = re.search(r"^PER_QUERY_K = (\d+)", (ROOT / "src/esco_agent/suggest.py").read_text(encoding="utf-8"), re.M)
+    n_k = len(list(RES.glob("2026-11-19_*_k4_x3.txt")))
+    out["k"] = f"**Candidates per search phrase** 4 → {k_now.group(1)}"
+    out["k courses"] = f"{n_k} courses × 3 runs"
+    out["k limitation"] = f"{k_now.group(1)} candidates per phrase was chosen on {n_k} courses"
+    # the EC tool, default linker per line
+    def diff(r, part):
+        d = r[part]["tool - linker P@3 strict"]
+        return f"{pm(d['value'])} [{pm(d['ci95'][0])}, {pm(d['ci95'][1])}]"
+    tg, tc = (load(f"2026-11-26_tool_vs_linker_score_top3_{x}.json") for x in ("gemini", "claude"))
+    wrong = "unknown tool labels as wrong"
+    out["ec tool"] = (f"Gemini {diff(tg, 'as labelled')} ({diff(tg, wrong)} with the tool's non-ESCO names counted "
+                      f"wrong); Claude {diff(tc, 'as labelled')} ({diff(tc, wrong)})")
+    ta = load("2026-11-26_tool_vs_linker_agreement.json")
+    out["ec sheet"] = (f"the tool's {tg['lines']} non-noise lines of 6 courses, top 3 of each retriever, {ta['n']} rows "
+                       f"labelled blind by two LLMs (Gemini, Claude; agreement {ta['three verdicts']['agreement']:.2f}, "
+                       f"κ {ta['three verdicts']['kappa']:.2f})")
+    # linker for the study (S0 vs S1)
+    def per_run(p, key):
+        runs = [r for c in p["per_course"].values() for r in c]
+        return sum(r[key] for r in runs) / 3
+
+    def ahead(p):
+        mean = {c: sum(r["right"] for r in rs) for c, rs in p["per_course"].items()}
+        base = {c: sum(r["right"] for r in rs) for c, rs in replay["default"]["per_course"].items()}
+        return f"{sum(mean[c] > base[c] for c in mean)} of {len(mean)}"
+    d0, cl1, rr = replay["default"], replay["course_lines"], replay["course_lines_rerank"]
+    out["linker right"] = f"right per run **{d0['right_per_run']:.1f} → {rr['right_per_run']:.1f}**, ahead of default on {ahead(rr)} courses"
+    out["linker strict"] = (f"strict precision {d0['precision_strict']:.3f} {ci3(d0['precision_strict_ci95'])} (default) vs "
+                            f"{rr['precision_strict']:.3f} {ci3(rr['precision_strict_ci95'])}")
+    out["linker wrong"] = f"wrong per run {per_run(d0, 'wrong'):.1f} → {per_run(rr, 'wrong'):.1f}"
+    out["linker replay"] = (f"first-turn replay at k=6 on the {len(replay['default']['per_course'])} dev courses, "
+                            f"{len(next(iter(d0['per_course'].values())))} runs per profile")
+    out["course_lines"] = (f"course_lines: {cl1['right_per_run'] - d0['right_per_run']:+.1f} right per run, "
+                           f"ahead on {ahead(cl1)} (fails)")
+    vm = load("2026-11-29_vm_first_turn_timing_rerank_fifo.json")["runs"][0]
+    three = vm["three_at_once"]
+    rer = sorted(x["elapsed_s"] for x in three if x["ran"] == "course_lines_rerank")
+    out["vm"] = (f"one first turn {vm['single']['elapsed_s']} s; three at once: two fully reranked "
+                 f"({rer[0]} s and {rer[1]} s), the third on default")
+    assert len(three) == 3 and len(rer) == 2
+    par = load("2026-11-30_parity_odyssey-server_2424358.json")["course_lines_rerank"]
+    out["parity"] = f"parity with the linker {par['exact']}/{par['of']} lines exact"
+    # judge prompt decision run
+    jp = load("2026-12-01_judge_prompt_scores.json")
+    cu, nw = jp["prompts"]["current"], jp["prompts"]["new"]
+    lo, hi = jp["current_spread"]["right_per_run_min_max_6_runs"]
+    out["prompt right"] = f"right per run **{cu['right_per_run']:.1f} → {nw['right_per_run']:.1f}** (the previous prompt's own spread: {lo}–{hi})"
+    out["prompt wrong"] = f"wrong per run {cu['wrong_per_run']:.2f} → {nw['wrong_per_run']:.2f}"
+    out["prompt strict"] = (f"strict precision {cu['precision_strict']:.3f} → {nw['precision_strict']:.3f} "
+                            f"{ci3(nw['precision_strict_ci95'])}; lenient {cu['precision_lenient']:.3f} → "
+                            f"{nw['precision_lenient']:.3f}")
+    out["prompt runs"] = f"6 dev courses × {len(nw['per_run'])} runs"
+    kept = nw["teaching_skills_runs_kept"]
+    out["prompt teaching"] = (f"the {len(kept)} teaching skills labelled right in plurilingual-intercultural-education "
+                              f"suggested in {min(kept.values())} of 3 runs")
+    # the audit's two releases
+    ac = load("2026-12-03_audit_compare.json")
+    out["audit releases"] = (f"the 3 Dec release ({ac['after']['app_version']['commit']}) vs the pre-study release "
+                             f"({ac['before']['app_version']['commit']})")
+    return out
+
+
+def ci3(x) -> str:
+    return f"[{x[0]:.3f}, {x[1]:.3f}]"
 
 
 def injection_figures() -> dict[str, str]:
