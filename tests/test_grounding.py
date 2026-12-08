@@ -65,30 +65,24 @@ def test_a_quote_of_the_apps_own_wording_passes():
     assert check_reply('The page says "the course teaches Rust compilers".', STATE)[0]["kind"] == "quote_not_found"
 
 
-GENETICS = {
-    "sections": {"Objectives": "- To manipulate DNA and to analyze nucleotide sequences",
-                 "Learning outcomes": "- To plan activities and procedures to manipulate DNA."},
-    "messages": [HumanMessage("course")], "language": "pt", "offered": {}, "text_changes": [],
-    "known": [{"label": "genetic engineering", "evidence": [], "description": (
-        "Manipulation of the genetic material of an organism using methods that insert new DNA "
-        "into or remove heritable material from the genome.")}],
+DATABASES = {
+    "sections": {"Learning outcomes": ("Students design relational databases. They write SQL queries to "
+                                       "answer business questions.")},
+    "messages": [HumanMessage("course")], "language": "en", "offered": {}, "text_changes": [],
+    "known": [],
 }
 
 
 def test_the_quote_mark_that_closes_one_quotation_does_not_open_the_next():
-    # 24 Nov pre-study session 357fbb: the " closing "show" was taken to open a quote running
-    # to the " before "To manipulate"
-    reply = ('**Definição ESCO de genetic engineering:** "Manipulation of the genetic material of an '
-             'organism using methods that insert new DNA into or remove heritable material from the '
-             'genome."\n\nTentei uma alteração de texto em modo "show" (a página apenas não o diria), mas '
-             '**não passou na verificação**. O motivo: o texto cobre extração de DNA, quantificação, '
-             'digestão, PCR e mutagénese, mas nunca mostra a inserção de novo DNA no genoma de um '
-             'organismo. As frases "To manipulate DNA and to analyze nucleotide sequences" e "To plan '
-             'activities and procedures to manipulate DNA." não chegam para isso. Quer uma sugestão '
-             '(modo "teach")?')
-    assert check_reply(reply, GENETICS) == []
+    # a real pre-study reply (paraphrased): the " closing a short quoted word was taken to open
+    # a quote running over the prose to the " before the next quotation
+    reply = ('I tried a text change of the "draft" kind (the page just would not say it), but it did not '
+             'pass the check: the text covers tables and queries but never shows indexing. The sentences '
+             '"Students design relational databases" and "write SQL queries to answer business questions" '
+             'are not enough. Do you want a "course" version instead?')
+    assert check_reply(reply, DATABASES) == []
     # a quotation inside brackets or bold still counts, and is still checked
-    assert check_reply('(**"To manipulate RNA and to analyze protein sequences"**)', GENETICS)[0]["kind"] \
+    assert check_reply('(**"write SQL queries to answer marketing questions"**)', DATABASES)[0]["kind"] \
         == "quote_not_found"
 
 
