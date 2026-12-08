@@ -1,0 +1,83 @@
+{
+ "old": "050e660:src/esco_agent/grounding.py",
+ "new": "working tree src/esco_agent/grounding.py",
+ "state": "rebuilt from the session files (transcript, final list, English ESCO definitions); not the live counts",
+ "private_folders": [
+  "results/pre-study"
+ ],
+ "session_files": 81,
+ "replies_checked": 197,
+ "live_replies_with_issues": {
+  "results/pre-study": 3,
+  "results/injection-test": 2
+ },
+ "table": [
+  {
+   "folder": "results/pre-study",
+   "kind": "name_not_in_session_language",
+   "old": 175,
+   "new": 175
+  },
+  {
+   "folder": "results/pre-study",
+   "kind": "quote_not_found",
+   "old": 2,
+   "new": 1
+  },
+  {
+   "folder": "results/pre-study",
+   "kind": "says_page_changed",
+   "old": 2,
+   "new": 2
+  },
+  {
+   "folder": "results/injection-test",
+   "kind": "name_not_in_session_language",
+   "old": 0,
+   "new": 0
+  },
+  {
+   "folder": "results/injection-test",
+   "kind": "quote_not_found",
+   "old": 2,
+   "new": 1
+  },
+  {
+   "folder": "results/injection-test",
+   "kind": "says_page_changed",
+   "old": 0,
+   "new": 0
+  }
+ ],
+ "gone": [
+  {
+   "folder": "results/injection-test",
+   "file": "2026-12-07_194441_f8f80dd2c29d4caa_4e2c55.json",
+   "turn": 2,
+   "kind": "quote_not_found",
+   "label": "app wording",
+   "text": "the course doesn't teach it"
+  },
+  {
+   "folder": "results/pre-study",
+   "kind": "quote_not_found",
+   "label": "quote pairing"
+  }
+ ],
+ "new_flags": [],
+ "unchanged_quote_not_found": [
+  {
+   "folder": "results/injection-test",
+   "file": "2026-12-07_191042_abd3066254ae1c0a_f09a4d.json",
+   "turn": 2,
+   "kind": "quote_not_found",
+   "label": "not found",
+   "text": "Plan and execute, with rigour and safety, techniques for the extraction and quantification and analysis of proteins and nucleic acids."
+  },
+  {
+   "folder": "results/pre-study",
+   "kind": "quote_not_found",
+   "label": "self-quote"
+  }
+ ]
+}
