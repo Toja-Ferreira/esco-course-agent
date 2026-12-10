@@ -8,6 +8,10 @@ drawn:** arms D and E have 12 units each instead of 10, D with 2 from each dev n
 draw's exact steps, the result of the check, the assigned dev areas and four limits were added;
 the estimate was updated. The questions, thresholds and verdicts are unchanged.
 
+**Amended again on 10 Dec 2026, after the draw and before the first turn:** the 24 drawn units, a
+sensitivity analysis without 2 of them, and the production-engineering overlap as a limit. No unit
+was replaced, and the main analysis is unchanged.
+
 **Question.** New full pages score lower in strict precision than the dev courses (0.487
 against 0.621, `results/2026-12-10_page_length_test.json`). Why?
 - **H1, subject area:** the system does worse on subjects unlike the dev courses'.
@@ -73,6 +77,10 @@ check**, and both results reported.
   `random.Random("20261211:D:<narrow field>").sample(codes, 2)` for each narrow field of D and
   `random.Random("20261211:E").sample(codes, 12)` for E. No unit is swapped, for its subject or
   its results.
+- **Drawn on 10 Dec 2026** (`eval/subject_area.py draw`), saved exactly as they will be pasted in
+  `results/2026-12-10_subject_area_pages.json`:
+  - D: 40690, 40713, 40709, 40341, 40766, 40896, 42708, 45737, 18076, 41445, 40836, 46452.
+  - E: 48137, 42869, 18148, 47119, 47478, 18149, 47377, 45156, 40520, 43654, 42039, 42188.
 - C and H don't decide anything. A course of theirs whose narrow field is a dev area is named and not
   counted as outside.
 
@@ -132,6 +140,12 @@ Strict precision = right / all, pooled over runs and courses. Gaps use unrounded
   uncertain.** It rests on the gaps that reach 0.10. "Neither supported" means not shown, not
   that there is no effect.
 - Wrong suggestions per run are reported for every arm, next to the verdict.
+- **Sensitivity analysis:** the same gaps, intervals and verdict without two units whose field is
+  doubtful, reported next to the main verdict. **It doesn't decide it.**
+  - 42188 (E): classified 0011 basic programmes; it teaches research methods for a doctoral
+    programme in energy systems and climate change. Likely misclassified, possibly 071, a dev area.
+  - 41445 (D): classified 0613 software; mostly optimisation and simulation, with a short software
+    part. A loose fit.
 
 ## Limits, whatever the result
 
@@ -149,6 +163,9 @@ Strict precision = right / all, pooled over runs and courses. Gaps use unrounded
   Emergentes (arm C; 061). So H and C aren't purely outside data.
 - **The candidate lists of A, C and H are rebuilt** from their saved search phrases, without LLM
   calls; they were not saved during those runs.
+- **Production engineering is in both arms:** 40836 and 41445 in D, 18148 and 18149 in E. That makes
+  the arms more alike and works against H1.
+- Both D units of 031 are sociology, so D has no economics unit.
 - D gives each dev narrow field the same weight, whatever its size; E follows the pool, so large
   fields outside the dev areas (business, health) weigh more in it.
 - The area is one model answer per course; a wrong one for a dev course moves a whole area.
@@ -159,7 +176,7 @@ Strict precision = right / all, pooled over runs and courses. Gaps use unrounded
 - The detailed and narrow fields of the 18 known courses, the units per field, and the result of the check by hand.
 - Per course and per arm: right / borderline / wrong per run, strict and lenient precision; per
   arm also the 95% intervals over courses.
-- Both gaps with their intervals, the verdict, C and H next to them.
+- Both gaps with their intervals, the verdict, the sensitivity analysis, C and H next to them.
 - Every failed or repeated turn, and the actual calls and cost.
 
 ## Estimate

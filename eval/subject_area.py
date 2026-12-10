@@ -3,6 +3,7 @@
     python eval/subject_area.py estimate --export ~/Pof/dpuc.jsonl   # units and cost, no calls
     python eval/subject_area.py classify --export ~/Pof/dpuc.jsonl   # one call per unit
     python eval/subject_area.py sheet --export ~/Pof/dpuc.jsonl      # 30 units to check by hand
+    python eval/subject_area.py draw --export ~/Pof/dpuc.jsonl       # the pages of arms D and E
 
 The model sees the outcomes and contents only: no course name, code or purpose.
 """
@@ -29,7 +30,9 @@ SEED = 20261211
 PROMPT = ROOT / "eval" / "subject_area.prompt.md"
 OUT = ROOT / "results" / "2026-12-10_subject_area_fields.json"
 SHEET = ROOT / "results" / "2026-12-10_subject_area_check.csv"
+PAGES = ROOT / "results" / "2026-12-10_subject_area_pages.json"
 N_DEV, N_OTHER = 10, 20
+PER_AREA, N_E = 2, 12
 DROPPED = {"41846"}         # its text names a teacher
 AT_ONCE = 8
 
@@ -142,6 +145,36 @@ def sheet(export: Path) -> None:
             print(f"{u['group']:9}{k[:50]:52}{u['field']} {names[u['field']]}")
 
 
+def draw(units: dict) -> dict:
+    """Arm -> codes, by the steps in docs/subject_area_rule.md."""
+    dev = dev_areas(units)
+    pool = {k: narrow(u["field"]) for k, u in sorted(units.items()) if u["group"] == "unused"}
+    return {"D": [k for a in dev for k in random.Random(f"{SEED}:D:{a}").sample(
+                [k for k in pool if pool[k] == a], PER_AREA)],
+            "E": random.Random(f"{SEED}:E").sample([k for k in pool if pool[k] not in dev], N_E)}
+
+
+def save_pages(export: Path) -> None:
+    if PAGES.exists():
+        sys.exit(f"{PAGES} exists")
+    with open(SHEET, newline="", encoding="utf-8-sig") as f:
+        answers = [r["agree/disagree"] for r in csv.DictReader(f)]
+    if answers != ["agree"] * (N_DEV + N_OTHER):
+        sys.exit("the check sheet isn't all agreed: units marked disagree must leave the pool first")
+    units, names, every = json.loads(OUT.read_text(encoding="utf-8"))["units"], fields(), texts(export)
+    pages = []
+    for arm, codes in draw(units).items():
+        for i, k in enumerate(codes):
+            sections, field = every[k]["sections"], units[k]["field"]
+            title = every[k]["name"].title()
+            assert pl.intake(title, sections) == sections, k          # the app uses exactly this text
+            pages.append({"arm": arm, "course": k, "title": title, "language": "pt" if i % 2 == 0 else "en",
+                          "field": field, "field_name": names[field], "sentences": len(pl.numbered_sentences(sections)),
+                          "real_sentences": len(pl.real(sections)), "sections": sections})
+            print(f"{arm} {k} {title[:60]:60} {field} {names[field][:48]:48} {pages[-1]['real_sentences']}")
+    PAGES.write_text(json.dumps({"seed": SEED, "pages": pages}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def estimate(export: Path) -> None:
     from collections import Counter
     from esco_agent.tracing import PEAK_PRICES
@@ -156,10 +189,10 @@ def estimate(export: Path) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("step", choices=("estimate", "classify", "sheet"))
+    ap.add_argument("step", choices=("estimate", "classify", "sheet", "draw"))
     ap.add_argument("--export", type=Path, required=True)
     a = ap.parse_args()
     if a.step == "classify":
         asyncio.run(classify(a.export))
     else:
-        {"estimate": estimate, "sheet": sheet}[a.step](a.export)
+        {"estimate": estimate, "sheet": sheet, "draw": save_pages}[a.step](a.export)

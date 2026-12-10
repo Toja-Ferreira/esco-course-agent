@@ -26,3 +26,13 @@ def test_the_check_sheet_is_10_dev_area_and_20_other_units():
     assert len(set(chosen)) == 30 and all(units[k]["group"] == "unused" for k in chosen)
     assert (got.count("0612"), got.count("0541"), got.count("0421")) == (9, 1, 20)
     assert chosen == sa.pick(units)
+
+
+def test_the_draw_takes_2_per_dev_area_and_12_outside():
+    units = {f"d{i}": {"group": "dev", "field": f} for i, f in enumerate(("0613", "0541"))}
+    units |= {f"{f}{i}": {"group": "unused", "field": f} for f in ("0612", "0542", "0421", "0912") for i in range(20)}
+    units["h"] = {"group": "held-out", "field": "0421"}
+    arms = sa.draw(units)
+    assert [units[k]["field"] for k in arms["D"]] == ["0542", "0542", "0612", "0612"]
+    assert len(set(arms["E"])) == 12 and {units[k]["field"] for k in arms["E"]} <= {"0421", "0912"} and "h" not in arms["E"]
+    assert arms == sa.draw(dict(reversed(units.items())))
