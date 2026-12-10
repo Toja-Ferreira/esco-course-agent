@@ -37,7 +37,7 @@ V3 = "d9dc92ef8f41"           # sha256 of contrast.PROMPT, first 12 characters
 BASE = ROOT / "results" / "2026-12-10_ranking_test"
 PAGES, RUNS, CONTRAST, SHEET, CLAUDE, AUTHOR, OUT = (BASE.with_name(f"{BASE.name}_{x}") for x in (
     "pages.json", "runs.json", "contrast.json", "unlabelled.csv", "labels_claude.csv", "labels_author.csv", "scores.json"))
-GAIN, BELOW, LENIENT = 0.06, 0.25, 0.02          # the pass marks
+GAIN, BELOW, LENIENT, FILLED = 0.06, 0.25, 0.02, 0.80          # the pass marks
 
 
 def new(path: Path) -> Path:
@@ -186,11 +186,10 @@ def measure(per: dict) -> dict:
 
 def verdict(claude: dict, author: dict) -> dict:
     """The pass marks of docs/ranking_cap_rule.md, on unrounded values."""
-    marks = {"claude: interval excludes 0": claude["gain_ci95"][0] > 0}
-    for who, m in (("claude", claude), ("author", author)):
-        marks[f"{who}: strict gain"] = m["gain"] >= GAIN
-        marks[f"{who}: right skills below the cut"] = m["below"] <= BELOW
-        marks[f"{who}: lenient"] = m["lenient_change"] >= -LENIENT
+    marks = {"claude: strict gain": claude["gain"] >= GAIN, "claude: interval excludes 0": claude["gain_ci95"][0] > 0,
+             "claude: right skills below the cut": claude["below"] <= BELOW, "claude: lenient": claude["lenient_change"] >= -LENIENT,
+             "author: strict gain": author["gain"] > 0, "author: top 12 filled": author["filled"]["v3_ranks"] >= FILLED,
+             "author: lenient": author["lenient_change"] >= -LENIENT}
     ok = all(marks.values())
     return {"marks": marks, "passed": ok, "review": f"top {TOP} by v3, then combined ranks" if ok else "no cap: a random sample of 15"}
 
@@ -208,7 +207,7 @@ def score() -> None:
                 for o, ids in lists(t, gone[t["course"], t["run"]]).items():
                     orders[o].append([label[t["course"], i] for i in ids])
                     mine[o] = mine[o] + rk.tally(orders[o][-1], TOP)
-        res[who] = {**measure(per), "right_of_the_most_12_could_hold": {o: round(filled(v), 3) for o, v in orders.items()}}
+        res[who] = {**measure(per), "filled": {o: filled(v) for o, v in orders.items()}}
     pairs = Counter((both["claude"][k], v) for k, v in both["author"].items())
     res["agreement"] = {"same": round(sum(n for (a, b), n in pairs.items() if a == b) / pairs.total(), 3),
                         "claude / author": {f"{a} / {b}": n for (a, b), n in sorted(pairs.items())}}
@@ -257,7 +256,7 @@ def chances(draws: int = 4000) -> None:
     for who, rows in got.items():
         gain, below, lenient, full, floor = np.array(rows).T
         ok[who] = (gain >= GAIN) & (below <= BELOW) & (lenient >= -LENIENT)
-        ok[f"{who}, alternative"] = (gain > 0) & (full >= 0.8) & (lenient >= -LENIENT)
+        ok[f"{who}, alternative"] = (gain > 0) & (full >= FILLED) & (lenient >= -LENIENT)
         print(who, {k: np.percentile(x, [5, 50, 95]).round(3).tolist() for k, x in (("gain", gain), ("below", below), ("filled", full))},
               {"gain": (gain >= GAIN).mean().round(3), "below": (below <= BELOW).mean().round(3), "proposed marks": ok[who].mean().round(3),
                "over 25% below even in a perfect order": (floor > BELOW).mean().round(3)})

@@ -1,8 +1,11 @@
 # Top-12 cap: rule for the fresh test
 
 Written on 10 Dec 2026, before any unit was drawn or run. Committed with the scripts
-(`eval/ranking_cap.py`, `eval/label_skills.py`). **The pass marks are the author's proposal and
-wait for the author's OK (see "Chances of passing"). Nothing runs before that.**
+(`eval/ranking_cap.py`, `eval/label_skills.py`).
+
+**Amended on 10 Dec 2026, before any unit was drawn or run:** the author chose the alternative marks for
+the author's labels and approved the test. The first version (204c28b) asked the same marks of both
+label sets.
 
 **Question.** On 126 development turns, showing the 12 best suggestions by "v3's kept skills first, then
 combined linker ranks" beat the app's current order (`docs/findings.md`, 10 Dec 2026). v3's prompt and
@@ -50,17 +53,18 @@ From the same suggestions of the same run, cut at 12 (all of them if there are f
   or the other's labels. The author doesn't open the runs, the contrast file, the key or Claude's labels
   before finishing. The script computes no score until both label sets are complete.
 
-## Pass marks (proposed)
+## Pass marks
 
-Pooled over runs and units, unrounded, v3 + ranks against the current order, top 12. All must be met,
-with Claude's labels (12 units) **and** with the author's (6 units):
+Pooled over runs and units, unrounded, v3 + ranks against the current order, top 12. **All must be met.**
 
-| | mark |
-|---|---|
-| strict precision | higher by at least 0.06 |
-| its 95% interval (bootstrap over units, 2,000 draws) | excludes 0, with Claude's labels; only reported for the author's |
-| right skills below the cut of v3 + ranks | at most 25% of the right skills suggested |
-| lenient precision | not lower by more than 0.02 |
+| | Claude's labels (12 units) | the author's labels (6 units) |
+|---|---|---|
+| strict precision | higher by at least 0.06 | higher (above 0) |
+| its 95% interval (bootstrap over units, 2,000 draws) | excludes 0 | only reported |
+| right skills | at most 25% of the right skills suggested are below the cut | the top 12s hold at least 80% of the right skills they could hold |
+| lenient precision | not lower by more than 0.02 | not lower by more than 0.02 |
+
+"Could hold" = for each run, the smaller of 12 and its right skills; both sums pooled over the runs.
 
 - **Passed:** the review shows the top 12 by v3 + ranks.
 - **Failed, on any mark:** no cap; the review uses a random sample of 15 of the suggestions.
@@ -75,20 +79,15 @@ verdict on each skill and how the author labelled the dev skills with that verdi
 |---|---|---|
 | strict gain: median, 5th–95th percentile | +0.11, 0.07 to 0.14 | +0.05, −0.01 to 0.11 |
 | right skills below the cut: median, 5th–95th | 18%, 9–26% | 39%, 23–51% |
-| chance: gain at least 0.06 | 99% | 37% |
-| chance: at most 25% below the cut | 93% | 8% |
-| chance: every mark except the interval | 92% | 2% |
+| right in the top 12, of the most it could hold: median, 5th–95th | 85%, 79–93% | 84%, 76–91% |
+| chance: the marks of the first version, without the interval | 92% | 2% |
 
-- **With the author's labels the test would most likely fail, whatever the ranking.** The author called 62% of
-  the dev skills that Claude called borderline right. A list with more than 16 right skills puts over
-  25% of them below a cut at 12 even with a perfect order; in 59% of the simulated draws that alone
-  breaks the mark.
-- **Alternative for the author's labels, for the author to decide:** strict precision higher than the
-  current order's (above 0), and the top 12 holds at least 80% of the right skills it could hold
-  (right in the top 12 / the smaller of 12 and the right skills of the run). Claude's marks and the
-  lenient mark stay. Estimated chance that both label sets pass: about 67%.
-- The two sets of marks answer different questions. The proposed one also asks whether 12 is enough by
-  the author's labels; the alternative asks only whether the order fills the 12 well.
+- **Chance that both label sets pass the marks above: about 67%.**
+- **Why the author's labels have other marks.** The author called 62% of the dev skills that Claude called
+  borderline right. A list with more than 16 right skills puts over 25% of them below a cut at 12 even
+  with a perfect order; in 59% of the simulated draws that alone would break the 25% mark.
+- So with the author's labels the test asks whether the order fills the 12 well, **not whether 12 is enough.**
+  The share of the author's right skills below the cut is reported next to the verdict.
 
 ## Limits, whatever the result
 
@@ -101,7 +100,7 @@ verdict on each skill and how the author labelled the dev skills with that verdi
 ## Reported whatever the outcome
 
 - Both lists, both label sets: strict and lenient precision, right skills kept and below the cut, per
-  unit and pooled; every mark; the strict gain's interval; the alternative measure above.
+  unit and pooled; every mark; the strict gain's interval; the share of the most the 12 could hold.
 - Agreement between the author and Claude on the 6 units.
 - Failed or repeated turns, v3 calls that failed, and the actual calls and cost.
 

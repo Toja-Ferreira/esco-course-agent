@@ -30,14 +30,19 @@ def test_the_draw_is_fixed_and_skips_shared_text():
     assert skipped == [drawn[0]] and again[:4] == drawn[1:]
 
 
-def test_every_mark_must_be_met_with_both_label_sets():
-    good = {"gain": 0.06, "gain_ci95": [0.01, 0.1], "below": 0.25, "lenient_change": -0.02}
-    assert rt.verdict(good, good)["passed"]
-    assert rt.verdict(good, {**good, "gain_ci95": [-0.1, 0.2]})["passed"]       # reported, not a mark, for the author
-    for bad in ({"gain": 0.059}, {"below": 0.251}, {"lenient_change": -0.021}):
-        assert not rt.verdict({**good, **bad}, good)["passed"] and not rt.verdict(good, {**good, **bad})["passed"]
-    failed = rt.verdict({**good, "gain_ci95": [0.0, 0.1]}, good)
-    assert not failed["passed"] and failed["review"].startswith("no cap")
+def test_the_marks_of_each_label_set():
+    claude = {"gain": 0.06, "gain_ci95": [0.01, 0.1], "below": 0.25, "lenient_change": -0.02, "filled": {"v3_ranks": 0.1}}
+    author = {"gain": 0.001, "gain_ci95": [-0.1, 0.2], "below": 0.6, "lenient_change": -0.02, "filled": {"v3_ranks": 0.8, "current": 0.9}}
+    assert rt.verdict(claude, author)["passed"]
+    for bad in ({"gain": 0.059}, {"gain_ci95": [0.0, 0.1]}, {"below": 0.251}, {"lenient_change": -0.021}):
+        assert not rt.verdict({**claude, **bad}, author)["passed"]
+    for bad in ({"gain": 0.0}, {"filled": {"v3_ranks": 0.799}}, {"lenient_change": -0.021}):
+        failed = rt.verdict(claude, {**author, **bad})
+        assert not failed["passed"] and failed["review"].startswith("no cap")
+
+
+def test_filled_is_of_the_most_twelve_can_hold():
+    assert rt.filled([["right"] * 20, ["wrong"] * 12 + ["right"] * 4]) == 12 / 16
 
 
 def test_measure_compares_the_two_orders():
