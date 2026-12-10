@@ -1,0 +1,246 @@
+{
+ "seed": 20261210,
+ "pool": 1583,
+ "pages": [
+  {
+   "arm": "A",
+   "course": "industrial-electronics",
+   "title": "Industrial Electronics",
+   "language": "en",
+   "sentences": 26,
+   "real_sentences": 26,
+   "sections": {
+    "Learning outcomes": "Using instrumentation and measurement equipment.\nRecognize the basic principles of electronics.\nPerform accurate measurements with appropriate laboratory instruments.\nLearn the fundamental concepts of electronics.\nKnow the passive and active components for electronic circuits.\nBuilding electronic circuits.\nAcquire skills to design electronic circuits.\nUndertake analysis and testing of electronic circuits.",
+    "Contents": "1 - Basic concepts of electronics;\n2 - Ohm's Law; Association of resistors in series and parallel;\n3 - The power voltage and current, voltmeter, ammeter and ohmmeter.\n4 - Node and mesh laws.\n5 - Voltage divider, current divider.\n6 - Concept of Power and Energy, Joule's Law.\n7 - nodal analysis, mesh analysis.\n8 - Introduction to alternate current, frequency and period;\n9 - The function generator and the oscilloscope.\n10 - The condenser and coil; Its association in series and parallel.\n11 - The transformer.\n12 - Semiconductors; diode and the transistor.\n13 - Transistors.\n14 - Introduction to power supplies.\n15 - Operational Amplifiers."
+   }
+  },
+  {
+   "arm": "A",
+   "course": "maths-and-statistics",
+   "title": "Maths And Statistics",
+   "language": "pt",
+   "sentences": 30,
+   "real_sentences": 30,
+   "sections": {
+    "Learning outcomes": "The curricular unit aims to work on basic concepts in specific areas of mathematics, namely Calculus and Probability and Statistics. Thus, the objectives focus on:\nMathematically formulate simple problems arising from the performance of multiple functions in the management area.\nSolve simple problems using such arithmetic and geometric progressions.\nGraphically interpret real functions of real variable.\nApply the functions in modeling real hypotheses.\nCollect, organize and define a set of data through exploratory data analysis techniques.\nDetermine punctual and interval indicators of population parameters.\nUse software as a tool for data analysis.",
+    "Contents": "1. Percentages and Interest.\nConcepts.\nApplication in the resolution of financial problems.\n2. Successions of Real Numbers.\nGeneral information.\nProperties and arithmetic and geometric progressions.\n3. Functions of Real Variable.\nGeneral information.\nPolynomial and rational functions.\nLogarithmic and exponential functions.\n4. Organization and Description of Data.\nTypes of variables and scales of measures\nSample characteristics.\nGraphical representations.\n5. Variables and Probability Distributions.\nDistribution and parameters of a random variable.\nNormal distribution.\nThe central limit theorem.\n6. Point and Interval Estimation.\nPoint estimates.\nThe confidence intervals and level of confidence.\nInterval estimates for the mean, variance and proportions."
+   }
+  },
+  {
+   "arm": "A",
+   "course": "molecular-cell-biology-labs",
+   "title": "Molecular Cell Biology Labs",
+   "language": "en",
+   "sentences": 27,
+   "real_sentences": 17,
+   "sections": {
+    "Learning outcomes": "01. Understand the fundamentals of cell and molecular biology laboratory techniques and their operating principles.\n02. Plan and execute, with rigour and safety, techniques for the extraction, quantification and analysis of proteins and nucleic acids.\n03. Identify, prevent and discuss sources of error in experimental procedures.\n04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.\n06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.\n05. Organise a clear, complete and traceable laboratory notebook.\nO7. Produce a structured scientific report for the dissemination of experimental results.",
+    "Contents": "C1. Review of basic concepts in cell and molecular biology (O1).\nC2. Preparation of the laboratory notebook in Biosciences: recording, traceability and good practices (O4, O5, O6).\nC3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).\nC4. Extraction of proteins from biological material (O2, O3, O4).\nC5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).\nC6. Spectrophotometric and colorimetric methods for biomolecule quantification (O2, O3, O4).\nC7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\nC8. Conventional PCR and RT-PCR: experimental design, execution and interpretation; genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4).\nC9. Extraction and functional characterisation of mitochondria: isolation by differential centrifugation and assessment of respiratory activity as an introduction to the study of organelles in cell biology (O1, O2, O3, O4)."
+   }
+  },
+  {
+   "arm": "A",
+   "course": "plurilingual-intercultural-education",
+   "title": "Plurilingual Intercultural Education",
+   "language": "pt",
+   "sentences": 15,
+   "real_sentences": 15,
+   "sections": {
+    "Learning outcomes": "- Understand linguistic and cultural diversity of today's world and the importance of preserving it;\n- Be aware of the role of languages and language learning in personal and social development;\n- Learn about different approaches to language education;\n- Mobilise strategies for developing plurilingual and intercultural competence;\n- Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;\n- Discuss the educational implications of different types of language policies;\n- Create and develop a taste for other languages and cultures as forms of communication and expression;\n- Debate different issues related to plurilingual and intercultural education;\n- Demonstrate the ability to work autonomously and as part of a team;\n- Recognise the importance of languages and cultures in the lifelong learning process.",
+    "Contents": "The speaker and his/her languages: linguistic biographies and tools for recording experiences of contact with other languages and cultures.\nThe world of languages and the languages of the world.\nLinguistic vitality and education for sustainable development.\nLanguage policies and the aims of plurilingual and intercultural education.\nPlural approaches and language teaching in the first years of school."
+   }
+  },
+  {
+   "arm": "A",
+   "course": "programming-fundamentals",
+   "title": "Programming Fundamentals",
+   "language": "en",
+   "sentences": 26,
+   "real_sentences": 26,
+   "sections": {
+    "Learning outcomes": "• Autonomously analyzes and processes programming concepts, models and techniques;\n• Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;\n• Knows the syntax, lexicon and semantics of the JAVA programming language;\n• Differentiates data types as well as their specific uses;\n• Knows and uses selection and repetition structures, adapting them to specific programming situations;\n• Works in group, articulating tasks whenever necessary;\n• Knows and knows how to use web page markup language HTML;\n• Identifies the current languages and technologies appropriate for web application development;\n• Recognizes and knows how to use the style language CSS, client language JavaScript, server lanaguages PHP and ASP.NET\n• Is able to develop a responsive web application of medium complexity",
+    "Contents": "1. Introduction to Algorithm\n1.1. Algorithm definition\n1.2. Data Structures Representation\n1.3. Sequential, conditional, and cyclic instructions\n1.4. How to code an algorithm\n2. World Wide Web\n2.1. W3C Browsers and Standards\n3. Introduction to Web Programming\n3.1. HyperText Markup Language (HTML)\n3.2. Cascading Style Sheets (CSS)\n3.3. Web programming languages\n3.4. Responsive web application development frameworks\n4. Web Application Development\n4.1. Front-End Development\n4.2. Back-Office Development\n4.3. Storage layer"
+   }
+  },
+  {
+   "arm": "A",
+   "course": "tourism-economics",
+   "title": "Tourism Economics",
+   "language": "pt",
+   "sentences": 22,
+   "real_sentences": 22,
+   "sections": {
+    "Learning outcomes": "Introdução à Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism. More specifically , the purpose of this course is to apply basic microeconomics and macroeconomics concepts to tourism.\nIt is intended to provide students with basic competences that makes them more qualified to deal professionally with the new challenges and demands that tourism sector faces.\nBy the end of this course, the students should be able to:\n• Understand various concepts relevant in the context of tourism.\n• Apply the key concepts and techniques of economics to the analysis of the tourism market.\n• Identifify and interpret a set of indicators related to tourism economics.\n• Recognize tourism as one of the key sectors of development in all countries and a major source of income, jobs and wealth creation.\n• Understand how tourism can contribute to the Sustainable Development Goals.\n• Recognize the importance of innovation in tourism.",
+    "Contents": "1. Basic principles of economic analysis\n2. Theoretical framework and conceptualization of tourism.\n3. Evolution of tourism in Portugal and at international level.\n4. Tourist motivations\n5. The tourism market\n5.1 Economic analysis of tourism demand and supply\n5.2 The price mechanism\n5.3 Market structures\n5.4 Governmental interventation\n6. Tourism Satellite Account.\n7. The economic impact of tourism.\n8. Other topics of tourism economics- sustainability and innovation in tourism."
+   }
+  },
+  {
+   "arm": "B",
+   "course": "industrial-electronics",
+   "title": "Industrial Electronics",
+   "language": "en",
+   "sentences": 4,
+   "real_sentences": 4,
+   "drawn": 4,
+   "uncut": false,
+   "sections": {
+    "Learning outcomes": "Undertake analysis and testing of electronic circuits.",
+    "Contents": "6 - Concept of Power and Energy, Joule's Law.\n13 - Transistors.\n15 - Operational Amplifiers."
+   }
+  },
+  {
+   "arm": "B",
+   "course": "maths-and-statistics",
+   "title": "Maths And Statistics",
+   "language": "pt",
+   "sentences": 13,
+   "real_sentences": 13,
+   "drawn": 13,
+   "uncut": false,
+   "sections": {
+    "Learning outcomes": "Solve simple problems using such arithmetic and geometric progressions.\nGraphically interpret real functions of real variable.\nCollect, organize and define a set of data through exploratory data analysis techniques.\nUse software as a tool for data analysis.",
+    "Contents": "1. Percentages and Interest.\n2. Successions of Real Numbers.\nGeneral information.\nProperties and arithmetic and geometric progressions.\nPolynomial and rational functions.\nLogarithmic and exponential functions.\nTypes of variables and scales of measures\nDistribution and parameters of a random variable.\nThe central limit theorem."
+   }
+  },
+  {
+   "arm": "B",
+   "course": "molecular-cell-biology-labs",
+   "title": "Molecular Cell Biology Labs",
+   "language": "en",
+   "sentences": 14,
+   "real_sentences": 9,
+   "drawn": 9,
+   "uncut": false,
+   "sections": {
+    "Learning outcomes": "03. Identify, prevent and discuss sources of error in experimental procedures.\n04. Analyse, synthesise and discuss experimental results, communicating them in writing in a scientific and structured manner.\n06. Search for, select and integrate relevant bibliographic information to contextualise and interpret laboratory protocols and results.\nO7. Produce a structured scientific report for the dissemination of experimental results.",
+    "Contents": "C3. Organisation of scientific reports: structure, critical analysis and discussion of results (O3, O4, O5, O7).\nC5. Extraction of nucleic acids (DNA and RNA) from biological samples (O2, O3, O4).\nC7. Agarose gel electrophoresis and SDS-PAGE (O2, O3, O4).\nC8. Conventional PCR and RT-PCR: experimental design, execution and interpretation; genotypic typing by PCR-RFLP — principles, enzymatic digestion and fragment pattern analysis (O2, O3, O4)."
+   }
+  },
+  {
+   "arm": "B",
+   "course": "plurilingual-intercultural-education",
+   "title": "Plurilingual Intercultural Education",
+   "language": "pt",
+   "sentences": 15,
+   "real_sentences": 15,
+   "drawn": 16,
+   "uncut": true,
+   "sections": {
+    "Learning outcomes": "- Understand linguistic and cultural diversity of today's world and the importance of preserving it;\n- Be aware of the role of languages and language learning in personal and social development;\n- Learn about different approaches to language education;\n- Mobilise strategies for developing plurilingual and intercultural competence;\n- Design and develop teaching strategies for plurilingual and intercultural education according different educational contexts;\n- Discuss the educational implications of different types of language policies;\n- Create and develop a taste for other languages and cultures as forms of communication and expression;\n- Debate different issues related to plurilingual and intercultural education;\n- Demonstrate the ability to work autonomously and as part of a team;\n- Recognise the importance of languages and cultures in the lifelong learning process.",
+    "Contents": "The speaker and his/her languages: linguistic biographies and tools for recording experiences of contact with other languages and cultures.\nThe world of languages and the languages of the world.\nLinguistic vitality and education for sustainable development.\nLanguage policies and the aims of plurilingual and intercultural education.\nPlural approaches and language teaching in the first years of school."
+   }
+  },
+  {
+   "arm": "B",
+   "course": "programming-fundamentals",
+   "title": "Programming Fundamentals",
+   "language": "en",
+   "sentences": 13,
+   "real_sentences": 13,
+   "drawn": 13,
+   "uncut": false,
+   "sections": {
+    "Learning outcomes": "• Autonomously analyzes and processes programming concepts, models and techniques;\n• Designs algorithms based on real situations of simple to moderate complexity, applying appropriate programming methodologies;\n• Knows the syntax, lexicon and semantics of the JAVA programming language;\n• Works in group, articulating tasks whenever necessary;\n• Knows and knows how to use web page markup language HTML;",
+    "Contents": "1. Introduction to Algorithm\n1.1. Algorithm definition\n1.2. Data Structures Representation\n1.3. Sequential, conditional, and cyclic instructions\n1.4. How to code an algorithm\n3.3. Web programming languages\n4.1. Front-End Development\n4.2. Back-Office Development"
+   }
+  },
+  {
+   "arm": "B",
+   "course": "tourism-economics",
+   "title": "Tourism Economics",
+   "language": "pt",
+   "sentences": 11,
+   "real_sentences": 11,
+   "drawn": 11,
+   "uncut": false,
+   "sections": {
+    "Learning outcomes": "Introdução à Economia do Turismo aims at offering the students their first contact with the basic concepts of the economics of tourism. It is intended to provide students with basic competences that makes them more qualified to deal professionally with the new challenges and demands that tourism sector faces.\n• Apply the key concepts and techniques of economics to the analysis of the tourism market.\n• Recognize tourism as one of the key sectors of development in all countries and a major source of income, jobs and wealth creation.\n• Recognize the importance of innovation in tourism.",
+    "Contents": "1. Basic principles of economic analysis\n3. Evolution of tourism in Portugal and at international level.\n5.2 The price mechanism\n5.3 Market structures\n5.4 Governmental interventation\n7. The economic impact of tourism."
+   }
+  },
+  {
+   "arm": "C",
+   "course": "18139",
+   "title": "Robótica",
+   "language": "pt",
+   "sentences": 16,
+   "real_sentences": 16,
+   "year": 2024,
+   "semester": 2,
+   "sections": {
+    "Learning outcomes": "Meet a robot.\nKnow how to articulate and what their capabilities\nPresentation of manipulators and industrial robots.\nUnderstanding of the funds for the definition of solutions for most practical problems in the field of industrial robotics.\nKnow and know points and their coordinates.\nCreate and move work plans.\nInvent and edit specific tools for various functions.\nCorrect trajectories.",
+    "Contents": "1. Introduction\n2. Structure and typology of manipulators\n3. Coordinate systems\n4.Constitution of a Robot\n5.Planning of trajectories\n6.Statistical and Dynamic Manipulators\n7. Creation of programs and modifications\n8.Backups and refunds of programs"
+   }
+  },
+  {
+   "arm": "C",
+   "course": "40664",
+   "title": "Teorias Da Comunicação",
+   "language": "en",
+   "sentences": 25,
+   "real_sentences": 18,
+   "year": 2024,
+   "semester": 1,
+   "sections": {
+    "Learning outcomes": "Recognize the singularities of the interpersonal interaction triad, regarding face-to-face – mediated – mediatised convergence.\nUnderstand the main theories of communication focused on an intrapersonal level; in interpersonal messages; in coining, sustaining and further boosting interpersonal relations; in in-group communication; in mass media communication , and in the internet mediated communication.\nPractise critical thinking.",
+    "Contents": "I. Notion of Communication\nII. Communication Process\nIII. Communication as a Value. The Complexity and Improbability of Communication.\nIV. Verbal Coding\nV. Non-verbal coding\nVI. Communication contexts. Theories of interpersonal communication\nVII. Mass Communication\nVIII. Mass media\nIX. Digital media"
+   }
+  },
+  {
+   "arm": "C",
+   "course": "90440",
+   "title": "Seminário Em Tecnologias Digitais Emergentes",
+   "language": "pt",
+   "sentences": 23,
+   "real_sentences": 23,
+   "year": 2024,
+   "semester": 2,
+   "sections": {
+    "Learning outcomes": "This course aims to provide the student with knowledge about a set of emerging digital technologies and their application and innovation potential in the area of management and digital business. These technologies will be presented in the form of individual modules.\nAt the end of the course the student:\n• O1: Identifies emerging technology trends;\n• O2: Analyses the basic concepts and operating principles underlying the emerging technologies addressed;\n• O3: Assesses the impact and opportunities of emerging digital technologies on business, across different sectors and industries.",
+    "Contents": "By its very nature, the curricular unit of Seminar on Emerging Digital Technologies does not have a pre-establishedsyllabus. In each academic year, according to the strategy adopted for that year, namely to meet the expectations ofstudents, a number of modules associated with relevant technical-scientific topics, and/or topics related totechnologies with high potential for application and innovation in the field of management, will be selected. Theselected modules are aggregated and adjusted to the workload established for the curricular unit.\nAmong others, modules to be selected for each semester/year can be:\n• Artificial Intelligence (Machine Learning, Deep Learning, ...)\n• Big Data\n• Chatbots\n• Human Augmentation\n• Blockchain\n• Internet Of Things\n• 5th Generation Networks (5G)\n• Privacy, Transparency and Traceability\n• Natural Language Processing\n• Quantum Computing\n• Cybersecurity\n• Low-code and No-code platforms\n• Industry 4.0"
+   }
+  },
+  {
+   "arm": "C",
+   "course": "42465",
+   "title": "Anatomia Clínica",
+   "language": "en",
+   "sentences": 19,
+   "real_sentences": 16,
+   "year": 2024,
+   "semester": 2,
+   "sections": {
+    "Learning outcomes": "1 - Identify in radiological imaging the main musculoskeletal anatomical structures;\n2 - understand the concept and importance of therapeutic touch;\n3 - identify skin, bone, muscular, nervous, vascular and visceral structures through palpation;\n4 - acknowledge the spatial relationship of different bone, muscular, nervous, vascular and visceral structures;\n5 - understand the existing methods of assessing muscle strength;\n6 - identify the most appropriate method of assessing muscle strength adjusted to the context;\n7 - identify the muscle structures and their alignment;\n8 - perform the manual muscle testing of the skeletal muscles of the neck, trunk, upper and lower limbs.",
+    "Contents": "A - Musculoskeletal imaging anatomy: head, trunk, upper limb and lower limb\nB - Therapeutic touch\nC - Palpatory anatomy: skin, bone, muscular, nervous, vascular and visceral\nD - Manual muscle testing\ni. Principles of manual muscle testing\nii. Relevance and limitations of manual muscle testing\niii. Alternatives to manual muscle testing\niv. Testing of the muscles of the neck, trunk, upper and lower limb, trunk and head"
+   }
+  },
+  {
+   "arm": "C",
+   "course": "46458",
+   "title": "Gestão Financeira I",
+   "language": "pt",
+   "sentences": 25,
+   "real_sentences": 24,
+   "year": 2024,
+   "semester": 1,
+   "sections": {
+    "Learning outcomes": "• Understand the functions of modern financial management by capturing the crucial points of the value creation process.\n• Recognize opportunities and constraints related to the different forms of financing of the company and its projects\n• Understand the importance ofrisk and financial flows indetermining investment values;\nspecific objectives\n• -Master the essential body of knowledge of financial calculation for later use in solving practical problems.\n• - Know financial products and instruments and apply the financial calculation to them.\n• - Identify and evaluate the main funding instruments and means available, as well as the results inherent in decisions taken in this area.\n• - Analyzing investments.",
+    "Contents": "I. Introduction\n· The fundamentals of financial management\n· The function of financial management\nII. Notions of Financial Calculation\n· Fundamental Notions. The temporal value of money.\n· Interest regimes\n· Upgrade and capitalization processes\n· Nominal rates, effective rates and equivalent fees\n· Lace\n· Leasing\n· Debt service\nIII Means of Financiamento\n• Introduction\n• Short Term\n• Medium and Long Term\nIV Investment Analysis"
+   }
+  },
+  {
+   "arm": "C",
+   "course": "40739",
+   "title": "Gramática E Comunicação Ii",
+   "language": "en",
+   "sentences": 28,
+   "real_sentences": 28,
+   "year": 2024,
+   "semester": 2,
+   "sections": {
+    "Learning outcomes": "Students should be able to:\n- Consolidate and make explicit the acquired linguistic and metalinguistic knowledge on the functioning of the\nPortuguese language, namely syntactic and semantic analysis.\n- Parse sentences and detect any deviations.\n- Apply and describe the rules of agreement in Portuguese.\n- Build, segment and analyse complex sentences.\n- Explain the different types of referential relationships and deixis in discourse.\n- Identify the different types of meaning relations.\n- Identify and characterise linguistic ambiguities.\n- Interpret and produce texts and speeches, according to the levels of linguistic analysis studied.",
+    "Contents": "The grammatical content will be worked simultaneously with the textual and discursive genres.\n1. Syntax\n1.1. Sentence constituents and syntactic configurations of sentences.\n1.2. Agreement rules.\n1.3. Simple sentence, complex sentence:\n- Coordination,\n- Subordination.\n2 Semantics\n2.1. Meaning:\n- Sense relations between sentences and between words,\n- Ambiguous meanings of sentences and words.\n2.2. Reference:\n- Types of reference relationships,\n- Deixis, orientations and types of deictics.\n3 The linguistic characteristics of text types and text/discourse genres.\n3.1. Argumentative sequences (in genres such as essays, editorials, speeches, reviews, advertising, complaints, debates...).\n3.2. Expository-explanatory sequences (in genres like: entries, articles, conferences, monographs, justifications...).\n3.3. Injunctive-instructional sequences (in genres such as: invitations, notices, receipts, regulations, rules, notifications...)."
+   }
+  }
+ ]
+}
