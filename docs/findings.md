@@ -1214,3 +1214,38 @@ arm's suggestions):
 - Both D units of 031 are sociology, and production engineering is in both D and E; this works
   against H1.
 - Claude's labels, not the author's. H ran on 3 Dec with an earlier version of the app.
+
+
+## 10 Dec 2026 — Why less fitting skills are suggested: they share the evidence of a closer one, and no simple rule removes them
+
+`python eval/closer_skill_diagnosis.py`; `results/2026-12-10_closer_skill_diagnosis.json` (every count,
+by arm, and 15 examples). Saved files of the subject-area test only, no LLM call. It covers the 352
+suggestions that were not right and had a closer candidate, by Claude's labels.
+- **In 317 of the 352, both skills were suggested together.** Of the other 35, the judge had the
+  closer skill and did not suggest it in 22, and the linker did not find it in that run in 13. Every
+  candidate goes to the judge, so none was kept from it.
+- **The pairs share evidence:** 94% of the 317 cite at least one sentence in common and 31% exactly
+  the same ones. Of all other pairs suggested together, 28% share a sentence.
+- **They are rarely related in ESCO:** 8 closer skills are broader (1 step), 8 narrower (1–2 steps),
+  9 share a parent skill, 57 only a skill group, and 235 (74%) none of these.
+- **They are not near-duplicates:** median cosine of name and definition 0.58 (other pairs 0.46);
+  only 6 of 317 reach 0.80.
+- **The closer skill is usually right:** 271 of 317; in the other 46 it is borderline.
+
+No simple rule works. Each drops a suggestion if, in every run that made it, another suggested skill
+fits the rule (973 suggestions, 354 of them right):
+
+| drop a suggestion if another one... | dropped | of the 317 | right ones lost (A / D / E / C / H) |
+|---|---|---|---|
+| is narrower, within 2 steps | 87 | 22 | 50 (14 / 14 / 10 / 8 / 4) |
+| has cosine ≥ 0.80 to it | 54 | 16 | 15 (6 / 5 / 1 / 2 / 1) |
+| has cosine ≥ 0.70 to it | 354 | 106 | 148 (38 / 47 / 40 / 17 / 6) |
+| cites exactly the same sentences | 414 | 147 | 125 (23 / 37 / 36 / 14 / 15) |
+| cites all its sentences, and has cosine ≥ 0.80 | 35 | 8 | 9 (2 / 3 / 1 / 2 / 1) |
+
+- **Reading:** the judge finds the right sentence and also accepts a second skill whose definition
+  asks for something else (group projects give "work in teams", right, and "facilitate teamwork
+  between students", wrong). Telling them apart takes reading the definitions, not a similarity rule.
+- **Limits:** the labeller named a closer skill only for suggestions that were not right, so these
+  pairs can't show how often the less fitting one is worth keeping; the table's last column does.
+  For A, C and H the candidate lists are rebuilt.
