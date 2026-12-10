@@ -80,8 +80,9 @@ def intake(title: str, sections: dict) -> dict | None:
     return step("outcomes", page(title, sections), "en").get("sections")
 
 
-def eligible(export: Path) -> list[dict]:
-    """Arm C's pool: per code the latest row with both English fields and 300 characters."""
+def units(export: Path, used: set) -> list[dict]:
+    """Per code not in used, the latest row with both English fields and 300 characters that
+    the app accepts; not in Portuguese, exact duplicate texts once."""
     latest: dict = {}
     with open(export, encoding="utf-8") as f:
         for line in f:
@@ -96,7 +97,7 @@ def eligible(export: Path) -> list[dict]:
     pool, texts = [], set()
     for code in sorted(latest):
         u = latest[code]
-        if code in USED or any(map(looks_portuguese, u["sections"].values())):
+        if code in used or any(map(looks_portuguese, u["sections"].values())):
             continue
         kept = intake(u["name"].title(), u["sections"])
         if not kept:
@@ -105,11 +106,16 @@ def eligible(export: Path) -> list[dict]:
         if text in texts:
             continue                                        # an exact duplicate of a lower code
         texts.add(text)
-        plain = "".join(ch for ch in unicodedata.normalize("NFD", u["name"].upper())
-                        if not unicodedata.combining(ch))
-        if not DEV_AREAS.search(plain) and len(numbered_sentences(kept)) in LENGTHS:
-            pool.append({**u, "sections": kept})
+        pool.append({**u, "sections": kept})
     return pool
+
+
+def eligible(export: Path) -> list[dict]:
+    """Arm C's pool: unused units outside the dev areas (by name), of the dev pages' lengths."""
+    def plain(name):
+        return "".join(ch for ch in unicodedata.normalize("NFD", name.upper()) if not unicodedata.combining(ch))
+    return [u for u in units(export, USED)
+            if not DEV_AREAS.search(plain(u["name"])) and len(numbered_sentences(u["sections"])) in LENGTHS]
 
 
 def label(sentence: str) -> bool:
