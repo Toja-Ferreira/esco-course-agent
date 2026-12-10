@@ -1,0 +1,87 @@
+"""The fresh test of the cap: the orders, the draw, the marks and the labelling tool. No API."""
+import csv
+import hashlib
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
+import label_skills as ls  # noqa: E402
+import ranking as rk  # noqa: E402
+import ranking_cap as rt  # noqa: E402
+
+
+def test_v3_only_orders_and_ties_keep_the_shown_order():
+    hits = [["c", "a"], ["c"], ["b", "x"]]                  # c: 2/11; b: 1/11; a: 1/12
+    assert rk.v3_then_ranks(["a", "b", "c", "d", "e"], {"c"}, hits) == ["b", "a", "d", "e", "c"]
+
+
+def test_the_frozen_prompt_is_v3():
+    from esco_agent import contrast
+    assert hashlib.sha256(contrast.PROMPT.encode()).hexdigest()[:12] == rt.V3
+
+
+def test_the_draw_is_fixed_and_skips_shared_text():
+    pool = {str(n): [f"{n} one", f"{n} two", "shared"] for n in range(20)}
+    drawn, skipped = rt.pick(pool, set(), 5)
+    assert (drawn, skipped) == rt.pick(pool, set(), 5) and len(set(drawn)) == 5 and not skipped
+    again, skipped = rt.pick(pool, {f"{drawn[0]} one", f"{drawn[0]} two"}, 5)
+    assert skipped == [drawn[0]] and again[:4] == drawn[1:]
+
+
+def test_every_mark_must_be_met_with_both_label_sets():
+    good = {"gain": 0.06, "gain_ci95": [0.01, 0.1], "below": 0.25, "lenient_change": -0.02}
+    assert rt.verdict(good, good)["passed"]
+    assert rt.verdict(good, {**good, "gain_ci95": [-0.1, 0.2]})["passed"]       # reported, not a mark, for the author
+    for bad in ({"gain": 0.059}, {"below": 0.251}, {"lenient_change": -0.021}):
+        assert not rt.verdict({**good, **bad}, good)["passed"] and not rt.verdict(good, {**good, **bad})["passed"]
+    failed = rt.verdict({**good, "gain_ci95": [0.0, 0.1]}, good)
+    assert not failed["passed"] and failed["review"].startswith("no cap")
+
+
+def test_measure_compares_the_two_orders():
+    v = ["wrong", "right", "right"]
+    per = {c: {"current": rk.tally(v, 2), "v3_ranks": rk.tally(v[::-1], 2)} for c in "ab"}
+    m = rt.measure(per)
+    assert (m["gain"], m["gain_ci95"], m["below"], m["lenient_change"]) == (0.5, [0.5, 0.5], 0, 0.5)
+    assert m["current"]["right_below_share"] == 0.5
+
+
+def test_unfinished_labels_are_not_scored(tmp_path):
+    sheet(tmp_path / "s.csv")
+    with pytest.raises(SystemExit):
+        rt.labels(tmp_path / "s.csv")
+
+
+PAGE = {"F/1": {"title": "Unit one", "sections": {"Contents": "Sets and proof"}}, "F/2": {"title": "Unit two", "sections": {"Contents": "x"}}}
+
+
+def sheet(path):
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["course", "row", "skill", "esco_definition", "evidence", "verdict", "note", "skill_id", "esco_type"])
+        w.writerows([[c, n, f"skill {n}", 'the "study" of it', "[Contents] a | [Contents] b", "", "", f"id{n}", "knowledge"]
+                     for c, n in (("F/1", 1), ("F/1", 2), ("F/2", 1))])
+
+
+def feed(*items):
+    left = iter(items)
+    return lambda *_: next(left)
+
+
+def test_the_tool_saves_every_answer_and_goes_on_where_it_stopped(tmp_path):
+    path, opened = tmp_path / "s.csv", []
+    sheet(path)
+    with pytest.raises(StopIteration):                      # a crash after one answer and a note
+        ls.run(path, PAGE, key=feed("r", "n", "x"), line=feed("unsure"), pager=opened.append)
+    assert [(r["verdict"], r["note"]) for r in ls.read(path)] == [("right", ""), ("", "unsure"), ("", "")]
+    ls.run(path, PAGE, key=feed("w", "z", "b", "b"), line=feed(), pager=opened.append)
+    assert [r["verdict"] for r in ls.read(path)] == ["right", "borderline", "borderline"]
+    assert "Sets and proof" in opened[0] and [p.name for p in tmp_path.iterdir()] == ["s.csv"]
+    assert "SKILL: skill 1   (knowledge)" in ls.screen(ls.read(path), 2, PAGE) and "- [Contents] b" in ls.screen(ls.read(path), 0, PAGE)
+
+
+def test_outcomes_leave_out_labels_and_intro_lines():
+    page = {"Learning outcomes": "Students should be able to:\nO1.\n- Prove theorems;\n- Use sets.", "Contents": "Sets"}
+    assert rk.outcomes(page) == ["Prove theorems;", "Use sets."]

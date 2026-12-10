@@ -81,7 +81,7 @@ def save(path: Path, rows: list[dict]) -> None:
     """Into a temporary file first, then renamed: the sheet is never half written."""
     tmp = path.with_name(path.name + ".tmp")
     with open(tmp, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
         f.flush()
