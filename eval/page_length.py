@@ -80,8 +80,9 @@ def intake(title: str, sections: dict) -> dict | None:
     return step("outcomes", page(title, sections), "en").get("sections")
 
 
-def eligible(export: Path) -> list[dict]:
-    """Arm C's pool: per code the latest row with both English fields and 300 characters."""
+def units(export: Path, used: set) -> list[dict]:
+    """Per code not in used, the latest row with both English fields and 300 characters that
+    the app accepts; not in Portuguese, exact duplicate texts once."""
     latest: dict = {}
     with open(export, encoding="utf-8") as f:
         for line in f:
@@ -96,7 +97,7 @@ def eligible(export: Path) -> list[dict]:
     pool, texts = [], set()
     for code in sorted(latest):
         u = latest[code]
-        if code in USED or any(map(looks_portuguese, u["sections"].values())):
+        if code in used or any(map(looks_portuguese, u["sections"].values())):
             continue
         kept = intake(u["name"].title(), u["sections"])
         if not kept:
@@ -105,11 +106,16 @@ def eligible(export: Path) -> list[dict]:
         if text in texts:
             continue                                        # an exact duplicate of a lower code
         texts.add(text)
-        plain = "".join(ch for ch in unicodedata.normalize("NFD", u["name"].upper())
-                        if not unicodedata.combining(ch))
-        if not DEV_AREAS.search(plain) and len(numbered_sentences(kept)) in LENGTHS:
-            pool.append({**u, "sections": kept})
+        pool.append({**u, "sections": kept})
     return pool
+
+
+def eligible(export: Path) -> list[dict]:
+    """Arm C's pool: unused units outside the dev areas (by name), of the dev pages' lengths."""
+    def plain(name):
+        return "".join(ch for ch in unicodedata.normalize("NFD", name.upper()) if not unicodedata.combining(ch))
+    return [u for u in units(export, USED)
+            if not DEV_AREAS.search(plain(u["name"])) and len(numbered_sentences(u["sections"])) in LENGTHS]
 
 
 def label(sentence: str) -> bool:
@@ -187,10 +193,11 @@ def cost_usd(usage: dict, at: datetime) -> float:
                          "output": usage["output_tokens"]}, at)["total"]
 
 
-def run() -> None:
-    """3 first turns per page through the app, the arms taking turns. Stops on any fallback."""
-    if RUNS_OUT.exists():
-        sys.exit(f"{RUNS_OUT} exists")
+def run(pages_file: Path = PAGES, out: Path = RUNS_OUT, arm_names: str = "ABC", first_turn=None) -> None:
+    """3 first turns per page through the app, the arms taking turns. Stops on any fallback.
+    first_turn: instead of heldout_replay's, to save more of a turn."""
+    if out.exists():
+        sys.exit(f"{out} exists")
     from dotenv import load_dotenv
     load_dotenv(ROOT / ".env")
     os.environ.pop("ESCO_AUTH", None)
@@ -200,17 +207,18 @@ def run() -> None:
     from fastapi.testclient import TestClient
 
     from esco_agent.web.app import Sessions, app_version, create_app
-    pages = {f"{p['arm']}/{p['course']}": p for p in json.loads(PAGES.read_text(encoding="utf-8"))["pages"]}
+    first_turn = first_turn or heldout_replay.first_turn
+    pages = {f"{p['arm']}/{p['course']}": p for p in json.loads(pages_file.read_text(encoding="utf-8"))["pages"]}
     audit.page_of = lambda k: page(pages[k]["title"], pages[k]["sections"])     # what first_turn pastes
     audit.title = lambda k: pages[k]["title"]
-    by_arm = [[k for k in pages if k.startswith(a)] for a in "ABC"]
+    by_arm = [[k for k in pages if k.startswith(a)] for a in arm_names]
     order = [k for trio in zip(*by_arm) for k in trio]
     sessions = Sessions(results_dir=tempfile.mkdtemp(prefix="page_length_"))
     runs, failed = [], []
 
     def save():
-        RUNS_OUT.write_text(json.dumps(
-            {"app_version": app_version(), "pages": PAGES.name, "llm_calls": sum(
+        out.write_text(json.dumps(
+            {"app_version": app_version(), "pages": pages_file.name, "llm_calls": sum(
                 x["usage"]["calls"] for x in runs + failed if x.get("usage")),
              "cost_usd": round(sum(x["cost_usd"] for x in runs + failed if x.get("usage")), 4),
              "failed": failed, "runs": runs}, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -219,7 +227,7 @@ def run() -> None:
         at = datetime.now(timezone.utc)
         x = {"run": r, "course": k, "at": at.isoformat(timespec="seconds")}
         try:
-            x.update(heldout_replay.first_turn(c, sessions, k, pages[k]["language"]))
+            x.update(first_turn(c, sessions, k, pages[k]["language"]))
         except Exception as exc:
             x["error"] = f"{type(exc).__name__}: {exc}"
         saved = json.loads(Path(list(sessions.sessions.values())[-1]["path"]).read_text(encoding="utf-8"))
@@ -263,18 +271,23 @@ def load() -> tuple[dict, dict, dict]:
 
 
 def sheets(folder: Path) -> None:
+    pages, same, data = load()
+    write_sheets([{**r, "course": same[r["course"]]} for r in data["runs"]], pages, SHEET, folder, SEED)
+
+
+def write_sheets(runs: list[dict], pages: dict, sheet: Path, folder: Path, seed: int) -> None:
+    """The blind sheet with its key, and one neutral file per page text for its subagent."""
     import heldout_replay
     import pandas as pd
-    if SHEET.exists():
-        sys.exit(f"{SHEET} exists")
-    pages, same, data = load()
+    if sheet.exists():
+        sys.exit(f"{sheet} exists")
     heldout_replay.LABELS = ()                  # every suggestion gets a new label
-    print(heldout_replay.write_sheet([{**r, "course": same[r["course"]]} for r in data["runs"]], SHEET, SEED))
+    print(heldout_replay.write_sheet(runs, sheet, seed))
     kind = pd.read_parquet(ROOT / "data" / "skills.parquet", columns=["conceptUri", "skillType"])
     kind = {u.rsplit("/", 1)[-1]: t for u, t in zip(kind["conceptUri"], kind["skillType"])}
-    rows = list(csv.DictReader(open(SHEET, newline="", encoding="utf-8-sig")))
+    rows = list(csv.DictReader(open(sheet, newline="", encoding="utf-8-sig")))
     texts = sorted({r["course"] for r in rows})
-    random.Random(f"{SEED}:sheets").shuffle(texts)
+    random.Random(f"{seed}:sheets").shuffle(texts)
     folder.mkdir(parents=True)
     for i, k in enumerate(texts, 1):
         items = [f"## {r['row']}. {r['skill']}\n- ESCO type: {kind[r['skill_id'].rsplit('/', 1)[-1]]}; reuse level: "
@@ -287,7 +300,8 @@ def sheets(folder: Path) -> None:
     (folder.parent / f"{folder.name}.key.json").write_text(json.dumps(texts), encoding="utf-8")
 
 
-def collect(folder: Path) -> None:
+def collect(folder: Path, sheet: Path = SHEET, labels_out: Path = LABELS_OUT,
+            labeller: str = "Claude Opus (blind subagent, 10 Dec 2026)") -> None:
     """The subagents' answers (row,verdict,note per page) joined to the sheet, all or nothing."""
     from score_profiles import VERDICTS
     texts = json.loads((folder.parent / f"{folder.name}.key.json").read_text(encoding="utf-8"))
@@ -297,13 +311,13 @@ def collect(folder: Path) -> None:
             key = (k, a["row"].strip())
             assert key not in got and a["verdict"].strip() in VERDICTS, (i, a)
             got[key] = a
-    rows = list(csv.DictReader(open(SHEET, newline="", encoding="utf-8-sig")))
+    rows = list(csv.DictReader(open(sheet, newline="", encoding="utf-8-sig")))
     assert {(r["course"], r["row"]) for r in rows} == set(got), "a row without a label, or a label without a row"
     for r in rows:
         a = got[r["course"], r["row"]]
         r.update(verdict=a["verdict"].strip(), note=(a["note"] or "").strip(),
-                 labeller="Claude Opus (blind subagent, 10 Dec 2026)")
-    with open(LABELS_OUT, "w", newline="", encoding="utf-8-sig") as f:
+                 labeller=labeller)
+    with open(labels_out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

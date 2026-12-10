@@ -1,4 +1,4 @@
-"""The README's figures from the 3 Dec final round, the audits, the 5 Dec overfitting check, the 7 Dec injection test and the 10 Dec page-length test, computed from the results files, and a
+"""The README's figures from the 3 Dec final round, the audits, the 5 Dec overfitting check, the 7 Dec injection test and the 10 Dec page-length and subject-area tests, computed from the results files, and a
 check that the README quotes each one as computed.
 
     python eval/readme_figures.py           # print them
@@ -75,6 +75,7 @@ def figures() -> dict[str, str]:
     })
     out.update(injection_figures())
     out.update(page_length_figures())
+    out.update(subject_area_figures())
     out.update(more_figures(f, dev, dc, ho, ag))
     return out
 
@@ -290,6 +291,47 @@ def page_length_figures() -> dict[str, str]:
         "length labels": f"({now} of {sum(lab.values())} shared dev skills right, against {then})",
         "length cost": (f"{sum(len(x['courses']) * len(x['per_run']) for x in (a, b, c))} in all, "
                         f"{d['llm_calls']} LLM calls, US$ {d['cost_usd']:.2f}"),
+    }
+
+
+def subject_area_figures() -> dict[str, str]:
+    """The 10 Dec subject-area test: dev (A), new units inside (D) and outside (E) the dev areas."""
+    import csv
+    d = load("2026-12-10_subject_area_test.json")
+    a, i, o = (d["arms"][x] for x in "ADE")
+    main, reasons = d["main"], d["reasons_by_arm"].values()
+    both = d["closer_candidate_also_suggested_by_arm"].values()
+    assert main["verdict"].startswith("H2 supported") and not main["uncertain"]     # "a fit to the dev courses"
+
+    def arm(x):
+        return (f"strict {x['precision_strict']:.3f} {ci(x['precision_strict_ci95'])}, lenient "
+                f"{x['precision_lenient']:.3f}, {x['right_per_run']:.1f} right, {x['borderline_per_run']:.1f} "
+                f"borderline and {x['wrong_per_run']:.1f} wrong per run")
+
+    def gap(k):
+        return f"{abs(main[k]['strict']) if round(main[k]['strict'], 3) == 0 else main[k]['strict']:.3f} {ci3(main[k]['ci95'])}".replace("-", "−")
+
+    def share(k):
+        x = [r[k] / r["suggestions"] for r in reasons]
+        return f"{min(x):.0%}–{max(x):.0%}".replace("%–", "–")
+    earlier = load("2026-12-10_page_length_test.json")["arms"]["A"]["precision_strict"]
+    with (RES / "2026-12-10_subject_area_check.csv").open(encoding="utf-8-sig") as fh:
+        marks = [r["agree/disagree"].strip().lower() for r in csv.DictReader(fh)]
+    return {
+        "area dev": f"Dev: {arm(a)}",
+        "area inside": f"{len(i['courses'])} new units in the dev subject areas: {arm(i)}",
+        "area outside": f"{len(o['courses'])} new units outside them: {arm(o)}",
+        "area gaps": f"Strict gap dev − new inside {gap('A-D')}; new inside − new outside {gap('D-E')}",
+        "area no closer": f"{share('no closer skill among the candidates')} in every group of courses",
+        "area closer": (f"for {share('a closer candidate named')} a closer candidate was available, and for "
+                        f"{sum(x['also suggested'] for x in both)} of those "
+                        f"{sum(x['a closer candidate named'] for x in both)} it was suggested too"),
+        "area top": (f"(strict {i['precision_strict']:.3f} and {o['precision_strict']:.3f}, against "
+                     f"{a['precision_strict']:.3f} on dev in that round, 10 Dec)"),
+        "area rounds": f"({a['precision_strict']:.3f} against {earlier:.3f} for the same runs)",
+        "area check": f"{marks.count('agree')} of {len(marks)} checked units agreed",
+        "area cost": (f"{sum(len(x['courses']) * len(x['per_run']) for x in (i, o))} in all, {d['llm_calls']} LLM calls, "
+                      f"US$ {d['cost_usd']:.2f}"),
     }
 
 

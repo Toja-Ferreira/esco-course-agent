@@ -1134,3 +1134,83 @@ Sentences are counted without bare labels ("C5.", "II."), which the app's splitt
   as a whole suits the courses it was developed on.
 - **Limits:** 6 courses per arm, one random cut per course, and a page cut at random is not a page
   written short. A labeller sees how long its page is.
+
+
+## 10 Dec 2026 — Subject area: new units score below dev inside and outside the dev areas alike
+
+The rule (`docs/subject_area_rule.md`), the classification, the 24 new units and the sensitivity
+analysis were committed before the first turn (435c4fc, 5f1532a, 5720066). Runs
+`results/2026-12-10_subject_area_runs.json`, labels
+`results/2026-12-10_subject_area_labels_claude.csv`, scores
+`results/2026-12-10_subject_area_test.json` (`python eval/subject_area_run.py score`).
+- **Question:** why do new full pages score below the dev courses in strict precision? H1: their
+  subject area. H2: a fit to the dev courses, whatever the subject.
+- **Arms:** A, the 6 dev courses; D, 12 new units in the dev courses' ISCED-F narrow fields, 2 from
+  each; E, 12 new units outside them. C (page-length units) and H (held-out) are extra data and
+  decide nothing.
+- **Areas:** a model's classification, not POF data. The author checked 30 units and agreed with all.
+- **Runs:** the study system on the laptop, 3 whole first turns per new unit, 72 in all. No failed
+  turn, no fallback. 334 LLM calls, US$ 0.116; the classification took 1,824 calls, US$ 0.130. A, C
+  and H reuse their earlier runs.
+- **Labels:** all 973 suggestions labelled again in one round by 42 blind Claude Opus subagents, one
+  per page, with the 3 Dec rule.
+
+**Verdict by the rule: H2 supported, fit to the dev courses.** Not uncertain: the interval of A − D,
+the gap it rests on, excludes 0.
+
+| strict gap | all units | without 41445 and 42188 (sensitivity, doesn't decide) |
+|---|---|---|
+| A − D (fit to the dev courses) | 0.200 [0.074, 0.309] | 0.215 [0.090, 0.317] |
+| D − E (subject area) | 0.000 [−0.121, 0.134] | −0.033 [−0.154, 0.091] |
+| verdict | H2 supported | H2 supported |
+
+| Claude's labels of 10 Dec, one round | right / borderline / wrong per run | strict | lenient |
+|---|---|---|---|
+| A: the 6 dev courses | 80.7 / 57.7 / 4.3 | 0.565 [0.52, 0.62] | 0.970 [0.94, 0.99] |
+| D: 12 new units, inside the dev areas | 89.0 / 138.7 / 15.7 | 0.366 [0.28, 0.47] | 0.936 [0.91, 0.96] |
+| E: 12 new units, outside them | 94.0 / 150.3 / 12.7 | 0.366 [0.30, 0.46] | 0.951 [0.92, 0.98] |
+| C: the 6 page-length units (extra) | 42.3 / 42.3 / 5.7 | 0.469 [0.41, 0.54] | 0.937 [0.89, 0.97] |
+| C, the 3 outside the dev areas | 16.3 / 20.7 / 3.0 | 0.408 [0.38, 0.55] | 0.925 [0.82, 0.94] |
+| H: the 6 held-out courses (extra) | 30.3 / 56.0 / 5.0 | 0.332 [0.23, 0.50] | 0.945 [0.89, 0.98] |
+| H, the 5 outside the dev areas | 23.7 / 31.3 / 3.7 | 0.403 [0.28, 0.57] | 0.938 [0.86, 0.98] |
+
+- **Subject area is not shown to matter,** which is not the same as no effect: the D − E interval
+  still allows a gap of up to 0.13.
+- **The size of the gap depends on the units drawn:** C is new too and scores 0.469.
+- **The fall is from right to borderline.** Wrong suggestions stay rare in every arm.
+
+Why suggestions were not right (exploratory, descriptive only; distinct suggestions, % of all the
+arm's suggestions):
+
+| arm | suggestions | not right | topic only | closer candidate available | no closer candidate | other |
+|---|---|---|---|---|---|---|
+| A | 165 | 80 (48%) | 13 (8%) | 55 (33%) | 6 (4%) | 6 (4%) |
+| D | 279 | 185 (66%) | 65 (23%) | 98 (35%) | 15 (5%) | 7 (3%) |
+| E | 297 | 198 (67%) | 66 (22%) | 119 (40%) | 11 (4%) | 2 (1%) |
+| C | 106 | 62 (58%) | 19 (18%) | 38 (36%) | 3 (3%) | 2 (2%) |
+| H | 126 | 94 (75%) | 41 (33%) | 42 (33%) | 7 (6%) | 4 (3%) |
+
+- **"Topic only" is most of the difference between A and D** (8% against 23%).
+- **ESCO gaps are rare:** 3–6% in every arm. That counts only the candidates the linker retrieved,
+  not all of ESCO.
+- **A closer candidate was available for 33–40% of the suggestions in every arm,** dev included:
+  a judge-selection issue, to work on after the study. Mostly the judge did not miss it: for 317 of
+  those 352 suggestions the closer skill was suggested as well, in every run that made the
+  suggestion. So the judge keeps the less fitting skill next to the closer one.
+
+**Interpretation (a reading, not something this test measured):**
+- The rule's label "fit to the dev courses" does not say where the fit comes from. The 5 Dec
+  overfitting check does: the original system, before the tuning, drops as much from dev to held-out
+  (0.27 for both). Together, the gap is best read as **the dev courses being easier than typical,
+  not as tuning.**
+- **What to expect on new courses,** with this labeller: strict about 0.37, lenient about 0.94 (D
+  and E).
+
+**Limits:**
+- **Compare only within a labelling round.** This one was stricter on A: 0.565, against 0.621 for the
+  same runs in the page-length round.
+- Only 6 dev courses, so the size of A − D is imprecise. The dev courses may also differ in how they
+  were chosen or written.
+- Both D units of 031 are sociology, and production engineering is in both D and E; this works
+  against H1.
+- Claude's labels, not the author's. H ran on 3 Dec with an earlier version of the app.
