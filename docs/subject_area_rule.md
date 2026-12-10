@@ -187,3 +187,10 @@ Strict precision = right / all, pooled over runs and courses. Gaps use unrounded
 | First turns of D and E | 72 turns, about 310 calls, about US$ 0.10 off-peak, 0.21 at peak |
 | Labelling | 42 subagents, about 820 suggestions (A 165, C 106, H 126, D and E about 420), about 1.7M tokens of Claude Code usage, more with the reasons and candidate lists |
 | Rebuilding the candidates of A, C and H | 54 runs of the linker on the laptop GPU, no LLM calls |
+
+## Correction (10 Dec 2026, after the run; the text above is unchanged)
+
+"Three reused courses fall inside the dev areas" is incomplete. **There is a fourth: Teorias da
+Comunicação (arm C, 40664), classified 0314, narrow field 031.** The scoring already handled it: it
+goes by the classified field, so the arm C figure for outside courses uses the other 3 units only
+(40739, 42465, 46458). No figure or verdict changes.

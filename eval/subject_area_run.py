@@ -19,7 +19,7 @@ import csv
 import json
 import statistics
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,6 +230,17 @@ def count_reasons(rows: list[dict]) -> dict:
             "a closer candidate named": sum(bool(r["closer"]) for r in rows), "other": n["3"]}
 
 
+def closer_also_suggested(rows: list[dict], runs: list[dict]) -> dict:
+    """Of the suggestions with a closer candidate named, those where that candidate was itself
+    suggested in every run that made the suggestion: the judge kept both."""
+    kept = defaultdict(list)
+    for x in runs:
+        kept[x["course"]].append({s["label"] for s in x["suggested"]})
+    named = [r for r in rows if r["closer"]]
+    return {"a closer candidate named": len(named), "also suggested": sum(
+        all(r["closer"] in k for k in kept[r["course"]] if r["skill"] in k) for r in named)}
+
+
 def score(folder: Path | None) -> None:
     import score_final as sf
     from score_profiles import VERDICTS, counts, read_labels
@@ -271,6 +282,8 @@ def score(folder: Path | None) -> None:
            "reasons_by_arm": {a: count_reasons([r for r in rows if r["course"][0] == a]) for a in arm},
            "reasons_by_narrow_field": {f: count_reasons([r for r in rows if sa.narrow(field[r["course"]]) == f])
                                        for f in sorted({sa.narrow(f) for f in field.values()})},
+           "closer_candidate_also_suggested_by_arm": {a: closer_also_suggested(
+               [r for r in rows if r["course"][0] == a], every) for a in arm},
            "units_per_field": dict(sorted(Counter(u["field"] for u in units.values() if u["group"] == "unused").items())),
            "rebuilt_lists": {"runs": len(rebuilt), "same_number": sum(
                x["saved_number"] == x["rebuilt_number"] for x in rebuilt),

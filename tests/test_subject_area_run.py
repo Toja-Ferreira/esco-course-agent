@@ -75,3 +75,12 @@ def test_reasons_come_after_the_verdicts_and_are_checked(tmp_path, monkeypatch):
     assert [(r["verdict"], r["reason"], r["closer"]) for r in rows] == [("right", "", ""), ("borderline", "2", "closer one")]
     assert sr.count_reasons(rows) == {"suggestions": 2, "not_right": 1, "topic only": 0, "other": 0,
                                       "no closer skill among the candidates": 0, "a closer candidate named": 1}
+
+
+def test_closer_also_suggested_needs_every_run_that_made_the_suggestion():
+    def run(*names):
+        return {"course": "D/1", "suggested": [{"label": n} for n in names]}
+    rows = [{"course": "D/1", "skill": "wide", "closer": "near"}, {"course": "D/1", "skill": "odd", "closer": "near"},
+            {"course": "D/1", "skill": "near", "closer": ""}]
+    runs = [run("wide", "near"), run("wide", "near", "odd"), run("odd")]
+    assert sr.closer_also_suggested(rows, runs) == {"a closer candidate named": 2, "also suggested": 1}
