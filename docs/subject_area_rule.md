@@ -1,7 +1,12 @@
 # Subject-area test: rule
 
 Written on 10 Dec 2026 and approved by the author before any classification or run. Committed
-with the script and the prompt before anything runs.
+with the script and the prompt before anything runs (`435c4fc`).
+
+**Amended on 10 Dec 2026, after the classification and the check by hand, before any unit was
+drawn:** arms D and E have 12 units each instead of 10, D with 2 from each dev narrow field; the
+draw's exact steps, the result of the check, the assigned dev areas and four limits were added;
+the estimate was updated. The questions, thresholds and verdicts are unchanged.
 
 **Question.** New full pages score lower in strict precision than the dev courses (0.487
 against 0.621, `results/2026-12-10_page_length_test.json`). Why?
@@ -39,25 +44,41 @@ check**, and both results reported.
   - The classification is used if the author agrees with at least 8 of the 10 and 16 of the 20.
     Otherwise the test stops and the author decides.
   - A unit marked "disagree" leaves the pool. No other field is changed by hand.
+  - **Result (10 Dec 2026, checked by the author): 30 of 30 agreed,** 10 of 10 in the dev areas
+    and 20 of 20 others. Passed; no unit leaves the pool.
+- **Result of the classification** (`results/2026-12-10_subject_area_fields.json`): 783 unused
+  units inside the dev areas, 1,023 outside.
+
+| dev course | detailed field | narrow field | unused units in it |
+|---|---|---|---|
+| plurilingual-intercultural-education | 0114 | 011 education | 53 |
+| tourism-economics | 0311 | 031 social and behavioural sciences | 121 |
+| molecular-cell-biology-labs | 0511 | 051 biological and related sciences | 70 |
+| maths-and-statistics | 0541 | 054 mathematics and statistics | 102 |
+| programming-fundamentals | 0613 | 061 information and communication technologies | 165 |
+| industrial-electronics | 0714 | 071 engineering and engineering trades | 272 |
 
 ## Arms
 
 | Arm | Courses | Suggestions |
 |---|---|---|
 | A | the 6 dev courses | 10 Dec runs, reused |
-| D | 10 unused units in the dev areas, drawn at random | new |
-| E | 10 unused units outside the dev areas, drawn at random | new |
+| D | 12 unused units in the dev areas: 2 from each of the 6 narrow fields, drawn at random | new |
+| E | 12 unused units outside the dev areas, drawn at random from all of them | new |
 | C | the 6 page-length arm C units | 10 Dec runs, reused; extra data |
 | H | the 6 held-out courses | 3 Dec runs, reused; extra data |
 
-- D and E are drawn with seed 20261211 from the classified pool, and saved and committed before
-  any run. No unit is swapped, for its subject or its results.
+- D and E are drawn from the classified pool (15-30 real sentences) with seed 20261211, and saved
+  and committed before any run. Codes are sorted first, then Python's
+  `random.Random("20261211:D:<narrow field>").sample(codes, 2)` for each narrow field of D and
+  `random.Random("20261211:E").sample(codes, 12)` for E. No unit is swapped, for its subject or
+  its results.
 - C and H don't decide anything. A course of theirs whose narrow field is a dev area is named and not
   counted as outside.
 
 ## Runs
 
-- As in `docs/page_length_rule.md`: 3 whole first turns per course (60 in all), on the laptop,
+- As in `docs/page_length_rule.md`: 3 whole first turns per course (72 in all), on the laptop,
   with `course_lines_rerank`, D and E taking turns, the session language alternating in each arm.
 - **If the reranker doesn't load or a call falls back, everything stops** and the author is told.
 - A failed turn is run again once and reported; a second failure stops the test.
@@ -67,7 +88,7 @@ check**, and both results reported.
 - One round for all of A, C, D, E and H: every distinct suggestion gets a new label. Earlier
   labels are not reused.
 - Blind Claude Opus subagents with the 3 Dec rule, verbatim
-  (`results/2026-12-03_heldout_labels_claude.prompt.md`), one per course page, 38 in all. Files
+  (`results/2026-12-03_heldout_labels_claude.prompt.md`), one per course page, 42 in all. Files
   have neutral names and are in mixed order; arm, source and purpose are hidden.
 
 ## Why a suggestion isn't right (exploratory: no thresholds, no verdict)
@@ -121,6 +142,15 @@ Strict precision = right / all, pooled over runs and courses. Gaps use unrounded
   can also join subjects that differ: 071 holds both electronics and chemical engineering. So D
   can hold units unlike the dev course of their area. That makes D and E more alike and works
   against H1. Subjects that are close but in different narrow fields count as outside.
+- **031 is broad.** 97 of its 121 unused units are politics, psychology or sociology and 24 are
+  economics, so "the same area as tourism economics" is loose. Tourism units (101) count as outside.
+- **Three reused courses fall inside the dev areas:** Energia nos Edifícios (held-out, strict
+  precision 0.276 on 3 Dec; 071), Robótica (arm C; 071) and Seminário em Tecnologias Digitais
+  Emergentes (arm C; 061). So H and C aren't purely outside data.
+- **The candidate lists of A, C and H are rebuilt** from their saved search phrases, without LLM
+  calls; they were not saved during those runs.
+- D gives each dev narrow field the same weight, whatever its size; E follows the pool, so large
+  fields outside the dev areas (business, health) weigh more in it.
 - The area is one model answer per course; a wrong one for a dev course moves a whole area.
 - H was run on 3 Dec with an earlier version of the app; A and C on 10 Dec.
 
@@ -136,7 +166,7 @@ Strict precision = right / all, pooled over runs and courses. Gaps use unrounded
 
 | | |
 |---|---|
-| Classification | 1,824 calls, 2.3M input tokens: **US$ 0.13-0.36** off-peak, 0.25-0.73 at peak, depending on how much of the prompt DeepSeek caches |
-| First turns of D and E | 60 turns, about 260 calls, about US$ 0.09 off-peak |
-| Labelling | 38 subagents, about 750 suggestions (A 165, C 106, H 126, D and E about 350), about 1.5M tokens of Claude Code usage, more with the reasons and candidate lists |
+| Classification | done: 1,824 calls, US$ 0.13 |
+| First turns of D and E | 72 turns, about 310 calls, about US$ 0.10 off-peak, 0.21 at peak |
+| Labelling | 42 subagents, about 820 suggestions (A 165, C 106, H 126, D and E about 420), about 1.7M tokens of Claude Code usage, more with the reasons and candidate lists |
 | Rebuilding the candidates of A, C and H | 54 runs of the linker on the laptop GPU, no LLM calls |
