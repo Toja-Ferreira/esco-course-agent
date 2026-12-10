@@ -1,0 +1,5258 @@
+[
+ {
+  "file": "2026-12-10_contrast_dev_v1.json",
+  "prompt_sha": "b653fae24002",
+  "arms": {
+   "A: dev": {
+    "per_run": {
+     "right": [
+      80.7,
+      38.7
+     ],
+     "borderline": [
+      57.7,
+      4.3
+     ],
+     "wrong": [
+      4.3,
+      0.7
+     ]
+    },
+    "right_lost": 0.521,
+    "borderline_removed": 0.925,
+    "wrong_removed": 0.846,
+    "strict": [
+     0.565,
+     0.885
+    ],
+    "strict_gain": 0.32,
+    "strict_gain_ci95": [
+     0.222,
+     0.387
+    ],
+    "lenient": [
+     0.97,
+     0.985
+    ]
+   },
+   "D: new, inside": {
+    "per_run": {
+     "right": [
+      89.0,
+      36.3
+     ],
+     "borderline": [
+      138.7,
+      11.3
+     ],
+     "wrong": [
+      15.7,
+      1.3
+     ]
+    },
+    "right_lost": 0.592,
+    "borderline_removed": 0.918,
+    "wrong_removed": 0.915,
+    "strict": [
+     0.366,
+     0.741
+    ],
+    "strict_gain": 0.376,
+    "strict_gain_ci95": [
+     0.273,
+     0.448
+    ],
+    "lenient": [
+     0.936,
+     0.973
+    ]
+   },
+   "E: new, outside": {
+    "per_run": {
+     "right": [
+      94.0,
+      33.3
+     ],
+     "borderline": [
+      150.3,
+      10.0
+     ],
+     "wrong": [
+      12.7,
+      0.3
+     ]
+    },
+    "right_lost": 0.645,
+    "borderline_removed": 0.933,
+    "wrong_removed": 0.974,
+    "strict": [
+     0.366,
+     0.763
+    ],
+    "strict_gain": 0.398,
+    "strict_gain_ci95": [
+     0.293,
+     0.507
+    ],
+    "lenient": [
+     0.951,
+     0.992
+    ]
+   },
+   "C": {
+    "per_run": {
+     "right": [
+      42.3,
+      15.7
+     ],
+     "borderline": [
+      42.3,
+      2.7
+     ],
+     "wrong": [
+      5.7,
+      1.7
+     ]
+    },
+    "right_lost": 0.63,
+    "borderline_removed": 0.937,
+    "wrong_removed": 0.706,
+    "strict": [
+     0.469,
+     0.783
+    ],
+    "strict_gain": 0.315,
+    "strict_gain_ci95": [
+     0.118,
+     0.471
+    ],
+    "lenient": [
+     0.937,
+     0.917
+    ]
+   },
+   "H": {
+    "per_run": {
+     "right": [
+      30.3,
+      9.0
+     ],
+     "borderline": [
+      56.0,
+      3.0
+     ],
+     "wrong": [
+      5.0,
+      0.7
+     ]
+    },
+    "right_lost": 0.703,
+    "borderline_removed": 0.946,
+    "wrong_removed": 0.867,
+    "strict": [
+     0.332,
+     0.711
+    ],
+    "strict_gain": 0.378,
+    "strict_gain_ci95": [
+     0.128,
+     0.459
+    ],
+    "lenient": [
+     0.945,
+     0.947
+    ]
+   },
+   "D+E": {
+    "per_run": {
+     "right": [
+      183.0,
+      69.7
+     ],
+     "borderline": [
+      289.0,
+      21.3
+     ],
+     "wrong": [
+      28.3,
+      1.7
+     ]
+    },
+    "right_lost": 0.619,
+    "borderline_removed": 0.926,
+    "wrong_removed": 0.941,
+    "strict": [
+     0.366,
+     0.752
+    ],
+    "strict_gain": 0.386,
+    "strict_gain_ci95": [
+     0.315,
+     0.451
+    ],
+    "lenient": [
+     0.943,
+     0.982
+    ]
+   },
+   "all": {
+    "per_run": {
+     "right": [
+      336.3,
+      133.0
+     ],
+     "borderline": [
+      445.0,
+      31.3
+     ],
+     "wrong": [
+      43.3,
+      4.7
+     ]
+    },
+    "right_lost": 0.605,
+    "borderline_removed": 0.93,
+    "wrong_removed": 0.892,
+    "strict": [
+     0.408,
+     0.787
+    ],
+    "strict_gain": 0.379,
+    "strict_gain_ci95": [
+     0.323,
+     0.429
+    ],
+    "lenient": [
+     0.947,
+     0.972
+    ]
+   }
+  },
+  "by_course": {
+   "A/industrial-electronics": {
+    "strict": [
+     0.506,
+     0.895
+    ],
+    "right_per_run": [
+     14.0,
+     5.7
+    ],
+    "all_per_run": [
+     27.7,
+     6.3
+    ]
+   },
+   "C/18139": {
+    "strict": [
+     0.469,
+     0.333
+    ],
+    "right_per_run": [
+     5.0,
+     1.0
+    ],
+    "all_per_run": [
+     10.7,
+     3.0
+    ]
+   },
+   "A/maths-and-statistics": {
+    "strict": [
+     0.57,
+     0.88
+    ],
+    "right_per_run": [
+     17.7,
+     7.3
+    ],
+    "all_per_run": [
+     31.0,
+     8.3
+    ]
+   },
+   "C/40664": {
+    "strict": [
+     0.467,
+     1.0
+    ],
+    "right_per_run": [
+     7.0,
+     4.0
+    ],
+    "all_per_run": [
+     15.0,
+     4.0
+    ]
+   },
+   "A/molecular-cell-biology-labs": {
+    "strict": [
+     0.567,
+     0.941
+    ],
+    "right_per_run": [
+     18.3,
+     10.7
+    ],
+    "all_per_run": [
+     32.3,
+     11.3
+    ]
+   },
+   "C/90440": {
+    "strict": [
+     0.568,
+     1.0
+    ],
+    "right_per_run": [
+     14.0,
+     3.3
+    ],
+    "all_per_run": [
+     24.7,
+     3.3
+    ]
+   },
+   "A/plurilingual-intercultural-education": {
+    "strict": [
+     0.5,
+     0.562
+    ],
+    "right_per_run": [
+     9.3,
+     3.0
+    ],
+    "all_per_run": [
+     18.7,
+     5.3
+    ]
+   },
+   "C/42465": {
+    "strict": [
+     0.545,
+     1.0
+    ],
+    "right_per_run": [
+     2.0,
+     1.0
+    ],
+    "all_per_run": [
+     3.7,
+     1.0
+    ]
+   },
+   "A/programming-fundamentals": {
+    "strict": [
+     0.714,
+     0.964
+    ],
+    "right_per_run": [
+     15.0,
+     9.0
+    ],
+    "all_per_run": [
+     21.0,
+     9.3
+    ]
+   },
+   "C/46458": {
+    "strict": [
+     0.403,
+     0.818
+    ],
+    "right_per_run": [
+     8.3,
+     3.0
+    ],
+    "all_per_run": [
+     20.7,
+     3.7
+    ]
+   },
+   "A/tourism-economics": {
+    "strict": [
+     0.528,
+     1.0
+    ],
+    "right_per_run": [
+     6.3,
+     3.0
+    ],
+    "all_per_run": [
+     12.0,
+     3.0
+    ]
+   },
+   "C/40739": {
+    "strict": [
+     0.383,
+     0.667
+    ],
+    "right_per_run": [
+     6.0,
+     3.3
+    ],
+    "all_per_run": [
+     15.7,
+     5.0
+    ]
+   },
+   "H/fundamentos-do-design": {
+    "strict": [
+     0.167,
+     0.0
+    ],
+    "right_per_run": [
+     2.0,
+     0.0
+    ],
+    "all_per_run": [
+     12.0,
+     1.0
+    ]
+   },
+   "H/legislacao-e-administracao-urbanistica": {
+    "strict": [
+     0.42,
+     0.8
+    ],
+    "right_per_run": [
+     7.0,
+     1.3
+    ],
+    "all_per_run": [
+     16.7,
+     1.7
+    ]
+   },
+   "H/quimica-de-materiais-agro-florestais": {
+    "strict": [
+     0.692,
+     1.0
+    ],
+    "right_per_run": [
+     6.0,
+     1.7
+    ],
+    "all_per_run": [
+     8.7,
+     1.7
+    ]
+   },
+   "H/metodologias-de-avaliacao-em-fisioterapia": {
+    "strict": [
+     0.6,
+     0.0
+    ],
+    "right_per_run": [
+     3.0,
+     0.0
+    ],
+    "all_per_run": [
+     5.0,
+     0.0
+    ]
+   },
+   "H/historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+    "strict": [
+     0.347,
+     0.75
+    ],
+    "right_per_run": [
+     5.7,
+     1.0
+    ],
+    "all_per_run": [
+     16.3,
+     1.3
+    ]
+   },
+   "H/energia-nos-edificios": {
+    "strict": [
+     0.204,
+     0.714
+    ],
+    "right_per_run": [
+     6.7,
+     5.0
+    ],
+    "all_per_run": [
+     32.7,
+     7.0
+    ]
+   },
+   "D/40690": {
+    "strict": [
+     0.6,
+     0.5
+    ],
+    "right_per_run": [
+     3.0,
+     2.0
+    ],
+    "all_per_run": [
+     5.0,
+     4.0
+    ]
+   },
+   "E/48137": {
+    "strict": [
+     0.667,
+     0.75
+    ],
+    "right_per_run": [
+     6.0,
+     3.0
+    ],
+    "all_per_run": [
+     9.0,
+     4.0
+    ]
+   },
+   "D/40713": {
+    "strict": [
+     0.311,
+     0.6
+    ],
+    "right_per_run": [
+     11.0,
+     2.0
+    ],
+    "all_per_run": [
+     35.3,
+     3.3
+    ]
+   },
+   "E/42869": {
+    "strict": [
+     0.627,
+     1.0
+    ],
+    "right_per_run": [
+     10.7,
+     5.0
+    ],
+    "all_per_run": [
+     17.0,
+     5.0
+    ]
+   },
+   "D/40709": {
+    "strict": [
+     0.321,
+     1.0
+    ],
+    "right_per_run": [
+     5.7,
+     1.3
+    ],
+    "all_per_run": [
+     17.7,
+     1.3
+    ]
+   },
+   "E/18148": {
+    "strict": [
+     0.205,
+     0.5
+    ],
+    "right_per_run": [
+     8.0,
+     0.3
+    ],
+    "all_per_run": [
+     39.0,
+     0.7
+    ]
+   },
+   "D/40341": {
+    "strict": [
+     0.191,
+     0.6
+    ],
+    "right_per_run": [
+     3.0,
+     2.0
+    ],
+    "all_per_run": [
+     15.7,
+     3.3
+    ]
+   },
+   "E/47119": {
+    "strict": [
+     0.4,
+     0.6
+    ],
+    "right_per_run": [
+     16.0,
+     1.0
+    ],
+    "all_per_run": [
+     40.0,
+     1.7
+    ]
+   },
+   "D/40766": {
+    "strict": [
+     0.5,
+     0.8
+    ],
+    "right_per_run": [
+     4.3,
+     2.7
+    ],
+    "all_per_run": [
+     8.7,
+     3.3
+    ]
+   },
+   "E/47478": {
+    "strict": [
+     0.388,
+     0.842
+    ],
+    "right_per_run": [
+     6.3,
+     5.3
+    ],
+    "all_per_run": [
+     16.3,
+     6.3
+    ]
+   },
+   "D/40896": {
+    "strict": [
+     0.34,
+     0.7
+    ],
+    "right_per_run": [
+     6.0,
+     2.3
+    ],
+    "all_per_run": [
+     17.7,
+     3.3
+    ]
+   },
+   "E/18149": {
+    "strict": [
+     0.28,
+     1.0
+    ],
+    "right_per_run": [
+     7.0,
+     1.3
+    ],
+    "all_per_run": [
+     25.0,
+     1.3
+    ]
+   },
+   "D/42708": {
+    "strict": [
+     0.711,
+     1.0
+    ],
+    "right_per_run": [
+     9.0,
+     1.3
+    ],
+    "all_per_run": [
+     12.7,
+     1.3
+    ]
+   },
+   "E/47377": {
+    "strict": [
+     0.361,
+     1.0
+    ],
+    "right_per_run": [
+     10.0,
+     4.3
+    ],
+    "all_per_run": [
+     27.7,
+     4.3
+    ]
+   },
+   "D/45737": {
+    "strict": [
+     0.608,
+     0.815
+    ],
+    "right_per_run": [
+     15.0,
+     7.3
+    ],
+    "all_per_run": [
+     24.7,
+     9.0
+    ]
+   },
+   "E/45156": {
+    "strict": [
+     0.339,
+     0.6
+    ],
+    "right_per_run": [
+     7.0,
+     3.0
+    ],
+    "all_per_run": [
+     20.7,
+     5.0
+    ]
+   },
+   "D/18076": {
+    "strict": [
+     0.292,
+     0.667
+    ],
+    "right_per_run": [
+     7.0,
+     3.3
+    ],
+    "all_per_run": [
+     24.0,
+     5.0
+    ]
+   },
+   "E/40520": {
+    "strict": [
+     0.679,
+     0.8
+    ],
+    "right_per_run": [
+     6.3,
+     2.7
+    ],
+    "all_per_run": [
+     9.3,
+     3.3
+    ]
+   },
+   "D/41445": {
+    "strict": [
+     0.556,
+     0.833
+    ],
+    "right_per_run": [
+     10.0,
+     5.0
+    ],
+    "all_per_run": [
+     18.0,
+     6.0
+    ]
+   },
+   "E/43654": {
+    "strict": [
+     0.425,
+     0.909
+    ],
+    "right_per_run": [
+     5.7,
+     3.3
+    ],
+    "all_per_run": [
+     13.3,
+     3.7
+    ]
+   },
+   "D/40836": {
+    "strict": [
+     0.351,
+     0.882
+    ],
+    "right_per_run": [
+     9.0,
+     5.0
+    ],
+    "all_per_run": [
+     25.7,
+     5.7
+    ]
+   },
+   "E/42039": {
+    "strict": [
+     0.404,
+     0.625
+    ],
+    "right_per_run": [
+     7.0,
+     1.7
+    ],
+    "all_per_run": [
+     17.3,
+     2.7
+    ]
+   },
+   "D/46452": {
+    "strict": [
+     0.157,
+     0.6
+    ],
+    "right_per_run": [
+     6.0,
+     2.0
+    ],
+    "all_per_run": [
+     38.3,
+     3.3
+    ]
+   },
+   "E/42188": {
+    "strict": [
+     0.179,
+     0.412
+    ],
+    "right_per_run": [
+     4.0,
+     2.3
+    ],
+    "all_per_run": [
+     22.3,
+     5.7
+    ]
+   }
+  },
+  "dev_by_the_authors_labels": {
+   "per_run": {
+    "right": [
+     111.3,
+     40.0
+    ],
+    "borderline": [
+     19.3,
+     2.3
+    ],
+    "wrong": [
+     5.0,
+     0.7
+    ]
+   },
+   "unlabelled_per_run": [
+    7.0,
+    0.7
+   ],
+   "right_lost": 0.641,
+   "strict": [
+    0.821,
+    0.93
+   ],
+   "lenient": [
+    0.963,
+    0.984
+   ]
+  },
+  "pairs_times_runs": {
+   "n": 721,
+   "only the less fitting one dropped": 272,
+   "both kept": 35,
+   "both dropped": 406,
+   "only the closer one dropped": 8
+  },
+  "step": {
+   "turns": 126,
+   "calls_per_turn": 2.16,
+   "groups": 272,
+   "group_size_median_max": [
+    5,
+    40
+   ],
+   "retried": 0,
+   "kept_after_failure": 0,
+   "timeouts": 0,
+   "cost_usd": 0.0494,
+   "cost_per_turn_usd": 0.000392,
+   "cost_per_turn_without_cache_usd": 0.000425,
+   "seconds_median_p95_max": [
+    0.84,
+    1.35,
+    2.55
+   ]
+  }
+ },
+ {
+  "file": "2026-12-10_contrast_dev_v2.json",
+  "prompt_sha": "840d9791456f",
+  "arms": {
+   "A: dev": {
+    "per_run": {
+     "right": [
+      80.7,
+      78.3
+     ],
+     "borderline": [
+      57.7,
+      34.7
+     ],
+     "wrong": [
+      4.3,
+      2.0
+     ]
+    },
+    "right_lost": 0.029,
+    "borderline_removed": 0.399,
+    "wrong_removed": 0.538,
+    "strict": [
+     0.565,
+     0.681
+    ],
+    "strict_gain": 0.116,
+    "strict_gain_ci95": [
+     0.059,
+     0.188
+    ],
+    "lenient": [
+     0.97,
+     0.983
+    ]
+   },
+   "D: new, inside": {
+    "per_run": {
+     "right": [
+      89.0,
+      87.0
+     ],
+     "borderline": [
+      138.7,
+      84.3
+     ],
+     "wrong": [
+      15.7,
+      6.7
+     ]
+    },
+    "right_lost": 0.022,
+    "borderline_removed": 0.392,
+    "wrong_removed": 0.574,
+    "strict": [
+     0.366,
+     0.489
+    ],
+    "strict_gain": 0.123,
+    "strict_gain_ci95": [
+     0.079,
+     0.154
+    ],
+    "lenient": [
+     0.936,
+     0.963
+    ]
+   },
+   "E: new, outside": {
+    "per_run": {
+     "right": [
+      94.0,
+      90.3
+     ],
+     "borderline": [
+      150.3,
+      96.7
+     ],
+     "wrong": [
+      12.7,
+      3.7
+     ]
+    },
+    "right_lost": 0.039,
+    "borderline_removed": 0.357,
+    "wrong_removed": 0.711,
+    "strict": [
+     0.366,
+     0.474
+    ],
+    "strict_gain": 0.108,
+    "strict_gain_ci95": [
+     0.075,
+     0.157
+    ],
+    "lenient": [
+     0.951,
+     0.981
+    ]
+   },
+   "C": {
+    "per_run": {
+     "right": [
+      42.3,
+      41.0
+     ],
+     "borderline": [
+      42.3,
+      17.7
+     ],
+     "wrong": [
+      5.7,
+      2.3
+     ]
+    },
+    "right_lost": 0.031,
+    "borderline_removed": 0.583,
+    "wrong_removed": 0.588,
+    "strict": [
+     0.469,
+     0.672
+    ],
+    "strict_gain": 0.203,
+    "strict_gain_ci95": [
+     0.111,
+     0.295
+    ],
+    "lenient": [
+     0.937,
+     0.962
+    ]
+   },
+   "H": {
+    "per_run": {
+     "right": [
+      30.3,
+      29.7
+     ],
+     "borderline": [
+      56.0,
+      37.0
+     ],
+     "wrong": [
+      5.0,
+      2.0
+     ]
+    },
+    "right_lost": 0.022,
+    "borderline_removed": 0.339,
+    "wrong_removed": 0.6,
+    "strict": [
+     0.332,
+     0.432
+    ],
+    "strict_gain": 0.1,
+    "strict_gain_ci95": [
+     0.06,
+     0.185
+    ],
+    "lenient": [
+     0.945,
+     0.971
+    ]
+   },
+   "D+E": {
+    "per_run": {
+     "right": [
+      183.0,
+      177.3
+     ],
+     "borderline": [
+      289.0,
+      181.0
+     ],
+     "wrong": [
+      28.3,
+      10.3
+     ]
+    },
+    "right_lost": 0.031,
+    "borderline_removed": 0.374,
+    "wrong_removed": 0.635,
+    "strict": [
+     0.366,
+     0.481
+    ],
+    "strict_gain": 0.115,
+    "strict_gain_ci95": [
+     0.088,
+     0.145
+    ],
+    "lenient": [
+     0.943,
+     0.972
+    ]
+   },
+   "all": {
+    "per_run": {
+     "right": [
+      336.3,
+      326.3
+     ],
+     "borderline": [
+      445.0,
+      270.3
+     ],
+     "wrong": [
+      43.3,
+      16.7
+     ]
+    },
+    "right_lost": 0.03,
+    "borderline_removed": 0.393,
+    "wrong_removed": 0.615,
+    "strict": [
+     0.408,
+     0.532
+    ],
+    "strict_gain": 0.124,
+    "strict_gain_ci95": [
+     0.101,
+     0.15
+    ],
+    "lenient": [
+     0.947,
+     0.973
+    ]
+   }
+  },
+  "by_course": {
+   "A/industrial-electronics": {
+    "strict": [
+     0.506,
+     0.612
+    ],
+    "right_per_run": [
+     14.0,
+     13.7
+    ],
+    "all_per_run": [
+     27.7,
+     22.3
+    ]
+   },
+   "C/18139": {
+    "strict": [
+     0.469,
+     0.517
+    ],
+    "right_per_run": [
+     5.0,
+     5.0
+    ],
+    "all_per_run": [
+     10.7,
+     9.7
+    ]
+   },
+   "A/maths-and-statistics": {
+    "strict": [
+     0.57,
+     0.596
+    ],
+    "right_per_run": [
+     17.7,
+     17.7
+    ],
+    "all_per_run": [
+     31.0,
+     29.7
+    ]
+   },
+   "C/40664": {
+    "strict": [
+     0.467,
+     0.808
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     15.0,
+     8.7
+    ]
+   },
+   "A/molecular-cell-biology-labs": {
+    "strict": [
+     0.567,
+     0.8
+    ],
+    "right_per_run": [
+     18.3,
+     17.3
+    ],
+    "all_per_run": [
+     32.3,
+     21.7
+    ]
+   },
+   "C/90440": {
+    "strict": [
+     0.568,
+     0.907
+    ],
+    "right_per_run": [
+     14.0,
+     13.0
+    ],
+    "all_per_run": [
+     24.7,
+     14.3
+    ]
+   },
+   "A/plurilingual-intercultural-education": {
+    "strict": [
+     0.5,
+     0.574
+    ],
+    "right_per_run": [
+     9.3,
+     9.0
+    ],
+    "all_per_run": [
+     18.7,
+     15.7
+    ]
+   },
+   "C/42465": {
+    "strict": [
+     0.545,
+     0.75
+    ],
+    "right_per_run": [
+     2.0,
+     2.0
+    ],
+    "all_per_run": [
+     3.7,
+     2.7
+    ]
+   },
+   "A/programming-fundamentals": {
+    "strict": [
+     0.714,
+     0.818
+    ],
+    "right_per_run": [
+     15.0,
+     15.0
+    ],
+    "all_per_run": [
+     21.0,
+     18.3
+    ]
+   },
+   "C/46458": {
+    "strict": [
+     0.403,
+     0.6
+    ],
+    "right_per_run": [
+     8.3,
+     8.0
+    ],
+    "all_per_run": [
+     20.7,
+     13.3
+    ]
+   },
+   "A/tourism-economics": {
+    "strict": [
+     0.528,
+     0.773
+    ],
+    "right_per_run": [
+     6.3,
+     5.7
+    ],
+    "all_per_run": [
+     12.0,
+     7.3
+    ]
+   },
+   "C/40739": {
+    "strict": [
+     0.383,
+     0.486
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     15.7,
+     12.3
+    ]
+   },
+   "H/fundamentos-do-design": {
+    "strict": [
+     0.167,
+     0.231
+    ],
+    "right_per_run": [
+     2.0,
+     2.0
+    ],
+    "all_per_run": [
+     12.0,
+     8.7
+    ]
+   },
+   "H/legislacao-e-administracao-urbanistica": {
+    "strict": [
+     0.42,
+     0.636
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     16.7,
+     11.0
+    ]
+   },
+   "H/quimica-de-materiais-agro-florestais": {
+    "strict": [
+     0.692,
+     0.85
+    ],
+    "right_per_run": [
+     6.0,
+     5.7
+    ],
+    "all_per_run": [
+     8.7,
+     6.7
+    ]
+   },
+   "H/metodologias-de-avaliacao-em-fisioterapia": {
+    "strict": [
+     0.6,
+     0.818
+    ],
+    "right_per_run": [
+     3.0,
+     3.0
+    ],
+    "all_per_run": [
+     5.0,
+     3.7
+    ]
+   },
+   "H/historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+    "strict": [
+     0.347,
+     0.436
+    ],
+    "right_per_run": [
+     5.7,
+     5.7
+    ],
+    "all_per_run": [
+     16.3,
+     13.0
+    ]
+   },
+   "H/energia-nos-edificios": {
+    "strict": [
+     0.204,
+     0.247
+    ],
+    "right_per_run": [
+     6.7,
+     6.3
+    ],
+    "all_per_run": [
+     32.7,
+     25.7
+    ]
+   },
+   "D/40690": {
+    "strict": [
+     0.6,
+     0.5
+    ],
+    "right_per_run": [
+     3.0,
+     2.0
+    ],
+    "all_per_run": [
+     5.0,
+     4.0
+    ]
+   },
+   "E/48137": {
+    "strict": [
+     0.667,
+     0.783
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     9.0,
+     7.7
+    ]
+   },
+   "D/40713": {
+    "strict": [
+     0.311,
+     0.437
+    ],
+    "right_per_run": [
+     11.0,
+     10.3
+    ],
+    "all_per_run": [
+     35.3,
+     23.7
+    ]
+   },
+   "E/42869": {
+    "strict": [
+     0.627,
+     0.667
+    ],
+    "right_per_run": [
+     10.7,
+     10.7
+    ],
+    "all_per_run": [
+     17.0,
+     16.0
+    ]
+   },
+   "D/40709": {
+    "strict": [
+     0.321,
+     0.354
+    ],
+    "right_per_run": [
+     5.7,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     16.0
+    ]
+   },
+   "E/18148": {
+    "strict": [
+     0.205,
+     0.261
+    ],
+    "right_per_run": [
+     8.0,
+     7.7
+    ],
+    "all_per_run": [
+     39.0,
+     29.3
+    ]
+   },
+   "D/40341": {
+    "strict": [
+     0.191,
+     0.36
+    ],
+    "right_per_run": [
+     3.0,
+     3.0
+    ],
+    "all_per_run": [
+     15.7,
+     8.3
+    ]
+   },
+   "E/47119": {
+    "strict": [
+     0.4,
+     0.442
+    ],
+    "right_per_run": [
+     16.0,
+     15.3
+    ],
+    "all_per_run": [
+     40.0,
+     34.7
+    ]
+   },
+   "D/40766": {
+    "strict": [
+     0.5,
+     0.684
+    ],
+    "right_per_run": [
+     4.3,
+     4.3
+    ],
+    "all_per_run": [
+     8.7,
+     6.3
+    ]
+   },
+   "E/47478": {
+    "strict": [
+     0.388,
+     0.576
+    ],
+    "right_per_run": [
+     6.3,
+     6.3
+    ],
+    "all_per_run": [
+     16.3,
+     11.0
+    ]
+   },
+   "D/40896": {
+    "strict": [
+     0.34,
+     0.562
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     17.7,
+     10.7
+    ]
+   },
+   "E/18149": {
+    "strict": [
+     0.28,
+     0.417
+    ],
+    "right_per_run": [
+     7.0,
+     6.7
+    ],
+    "all_per_run": [
+     25.0,
+     16.0
+    ]
+   },
+   "D/42708": {
+    "strict": [
+     0.711,
+     0.794
+    ],
+    "right_per_run": [
+     9.0,
+     9.0
+    ],
+    "all_per_run": [
+     12.7,
+     11.3
+    ]
+   },
+   "E/47377": {
+    "strict": [
+     0.361,
+     0.54
+    ],
+    "right_per_run": [
+     10.0,
+     9.0
+    ],
+    "all_per_run": [
+     27.7,
+     16.7
+    ]
+   },
+   "D/45737": {
+    "strict": [
+     0.608,
+     0.616
+    ],
+    "right_per_run": [
+     15.0,
+     15.0
+    ],
+    "all_per_run": [
+     24.7,
+     24.3
+    ]
+   },
+   "E/45156": {
+    "strict": [
+     0.339,
+     0.435
+    ],
+    "right_per_run": [
+     7.0,
+     6.7
+    ],
+    "all_per_run": [
+     20.7,
+     15.3
+    ]
+   },
+   "D/18076": {
+    "strict": [
+     0.292,
+     0.382
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     24.0,
+     18.3
+    ]
+   },
+   "E/40520": {
+    "strict": [
+     0.679,
+     0.818
+    ],
+    "right_per_run": [
+     6.3,
+     6.0
+    ],
+    "all_per_run": [
+     9.3,
+     7.3
+    ]
+   },
+   "D/41445": {
+    "strict": [
+     0.556,
+     0.6
+    ],
+    "right_per_run": [
+     10.0,
+     10.0
+    ],
+    "all_per_run": [
+     18.0,
+     16.7
+    ]
+   },
+   "E/43654": {
+    "strict": [
+     0.425,
+     0.536
+    ],
+    "right_per_run": [
+     5.7,
+     5.0
+    ],
+    "all_per_run": [
+     13.3,
+     9.3
+    ]
+   },
+   "D/40836": {
+    "strict": [
+     0.351,
+     0.51
+    ],
+    "right_per_run": [
+     9.0,
+     8.7
+    ],
+    "all_per_run": [
+     25.7,
+     17.0
+    ]
+   },
+   "E/42039": {
+    "strict": [
+     0.404,
+     0.724
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     17.3,
+     9.7
+    ]
+   },
+   "D/46452": {
+    "strict": [
+     0.157,
+     0.281
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     38.3,
+     21.3
+    ]
+   },
+   "E/42188": {
+    "strict": [
+     0.179,
+     0.226
+    ],
+    "right_per_run": [
+     4.0,
+     4.0
+    ],
+    "all_per_run": [
+     22.3,
+     17.7
+    ]
+   }
+  },
+  "dev_by_the_authors_labels": {
+   "per_run": {
+    "right": [
+     111.3,
+     100.0
+    ],
+    "borderline": [
+     19.3,
+     8.7
+    ],
+    "wrong": [
+     5.0,
+     2.7
+    ]
+   },
+   "unlabelled_per_run": [
+    7.0,
+    3.7
+   ],
+   "right_lost": 0.102,
+   "strict": [
+    0.821,
+    0.898
+   ],
+   "lenient": [
+    0.963,
+    0.976
+   ]
+  },
+  "pairs_times_runs": {
+   "n": 721,
+   "only the less fitting one dropped": 316,
+   "both kept": 377,
+   "both dropped": 21,
+   "only the closer one dropped": 7
+  },
+  "step": {
+   "turns": 126,
+   "calls_per_turn": 2.16,
+   "groups": 272,
+   "group_size_median_max": [
+    5,
+    40
+   ],
+   "retried": 0,
+   "kept_after_failure": 0,
+   "timeouts": 0,
+   "cost_usd": 0.0502,
+   "cost_per_turn_usd": 0.000398,
+   "cost_per_turn_without_cache_usd": 0.000433,
+   "seconds_median_p95_max": [
+    0.9,
+    1.47,
+    3.08
+   ]
+  }
+ },
+ {
+  "file": "2026-12-10_contrast_dev_v3.json",
+  "prompt_sha": "d9dc92ef8f41",
+  "arms": {
+   "A: dev": {
+    "per_run": {
+     "right": [
+      80.7,
+      74.3
+     ],
+     "borderline": [
+      57.7,
+      28.0
+     ],
+     "wrong": [
+      4.3,
+      2.0
+     ]
+    },
+    "right_lost": 0.079,
+    "borderline_removed": 0.514,
+    "wrong_removed": 0.538,
+    "strict": [
+     0.565,
+     0.712
+    ],
+    "strict_gain": 0.147,
+    "strict_gain_ci95": [
+     0.065,
+     0.249
+    ],
+    "lenient": [
+     0.97,
+     0.981
+    ]
+   },
+   "D: new, inside": {
+    "per_run": {
+     "right": [
+      89.0,
+      83.7
+     ],
+     "borderline": [
+      138.7,
+      61.7
+     ],
+     "wrong": [
+      15.7,
+      3.7
+     ]
+    },
+    "right_lost": 0.06,
+    "borderline_removed": 0.555,
+    "wrong_removed": 0.766,
+    "strict": [
+     0.366,
+     0.562
+    ],
+    "strict_gain": 0.196,
+    "strict_gain_ci95": [
+     0.134,
+     0.248
+    ],
+    "lenient": [
+     0.936,
+     0.975
+    ]
+   },
+   "E: new, outside": {
+    "per_run": {
+     "right": [
+      94.0,
+      87.3
+     ],
+     "borderline": [
+      150.3,
+      73.3
+     ],
+     "wrong": [
+      12.7,
+      2.7
+     ]
+    },
+    "right_lost": 0.071,
+    "borderline_removed": 0.512,
+    "wrong_removed": 0.789,
+    "strict": [
+     0.366,
+     0.535
+    ],
+    "strict_gain": 0.169,
+    "strict_gain_ci95": [
+     0.123,
+     0.239
+    ],
+    "lenient": [
+     0.951,
+     0.984
+    ]
+   },
+   "C": {
+    "per_run": {
+     "right": [
+      42.3,
+      39.0
+     ],
+     "borderline": [
+      42.3,
+      12.0
+     ],
+     "wrong": [
+      5.7,
+      2.0
+     ]
+    },
+    "right_lost": 0.079,
+    "borderline_removed": 0.717,
+    "wrong_removed": 0.647,
+    "strict": [
+     0.469,
+     0.736
+    ],
+    "strict_gain": 0.267,
+    "strict_gain_ci95": [
+     0.132,
+     0.4
+    ],
+    "lenient": [
+     0.937,
+     0.962
+    ]
+   },
+   "H": {
+    "per_run": {
+     "right": [
+      30.3,
+      27.3
+     ],
+     "borderline": [
+      56.0,
+      27.0
+     ],
+     "wrong": [
+      5.0,
+      1.3
+     ]
+    },
+    "right_lost": 0.099,
+    "borderline_removed": 0.518,
+    "wrong_removed": 0.733,
+    "strict": [
+     0.332,
+     0.491
+    ],
+    "strict_gain": 0.159,
+    "strict_gain_ci95": [
+     0.097,
+     0.294
+    ],
+    "lenient": [
+     0.945,
+     0.976
+    ]
+   },
+   "D+E": {
+    "per_run": {
+     "right": [
+      183.0,
+      171.0
+     ],
+     "borderline": [
+      289.0,
+      135.0
+     ],
+     "wrong": [
+      28.3,
+      6.3
+     ]
+    },
+    "right_lost": 0.066,
+    "borderline_removed": 0.533,
+    "wrong_removed": 0.776,
+    "strict": [
+     0.366,
+     0.547
+    ],
+    "strict_gain": 0.182,
+    "strict_gain_ci95": [
+     0.143,
+     0.226
+    ],
+    "lenient": [
+     0.943,
+     0.98
+    ]
+   },
+   "all": {
+    "per_run": {
+     "right": [
+      336.3,
+      311.7
+     ],
+     "borderline": [
+      445.0,
+      202.0
+     ],
+     "wrong": [
+      43.3,
+      11.7
+     ]
+    },
+    "right_lost": 0.073,
+    "borderline_removed": 0.546,
+    "wrong_removed": 0.731,
+    "strict": [
+     0.408,
+     0.593
+    ],
+    "strict_gain": 0.185,
+    "strict_gain_ci95": [
+     0.151,
+     0.222
+    ],
+    "lenient": [
+     0.947,
+     0.978
+    ]
+   }
+  },
+  "by_course": {
+   "A/industrial-electronics": {
+    "strict": [
+     0.506,
+     0.667
+    ],
+    "right_per_run": [
+     14.0,
+     11.3
+    ],
+    "all_per_run": [
+     27.7,
+     17.0
+    ]
+   },
+   "C/18139": {
+    "strict": [
+     0.469,
+     0.517
+    ],
+    "right_per_run": [
+     5.0,
+     5.0
+    ],
+    "all_per_run": [
+     10.7,
+     9.7
+    ]
+   },
+   "A/maths-and-statistics": {
+    "strict": [
+     0.57,
+     0.598
+    ],
+    "right_per_run": [
+     17.7,
+     17.3
+    ],
+    "all_per_run": [
+     31.0,
+     29.0
+    ]
+   },
+   "C/40664": {
+    "strict": [
+     0.467,
+     1.0
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     15.0,
+     7.0
+    ]
+   },
+   "A/molecular-cell-biology-labs": {
+    "strict": [
+     0.567,
+     0.881
+    ],
+    "right_per_run": [
+     18.3,
+     17.3
+    ],
+    "all_per_run": [
+     32.3,
+     19.7
+    ]
+   },
+   "C/90440": {
+    "strict": [
+     0.568,
+     0.925
+    ],
+    "right_per_run": [
+     14.0,
+     12.3
+    ],
+    "all_per_run": [
+     24.7,
+     13.3
+    ]
+   },
+   "A/plurilingual-intercultural-education": {
+    "strict": [
+     0.5,
+     0.614
+    ],
+    "right_per_run": [
+     9.3,
+     9.0
+    ],
+    "all_per_run": [
+     18.7,
+     14.7
+    ]
+   },
+   "C/42465": {
+    "strict": [
+     0.545,
+     0.6
+    ],
+    "right_per_run": [
+     2.0,
+     1.0
+    ],
+    "all_per_run": [
+     3.7,
+     1.7
+    ]
+   },
+   "A/programming-fundamentals": {
+    "strict": [
+     0.714,
+     0.804
+    ],
+    "right_per_run": [
+     15.0,
+     13.7
+    ],
+    "all_per_run": [
+     21.0,
+     17.0
+    ]
+   },
+   "C/46458": {
+    "strict": [
+     0.403,
+     0.767
+    ],
+    "right_per_run": [
+     8.3,
+     7.7
+    ],
+    "all_per_run": [
+     20.7,
+     10.0
+    ]
+   },
+   "A/tourism-economics": {
+    "strict": [
+     0.528,
+     0.81
+    ],
+    "right_per_run": [
+     6.3,
+     5.7
+    ],
+    "all_per_run": [
+     12.0,
+     7.0
+    ]
+   },
+   "C/40739": {
+    "strict": [
+     0.383,
+     0.529
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     15.7,
+     11.3
+    ]
+   },
+   "H/fundamentos-do-design": {
+    "strict": [
+     0.167,
+     0.261
+    ],
+    "right_per_run": [
+     2.0,
+     2.0
+    ],
+    "all_per_run": [
+     12.0,
+     7.7
+    ]
+   },
+   "H/legislacao-e-administracao-urbanistica": {
+    "strict": [
+     0.42,
+     0.783
+    ],
+    "right_per_run": [
+     7.0,
+     6.0
+    ],
+    "all_per_run": [
+     16.7,
+     7.7
+    ]
+   },
+   "H/quimica-de-materiais-agro-florestais": {
+    "strict": [
+     0.692,
+     0.944
+    ],
+    "right_per_run": [
+     6.0,
+     5.7
+    ],
+    "all_per_run": [
+     8.7,
+     6.0
+    ]
+   },
+   "H/metodologias-de-avaliacao-em-fisioterapia": {
+    "strict": [
+     0.6,
+     0.875
+    ],
+    "right_per_run": [
+     3.0,
+     2.3
+    ],
+    "all_per_run": [
+     5.0,
+     2.7
+    ]
+   },
+   "H/historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+    "strict": [
+     0.347,
+     0.533
+    ],
+    "right_per_run": [
+     5.7,
+     5.3
+    ],
+    "all_per_run": [
+     16.3,
+     10.0
+    ]
+   },
+   "H/energia-nos-edificios": {
+    "strict": [
+     0.204,
+     0.277
+    ],
+    "right_per_run": [
+     6.7,
+     6.0
+    ],
+    "all_per_run": [
+     32.7,
+     21.7
+    ]
+   },
+   "D/40690": {
+    "strict": [
+     0.6,
+     0.5
+    ],
+    "right_per_run": [
+     3.0,
+     2.0
+    ],
+    "all_per_run": [
+     5.0,
+     4.0
+    ]
+   },
+   "E/48137": {
+    "strict": [
+     0.667,
+     0.857
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     9.0,
+     7.0
+    ]
+   },
+   "D/40713": {
+    "strict": [
+     0.311,
+     0.484
+    ],
+    "right_per_run": [
+     11.0,
+     10.3
+    ],
+    "all_per_run": [
+     35.3,
+     21.3
+    ]
+   },
+   "E/42869": {
+    "strict": [
+     0.627,
+     0.675
+    ],
+    "right_per_run": [
+     10.7,
+     9.0
+    ],
+    "all_per_run": [
+     17.0,
+     13.3
+    ]
+   },
+   "D/40709": {
+    "strict": [
+     0.321,
+     0.436
+    ],
+    "right_per_run": [
+     5.7,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     13.0
+    ]
+   },
+   "E/18148": {
+    "strict": [
+     0.205,
+     0.299
+    ],
+    "right_per_run": [
+     8.0,
+     7.7
+    ],
+    "all_per_run": [
+     39.0,
+     25.7
+    ]
+   },
+   "D/40341": {
+    "strict": [
+     0.191,
+     0.375
+    ],
+    "right_per_run": [
+     3.0,
+     3.0
+    ],
+    "all_per_run": [
+     15.7,
+     8.0
+    ]
+   },
+   "E/47119": {
+    "strict": [
+     0.4,
+     0.479
+    ],
+    "right_per_run": [
+     16.0,
+     15.0
+    ],
+    "all_per_run": [
+     40.0,
+     31.3
+    ]
+   },
+   "D/40766": {
+    "strict": [
+     0.5,
+     0.706
+    ],
+    "right_per_run": [
+     4.3,
+     4.0
+    ],
+    "all_per_run": [
+     8.7,
+     5.7
+    ]
+   },
+   "E/47478": {
+    "strict": [
+     0.388,
+     0.731
+    ],
+    "right_per_run": [
+     6.3,
+     6.3
+    ],
+    "all_per_run": [
+     16.3,
+     8.7
+    ]
+   },
+   "D/40896": {
+    "strict": [
+     0.34,
+     0.548
+    ],
+    "right_per_run": [
+     6.0,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     10.3
+    ]
+   },
+   "E/18149": {
+    "strict": [
+     0.28,
+     0.487
+    ],
+    "right_per_run": [
+     7.0,
+     6.3
+    ],
+    "all_per_run": [
+     25.0,
+     13.0
+    ]
+   },
+   "D/42708": {
+    "strict": [
+     0.711,
+     0.844
+    ],
+    "right_per_run": [
+     9.0,
+     9.0
+    ],
+    "all_per_run": [
+     12.7,
+     10.7
+    ]
+   },
+   "E/47377": {
+    "strict": [
+     0.361,
+     0.568
+    ],
+    "right_per_run": [
+     10.0,
+     8.3
+    ],
+    "all_per_run": [
+     27.7,
+     14.7
+    ]
+   },
+   "D/45737": {
+    "strict": [
+     0.608,
+     0.652
+    ],
+    "right_per_run": [
+     15.0,
+     14.3
+    ],
+    "all_per_run": [
+     24.7,
+     22.0
+    ]
+   },
+   "E/45156": {
+    "strict": [
+     0.339,
+     0.625
+    ],
+    "right_per_run": [
+     7.0,
+     6.7
+    ],
+    "all_per_run": [
+     20.7,
+     10.7
+    ]
+   },
+   "D/18076": {
+    "strict": [
+     0.292,
+     0.488
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     24.0,
+     14.3
+    ]
+   },
+   "E/40520": {
+    "strict": [
+     0.679,
+     0.818
+    ],
+    "right_per_run": [
+     6.3,
+     6.0
+    ],
+    "all_per_run": [
+     9.3,
+     7.3
+    ]
+   },
+   "D/41445": {
+    "strict": [
+     0.556,
+     0.69
+    ],
+    "right_per_run": [
+     10.0,
+     9.7
+    ],
+    "all_per_run": [
+     18.0,
+     14.0
+    ]
+   },
+   "E/43654": {
+    "strict": [
+     0.425,
+     0.625
+    ],
+    "right_per_run": [
+     5.7,
+     5.0
+    ],
+    "all_per_run": [
+     13.3,
+     8.0
+    ]
+   },
+   "D/40836": {
+    "strict": [
+     0.351,
+     0.553
+    ],
+    "right_per_run": [
+     9.0,
+     7.0
+    ],
+    "all_per_run": [
+     25.7,
+     12.7
+    ]
+   },
+   "E/42039": {
+    "strict": [
+     0.404,
+     0.778
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     17.3,
+     9.0
+    ]
+   },
+   "D/46452": {
+    "strict": [
+     0.157,
+     0.462
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     38.3,
+     13.0
+    ]
+   },
+   "E/42188": {
+    "strict": [
+     0.179,
+     0.273
+    ],
+    "right_per_run": [
+     4.0,
+     4.0
+    ],
+    "all_per_run": [
+     22.3,
+     14.7
+    ]
+   }
+  },
+  "dev_by_the_authors_labels": {
+   "per_run": {
+    "right": [
+     111.3,
+     92.7
+    ],
+    "borderline": [
+     19.3,
+     7.0
+    ],
+    "wrong": [
+     5.0,
+     1.7
+    ]
+   },
+   "unlabelled_per_run": [
+    7.0,
+    3.0
+   ],
+   "right_lost": 0.168,
+   "strict": [
+    0.821,
+    0.914
+   ],
+   "lenient": [
+    0.963,
+    0.984
+   ]
+  },
+  "pairs_times_runs": {
+   "n": 721,
+   "only the less fitting one dropped": 389,
+   "both kept": 270,
+   "both dropped": 56,
+   "only the closer one dropped": 6
+  },
+  "step": {
+   "turns": 126,
+   "calls_per_turn": 2.16,
+   "groups": 272,
+   "group_size_median_max": [
+    5,
+    40
+   ],
+   "retried": 0,
+   "kept_after_failure": 0,
+   "timeouts": 0,
+   "cost_usd": 0.0317,
+   "cost_per_turn_usd": 0.000252,
+   "cost_per_turn_without_cache_usd": 0.000438,
+   "seconds_median_p95_max": [
+    0.9,
+    1.39,
+    2.1
+   ]
+  }
+ },
+ {
+  "file": "2026-12-10_contrast_dev_v3_repeat1.json",
+  "prompt_sha": "d9dc92ef8f41",
+  "arms": {
+   "A: dev": {
+    "per_run": {
+     "right": [
+      80.7,
+      74.7
+     ],
+     "borderline": [
+      57.7,
+      27.3
+     ],
+     "wrong": [
+      4.3,
+      2.0
+     ]
+    },
+    "right_lost": 0.074,
+    "borderline_removed": 0.526,
+    "wrong_removed": 0.538,
+    "strict": [
+     0.565,
+     0.718
+    ],
+    "strict_gain": 0.153,
+    "strict_gain_ci95": [
+     0.07,
+     0.257
+    ],
+    "lenient": [
+     0.97,
+     0.981
+    ]
+   },
+   "D: new, inside": {
+    "per_run": {
+     "right": [
+      89.0,
+      83.7
+     ],
+     "borderline": [
+      138.7,
+      64.0
+     ],
+     "wrong": [
+      15.7,
+      3.7
+     ]
+    },
+    "right_lost": 0.06,
+    "borderline_removed": 0.538,
+    "wrong_removed": 0.766,
+    "strict": [
+     0.366,
+     0.553
+    ],
+    "strict_gain": 0.187,
+    "strict_gain_ci95": [
+     0.134,
+     0.23
+    ],
+    "lenient": [
+     0.936,
+     0.976
+    ]
+   },
+   "E: new, outside": {
+    "per_run": {
+     "right": [
+      94.0,
+      87.0
+     ],
+     "borderline": [
+      150.3,
+      72.7
+     ],
+     "wrong": [
+      12.7,
+      2.7
+     ]
+    },
+    "right_lost": 0.074,
+    "borderline_removed": 0.517,
+    "wrong_removed": 0.789,
+    "strict": [
+     0.366,
+     0.536
+    ],
+    "strict_gain": 0.17,
+    "strict_gain_ci95": [
+     0.121,
+     0.246
+    ],
+    "lenient": [
+     0.951,
+     0.984
+    ]
+   },
+   "C": {
+    "per_run": {
+     "right": [
+      42.3,
+      40.0
+     ],
+     "borderline": [
+      42.3,
+      13.3
+     ],
+     "wrong": [
+      5.7,
+      2.3
+     ]
+    },
+    "right_lost": 0.055,
+    "borderline_removed": 0.685,
+    "wrong_removed": 0.588,
+    "strict": [
+     0.469,
+     0.719
+    ],
+    "strict_gain": 0.25,
+    "strict_gain_ci95": [
+     0.122,
+     0.367
+    ],
+    "lenient": [
+     0.937,
+     0.958
+    ]
+   },
+   "H": {
+    "per_run": {
+     "right": [
+      30.3,
+      27.3
+     ],
+     "borderline": [
+      56.0,
+      29.3
+     ],
+     "wrong": [
+      5.0,
+      1.3
+     ]
+    },
+    "right_lost": 0.099,
+    "borderline_removed": 0.476,
+    "wrong_removed": 0.733,
+    "strict": [
+     0.332,
+     0.471
+    ],
+    "strict_gain": 0.139,
+    "strict_gain_ci95": [
+     0.065,
+     0.32
+    ],
+    "lenient": [
+     0.945,
+     0.977
+    ]
+   },
+   "D+E": {
+    "per_run": {
+     "right": [
+      183.0,
+      170.7
+     ],
+     "borderline": [
+      289.0,
+      136.7
+     ],
+     "wrong": [
+      28.3,
+      6.3
+     ]
+    },
+    "right_lost": 0.067,
+    "borderline_removed": 0.527,
+    "wrong_removed": 0.776,
+    "strict": [
+     0.366,
+     0.544
+    ],
+    "strict_gain": 0.178,
+    "strict_gain_ci95": [
+     0.141,
+     0.221
+    ],
+    "lenient": [
+     0.943,
+     0.98
+    ]
+   },
+   "all": {
+    "per_run": {
+     "right": [
+      336.3,
+      312.7
+     ],
+     "borderline": [
+      445.0,
+      206.7
+     ],
+     "wrong": [
+      43.3,
+      12.0
+     ]
+    },
+    "right_lost": 0.07,
+    "borderline_removed": 0.536,
+    "wrong_removed": 0.723,
+    "strict": [
+     0.408,
+     0.588
+    ],
+    "strict_gain": 0.181,
+    "strict_gain_ci95": [
+     0.145,
+     0.217
+    ],
+    "lenient": [
+     0.947,
+     0.977
+    ]
+   }
+  },
+  "by_course": {
+   "A/industrial-electronics": {
+    "strict": [
+     0.506,
+     0.667
+    ],
+    "right_per_run": [
+     14.0,
+     12.0
+    ],
+    "all_per_run": [
+     27.7,
+     18.0
+    ]
+   },
+   "C/18139": {
+    "strict": [
+     0.469,
+     0.517
+    ],
+    "right_per_run": [
+     5.0,
+     5.0
+    ],
+    "all_per_run": [
+     10.7,
+     9.7
+    ]
+   },
+   "A/maths-and-statistics": {
+    "strict": [
+     0.57,
+     0.605
+    ],
+    "right_per_run": [
+     17.7,
+     17.3
+    ],
+    "all_per_run": [
+     31.0,
+     28.7
+    ]
+   },
+   "C/40664": {
+    "strict": [
+     0.467,
+     0.955
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     15.0,
+     7.3
+    ]
+   },
+   "A/molecular-cell-biology-labs": {
+    "strict": [
+     0.567,
+     0.897
+    ],
+    "right_per_run": [
+     18.3,
+     17.3
+    ],
+    "all_per_run": [
+     32.3,
+     19.3
+    ]
+   },
+   "C/90440": {
+    "strict": [
+     0.568,
+     0.93
+    ],
+    "right_per_run": [
+     14.0,
+     13.3
+    ],
+    "all_per_run": [
+     24.7,
+     14.3
+    ]
+   },
+   "A/plurilingual-intercultural-education": {
+    "strict": [
+     0.5,
+     0.619
+    ],
+    "right_per_run": [
+     9.3,
+     8.7
+    ],
+    "all_per_run": [
+     18.7,
+     14.0
+    ]
+   },
+   "C/42465": {
+    "strict": [
+     0.545,
+     0.6
+    ],
+    "right_per_run": [
+     2.0,
+     1.0
+    ],
+    "all_per_run": [
+     3.7,
+     1.7
+    ]
+   },
+   "A/programming-fundamentals": {
+    "strict": [
+     0.714,
+     0.804
+    ],
+    "right_per_run": [
+     15.0,
+     13.7
+    ],
+    "all_per_run": [
+     21.0,
+     17.0
+    ]
+   },
+   "C/46458": {
+    "strict": [
+     0.403,
+     0.697
+    ],
+    "right_per_run": [
+     8.3,
+     7.7
+    ],
+    "all_per_run": [
+     20.7,
+     11.0
+    ]
+   },
+   "A/tourism-economics": {
+    "strict": [
+     0.528,
+     0.81
+    ],
+    "right_per_run": [
+     6.3,
+     5.7
+    ],
+    "all_per_run": [
+     12.0,
+     7.0
+    ]
+   },
+   "C/40739": {
+    "strict": [
+     0.383,
+     0.514
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     15.7,
+     11.7
+    ]
+   },
+   "H/fundamentos-do-design": {
+    "strict": [
+     0.167,
+     0.25
+    ],
+    "right_per_run": [
+     2.0,
+     2.0
+    ],
+    "all_per_run": [
+     12.0,
+     8.0
+    ]
+   },
+   "H/legislacao-e-administracao-urbanistica": {
+    "strict": [
+     0.42,
+     0.818
+    ],
+    "right_per_run": [
+     7.0,
+     6.0
+    ],
+    "all_per_run": [
+     16.7,
+     7.3
+    ]
+   },
+   "H/quimica-de-materiais-agro-florestais": {
+    "strict": [
+     0.692,
+     0.944
+    ],
+    "right_per_run": [
+     6.0,
+     5.7
+    ],
+    "all_per_run": [
+     8.7,
+     6.0
+    ]
+   },
+   "H/metodologias-de-avaliacao-em-fisioterapia": {
+    "strict": [
+     0.6,
+     0.875
+    ],
+    "right_per_run": [
+     3.0,
+     2.3
+    ],
+    "all_per_run": [
+     5.0,
+     2.7
+    ]
+   },
+   "H/historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+    "strict": [
+     0.347,
+     0.571
+    ],
+    "right_per_run": [
+     5.7,
+     5.3
+    ],
+    "all_per_run": [
+     16.3,
+     9.3
+    ]
+   },
+   "H/energia-nos-edificios": {
+    "strict": [
+     0.204,
+     0.243
+    ],
+    "right_per_run": [
+     6.7,
+     6.0
+    ],
+    "all_per_run": [
+     32.7,
+     24.7
+    ]
+   },
+   "D/40690": {
+    "strict": [
+     0.6,
+     0.5
+    ],
+    "right_per_run": [
+     3.0,
+     2.0
+    ],
+    "all_per_run": [
+     5.0,
+     4.0
+    ]
+   },
+   "E/48137": {
+    "strict": [
+     0.667,
+     0.857
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     9.0,
+     7.0
+    ]
+   },
+   "D/40713": {
+    "strict": [
+     0.311,
+     0.463
+    ],
+    "right_per_run": [
+     11.0,
+     10.3
+    ],
+    "all_per_run": [
+     35.3,
+     22.3
+    ]
+   },
+   "E/42869": {
+    "strict": [
+     0.627,
+     0.722
+    ],
+    "right_per_run": [
+     10.7,
+     8.7
+    ],
+    "all_per_run": [
+     17.0,
+     12.0
+    ]
+   },
+   "D/40709": {
+    "strict": [
+     0.321,
+     0.425
+    ],
+    "right_per_run": [
+     5.7,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     13.3
+    ]
+   },
+   "E/18148": {
+    "strict": [
+     0.205,
+     0.291
+    ],
+    "right_per_run": [
+     8.0,
+     7.7
+    ],
+    "all_per_run": [
+     39.0,
+     26.3
+    ]
+   },
+   "D/40341": {
+    "strict": [
+     0.191,
+     0.375
+    ],
+    "right_per_run": [
+     3.0,
+     3.0
+    ],
+    "all_per_run": [
+     15.7,
+     8.0
+    ]
+   },
+   "E/47119": {
+    "strict": [
+     0.4,
+     0.474
+    ],
+    "right_per_run": [
+     16.0,
+     15.3
+    ],
+    "all_per_run": [
+     40.0,
+     32.3
+    ]
+   },
+   "D/40766": {
+    "strict": [
+     0.5,
+     0.706
+    ],
+    "right_per_run": [
+     4.3,
+     4.0
+    ],
+    "all_per_run": [
+     8.7,
+     5.7
+    ]
+   },
+   "E/47478": {
+    "strict": [
+     0.388,
+     0.731
+    ],
+    "right_per_run": [
+     6.3,
+     6.3
+    ],
+    "all_per_run": [
+     16.3,
+     8.7
+    ]
+   },
+   "D/40896": {
+    "strict": [
+     0.34,
+     0.567
+    ],
+    "right_per_run": [
+     6.0,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     10.0
+    ]
+   },
+   "E/18149": {
+    "strict": [
+     0.28,
+     0.486
+    ],
+    "right_per_run": [
+     7.0,
+     6.0
+    ],
+    "all_per_run": [
+     25.0,
+     12.3
+    ]
+   },
+   "D/42708": {
+    "strict": [
+     0.711,
+     0.844
+    ],
+    "right_per_run": [
+     9.0,
+     9.0
+    ],
+    "all_per_run": [
+     12.7,
+     10.7
+    ]
+   },
+   "E/47377": {
+    "strict": [
+     0.361,
+     0.61
+    ],
+    "right_per_run": [
+     10.0,
+     8.3
+    ],
+    "all_per_run": [
+     27.7,
+     13.7
+    ]
+   },
+   "D/45737": {
+    "strict": [
+     0.608,
+     0.657
+    ],
+    "right_per_run": [
+     15.0,
+     14.7
+    ],
+    "all_per_run": [
+     24.7,
+     22.3
+    ]
+   },
+   "E/45156": {
+    "strict": [
+     0.339,
+     0.606
+    ],
+    "right_per_run": [
+     7.0,
+     6.7
+    ],
+    "all_per_run": [
+     20.7,
+     11.0
+    ]
+   },
+   "D/18076": {
+    "strict": [
+     0.292,
+     0.477
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     24.0,
+     14.7
+    ]
+   },
+   "E/40520": {
+    "strict": [
+     0.679,
+     0.818
+    ],
+    "right_per_run": [
+     6.3,
+     6.0
+    ],
+    "all_per_run": [
+     9.3,
+     7.3
+    ]
+   },
+   "D/41445": {
+    "strict": [
+     0.556,
+     0.737
+    ],
+    "right_per_run": [
+     10.0,
+     9.3
+    ],
+    "all_per_run": [
+     18.0,
+     12.7
+    ]
+   },
+   "E/43654": {
+    "strict": [
+     0.425,
+     0.625
+    ],
+    "right_per_run": [
+     5.7,
+     5.0
+    ],
+    "all_per_run": [
+     13.3,
+     8.0
+    ]
+   },
+   "D/40836": {
+    "strict": [
+     0.351,
+     0.538
+    ],
+    "right_per_run": [
+     9.0,
+     7.0
+    ],
+    "all_per_run": [
+     25.7,
+     13.0
+    ]
+   },
+   "E/42039": {
+    "strict": [
+     0.404,
+     0.778
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     17.3,
+     9.0
+    ]
+   },
+   "D/46452": {
+    "strict": [
+     0.157,
+     0.409
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     38.3,
+     14.7
+    ]
+   },
+   "E/42188": {
+    "strict": [
+     0.179,
+     0.273
+    ],
+    "right_per_run": [
+     4.0,
+     4.0
+    ],
+    "all_per_run": [
+     22.3,
+     14.7
+    ]
+   }
+  },
+  "dev_by_the_authors_labels": {
+   "per_run": {
+    "right": [
+     111.3,
+     91.7
+    ],
+    "borderline": [
+     19.3,
+     7.7
+    ],
+    "wrong": [
+     5.0,
+     1.7
+    ]
+   },
+   "unlabelled_per_run": [
+    7.0,
+    3.0
+   ],
+   "right_lost": 0.177,
+   "strict": [
+    0.821,
+    0.908
+   ],
+   "lenient": [
+    0.963,
+    0.983
+   ]
+  },
+  "pairs_times_runs": {
+   "n": 721,
+   "only the less fitting one dropped": 385,
+   "both kept": 274,
+   "both dropped": 57,
+   "only the closer one dropped": 5
+  },
+  "step": {
+   "turns": 126,
+   "calls_per_turn": 2.16,
+   "groups": 272,
+   "group_size_median_max": [
+    5,
+    40
+   ],
+   "retried": 0,
+   "kept_after_failure": 0,
+   "timeouts": 0,
+   "cost_usd": 0.0287,
+   "cost_per_turn_usd": 0.000227,
+   "cost_per_turn_without_cache_usd": 0.000438,
+   "seconds_median_p95_max": [
+    0.87,
+    1.45,
+    2.08
+   ]
+  }
+ },
+ {
+  "file": "2026-12-10_contrast_dev_v3_repeat2.json",
+  "prompt_sha": "d9dc92ef8f41",
+  "arms": {
+   "A: dev": {
+    "per_run": {
+     "right": [
+      80.7,
+      74.0
+     ],
+     "borderline": [
+      57.7,
+      27.3
+     ],
+     "wrong": [
+      4.3,
+      2.0
+     ]
+    },
+    "right_lost": 0.083,
+    "borderline_removed": 0.526,
+    "wrong_removed": 0.538,
+    "strict": [
+     0.565,
+     0.716
+    ],
+    "strict_gain": 0.151,
+    "strict_gain_ci95": [
+     0.074,
+     0.25
+    ],
+    "lenient": [
+     0.97,
+     0.981
+    ]
+   },
+   "D: new, inside": {
+    "per_run": {
+     "right": [
+      89.0,
+      83.7
+     ],
+     "borderline": [
+      138.7,
+      61.7
+     ],
+     "wrong": [
+      15.7,
+      3.0
+     ]
+    },
+    "right_lost": 0.06,
+    "borderline_removed": 0.555,
+    "wrong_removed": 0.809,
+    "strict": [
+     0.366,
+     0.564
+    ],
+    "strict_gain": 0.198,
+    "strict_gain_ci95": [
+     0.131,
+     0.258
+    ],
+    "lenient": [
+     0.936,
+     0.98
+    ]
+   },
+   "E: new, outside": {
+    "per_run": {
+     "right": [
+      94.0,
+      86.7
+     ],
+     "borderline": [
+      150.3,
+      73.3
+     ],
+     "wrong": [
+      12.7,
+      3.3
+     ]
+    },
+    "right_lost": 0.078,
+    "borderline_removed": 0.512,
+    "wrong_removed": 0.737,
+    "strict": [
+     0.366,
+     0.531
+    ],
+    "strict_gain": 0.165,
+    "strict_gain_ci95": [
+     0.117,
+     0.238
+    ],
+    "lenient": [
+     0.951,
+     0.98
+    ]
+   },
+   "C": {
+    "per_run": {
+     "right": [
+      42.3,
+      39.0
+     ],
+     "borderline": [
+      42.3,
+      13.7
+     ],
+     "wrong": [
+      5.7,
+      2.0
+     ]
+    },
+    "right_lost": 0.079,
+    "borderline_removed": 0.677,
+    "wrong_removed": 0.647,
+    "strict": [
+     0.469,
+     0.713
+    ],
+    "strict_gain": 0.245,
+    "strict_gain_ci95": [
+     0.124,
+     0.358
+    ],
+    "lenient": [
+     0.937,
+     0.963
+    ]
+   },
+   "H": {
+    "per_run": {
+     "right": [
+      30.3,
+      27.7
+     ],
+     "borderline": [
+      56.0,
+      28.0
+     ],
+     "wrong": [
+      5.0,
+      1.0
+     ]
+    },
+    "right_lost": 0.088,
+    "borderline_removed": 0.5,
+    "wrong_removed": 0.8,
+    "strict": [
+     0.332,
+     0.488
+    ],
+    "strict_gain": 0.156,
+    "strict_gain_ci95": [
+     0.083,
+     0.338
+    ],
+    "lenient": [
+     0.945,
+     0.982
+    ]
+   },
+   "D+E": {
+    "per_run": {
+     "right": [
+      183.0,
+      170.3
+     ],
+     "borderline": [
+      289.0,
+      135.0
+     ],
+     "wrong": [
+      28.3,
+      6.3
+     ]
+    },
+    "right_lost": 0.069,
+    "borderline_removed": 0.533,
+    "wrong_removed": 0.776,
+    "strict": [
+     0.366,
+     0.547
+    ],
+    "strict_gain": 0.181,
+    "strict_gain_ci95": [
+     0.14,
+     0.229
+    ],
+    "lenient": [
+     0.943,
+     0.98
+    ]
+   },
+   "all": {
+    "per_run": {
+     "right": [
+      336.3,
+      311.0
+     ],
+     "borderline": [
+      445.0,
+      204.0
+     ],
+     "wrong": [
+      43.3,
+      11.3
+     ]
+    },
+    "right_lost": 0.075,
+    "borderline_removed": 0.542,
+    "wrong_removed": 0.738,
+    "strict": [
+     0.408,
+     0.591
+    ],
+    "strict_gain": 0.183,
+    "strict_gain_ci95": [
+     0.147,
+     0.222
+    ],
+    "lenient": [
+     0.947,
+     0.978
+    ]
+   }
+  },
+  "by_course": {
+   "A/industrial-electronics": {
+    "strict": [
+     0.506,
+     0.673
+    ],
+    "right_per_run": [
+     14.0,
+     11.7
+    ],
+    "all_per_run": [
+     27.7,
+     17.3
+    ]
+   },
+   "C/18139": {
+    "strict": [
+     0.469,
+     0.517
+    ],
+    "right_per_run": [
+     5.0,
+     5.0
+    ],
+    "all_per_run": [
+     10.7,
+     9.7
+    ]
+   },
+   "A/maths-and-statistics": {
+    "strict": [
+     0.57,
+     0.612
+    ],
+    "right_per_run": [
+     17.7,
+     17.3
+    ],
+    "all_per_run": [
+     31.0,
+     28.3
+    ]
+   },
+   "C/40664": {
+    "strict": [
+     0.467,
+     0.875
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     15.0,
+     8.0
+    ]
+   },
+   "A/molecular-cell-biology-labs": {
+    "strict": [
+     0.567,
+     0.895
+    ],
+    "right_per_run": [
+     18.3,
+     17.0
+    ],
+    "all_per_run": [
+     32.3,
+     19.0
+    ]
+   },
+   "C/90440": {
+    "strict": [
+     0.568,
+     0.925
+    ],
+    "right_per_run": [
+     14.0,
+     12.3
+    ],
+    "all_per_run": [
+     24.7,
+     13.3
+    ]
+   },
+   "A/plurilingual-intercultural-education": {
+    "strict": [
+     0.5,
+     0.605
+    ],
+    "right_per_run": [
+     9.3,
+     8.7
+    ],
+    "all_per_run": [
+     18.7,
+     14.3
+    ]
+   },
+   "C/42465": {
+    "strict": [
+     0.545,
+     0.6
+    ],
+    "right_per_run": [
+     2.0,
+     1.0
+    ],
+    "all_per_run": [
+     3.7,
+     1.7
+    ]
+   },
+   "A/programming-fundamentals": {
+    "strict": [
+     0.714,
+     0.804
+    ],
+    "right_per_run": [
+     15.0,
+     13.7
+    ],
+    "all_per_run": [
+     21.0,
+     17.0
+    ]
+   },
+   "C/46458": {
+    "strict": [
+     0.403,
+     0.742
+    ],
+    "right_per_run": [
+     8.3,
+     7.7
+    ],
+    "all_per_run": [
+     20.7,
+     10.3
+    ]
+   },
+   "A/tourism-economics": {
+    "strict": [
+     0.528,
+     0.773
+    ],
+    "right_per_run": [
+     6.3,
+     5.7
+    ],
+    "all_per_run": [
+     12.0,
+     7.3
+    ]
+   },
+   "C/40739": {
+    "strict": [
+     0.383,
+     0.514
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     15.7,
+     11.7
+    ]
+   },
+   "H/fundamentos-do-design": {
+    "strict": [
+     0.167,
+     0.25
+    ],
+    "right_per_run": [
+     2.0,
+     2.0
+    ],
+    "all_per_run": [
+     12.0,
+     8.0
+    ]
+   },
+   "H/legislacao-e-administracao-urbanistica": {
+    "strict": [
+     0.42,
+     0.818
+    ],
+    "right_per_run": [
+     7.0,
+     6.0
+    ],
+    "all_per_run": [
+     16.7,
+     7.3
+    ]
+   },
+   "H/quimica-de-materiais-agro-florestais": {
+    "strict": [
+     0.692,
+     0.944
+    ],
+    "right_per_run": [
+     6.0,
+     5.7
+    ],
+    "all_per_run": [
+     8.7,
+     6.0
+    ]
+   },
+   "H/metodologias-de-avaliacao-em-fisioterapia": {
+    "strict": [
+     0.6,
+     1.0
+    ],
+    "right_per_run": [
+     3.0,
+     2.7
+    ],
+    "all_per_run": [
+     5.0,
+     2.7
+    ]
+   },
+   "H/historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+    "strict": [
+     0.347,
+     0.571
+    ],
+    "right_per_run": [
+     5.7,
+     5.3
+    ],
+    "all_per_run": [
+     16.3,
+     9.3
+    ]
+   },
+   "H/energia-nos-edificios": {
+    "strict": [
+     0.204,
+     0.257
+    ],
+    "right_per_run": [
+     6.7,
+     6.0
+    ],
+    "all_per_run": [
+     32.7,
+     23.3
+    ]
+   },
+   "D/40690": {
+    "strict": [
+     0.6,
+     0.5
+    ],
+    "right_per_run": [
+     3.0,
+     2.0
+    ],
+    "all_per_run": [
+     5.0,
+     4.0
+    ]
+   },
+   "E/48137": {
+    "strict": [
+     0.667,
+     0.783
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     9.0,
+     7.7
+    ]
+   },
+   "D/40713": {
+    "strict": [
+     0.311,
+     0.492
+    ],
+    "right_per_run": [
+     11.0,
+     10.3
+    ],
+    "all_per_run": [
+     35.3,
+     21.0
+    ]
+   },
+   "E/42869": {
+    "strict": [
+     0.627,
+     0.667
+    ],
+    "right_per_run": [
+     10.7,
+     8.7
+    ],
+    "all_per_run": [
+     17.0,
+     13.0
+    ]
+   },
+   "D/40709": {
+    "strict": [
+     0.321,
+     0.436
+    ],
+    "right_per_run": [
+     5.7,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     13.0
+    ]
+   },
+   "E/18148": {
+    "strict": [
+     0.205,
+     0.291
+    ],
+    "right_per_run": [
+     8.0,
+     7.7
+    ],
+    "all_per_run": [
+     39.0,
+     26.3
+    ]
+   },
+   "D/40341": {
+    "strict": [
+     0.191,
+     0.36
+    ],
+    "right_per_run": [
+     3.0,
+     3.0
+    ],
+    "all_per_run": [
+     15.7,
+     8.3
+    ]
+   },
+   "E/47119": {
+    "strict": [
+     0.4,
+     0.474
+    ],
+    "right_per_run": [
+     16.0,
+     15.0
+    ],
+    "all_per_run": [
+     40.0,
+     31.7
+    ]
+   },
+   "D/40766": {
+    "strict": [
+     0.5,
+     0.706
+    ],
+    "right_per_run": [
+     4.3,
+     4.0
+    ],
+    "all_per_run": [
+     8.7,
+     5.7
+    ]
+   },
+   "E/47478": {
+    "strict": [
+     0.388,
+     0.731
+    ],
+    "right_per_run": [
+     6.3,
+     6.3
+    ],
+    "all_per_run": [
+     16.3,
+     8.7
+    ]
+   },
+   "D/40896": {
+    "strict": [
+     0.34,
+     0.472
+    ],
+    "right_per_run": [
+     6.0,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     12.0
+    ]
+   },
+   "E/18149": {
+    "strict": [
+     0.28,
+     0.486
+    ],
+    "right_per_run": [
+     7.0,
+     6.0
+    ],
+    "all_per_run": [
+     25.0,
+     12.3
+    ]
+   },
+   "D/42708": {
+    "strict": [
+     0.711,
+     0.844
+    ],
+    "right_per_run": [
+     9.0,
+     9.0
+    ],
+    "all_per_run": [
+     12.7,
+     10.7
+    ]
+   },
+   "E/47377": {
+    "strict": [
+     0.361,
+     0.578
+    ],
+    "right_per_run": [
+     10.0,
+     8.7
+    ],
+    "all_per_run": [
+     27.7,
+     15.0
+    ]
+   },
+   "D/45737": {
+    "strict": [
+     0.608,
+     0.647
+    ],
+    "right_per_run": [
+     15.0,
+     14.7
+    ],
+    "all_per_run": [
+     24.7,
+     22.7
+    ]
+   },
+   "E/45156": {
+    "strict": [
+     0.339,
+     0.633
+    ],
+    "right_per_run": [
+     7.0,
+     6.3
+    ],
+    "all_per_run": [
+     20.7,
+     10.0
+    ]
+   },
+   "D/18076": {
+    "strict": [
+     0.292,
+     0.488
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     24.0,
+     14.3
+    ]
+   },
+   "E/40520": {
+    "strict": [
+     0.679,
+     0.818
+    ],
+    "right_per_run": [
+     6.3,
+     6.0
+    ],
+    "all_per_run": [
+     9.3,
+     7.3
+    ]
+   },
+   "D/41445": {
+    "strict": [
+     0.556,
+     0.75
+    ],
+    "right_per_run": [
+     10.0,
+     9.0
+    ],
+    "all_per_run": [
+     18.0,
+     12.0
+    ]
+   },
+   "E/43654": {
+    "strict": [
+     0.425,
+     0.625
+    ],
+    "right_per_run": [
+     5.7,
+     5.0
+    ],
+    "all_per_run": [
+     13.3,
+     8.0
+    ]
+   },
+   "D/40836": {
+    "strict": [
+     0.351,
+     0.579
+    ],
+    "right_per_run": [
+     9.0,
+     7.3
+    ],
+    "all_per_run": [
+     25.7,
+     12.7
+    ]
+   },
+   "E/42039": {
+    "strict": [
+     0.404,
+     0.778
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     17.3,
+     9.0
+    ]
+   },
+   "D/46452": {
+    "strict": [
+     0.157,
+     0.5
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     38.3,
+     12.0
+    ]
+   },
+   "E/42188": {
+    "strict": [
+     0.179,
+     0.279
+    ],
+    "right_per_run": [
+     4.0,
+     4.0
+    ],
+    "all_per_run": [
+     22.3,
+     14.3
+    ]
+   }
+  },
+  "dev_by_the_authors_labels": {
+   "per_run": {
+    "right": [
+     111.3,
+     92.0
+    ],
+    "borderline": [
+     19.3,
+     6.7
+    ],
+    "wrong": [
+     5.0,
+     1.7
+    ]
+   },
+   "unlabelled_per_run": [
+    7.0,
+    3.0
+   ],
+   "right_lost": 0.174,
+   "strict": [
+    0.821,
+    0.917
+   ],
+   "lenient": [
+    0.963,
+    0.983
+   ]
+  },
+  "pairs_times_runs": {
+   "n": 721,
+   "only the less fitting one dropped": 395,
+   "both kept": 264,
+   "both dropped": 55,
+   "only the closer one dropped": 7
+  },
+  "step": {
+   "turns": 126,
+   "calls_per_turn": 2.16,
+   "groups": 272,
+   "group_size_median_max": [
+    5,
+    40
+   ],
+   "retried": 0,
+   "kept_after_failure": 0,
+   "timeouts": 0,
+   "cost_usd": 0.0287,
+   "cost_per_turn_usd": 0.000227,
+   "cost_per_turn_without_cache_usd": 0.000438,
+   "seconds_median_p95_max": [
+    0.85,
+    1.55,
+    2.14
+   ]
+  }
+ },
+ {
+  "file": "2026-12-10_contrast_dev_v4.json",
+  "prompt_sha": "565e82096515",
+  "arms": {
+   "A: dev": {
+    "per_run": {
+     "right": [
+      80.7,
+      77.7
+     ],
+     "borderline": [
+      57.7,
+      36.7
+     ],
+     "wrong": [
+      4.3,
+      1.7
+     ]
+    },
+    "right_lost": 0.037,
+    "borderline_removed": 0.364,
+    "wrong_removed": 0.615,
+    "strict": [
+     0.565,
+     0.67
+    ],
+    "strict_gain": 0.104,
+    "strict_gain_ci95": [
+     0.052,
+     0.159
+    ],
+    "lenient": [
+     0.97,
+     0.986
+    ]
+   },
+   "D: new, inside": {
+    "per_run": {
+     "right": [
+      89.0,
+      84.0
+     ],
+     "borderline": [
+      138.7,
+      83.3
+     ],
+     "wrong": [
+      15.7,
+      7.7
+     ]
+    },
+    "right_lost": 0.056,
+    "borderline_removed": 0.399,
+    "wrong_removed": 0.511,
+    "strict": [
+     0.366,
+     0.48
+    ],
+    "strict_gain": 0.114,
+    "strict_gain_ci95": [
+     0.075,
+     0.17
+    ],
+    "lenient": [
+     0.936,
+     0.956
+    ]
+   },
+   "E: new, outside": {
+    "per_run": {
+     "right": [
+      94.0,
+      85.3
+     ],
+     "borderline": [
+      150.3,
+      88.0
+     ],
+     "wrong": [
+      12.7,
+      3.3
+     ]
+    },
+    "right_lost": 0.092,
+    "borderline_removed": 0.415,
+    "wrong_removed": 0.737,
+    "strict": [
+     0.366,
+     0.483
+    ],
+    "strict_gain": 0.117,
+    "strict_gain_ci95": [
+     0.086,
+     0.167
+    ],
+    "lenient": [
+     0.951,
+     0.981
+    ]
+   },
+   "C": {
+    "per_run": {
+     "right": [
+      42.3,
+      35.0
+     ],
+     "borderline": [
+      42.3,
+      12.7
+     ],
+     "wrong": [
+      5.7,
+      2.0
+     ]
+    },
+    "right_lost": 0.173,
+    "borderline_removed": 0.701,
+    "wrong_removed": 0.647,
+    "strict": [
+     0.469,
+     0.705
+    ],
+    "strict_gain": 0.236,
+    "strict_gain_ci95": [
+     0.118,
+     0.344
+    ],
+    "lenient": [
+     0.937,
+     0.96
+    ]
+   },
+   "H": {
+    "per_run": {
+     "right": [
+      30.3,
+      25.7
+     ],
+     "borderline": [
+      56.0,
+      29.7
+     ],
+     "wrong": [
+      5.0,
+      1.0
+     ]
+    },
+    "right_lost": 0.154,
+    "borderline_removed": 0.47,
+    "wrong_removed": 0.8,
+    "strict": [
+     0.332,
+     0.456
+    ],
+    "strict_gain": 0.124,
+    "strict_gain_ci95": [
+     0.063,
+     0.321
+    ],
+    "lenient": [
+     0.945,
+     0.982
+    ]
+   },
+   "D+E": {
+    "per_run": {
+     "right": [
+      183.0,
+      169.3
+     ],
+     "borderline": [
+      289.0,
+      171.3
+     ],
+     "wrong": [
+      28.3,
+      11.0
+     ]
+    },
+    "right_lost": 0.075,
+    "borderline_removed": 0.407,
+    "wrong_removed": 0.612,
+    "strict": [
+     0.366,
+     0.482
+    ],
+    "strict_gain": 0.116,
+    "strict_gain_ci95": [
+     0.09,
+     0.15
+    ],
+    "lenient": [
+     0.943,
+     0.969
+    ]
+   },
+   "all": {
+    "per_run": {
+     "right": [
+      336.3,
+      307.7
+     ],
+     "borderline": [
+      445.0,
+      250.3
+     ],
+     "wrong": [
+      43.3,
+      15.7
+     ]
+    },
+    "right_lost": 0.085,
+    "borderline_removed": 0.437,
+    "wrong_removed": 0.638,
+    "strict": [
+     0.408,
+     0.536
+    ],
+    "strict_gain": 0.128,
+    "strict_gain_ci95": [
+     0.104,
+     0.158
+    ],
+    "lenient": [
+     0.947,
+     0.973
+    ]
+   }
+  },
+  "by_course": {
+   "A/industrial-electronics": {
+    "strict": [
+     0.506,
+     0.641
+    ],
+    "right_per_run": [
+     14.0,
+     13.7
+    ],
+    "all_per_run": [
+     27.7,
+     21.3
+    ]
+   },
+   "C/18139": {
+    "strict": [
+     0.469,
+     0.5
+    ],
+    "right_per_run": [
+     5.0,
+     3.3
+    ],
+    "all_per_run": [
+     10.7,
+     6.7
+    ]
+   },
+   "A/maths-and-statistics": {
+    "strict": [
+     0.57,
+     0.582
+    ],
+    "right_per_run": [
+     17.7,
+     17.7
+    ],
+    "all_per_run": [
+     31.0,
+     30.3
+    ]
+   },
+   "C/40664": {
+    "strict": [
+     0.467,
+     0.857
+    ],
+    "right_per_run": [
+     7.0,
+     6.0
+    ],
+    "all_per_run": [
+     15.0,
+     7.0
+    ]
+   },
+   "A/molecular-cell-biology-labs": {
+    "strict": [
+     0.567,
+     0.712
+    ],
+    "right_per_run": [
+     18.3,
+     17.3
+    ],
+    "all_per_run": [
+     32.3,
+     24.3
+    ]
+   },
+   "C/90440": {
+    "strict": [
+     0.568,
+     0.833
+    ],
+    "right_per_run": [
+     14.0,
+     11.7
+    ],
+    "all_per_run": [
+     24.7,
+     14.0
+    ]
+   },
+   "A/plurilingual-intercultural-education": {
+    "strict": [
+     0.5,
+     0.578
+    ],
+    "right_per_run": [
+     9.3,
+     8.7
+    ],
+    "all_per_run": [
+     18.7,
+     15.0
+    ]
+   },
+   "C/42465": {
+    "strict": [
+     0.545,
+     0.6
+    ],
+    "right_per_run": [
+     2.0,
+     1.0
+    ],
+    "all_per_run": [
+     3.7,
+     1.7
+    ]
+   },
+   "A/programming-fundamentals": {
+    "strict": [
+     0.714,
+     0.818
+    ],
+    "right_per_run": [
+     15.0,
+     15.0
+    ],
+    "all_per_run": [
+     21.0,
+     18.3
+    ]
+   },
+   "C/46458": {
+    "strict": [
+     0.403,
+     0.808
+    ],
+    "right_per_run": [
+     8.3,
+     7.0
+    ],
+    "all_per_run": [
+     20.7,
+     8.7
+    ]
+   },
+   "A/tourism-economics": {
+    "strict": [
+     0.528,
+     0.8
+    ],
+    "right_per_run": [
+     6.3,
+     5.3
+    ],
+    "all_per_run": [
+     12.0,
+     6.7
+    ]
+   },
+   "C/40739": {
+    "strict": [
+     0.383,
+     0.514
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     15.7,
+     11.7
+    ]
+   },
+   "H/fundamentos-do-design": {
+    "strict": [
+     0.167,
+     0.158
+    ],
+    "right_per_run": [
+     2.0,
+     1.0
+    ],
+    "all_per_run": [
+     12.0,
+     6.3
+    ]
+   },
+   "H/legislacao-e-administracao-urbanistica": {
+    "strict": [
+     0.42,
+     0.85
+    ],
+    "right_per_run": [
+     7.0,
+     5.7
+    ],
+    "all_per_run": [
+     16.7,
+     6.7
+    ]
+   },
+   "H/quimica-de-materiais-agro-florestais": {
+    "strict": [
+     0.692,
+     1.0
+    ],
+    "right_per_run": [
+     6.0,
+     5.0
+    ],
+    "all_per_run": [
+     8.7,
+     5.0
+    ]
+   },
+   "H/metodologias-de-avaliacao-em-fisioterapia": {
+    "strict": [
+     0.6,
+     1.0
+    ],
+    "right_per_run": [
+     3.0,
+     2.7
+    ],
+    "all_per_run": [
+     5.0,
+     2.7
+    ]
+   },
+   "H/historia-da-arquitetura-das-estruturas-e-tecnicas-construtivas": {
+    "strict": [
+     0.347,
+     0.429
+    ],
+    "right_per_run": [
+     5.7,
+     5.0
+    ],
+    "all_per_run": [
+     16.3,
+     11.7
+    ]
+   },
+   "H/energia-nos-edificios": {
+    "strict": [
+     0.204,
+     0.264
+    ],
+    "right_per_run": [
+     6.7,
+     6.3
+    ],
+    "all_per_run": [
+     32.7,
+     24.0
+    ]
+   },
+   "D/40690": {
+    "strict": [
+     0.6,
+     0.5
+    ],
+    "right_per_run": [
+     3.0,
+     2.0
+    ],
+    "all_per_run": [
+     5.0,
+     4.0
+    ]
+   },
+   "E/48137": {
+    "strict": [
+     0.667,
+     0.667
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     9.0,
+     9.0
+    ]
+   },
+   "D/40713": {
+    "strict": [
+     0.311,
+     0.403
+    ],
+    "right_per_run": [
+     11.0,
+     10.3
+    ],
+    "all_per_run": [
+     35.3,
+     25.7
+    ]
+   },
+   "E/42869": {
+    "strict": [
+     0.627,
+     0.75
+    ],
+    "right_per_run": [
+     10.7,
+     8.0
+    ],
+    "all_per_run": [
+     17.0,
+     10.7
+    ]
+   },
+   "D/40709": {
+    "strict": [
+     0.321,
+     0.395
+    ],
+    "right_per_run": [
+     5.7,
+     5.7
+    ],
+    "all_per_run": [
+     17.7,
+     14.3
+    ]
+   },
+   "E/18148": {
+    "strict": [
+     0.205,
+     0.264
+    ],
+    "right_per_run": [
+     8.0,
+     8.0
+    ],
+    "all_per_run": [
+     39.0,
+     30.3
+    ]
+   },
+   "D/40341": {
+    "strict": [
+     0.191,
+     0.333
+    ],
+    "right_per_run": [
+     3.0,
+     2.7
+    ],
+    "all_per_run": [
+     15.7,
+     8.0
+    ]
+   },
+   "E/47119": {
+    "strict": [
+     0.4,
+     0.506
+    ],
+    "right_per_run": [
+     16.0,
+     14.7
+    ],
+    "all_per_run": [
+     40.0,
+     29.0
+    ]
+   },
+   "D/40766": {
+    "strict": [
+     0.5,
+     0.786
+    ],
+    "right_per_run": [
+     4.3,
+     3.7
+    ],
+    "all_per_run": [
+     8.7,
+     4.7
+    ]
+   },
+   "E/47478": {
+    "strict": [
+     0.388,
+     0.5
+    ],
+    "right_per_run": [
+     6.3,
+     5.3
+    ],
+    "all_per_run": [
+     16.3,
+     10.7
+    ]
+   },
+   "D/40896": {
+    "strict": [
+     0.34,
+     0.514
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     17.7,
+     11.7
+    ]
+   },
+   "E/18149": {
+    "strict": [
+     0.28,
+     0.4
+    ],
+    "right_per_run": [
+     7.0,
+     6.7
+    ],
+    "all_per_run": [
+     25.0,
+     16.7
+    ]
+   },
+   "D/42708": {
+    "strict": [
+     0.711,
+     0.818
+    ],
+    "right_per_run": [
+     9.0,
+     9.0
+    ],
+    "all_per_run": [
+     12.7,
+     11.0
+    ]
+   },
+   "E/47377": {
+    "strict": [
+     0.361,
+     0.56
+    ],
+    "right_per_run": [
+     10.0,
+     9.3
+    ],
+    "all_per_run": [
+     27.7,
+     16.7
+    ]
+   },
+   "D/45737": {
+    "strict": [
+     0.608,
+     0.629
+    ],
+    "right_per_run": [
+     15.0,
+     14.7
+    ],
+    "all_per_run": [
+     24.7,
+     23.3
+    ]
+   },
+   "E/45156": {
+    "strict": [
+     0.339,
+     0.435
+    ],
+    "right_per_run": [
+     7.0,
+     6.7
+    ],
+    "all_per_run": [
+     20.7,
+     15.3
+    ]
+   },
+   "D/18076": {
+    "strict": [
+     0.292,
+     0.412
+    ],
+    "right_per_run": [
+     7.0,
+     7.0
+    ],
+    "all_per_run": [
+     24.0,
+     17.0
+    ]
+   },
+   "E/40520": {
+    "strict": [
+     0.679,
+     0.895
+    ],
+    "right_per_run": [
+     6.3,
+     5.7
+    ],
+    "all_per_run": [
+     9.3,
+     6.3
+    ]
+   },
+   "D/41445": {
+    "strict": [
+     0.556,
+     0.725
+    ],
+    "right_per_run": [
+     10.0,
+     9.7
+    ],
+    "all_per_run": [
+     18.0,
+     13.3
+    ]
+   },
+   "E/43654": {
+    "strict": [
+     0.425,
+     0.6
+    ],
+    "right_per_run": [
+     5.7,
+     5.0
+    ],
+    "all_per_run": [
+     13.3,
+     8.3
+    ]
+   },
+   "D/40836": {
+    "strict": [
+     0.351,
+     0.629
+    ],
+    "right_per_run": [
+     9.0,
+     7.3
+    ],
+    "all_per_run": [
+     25.7,
+     11.7
+    ]
+   },
+   "E/42039": {
+    "strict": [
+     0.404,
+     0.76
+    ],
+    "right_per_run": [
+     7.0,
+     6.3
+    ],
+    "all_per_run": [
+     17.3,
+     8.3
+    ]
+   },
+   "D/46452": {
+    "strict": [
+     0.157,
+     0.198
+    ],
+    "right_per_run": [
+     6.0,
+     6.0
+    ],
+    "all_per_run": [
+     38.3,
+     30.3
+    ]
+   },
+   "E/42188": {
+    "strict": [
+     0.179,
+     0.239
+    ],
+    "right_per_run": [
+     4.0,
+     3.7
+    ],
+    "all_per_run": [
+     22.3,
+     15.3
+    ]
+   }
+  },
+  "dev_by_the_authors_labels": {
+   "per_run": {
+    "right": [
+     111.3,
+     98.0
+    ],
+    "borderline": [
+     19.3,
+     11.7
+    ],
+    "wrong": [
+     5.0,
+     2.3
+    ]
+   },
+   "unlabelled_per_run": [
+    7.0,
+    4.0
+   ],
+   "right_lost": 0.12,
+   "strict": [
+    0.821,
+    0.875
+   ],
+   "lenient": [
+    0.963,
+    0.979
+   ]
+  },
+  "pairs_times_runs": {
+   "n": 721,
+   "only the less fitting one dropped": 349,
+   "both kept": 319,
+   "both dropped": 35,
+   "only the closer one dropped": 18
+  },
+  "step": {
+   "turns": 126,
+   "calls_per_turn": 2.16,
+   "groups": 272,
+   "group_size_median_max": [
+    5,
+    40
+   ],
+   "retried": 0,
+   "kept_after_failure": 0,
+   "timeouts": 0,
+   "cost_usd": 0.045,
+   "cost_per_turn_usd": 0.000357,
+   "cost_per_turn_without_cache_usd": 0.000518,
+   "seconds_median_p95_max": [
+    1.14,
+    1.97,
+    3.21
+   ]
+  }
+ }
+]
