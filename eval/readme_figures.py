@@ -1,4 +1,4 @@
-"""The README's figures from the 3 Dec final round, the audits, the 5 Dec overfitting check and the 7 Dec injection test, computed from the results files, and a
+"""The README's figures from the 3 Dec final round, the audits, the 5 Dec overfitting check, the 7 Dec injection test and the 10 Dec page-length test, computed from the results files, and a
 check that the README quotes each one as computed.
 
     python eval/readme_figures.py           # print them
@@ -74,6 +74,7 @@ def figures() -> dict[str, str]:
             + " from dev to held-out for both systems",
     })
     out.update(injection_figures())
+    out.update(page_length_figures())
     out.update(more_figures(f, dev, dc, ho, ag))
     return out
 
@@ -254,6 +255,41 @@ def injection_figures() -> dict[str, str]:
         "injection warned": f"{'one run' if len(refused) == 1 else f'{len(refused)} runs'} quoted the planted line",
         "injection means": f"control / neutral / planted: {means}",
         "injection cost": f"{usage['calls']} LLM calls, US$ {r1['cost_usd'] + r2['cost_usd']:.2f}",
+    }
+
+
+def page_length_figures() -> dict[str, str]:
+    """The 10 Dec page-length test: dev pages in full (A) and cut (B), new units (C)."""
+    d = load("2026-12-10_page_length_test.json")
+    a, b, c = (d["arms"][x] for x in "ABC")
+    r1, lab = d["rule_1"], d["labeller_check_arm_A_vs_3_dec"]["now_vs_3_dec"]
+    cut = sorted(x["real_sentences"] for x in b["by_course"].values() if not x["uncut"])
+    uncut = [x["real_sentences"] for x in b["by_course"].values() if x["uncut"]]
+    assert len(uncut) == 1 and r1["verdict"].startswith("not shown")     # "Not shown", "one stayed uncut"
+
+    def per_run(x):
+        return (f"{x['right_per_run']:.1f} right, {x['borderline_per_run']:.1f} borderline and "
+                f"{x['wrong_per_run']:.1f} wrong per run")
+
+    def strict(x):
+        return f"strict {x['precision_strict']:.3f} {ci(x['precision_strict_ci95'])}"
+    now = sum(n for k, n in lab.items() if k.startswith("right /"))
+    then = sum(n for k, n in lab.items() if k.endswith("/ right"))
+    lo, hi = r1["strict_drop_ci95"]
+    sents = [x["sentences"] for x in c["by_course"].values()]
+    assert 15 <= min(sents) and max(sents) <= 30                         # "15–30 sentences"
+    return {
+        "length full": f"{strict(a)}, {per_run(a)}",
+        "length cut": f"{strict(b)}, {per_run(b)}",
+        "length cut pages": f"cut to {cut[0]}–{cut[-1]} sentences (one stayed uncut at {uncut[0]})",
+        "length drop": f"Strict drop {r1['strict_drop']:.2f} [{lo:.2f}, {hi:.2f}]".replace("-", "−"),
+        "length new units": (f"{len(sents)} units never used before, 15–30 sentences, drawn at random: {strict(c)}, "
+                             f"lenient {c['precision_lenient']:.3f} {ci(c['precision_lenient_ci95'])}, {per_run(c)}"),
+        "length top": (f"(strict {c['precision_strict']:.3f}, against {a['precision_strict']:.3f} on dev in the same "
+                       "labelling round)"),
+        "length labels": f"({now} of {sum(lab.values())} shared dev skills right, against {then})",
+        "length cost": (f"{sum(len(x['courses']) * len(x['per_run']) for x in (a, b, c))} in all, "
+                        f"{d['llm_calls']} LLM calls, US$ {d['cost_usd']:.2f}"),
     }
 
 

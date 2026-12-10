@@ -22,3 +22,9 @@ def test_cut_keeps_n_real_sentences_in_page_order_with_their_labels():
 
 def test_a_page_shorter_than_the_length_is_left_as_it_is():
     assert pl.cut(PAGE, 16, random.Random(0)) == PAGE
+
+
+def test_rule_1_thresholds():
+    assert pl.verdict(0.135, 2.0).startswith("thin pages cause")
+    assert pl.verdict(0.134, -3).startswith("not shown")
+    assert pl.verdict(0.3, 2.1).startswith("not the held-out pattern")
