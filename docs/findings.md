@@ -955,6 +955,9 @@ find_occupations and decide_text_change). No other prompt word changed.
     borderline share (−0.67).
   - The share of bare topic lines in the contents shows no pattern (0.12 and −0.13).
   - Limit: with 12 courses, page length can't be separated from dev versus held-out.
+  - *Note of 10 Dec:* tested since, and not shown to be the cause. The dev pages cut to the
+    held-out length kept their strict precision (0.621 full, 0.643 cut); see the 10 Dec entry.
+    Energia nos Edifícios (30 sentences, strict 0.276) is the held-out page that isn't thin.
 - **Implication:** the remedy for a topic-only suggestion is already in the study: the text
   change, which asks the teacher to describe what students do. A "supported only by a topic
   name" marker on such suggestions comes after the study, measured the same way.
@@ -1071,3 +1074,63 @@ check skips, and the other is now found in an earlier reply. They were logged by
 version of the check. The 175 name flags come from the rebuilt state; live, 3 pre-study replies
 were flagged in all.
 
+## 10 Dec 2026 — Page length: cutting the dev pages does not lower strict precision; new units score below dev
+
+The rule, the page selection and the pages were committed before any run
+(`docs/page_length_rule.md`, 37e2f3d). Runs `results/2026-12-10_page_length_runs.json`, labels
+`results/2026-12-10_page_length_labels_claude.csv`, scores
+`results/2026-12-10_page_length_test.json` (`python eval/page_length.py score`).
+- **Question:** strict precision fell from 0.558 on dev to 0.285 on held-out (3 Dec). Is it
+  because 5 of the 6 held-out pages are thin (4–16 sentences)?
+- **Arms:** A, the 6 dev pages in full; B, the same pages cut to 4–13 sentences (one, drawn at
+  16, has 15 and stayed uncut); C, 6 units never used before, drawn at random from 1,583 with
+  15–30 sentences outside the dev subject areas (by name).
+- **Runs:** the study system (course_lines_rerank) on the laptop, 3 whole first turns per page,
+  54 in all. No failed turn, no fallback. 234 LLM calls, US$ 0.078.
+- **Labels:** every suggestion labelled again (356), by 17 blind Claude Opus subagents, one per
+  page text, with the 3 Dec rule.
+
+| per run, Claude's labels of 10 Dec | A: dev, full | B: dev, cut | C: new units |
+|---|---|---|---|
+| right / borderline / wrong | 88.7 / 48.0 / 6.0 | 59.3 / 29.0 / 4.0 | 44.0 / 41.7 / 4.7 |
+| strict precision | 0.621 [0.57, 0.71] | 0.643 [0.59, 0.69] | 0.487 [0.43, 0.55] |
+| lenient precision | 0.958 [0.93, 0.98] | 0.957 [0.92, 0.99] | 0.948 [0.90, 0.98] |
+| suggested-skill overlap across runs | 0.798 | 0.803 | 0.785 |
+
+| dev course | sentences, A → B | strict, A → B | lenient, A → B |
+|---|---|---|---|
+| industrial-electronics | 26 → 4 | 0.590 → 0.778 | 1.000 → 1.000 |
+| maths-and-statistics | 30 → 13 | 0.602 → 0.686 | 0.957 → 1.000 |
+| molecular-cell-biology-labs | 17 → 9 | 0.577 → 0.685 | 0.969 → 0.981 |
+| plurilingual-intercultural-education | 15, uncut | 0.589 → 0.569 | 0.929 → 0.914 |
+| programming-fundamentals | 26 → 13 | 0.841 → 0.600 | 0.952 → 0.889 |
+| tourism-economics | 22 → 11 | 0.528 → 0.522 | 0.889 → 0.957 |
+
+| arm C unit | sentences | strict | lenient |
+|---|---|---|---|
+| 18139 Robótica | 16 | 0.469 | 0.844 |
+| 40664 Teorias da Comunicação | 18 | 0.600 | 1.000 |
+| 90440 Seminário em Tecnologias Digitais Emergentes | 23 | 0.514 | 1.000 |
+| 42465 Anatomia Clínica | 16 | 0.545 | 0.818 |
+| 46458 Gestão Financeira I | 24 | 0.435 | 0.935 |
+| 40739 Gramática e Comunicação II | 28 | 0.404 | 0.936 |
+
+Sentences are counted without bare labels ("C5.", "II."), which the app's splitter counts.
+
+- **Rule 1: not shown that thin pages cause the drop.** The strict drop from A to B is −0.021
+  [−0.10, 0.10]; the rule asked for at least 0.135. The interval includes 0, so the verdict is
+  reported as uncertain, but its upper end is below 0.135 too. Wrong per run changes by −2.0.
+  On the 5 cut courses alone (not deciding): −0.036 [−0.13, 0.11], wrong −2.3.
+- **Cutting the pages cost coverage here, not precision:** right suggestions fall from 88.7 to
+  59.3 per run.
+- **Rule 2: the new units get 0.487,** next to the held-out 0.285 [0.20, 0.36], not instead of it.
+- **The two dates' labels don't compare directly.** On the 132 dev skills labelled on both
+  days, agreement is 0.848, but 86 are right now against 74 on 3 Dec: about +0.09 in strict
+  precision from the labels alone.
+- **Within one labelling round, new units still score below dev** (0.487 against 0.621; about as
+  few wrong, more borderline). This comparison was not in the rule: a lead, not a finding.
+- **Open:** why. The subject area and a fit to the dev courses themselves are both possible.
+  The 5 Dec check says the tuning did not add to the gap; it does not rule out that the system
+  as a whole suits the courses it was developed on.
+- **Limits:** 6 courses per arm, one random cut per course, and a page cut at random is not a page
+  written short. A labeller sees how long its page is.
