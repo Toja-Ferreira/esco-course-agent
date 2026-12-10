@@ -1249,3 +1249,102 @@ fits the rule (973 suggestions, 354 of them right):
 - **Limits:** the labeller named a closer skill only for suggestions that were not right, so these
   pairs can't show how often the less fitting one is worth keeping; the table's last column does.
   For A, C and H the candidate lists are rebuilt.
+
+
+## 10 Dec 2026 — How many suggestions to show, and in what order: up to 12, v3's kept skills first; one cap, not one per group
+
+`python eval/ranking.py score`; `results/2026-12-10_ranking.json` (every table, by arm). The 126 saved
+first turns of the subject-area test, with Claude's labels of that round; no LLM call. The linker's
+scores were not saved in those runs, so the saved phrases went through the linker again
+(`results/2026-12-10_ranking_linker_scores.json`).
+- **Status: development data.** N and the order have to be confirmed on fresh units
+  (`docs/ranking_cap_rule.md`). Nothing here is in the study system.
+- **v3** is the contrast step (`src/esco_agent/contrast.py`, off by default): a second call that looks
+  at skills citing the same sentences and marks each "shown" or only "related". v2 is an earlier
+  prompt of it. Here it only orders the list; nothing is deleted.
+
+**Learning outcomes per unit** (3,402 English units, latest year per code; the app's splitter, without
+intro lines and bare codes; within 1 of the marked items on 84% of the pages with a marked list):
+
+| | units | lower quartile | median | upper quartile | 90th percentile |
+|---|---|---|---|---|---|
+| all units | 3,402 | 3 | 5 | 7 | 9 |
+| A, dev | 6 | 8 | 8.5 | 9.8 | 10 |
+| H, held-out | 6 | 3 | 3 | 3.8 | 4.5 |
+| C, page-length units | 6 | 7.2 | 8 | 8 | 8.5 |
+| D, new inside the dev areas | 12 | 3.8 | 5.5 | 7 | 8.8 |
+| E, new outside them | 12 | 4.5 | 6 | 8 | 8.9 |
+
+95% of units list 10 or fewer. The dev courses list more than usual.
+
+**Suggestions per course per run,** median (quartiles), maximum:
+
+| arm | shown | right | borderline | wrong |
+|---|---|---|---|---|
+| A | 24 (20–30), 35 | 14.5 (9–18), 19 | 10.5 (6–13), 17 | 1 (0–1), 2 |
+| C | 15 (11–20), 27 | 6.5 (5–8.5), 14 | 7.5 (4–10), 13 | 1 (0–1), 3 |
+| D | 18 (14–24.5), 39 | 6.5 (5–9), 18 | 10 (6.5–15), 31 | 1 (0–2), 5 |
+| E | 19 (15–27), 42 | 7 (6–8.5), 16 | 11.5 (5–17), 33 | 0.5 (0–2), 5 |
+| H | 13.5 (8.5–18), 33 | 6 (3–7), 7 | 7 (2.5–11), 25 | 1 (0–1), 3 |
+
+**Rankings,** strict precision of the top N, all arms (ties broken at random, 20 times):
+
+| ranking | 5 | 8 | 10 | 12 | 15 | 20 |
+|---|---|---|---|---|---|---|
+| random | .44 | .44 | .44 | .43 | .43 | .42 |
+| best phrase score | .50 | .51 | .48 | .46 | .45 | .44 |
+| current order (specific, then transversal, in page order) | .61 | .52 | .49 | .47 | .46 | .44 |
+| whole-text hits first | .59 | .54 | .50 | .48 | .46 | .43 |
+| combined ranks: sum of 1 / (10 + rank) over the searches | .62 | .55 | .52 | .50 | .48 | .45 |
+| more cited sentences first | .62 | .55 | .53 | .50 | .48 | .45 |
+| v2, then best phrase score | .60 | .60 | .56 | .54 | .50 | .47 |
+| **v3, then combined ranks** | **.72** | **.65** | **.61** | **.58** | **.53** | **.47** |
+| right skills below the cut per run, current order | 5.0 (62%) | 4.0 (50%) | 3.4 (42%) | 2.8 (35%) | 2.0 (25%) | 1.1 (13%) |
+| right skills below the cut per run, v3 + ranks | 4.5 (56%) | 3.0 (37%) | 2.2 (28%) | 1.6 (20%) | 1.0 (12%) | 0.5 (6%) |
+
+- **A cap removes borderline skills, not wrong ones:** lenient precision is .93–.98 at every N.
+- **Without the contrast step no ranking clearly beats the current order on the new units** (D + E,
+  N = 10: +0.02 to +0.03, intervals include 0). With v2: +0.06 [0.00, 0.11]. With v3: +0.12 [0.07,
+  0.17]; two repeat runs of v3 give the same.
+- **v3 + ranks at N = 12, by arm,** strict / lenient, right skills below the cut per run: A .73 / .99,
+  4.8 (36%); C .63 / .96, 0.5 (7%); D .57 / .98, 1.1 (15%); E .53 / .97, 1.7 (21%); H .49 / .95,
+  0.1 (2%).
+- **By the author's labels, which exist for A only, the gain is much smaller:** at N = 12, .86 in the
+  current order and .90 with v3 + ranks. The author calls 18.6 skills per run right there, so a cap
+  of 12 puts 8 of them (43%) below the cut.
+
+**Caps per group: no.**
+
+| group | shown per run | strict / lenient | right below the cut per run, v3 + ranks |
+|---|---|---|---|
+| specific | 17.9 | .40 / .95 | N = 5: 3.7; 8: 2.4; 10: 1.6; 12: 1.1 |
+| transversal | 1.7 (none in 41 of 126 runs) | .49 / .94 | N = 2: 0.3; 3: 0.15; 4: 0.05; 5: 0.01 |
+| knowledge | 7.7 | .61 / .97 | N = 5: 1.1; 8: 0.3 |
+| skill/competence | 11.9 | .28 / .93 | N = 5: 1.6; 8: 1.0; 10: 0.7 |
+
+- **Specific + transversal:** 10 + 3 puts 1.8 right skills per run below the cut, one cap of 13 puts
+  1.4. Partly that is because group caps show fewer skills; at the same number shown they still lose
+  0.15 more [0.03, 0.29].
+- **Knowledge + skill:** 7 + 3 keeps 0.7 more right skills than one list with the linker-only order,
+  but not clearly more once v3 is used (0.19 [−0.02, 0.40]). This split was tried after seeing the
+  labels. By the author's labels the two types differ little (87% and 79% right), so the gap may come
+  from Claude's labelling.
+
+**Recommendation, to be confirmed:** up to 12, fixed, chosen by v3 and then combined ranks, and shown
+in today's page order so that rank and position are not confounded. Of the skills ranked 11–12, 40% are
+right; of 13–15, 27%; of 16–20, 19%. In the study's review, 3 more drawn at random from the rest, mixed
+in and unmarked, with the rank and the chance of being drawn logged. The others stay under "More
+suggestions".
+
+**Caveats:**
+- **N = 12 was chosen on these courses, and v3's prompt was chosen with these labels,** so its gain is
+  probably optimistic.
+- **Teachers' expected-skill counts can't confirm N on their own:** they write in their own words,
+  starting from 3 empty fields, and one outcome can match several ESCO skills. The answers on the
+  sampled skills should decide: raise N if teachers call them right nearly as often as ranks 9–12,
+  lower it if they rarely call ranks 9–12 right.
+- With 12 teachers there are at most 36 sampled answers: enough to see a large loss, not to choose
+  between 10 and 12.
+- The linker's scores are recomputed: 2 of the 126 runs found a slightly different number of
+  candidates; no suggested skill was missing.
+- Other values of the 10 in the combined ranks were not tried.
