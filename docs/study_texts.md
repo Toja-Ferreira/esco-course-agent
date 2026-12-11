@@ -7,25 +7,25 @@ deleted, the contact and the sender's signature.
 
 ## 1. How long a session takes (an estimate)
 
-**About 30 minutes** (25 to 35). This is an estimate: no teacher has done this version yet. Two scripted
+**About 25 minutes** (20 to 30). This is an estimate: no teacher has done this version yet. Two scripted
 sessions on the laptop (11 Dec, one per language, short pages of about 200 words, reranker on) gave the machine's
-times; the people's times are assumptions.
+times; the people's times are assumptions. The pilot will measure them (every session now saves its time per phase).
 
 | Part | Minutes | Where it comes from |
 |---|---|---|
-| Course unit and expected skills, paste the page | 10 | the start screen's own "about 10 minutes"; not measured |
-| Wait for the suggestions | 0.5 | measured: 33 s (PT) and 35 s (EN); longer if another teacher is ahead |
-| Review, 15 cards | 7 to 10 | estimated: 1,551 (PT) and 1,951 (EN) words on the cards with the repeated question and options, about 950 and 1,350 without, at 200 words a minute, plus 8 to 12 s to decide on each |
-| Conversation | 5 to 10 | assumed; each reply took 3 to 4 s |
+| Start: course unit, up to 5 expected skills, paste the page | 3 to 5 | the start screen's "about 3 minutes" for the skills, plus the rest; not measured |
+| Wait for the suggestions | 0.5 | measured: 32 s (PT) and 36 s (EN); longer if another teacher is ahead |
+| Review, up to 17 cards | 8 to 11 | estimated: about 64 (PT) and 90 (EN) words to read on a card without the repeated question and options, so 1,080 and 1,520 for 17 cards, at 200 words a minute, plus 8 to 12 s to decide on each |
+| Conversation | 5 to 10 | assumed; each reply took 2 to 4 s; some teachers may skip it |
 | Closing questions | 3 | the page's own "about 3 minutes"; not measured |
 
-The invitation should keep "about 30 minutes" until the first real sessions are timed.
+The PT page gave 13 cards; its 17 are scaled up. Pages with fewer than 21 suggestions have at most 16 cards.
 
 ## 2. Invitation email
 
 ### PT
 
-**Assunto:** Convite: 30 minutos para rever as competências ESCO de uma unidade curricular sua
+**Assunto:** Convite: 25 minutos para rever as competências ESCO de uma unidade curricular sua
 
 Bom dia,
 
@@ -34,11 +34,11 @@ classificação europeia de competências, qualificações e ocupações) que de
 Gostaria de contar com a sua ajuda para perceber se as sugestões que ele faz estão certas. Só quem ensina a
 unidade curricular o pode dizer.
 
-**O que lhe peço:** uma sessão de cerca de 30 minutos (estimativa), no computador, sobre uma unidade curricular
+**O que lhe peço:** uma sessão de cerca de 25 minutos (estimativa), no computador, sobre uma unidade curricular
 que ensine.
 
-1. Escreve, pelas suas palavras, as competências que a unidade curricular desenvolve.
-2. Revê até 15 competências sugeridas, uma de cada vez, respondendo a uma pergunta sobre cada uma.
+1. Escreve, pelas suas palavras, até 5 competências que a unidade curricular desenvolve.
+2. Revê até 17 competências sugeridas, uma de cada vez, respondendo a uma pergunta sobre cada uma.
 3. Conversa com o assistente: pode fazer perguntas, ajustar a lista e pedir texto para a página.
 4. Responde a umas perguntas finais sobre a experiência.
 
@@ -62,7 +62,7 @@ Obrigado,
 
 ### EN
 
-**Subject:** Invitation: 30 minutes to review the ESCO skills of one of your course units
+**Subject:** Invitation: 25 minutes to review the ESCO skills of one of your course units
 
 Hello,
 
@@ -70,10 +70,10 @@ At the University of Aveiro I am studying an assistant that helps choose the ESC
 classification of skills, competences, qualifications and occupations) that describe a course unit. I would like
 your help to find out whether its suggestions are right. Only the people who teach the course unit can say.
 
-**What I am asking for:** one session of about 30 minutes (an estimate), on a computer, about a course unit you teach.
+**What I am asking for:** one session of about 25 minutes (an estimate), on a computer, about a course unit you teach.
 
-1. You write, in your own words, the skills the course unit develops.
-2. You review up to 15 suggested skills, one at a time, answering one question about each.
+1. You write, in your own words, up to 5 skills the course unit develops.
+2. You review up to 17 suggested skills, one at a time, answering one question about each.
 3. You talk to the assistant: you can ask questions, adjust the list and ask for text for the page.
 4. You answer a few closing questions about the experience.
 
@@ -108,6 +108,11 @@ help?".
 | 3 | **Conversar com o assistente.** Pergunte o que precisar e ajuste a lista. Quando acabar, carregue em Terminar. | **Talk to the assistant.** Ask what you need and adjust the list. When you are done, press Finish. |
 | 4 | **Terminar.** Responda às perguntas finais. | **Finish.** Answer the closing questions. |
 
+**Above the expected skills** (3 empty fields, at most 5).
+
+- PT: Até 5 competências, pelas suas palavras, uma por campo. Escreva antes de ver qualquer sugestão (cerca de 3 minutos). O assistente não vê esta lista.
+- EN: Up to 5 skills, in your own words, one per field. Write them before you see any suggestion (about 3 minutes). The assistant does not see this list.
+
 **The data note on the start screen.** The date and the contact come from `STUDY_DATA_UNTIL` and `STUDY_CONTACT`.
 
 - PT: Os seus dados. O texto da unidade curricular e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até [DATA]. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: [CONTACTO].
@@ -117,7 +122,7 @@ help?".
 
 | Where | PT | EN |
 |---|---|---|
-| Counter | 7 de 15 | 7 of 15 |
+| Counter | 7 de 17 | 7 of 17 |
 | Under the skill's name | Definição ESCO / No texto da unidade curricular | ESCO definition / In the course unit's text |
 | Question | A unidade curricular ensina esta competência, tal como a ESCO a define? | Does the course unit teach this skill, as ESCO defines it? |
 | Option 1 | Sim, e a página mostra-o | Yes, and the page shows it |
