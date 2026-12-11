@@ -659,6 +659,8 @@ class Sessions:
             "answers": s.get("answers"),
             "agent": export(state) if state else None,   # list, events, full transcript
         }
+        if s.get("traces"):                # with tracing on: this session's traces in Langfuse, one per turn
+            data["traces"] = s["traces"]
         if s.get("design"):
             data["design"], data["review"] = s["design"], s.get("review")
             data["phase_seconds"] = s.get("phase_seconds", {})     # with the page in view; PHASES
@@ -875,11 +877,13 @@ class Sessions:
         start = len(s["chat"])
         with tracing.turn(name, input=input, **self._trace_attributes(s)) as root:
             s["trace_id"] = getattr(root, "trace_id", None)
+            if s["trace_id"]:
+                s.setdefault("traces", []).append(s["trace_id"])
             s["trace_root"] = getattr(root, "id", None)      # the parent of spans added later
             state = await work
             if root is not None:
                 shown = [m["content"] for m in s["chat"][start:] if m["role"] == "assistant"]
-                root.update(output="\n\n".join(shown) or None)
+                tracing.finish_turn(root, "\n\n".join(shown) or None)
             return state
 
     async def _first_turn(self, s: dict) -> dict:
@@ -1301,6 +1305,7 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
     async def lifespan(app):
         if sessions._graph is None:          # the app starts its own ESCO server: warm it first
             log.info("ESCO warm-up: %s", await sessions.warm_up())
+        await asyncio.to_thread(tracing.warm_up)         # nothing with tracing off
         yield
         # on exit, send what tracing still holds (a no-op when tracing is off); the SDK's
         # own atexit hook does the same if the process ends another way
@@ -1419,7 +1424,7 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
     async def health():
         """The linker profile that runs and why (fallbacks), with fallback counts."""
         return {"app_version": VERSION, "linker": await sessions.linker_status(),
-                "warm_up": sessions.warmed}
+                "warm_up": sessions.warmed, "tracing": tracing.status()}
 
     @app.get("/", response_class=HTMLResponse, dependencies=[Depends(login)])
     async def page():

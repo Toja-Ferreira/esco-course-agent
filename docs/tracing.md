@@ -1,7 +1,7 @@
-# Tracing with Langfuse (local development only)
+# Tracing with Langfuse
 
 The assistant can send traces to a Langfuse server for debugging and cost checks. It is
-**off by default**, and the study app on the VM never traces (see the last section).
+**off by default**. The pilot and the study on the VM run with it on (see the last sections).
 
 Code: `src/esco_agent/tracing.py` (the switch and every Langfuse call), called from
 `web/app.py` (turns, scores, sending), `assistant.py` (tool and search spans) and
@@ -142,12 +142,43 @@ translation's span lacked the session's attributes, so filtering by session miss
 - `tracing.callbacks()` subclasses the handler to skip model calls (`on_chat_model_start`,
   `on_llm_*`), so each call is recorded once, by `llm_calls.call()`, with its cost.
 
-## Never traced: the study on the VM
+## If Langfuse fails
 
-- The study image never installs `langfuse` or OpenTelemetry: the Dockerfile installs
-  `requirements.txt` and the package with `--no-deps`, never the `tracing` extra
-  (`tests/test_tracing.py` checks both).
-- The VM's `.env` does not set `LANGFUSE_TRACING=1`; without it (and without the keys)
-  nothing is imported or sent, which a test checks in a fresh interpreter.
-- So study sessions are never sent to Langfuse. Tracing is for local runs, with test
-  sessions only.
+A session never depends on it (`tests/test_tracing.py`, part 7):
+- Every tracing call the app makes is guarded: an error is logged as a warning and the turn goes on untraced.
+- Traces wait in memory and are sent by background threads. With Langfuse down, a send gives up after about 33 s and
+  **those traces are lost**; the session file is complete either way. Leaving the app waits at most 5 s for Langfuse.
+- The SDK (0.5 to 1.5 s to load) is loaded when the app starts, not during a teacher's turn.
+- `/api/health` has `tracing`: `off`, `on`, or `failed to start`. `on` doesn't prove that Langfuse answers:
+  `deploy/check_traces.py` does, and compares every session file with its traces.
+
+Two real sessions on the laptop, 11 Dec 2026, the same messages: with Langfuse answering (a local stand-in for it), first
+turn 33 s and replies 2 to 7 s; with its address unreachable, 37 s and 2 to 7 s. One session each, so the difference says
+nothing; a traced session sent about 1.4 MB.
+
+## On the VM: the pilot and the study
+
+The image has the `tracing` extra, at its pins, and loads it only when tracing is on. Off by default there too. On, it takes:
+
+1. **The route.** Langfuse runs on the same host in its own compose project, and the VM's firewall blocks containers from
+   reaching host ports, so `localhost:3000` can't work from the app. `docker-compose.tracing.yml` puts the app on
+   Langfuse's Docker network, where it reaches the web container by name.
+2. **In the VM's `.env`:** `LANGFUSE_TRACING=1`, `LANGFUSE_NETWORK`, `LANGFUSE_HOST`, `LANGFUSE_PUBLIC_KEY`,
+   `LANGFUSE_SECRET_KEY`. `docs/study_runbook.md`, step 1.3, has the commands that find the network and the name.
+
+**Matching a session and its traces.** In Langfuse, `session_id` is the file's `session` and `user_id` its `participant`
+(the code, never the email). The file lists its trace ids under `traces`, one per turn of the assistant.
+
+**What Langfuse then holds:** the microcredential's text and name, the whole conversation, the prompts and replies of every
+model call, the skill list with the teacher's review answers, times and costs. It is study data: it is kept in a project of its
+own, open only to the research team, and deleted by the same date as the session files (runbook, 5.5). Don't set up
+Langfuse's LLM evaluators on that project: they would send the text to another model.
+
+## Never traced
+
+- **The email.** No part of a session has it; only the code is sent. An email that a teacher types in a message is part
+  of the text, as in the session file.
+- **The expected skills and the questionnaire:** they never reach the assistant.
+- **What is pasted before the assistant runs:** a refused proposal, for example.
+- **Anything, unless `LANGFUSE_TRACING=1` and the three settings are there.** Without them nothing is imported or sent;
+  CI checks it inside the image.

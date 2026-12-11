@@ -12,22 +12,31 @@ repository, in a commit or in a file on the laptop.
 ```bash
 BASE=<base-dir>
 POF=TODO                                # the folder POF is in
-BACKEND=<pof-backend-container>
+BACKEND=pof-backend
 RELEASE=TODO                            # the release commit, 7 characters
-C="docker compose -f docker-compose.yml -f docker-compose.gpu.yml"     # always both files, or the app loses the GPU
+# always the three files: without the second the app loses the GPU, without the third the way to Langfuse
+C="docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f docker-compose.tracing.yml"
 cd $BASE/esco-course-agent
 
-roles() { docker exec -i -e ACTION="$1" "$BACKEND" python manage.py shell -v 0 -c "$(cat $BASE/esco-course-agent/deploy/pof_roles.py)"; }
-codes() { docker exec "$BACKEND" printenv ESCO_INVITED_EMAILS | tr ',' '\n' \
+roles() { sudo docker exec -i -e ACTION="$1" "$BACKEND" python manage.py shell -v 0 -c "$(cat $BASE/esco-course-agent/deploy/pof_roles.py)"; }
+codes() { sudo docker exec "$BACKEND" printenv ESCO_INVITED_EMAILS | tr ',' '\n' \
           | docker exec -i esco-assistant python -c "$(cat $BASE/esco-course-agent/eval/invite_codes.py)"; }
+traces() { docker exec -i esco-assistant python -c "$(cat $BASE/esco-course-agent/deploy/check_traces.py)"; }
+role_count() { sudo docker exec pof-backend python manage.py shell -c "from django.db.models import Count; from api.models import User; [print(r, n) for r, n in User.objects.values_list('role').annotate(n=Count('id')).order_by('role')]"; }
 ```
-- `roles count`, `roles switch` and `roles restore` read and change POF roles (`deploy/pof_roles.py`).
-- `codes` turns the invited emails into participant codes, in `results/invited_codes.txt`. Both can be run again
-  safely, and neither prints an email.
+- `role_count` counts all of POF's users per role, and changes nothing.
+- `roles count`, `roles switch` and `roles restore` read and change the roles of the **invited** only (`deploy/pof_roles.py`).
+- `traces` asks Langfuse for the traces of every session file (`deploy/check_traces.py`); it reads only.
+- `codes` turns the invited emails into participant codes, in `results/invited_codes.txt`.
+- All of them can be run again safely, and none prints an email.
+
+**The 11 teachers.** On 7 Dec, all 11 POF users with the role `teacher` became `esco_test` (before: administrator 8,
+staff 1, teacher 11; after: administrator 8, esco_test 11, staff 1). Their ids and roles are on the VM, in
+`~/pof-roles-backup-2026-12-07.txt`. **Don't delete or change that file:** step 5.3 gives the roles back from it.
 
 **Why roles need a switch.** POF opens the assistant only to the roles `esco_test` and `administrator`. The invite gives
-`esco_test` only on a person's **first** login. Teachers who already have an account (as `teacher`, `staff` or
-`pending`) don't see the assistant until `roles switch`. During the study they then see only the assistant in POF.
+`esco_test` only on a person's **first** login. Any other invited person who already has an account (`staff`,
+`pending`, or a `teacher` added after 7 Dec) doesn't see the assistant until `roles switch`. During the study they then see only the assistant in POF.
 
 ## 1. Before launch
 
@@ -51,7 +60,22 @@ STUDY_CONTACT=...                       # as in the invitation
 STUDY_DATA_UNTIL=YYYY-MM-DD             # as in the invitation
 ESCO_DAILY_LIMIT=400                    # messages to the assistant per day, all teachers together
 ```
-`LANGFUSE_TRACING` must not be 1: the plan says the study runs with tracing off.
+
+**Tracing** (`docs/tracing.md`). First find Langfuse's web container and its network:
+```bash
+docker ps --format '{{.Names}}  {{.Image}}  {{.Ports}}' | grep -i langfuse      # the web one: image langfuse/langfuse, not -worker
+WEB=<that container's name>
+docker inspect $WEB --format '{{range $name, $net := .NetworkSettings.Networks}}{{$name}}{{println}}{{end}}'     # its network
+```
+In the browser, in Langfuse: a new project for the study (for example `esco-study`), with only the research team as
+members, and new API keys in it. Then in `.env`:
+```
+LANGFUSE_TRACING=1
+LANGFUSE_NETWORK=...                    # the network printed above (usually langfuse_default)
+LANGFUSE_HOST=http://<web container's name>:3000      # 3000 is the port inside the container; never localhost
+LANGFUSE_PUBLIC_KEY=...
+LANGFUSE_SECRET_KEY=...
+```
 
 **1.4 VM. Deploy the release:**
 ```bash
@@ -59,7 +83,7 @@ git fetch origin && git checkout --detach $RELEASE
 sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d --build
 docker exec esco-assistant printenv ESCO_VERSION       # prints the release commit
 docker exec esco-assistant printenv REVIEW_DESIGN STUDY_CONTACT STUDY_DATA_UNTIL
-docker exec esco-assistant printenv | grep -c ^LANGFUSE_TRACING=1     # must print 0
+docker exec esco-assistant printenv LANGFUSE_TRACING LANGFUSE_HOST    # 1, and the address
 ```
 
 **1.5 VM. Health** (the port doesn't answer for about 45 s):
@@ -67,7 +91,14 @@ docker exec esco-assistant printenv | grep -c ^LANGFUSE_TRACING=1     # must pri
 sleep 60; curl -s 127.0.0.1:8090/api/health | python3 -m json.tool
 ```
 `warm_up` is ok; `linker.server_profile` and `linker.active_profile` are `course_lines_rerank`;
-`linker.fallback_reason` is null; `linker.unavailable` is `{}`; `linker.rerank_mean_s` has a value.
+`linker.fallback_reason` is null; `linker.unavailable` is `{}`; `linker.rerank_mean_s` has a value; `tracing` is `on`.
+
+Then Langfuse itself:
+```bash
+traces            # "Langfuse answers; project: ...", with the study's project
+```
+"Doesn't answer": check `LANGFUSE_NETWORK` and `LANGFUSE_HOST` against 1.3, and the keys. Sessions work without it, so this
+never has to delay the study; set it right and restart with nobody in a session.
 
 **1.6 VM. DeepSeek balance** (a session costs a few cents; keep at least US$ 5):
 ```bash
@@ -86,14 +117,14 @@ cd $BASE/esco-course-agent
 
 **1.8 VM. Roles and codes.** Wait until POF opens in the browser, then:
 ```bash
-roles count
-roles switch >> $BASE/esco-backups/pof_roles_before_study.txt     # ">>", never ">": it is what gives the roles back
-wc -l < $BASE/esco-backups/pof_roles_before_study.txt             # teachers and staff to restore after the study
+ls -l ~/pof-roles-backup-2026-12-07.txt                           # there, for the 11 teachers
+cp -n ~/pof-roles-backup-2026-12-07.txt $BASE/esco-backups/       # a second copy
+role_count                                                        # on 7 Dec: administrator 8, esco_test 11, staff 1
+roles switch >> $BASE/esco-backups/pof_roles_later.txt            # other invited accounts; ">>", never ">"
+cat $BASE/esco-backups/pof_roles_later.txt                        # "id role" of those to restore too; often empty
 roles count                                                       # invited: only esco_test (and administrator)
 codes                                                             # "N added"
 ```
-- TODO confirm: I expect 11 lines in that file, the "11 roles" to restore. Fewer means some accounts were already
-  switched by hand: add their lines yourself, `id role`, from POF → Gestão de utilizadores.
 
 **1.9 VM. The pilot participants** (António and the teacher of the 11 Dec pilot), so that the analysis leaves them out.
 Type their emails, one per line, then Ctrl+D:
@@ -106,6 +137,7 @@ screen. Then close the tab, and move the test away:
 ```bash
 python3 -c "import json,glob; [print(d['app_version']['commit'], d['design'], d['login'], d['role'], d['linker']['degraded'], bool(d['finished'])) for d in map(json.load, map(open, glob.glob('results/sessions/*.json')))]"
                                                       # release commit, review, pof, your role, False, True
+traces                                                # a minute after the last message: "0 missing"
 find results/sessions -type f -exec mv -t $BASE/esco-backups/before-study {} +
 ls results/sessions | wc -l                           # 0
 ```
@@ -125,7 +157,7 @@ nano $POF/.env                                        # add the new emails to ES
 ```
 When POF opens in the browser again:
 ```bash
-roles switch >> $BASE/esco-backups/pof_roles_before_study.txt
+roles switch >> $BASE/esco-backups/pof_roles_later.txt
 roles count
 codes                                                 # prints how many are new
 ```
@@ -155,6 +187,12 @@ PY
   `docker logs --since 24h esco-assistant 2>&1 | tail -50`. If health is bad, wait for 0 sessions (1.1) and restart the
   same release: `sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d --force-recreate`, then 1.5 again.
 - **Two releases** in the first line: something was deployed. Write down when, and why.
+
+**VM. Traces:** `traces` prints how many are expected and how many are missing.
+- **Some missing:** Langfuse was down or restarting at that time. They can't be recovered, and no measure needs them:
+  note the date.
+- **"Doesn't answer":** `docker ps | grep -i langfuse`. Start Langfuse again if it stopped; the app needs no restart.
+- In Langfuse, filter by **Session** (the file's `session`) or **User** (its `participant`) to read one session.
 
 **VM. Balance:** the command in 1.6. **Backup:** `ls -l $BASE/esco-backups/` has today's `sessions-...tgz`.
 
@@ -199,9 +237,11 @@ No error, and the same number as on the VM.
 
 **5.3 VM. Give the roles back, then empty the invite list** (in this order):
 ```bash
-wc -l < $BASE/esco-backups/pof_roles_before_study.txt
-roles restore < $BASE/esco-backups/pof_roles_before_study.txt       # "N restored", the same number
-roles count                                                         # before the list is emptied
+# the 11 teachers of 7 Dec: only those who were teacher and are still esco_test
+cat ~/pof-roles-backup-2026-12-07.txt | sudo docker exec -i pof-backend python manage.py shell -c "import sys; from api.models import User; pairs=[l.split() for l in sys.stdin if len(l.split())==2 and l.split()[0].isdigit()]; print('restored:', sum(User.objects.filter(id=int(i), role='esco_test').update(role=r) for i, r in pairs if r=='teacher'))"
+                                                                    # "restored: 11"
+[ -s $BASE/esco-backups/pof_roles_later.txt ] && roles restore < $BASE/esco-backups/pof_roles_later.txt     # any others
+role_count                                                          # teacher 11 again (plus any others restored)
 nano $POF/.env                                                      # ESCO_INVITED_EMAILS=
 (cd $POF && sudo docker compose up -d --no-deps backend)
 docker exec "$BACKEND" printenv ESCO_INVITED_EMAILS | grep -c @     # 0
@@ -218,5 +258,12 @@ cd ~/esco-course-agent
 ```
 Fill in the sheets in `data/study/sheets` and run it again. `--team CODE` leaves out a team member's code.
 
-**5.5 On the deletion date:** delete `results/sessions` and the code files on the VM, the backups that hold them in
-`esco-backups`, and `data/study` on the laptop.
+**5.5 By the deletion date** (`STUDY_DATA_UNTIL`), everywhere the data is:
+- **Langfuse, at least a week before:** the study's project → Settings → General → Danger Zone → delete the project. It
+  deletes in the background, so check some days later that the project is gone. If the pilot used another project, delete
+  that one too. Delete any backup of Langfuse made since the pilot.
+- **VM:** `results/sessions`, `results/invited_codes.txt`, `results/pilot_codes.txt`, and in `esco-backups` the
+  `sessions-*`, `study-*` and `before-study*` files. Stop the nightly backup (`crontab -e`).
+- **Laptop:** `data/study`.
+
+Take the five `LANGFUSE_...` lines out of the VM's `.env` when the study ends, so that later use isn't traced.

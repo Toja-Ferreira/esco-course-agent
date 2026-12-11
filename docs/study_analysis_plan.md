@@ -368,7 +368,17 @@ What the start screen and the invitation tell teachers (wording in `docs/study_t
 
 The supervisor approved this note; there was no formal ethics review. Still to write down: what DeepSeek keeps and for
 how long under its own terms, and how a participant asks for their data to be deleted. A whole proposal pasted by
-mistake is not stored: only its first 300 characters. The study runs with tracing off.
+mistake is not stored: only its first 300 characters.
+
+- **A second copy, in Langfuse** (a tracing tool). The pilot and the study run with tracing on, to find errors in the
+  assistant. Langfuse runs on the same University server as the app, so nothing goes to another company. For each turn it
+  holds the microcredential's text, the conversation, the prompts and replies of the model, the skill list with the review's
+  answers, times and costs, with the session's id and the participant's code, **never the email**. Not the expected skills
+  or the questionnaire. Only the research team has access, and it is deleted **by the same date** as the session files.
+- **No measure uses the traces:** the analysis reads the session files only. A failure of Langfuse can lose traces, never a
+  session.
+- Tracing was decided after the supervisor approved the data note. The note's wording to teachers is still true, as it
+  says what is stored and until when. TODO: tell the supervisor about this copy.
 
 #### A9. Pilot
 
@@ -425,6 +435,7 @@ None of the changes above touches the review question, the cap, the order of the
 | 11 Dec | Pilot participants are left out, and the category "insider, flagged" is dropped, with its sensitivity analysis | decided by the author: no one else qualifies |
 | 11 Dec | Removing a skill closes its undecided text changes; they open again if the skill is put back. They are counted apart, not as rejected by the teacher, so the share of accepted changes (2.4) keeps its definition | dry run: they stayed "to decide" |
 | 11 Dec | A skill the teacher leaves undecided in the conversation is shown in the list as suggested, undecided, and asked about at Finish | dry run: the assistant said so, but the list didn't show it |
+| 11 Dec | Tracing is on for the pilot and the study (A8); this plan said off | decided by the author: to find errors in the assistant |
 | 11 Dec | "Finish" pressed during a reply says so and opens when the reply ends; a button's message no longer wipes what the teacher was writing; an answered question is no longer red | dry run |
 
 The answers' codes, the cap, the order of the suggestions and the measures stay the same.
