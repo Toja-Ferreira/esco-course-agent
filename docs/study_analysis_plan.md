@@ -154,14 +154,20 @@ page order, so a position effect and those two orderings are confounded. Explora
 
 ### DRAFT, 11 Dec 2026: the review design
 
-**Draft, not in force.** It takes effect when the author fills in every TODO, confirms every point
-marked DECISION, removes this line and commits it, before the first invitation. Written before any
+**Draft, not in force.** It takes effect when the author fills in every TODO, closes the open item below,
+removes this line and commits it, before the first invitation. The author settled the headline measure, the
+limits in A4 and A7, and what happens to "not sure" at Finish on 11 Dec 2026. Written before any
 study session exists: no study data had been seen. The sessions saved so far are tests by the team.
 
 **To fill in before the first invitation**
 - TODO study dates: first invitation and close (rule 1).
 - TODO release commit(s) the study runs on (rule 2; replaces 1608711, which has no review).
 - TODO the team's codes, the insiders' codes and the invited participants' codes (rules 3a-3c below).
+- TODO the contact and the date the data is deleted (A8), in the settings `STUDY_CONTACT` and
+  `STUDY_DATA_UNTIL`. Without them the start screen says "[por preencher]" / "[to fill in]".
+
+**OPEN ITEM, blocks the invitations:** ethics and data-protection approval. Not requested or not yet recorded
+here; no invitation is sent before it is. TODO who approves, the reference and the date.
 
 #### A1. Why the design changes
 
@@ -226,24 +232,25 @@ Shown with the skill's name, its ESCO definition and every cited sentence, in th
 - The suggestions not reviewed appear after the review under "Mais sugestões (n)" / "More suggestions (n)".
 
 **Raising N.** The test confirmed the order, not the number 12. After the study, compare the share of
-`yes_shown` on the drawn cards (weighted) with the share on ranks 9-12. N is raised for later use if the
-drawn cards' share is at most **0.10** below that of ranks 9-12 (DECISION: the author confirms or changes
-0.10, which stands for "nearly as often"). Reported with both n and the interval of the difference:
-12 sessions give at most 36 drawn cards, enough to see a large loss, not to choose between 10 and 12.
+`yes_shown` on the drawn cards (weighted) with the share on ranks 9-12. A drawn cards' share at most **0.10** below that of ranks 9-12 counts as "nearly as often" and speaks for
+raising N. **With this sample that is descriptive, not a test:** 12 sessions give at most 36 drawn cards,
+enough to see a large loss, not to settle N. It is reported with both n and the interval of the
+difference, and N is not changed on this result alone.
 
 #### A5. Measures
 
-**Primary (replaces 2.1's acceptance):** the share of reviewed skills answered `yes_shown`, weighted as in
-A4. It estimates the share of *all* first-turn suggestions that the teacher would answer so. Every
-reviewed skill with an answer is in the denominator, `not_sure` included. Pooled over sessions, 95%
-bootstrap over participants (section 3), and the median per session. Next to it, always:
-- the first 12 only, unweighted: what the capped system shows;
-- all cards, unweighted.
-
-(DECISION: the author confirms that the weighted share, not the share in the first 12, is the headline.)
+**Primary (replaces 2.1's acceptance):** the share of the **first 12** answered `yes_shown`, unweighted: what
+the capped system shows. Every one of them with an answer is in the denominator, `not_sure` included.
+Pooled over sessions, 95% bootstrap over participants (section 3), and the median per session.
 
 **Secondary**
-- All "Yes" answers (`yes_shown` or `yes_not_shown`), weighted in the same way; the share of every answer.
+- The same share over the whole list, weighted as in A4: an estimate of the share of *all* first-turn
+  suggestions that the teacher would answer so. It is noisy on long lists: with 31 suggestions each drawn
+  card counts 6.3. The share of all cards, unweighted, is given beside it.
+- All "Yes" answers (`yes_shown` or `yes_not_shown`) and the share of every answer, in the same three ways.
+- "Not sure" at Finish: the skills answered `not_sure` and still undecided are offered once more in the Finish
+  dialog, to add to the list or not. How many were offered and how many added is saved and reported apart from the
+  review; the answer stays `not_sure` in every share above. An addition counts in the final list, in phase `finish`.
 - The list after the review: its length, and the overrides in each direction.
 - The final list: its length, and the skills added and removed after the review.
 - Acceptance as defined in 2.1, on the reviewed skills' final status. It is no longer comparable with a
@@ -304,9 +311,25 @@ The primary and the secondary shares are also given without:
 1. sessions with `linker.degraded`, and sessions in which v3 failed, wholly or for a group;
 2. insider codes;
 3. teachers who answered `not_sure` on **more than 30%** of their reviewed skills;
-4. fast or identical answers: sessions with a median answer time under **3 seconds** per card
-   (DECISION: the author confirms or changes 3), or with the same answer on every card when there are 5
-   or more. These sessions are not excluded from the main results.
+4. fast or identical answers: sessions with a median answer time under **3 seconds** per card, or with the
+   same answer on every card when there are 5 or more. This limit serves the sensitivity analysis only: no
+   session is excluded from the main results for it.
 
 Answer time is the time the card was on a visible page before its first answer. A reload starts the
 card's time again; reloaded sessions are listed.
+
+#### A8. Participants' data
+
+What the start screen and the invitation tell teachers (wording in `docs/study_texts.md`):
+- **Who processes it.** The course unit's name and text and the conversation are sent to DeepSeek, a third party outside the
+  European Union, which runs the language model. The expected skills, the review's answers and the questionnaire
+  are not sent as such; the assistant is told which skills are on the list, and which are not, as that is
+  needed for the conversation.
+- **What the study stores,** one file per session: the course unit's name and text, the expected skills, the
+  review's answers and times, the conversation, the list and its changes, what was opened on the page, the
+  questionnaire, the teacher's role in POF and whether they had used ESCO, and a code derived from the email. Not the email itself.
+- **For how long:** until TODO date. Then the session files are deleted; this plan's results stay.
+- **Contact:** TODO.
+
+To settle with the approval: what DeepSeek keeps and for how long under its own terms, whether a consent box is
+needed, and how a participant asks for their data to be deleted. The study runs with tracing off.
