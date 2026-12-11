@@ -345,3 +345,36 @@ def test_the_session_file_has_every_answer_its_time_and_its_changes(tmp_path, on
     assert rev["log"][0]["was"] is None and rev["log"][1]["was"]["answer"] == "not_sure"
     assert rev["started"] <= rev["finished"] and rev["list"] == []
     assert set(rev["answers"]) == set(shown)
+
+
+# --- the closing questions -------------------------------------------------------------------------
+
+def test_the_closing_questions_fit_the_review(tmp_path, on):
+    from esco_agent.web.questionnaire import STATEMENTS, questions
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)
+    for n in range(1, 16):
+        answer(c, sid, n, "no")
+    c.post("/api/review/done", json={"session": sid})
+    r = c.post("/api/finish", json={"session": sid}).json()
+    got = {lang: {s["key"]: s for s in q["statements"]} for lang, q in r["questions_by_language"].items()}
+    assert got["en"]["evidence"]["text"].endswith("helped me answer.")
+    assert got["pt"]["evidence"]["text"].endswith("ajudou-me a responder.")
+    assert (got["en"]["conversation"]["na"], got["pt"]["conversation"]["na"]) == ("I didn't use it", "Não a usei")
+    off = questions("en")
+    assert r["questions"]["sus"] == off["sus"]                                    # SUS as it was
+    changed = [a["key"] for a, b in zip(off["statements"], r["questions"]["statements"]) if a != b]
+    assert changed == ["evidence", "conversation"]
+    assert off["statements"][1]["na"] is None                                     # and nothing with the setting off
+    body = {"session": sid, "language": "en", "sus": [3] * 10, "open": {},
+            "statements": {**{k: 4 for k in STATEMENTS}, "conversation": "na"}}
+    assert c.post("/api/answers", json=body).json() == {"ok": True}
+    assert saved(sessions, sid)["answers"]["statements"]["conversation"] == "na"
+
+
+def test_without_the_review_design_the_conversation_item_needs_a_rating():
+    from esco_agent.web.questionnaire import STATEMENTS, check_answers
+    raw = {"sus": [3] * 10, "statements": {**{k: 4 for k in STATEMENTS}, "conversation": "na"}}
+    with pytest.raises(ValueError, match="conversation"):
+        check_answers(raw)
+    assert check_answers(raw, review=True)["statements"]["conversation"] == "na"

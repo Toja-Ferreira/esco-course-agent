@@ -60,6 +60,16 @@ STATEMENTS = {
         "na": {"en": "I have never used it", "pt": "Nunca usei"}},
 }
 
+# The study's review design (REVIEW_DESIGN): the list comes from the review's question, so the sentence helped
+# to answer, not to decide; and the conversation may not have been used.
+REVIEW_STATEMENTS = STATEMENTS | {
+    "evidence": {
+        "en": "The course sentence shown with each skill helped me answer.",
+        "pt": "A frase da unidade curricular mostrada com cada competência ajudou-me a responder.",
+        "na": None},
+    "conversation": STATEMENTS["conversation"] | {"na": {"en": "I didn't use it", "pt": "Não a usei"}},
+}
+
 OPEN = {
     "most_useful": {"en": "What was the most useful part, and what got in the way?",
                     "pt": "O que foi mais útil, e o que atrapalhou?"},
@@ -72,7 +82,7 @@ OPEN = {
 SCALE = {"en": ["Strongly disagree", "Strongly agree"], "pt": ["Discordo totalmente", "Concordo totalmente"]}
 
 
-def questions(language: str) -> dict:
+def questions(language: str, review: bool = False) -> dict:
     lang = language if language in ("en", "pt") else "en"
     sus = SUS_PT if (lang == "pt" and SUS_PT) else SUS_EN
     return {
@@ -80,7 +90,7 @@ def questions(language: str) -> dict:
         "sus": sus,
         "sus_language": "pt" if sus is SUS_PT else "en",
         "statements": [{"key": k, "text": v[lang], "na": v["na"][lang] if v["na"] else None}
-                       for k, v in STATEMENTS.items()],
+                       for k, v in (REVIEW_STATEMENTS if review else STATEMENTS).items()],
         "open": [{"key": k, "text": v[lang]} for k, v in OPEN.items()],
     }
 
@@ -92,14 +102,14 @@ def sus_score(answers: list[int]) -> float:
     return 2.5 * sum((a - 1) if i % 2 == 0 else (5 - a) for i, a in enumerate(answers))
 
 
-def check_answers(raw: dict) -> dict:
+def check_answers(raw: dict, review: bool = False) -> dict:
     """Validate a submission; returns the cleaned answers with the SUS score and the
     language the questions were shown in (the page follows POF's PT/EN switch)."""
     sus = raw.get("sus")
     score = sus_score(sus)
     statements = raw.get("statements") or {}
     clean = {}
-    for key, spec in STATEMENTS.items():
+    for key, spec in (REVIEW_STATEMENTS if review else STATEMENTS).items():
         v = statements.get(key)
         if v == "na" and spec["na"]:
             clean[key] = "na"

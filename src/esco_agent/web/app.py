@@ -1144,10 +1144,11 @@ class Sessions:
             s["finished"] = s.get("finished") or _now()
             self.save(s, state)
             accepted = [x for x in panel(state, s["language"])["skills"] if x["status"] == "accepted"]
+            reviewed = s.get("design") == "review"
             return {"expected": s["expected"], "skills": accepted,
                     "chat": [m for m in s["chat"] if not m.get("intake")],
-                    "course_name": s["course_name"], "questions": questions(s["language"]),
-                    "questions_by_language": {lang: questions(lang) for lang in ("pt", "en")},
+                    "course_name": s["course_name"], "questions": questions(s["language"], reviewed),
+                    "questions_by_language": {lang: questions(lang, reviewed) for lang in ("pt", "en")},
                     "text_changes": [c for c in panel(state, s["language"])["text_changes"]
                                      if c["status"] == "accepted"],
                     "sections_after": sections_after(state)}
@@ -1157,7 +1158,7 @@ class Sessions:
         if s["stage"] != "finished":
             raise Problem("Press Finish first. / Carregue primeiro em Terminar.")
         try:
-            clean = check_answers(raw)
+            clean = check_answers(raw, s.get("design") == "review")
         except ValueError as e:
             raise Problem(f"Please answer every question ({e}). / "
                           "Por favor responda a todas as perguntas.") from None
