@@ -7,6 +7,7 @@ import json
 import socket
 import threading
 import time
+from pathlib import Path
 
 import pytest
 import uvicorn
@@ -22,6 +23,7 @@ from pt_spelling import NOT_PORTUGUESE
 
 sync_api = pytest.importorskip("playwright.sync_api")
 
+PAGE_DOCS = Path(__file__).parent.parent / "docs"
 LONG = "It covers methods, tools and practices used in laboratories, in the field and in industry. " * 4
 
 
@@ -310,6 +312,10 @@ def test_the_review_texts_follow_the_house_rules(browser, app):
     assert len(pt) == len(en)
     assert not [x for x in en if re.search(r"\bUC\b", x)]
     assert not [x for x in pt if re.search(NOT_PORTUGUESE, x, re.I)]
+    # docs/study_texts.md quotes the page (the help dialog's long steps aside)
+    doc = (PAGE_DOCS / "study_texts.md").read_text(encoding="utf-8")
+    assert not [x for x in pt + en if "<b>" not in x and x not in doc]
+    assert not re.search(NOT_PORTUGUESE, doc, re.I)
     pg.close()
 
 
