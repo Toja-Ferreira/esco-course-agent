@@ -70,7 +70,7 @@ OCCUPATION_URI = "http://data.europa.eu/esco/occupation/"
 
 
 FAMILIARITY = ("none", "low", "medium", "high")    # "Have you used ESCO before?" -> how well
-UI_EVENTS = {"open": ("skill", "text_change", "occupation", "before_after"),
+UI_EVENTS = {"open": ("skill", "text_change", "occupation", "before_after", "more"),
              "button": ("occupation_gap",)}   # "Aproximar a UC desta ocupação"
 MAX_UI_EVENTS = 3000
 

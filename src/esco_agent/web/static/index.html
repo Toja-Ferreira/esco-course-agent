@@ -328,6 +328,62 @@
   button.ref:hover { background: var(--lime-soft); }
   button.ref:focus-visible { outline: 2px solid var(--lime); }
 
+  /* --- the study's review design (body.phased): the step indicator and the review's cards --- */
+  #phases { display: none; }
+  body.phased { --phases: 62px; }
+  body.phased #phases { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: var(--phases);
+    padding: 0 var(--gr, 48px) 0 var(--gl, 48px); border-bottom: 1px solid var(--line); background: var(--bg); }
+  #phases ol { display: flex; gap: 6px 22px; list-style: none; margin: 0; padding: 0; white-space: nowrap; overflow: hidden; }
+  #phases li { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--grey-2); }
+  #phases li b { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; font-size: 12px;
+                 border: 1px solid var(--field-line); font-weight: 700; flex: none; }
+  #phases li.done b { border-color: var(--lime); }
+  #phases li.now { color: var(--text); font-weight: 700; }
+  #phases li.now b { background: var(--lime); border-color: var(--lime); color: #000; }
+  #phases p { margin: 0; font-size: 13.5px; color: var(--grey-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.phased.chatting .work { height: calc(100vh - 60px - var(--phases)); }
+  body.embed.phased.chatting .work { height: calc(100vh - var(--bar) - var(--phases)); }
+  body.embed.phased #s1.on { min-height: calc(100vh - var(--bar) - var(--phases)); }
+  .cardwrap { max-width: 1160px; margin: 0 auto; padding: 18px 24px 28px; }
+  .cardwrap .top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .cardwrap .top .n { font-weight: 700; white-space: nowrap; }
+  .cardwrap .track { flex: 1; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; align-self: center; }
+  .cardwrap .track i { display: block; height: 100%; background: var(--lime); }
+  .onecard { background: var(--card, var(--surface)); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 26px;
+             display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 40px; align-items: start; }
+  @media (min-width: 1000px) { .onecard { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+  .onecard h1 { margin: 0 0 10px; font-size: 23px; line-height: 1.25; overflow-wrap: anywhere; }
+  .onecard h1:focus { outline: none; }
+  .onecard h2 { margin: 14px 0 4px; font-size: 14px; color: var(--grey-2); }
+  .onecard p { margin: 0 0 8px; }
+  .onecard .quote { border-left: 3px solid var(--lime); padding-left: 10px; margin: 8px 0; overflow-wrap: anywhere; }
+  .onecard .quote small { color: var(--grey-2); }
+  .onecard fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .onecard legend { font-weight: 700; padding: 0; margin-bottom: 10px; }
+  .onecard .opt { display: flex; gap: 10px; align-items: center; border: 1px solid var(--field-line); border-radius: 10px;
+                  padding: 10px 14px; margin-bottom: 8px; cursor: pointer; background: var(--surface); }
+  .onecard .opt:hover { border-color: var(--text); }
+  .onecard .opt:has(input:checked) { border-color: var(--lime); background: var(--lime-soft); font-weight: 600; }
+  .onecard .opt:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+  .onecard input { accent-color: var(--text); width: 16px; height: 16px; margin: 0; flex: none; }
+  .onecard .opt.small { width: fit-content; padding: 5px 12px; font-size: 13.5px; color: var(--grey-2); }
+  .onecard .tick { display: flex; gap: 10px; align-items: baseline; margin: 2px 0 10px 18px; font-size: 14px; cursor: pointer; }
+  .onecard .tick input { align-self: flex-start; margin-top: 3px; }
+  .onecard .onlist { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px;
+                     padding-top: 12px; border-top: 1px solid var(--line); min-height: 45px; }
+  .onecard .onlist strong::before { content: "○ "; color: var(--grey-3); }
+  .onecard .onlist.on strong::before { content: "✓ "; color: var(--text); }
+  .cardnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  body.embed .cardwrap { padding: 10px 24px 14px; }
+  body.embed .onecard { padding: 14px 24px; }
+  body.embed .onecard .opt { padding: 7px 14px; margin-bottom: 6px; }
+  body.embed .onecard .opt.small { padding: 4px 12px; font-size: 15px; }
+  body.embed .onecard .tick { font-size: 15px; }
+  body.embed .cardnav { margin-top: 10px; }
+  details.more-group > summary { cursor: pointer; font-weight: 600; margin: 16px 0 8px; }
+  @media (max-width: 1100px) { #phases li span { display: none; } #phases li.now span { display: inline; } }
+  @media (max-width: 900px) { .cardwrap { padding: 12px; } .onecard { padding: 16px; } body.phased.chatting .work { height: auto; } }
+
   /* --- screen 3 --- */
   .review { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 0; min-height: calc(100vh - 60px); }
   .review aside { border-left: 0; border-right: 1px solid var(--line); }
@@ -466,6 +522,9 @@
   <div class="titles"><div class="eyebrow" id="t-eyebrow"></div><h1 id="t-embed-title"></h1></div>
 </div>
 
+<!-- the study's review design: where the teacher is, and what to do now -->
+<nav id="phases"><ol></ol><p></p></nav>
+
 <!-- 0. login (when the university login is on) -->
 <section class="screen" id="s0">
   <div class="card" style="text-align:center">
@@ -515,6 +574,9 @@
     </div>
   </div>
 </section>
+
+<!-- 1b. the review: one card at a time (the study's review design) -->
+<section class="screen" id="scards"><div class="cardwrap" id="cardwrap"></div></section>
 
 <!-- 2. the chat -->
 <section class="screen" id="s2">
@@ -634,6 +696,29 @@ const T = {
     resumed: "Sessão retomada onde estava.",
     copy: "Copiar o resultado", copied: "Copiado.", resultList: "Competências ESCO", resultChanges: "Alterações ao texto aceites",
     you: "Eu", assistant: "Assistente",
+    // the study's review design
+    phases: ["Unidade curricular e competências esperadas", "Rever as sugestões", "Conversar com o assistente", "Terminar"],
+    phaseHint: ["Indique a unidade curricular e escreva as competências que espera que desenvolva.",
+                "Responda a uma pergunta sobre cada competência. A conversa abre quando acabar.",
+                "Pergunte o que precisar e ajuste a lista. Quando acabar, carregue em Terminar.",
+                "Responda às perguntas finais."],
+    phasePaste: "Cole o texto da página da unidade curricular, em inglês.",
+    reviewSteps: [
+      "<b>Primeiro:</b> indique a unidade curricular, escreva pelas suas palavras as competências que espera e cole o texto da página em inglês: a página inteira ou só os resultados de aprendizagem e os conteúdos.",
+      "<b>Depois:</b> reveja até 15 competências ESCO sugeridas, uma de cada vez. Para cada uma, leia a definição e as frases do seu texto, e diga se a unidade curricular a ensina.",
+      "<b>Na conversa:</b> pergunte o que precisar: a que ocupações a UC dá acesso, se há uma competência sobre um tema, ou o que mudar no texto. Pode ainda acrescentar ou remover competências.",
+      "<b>No fim:</b> carregue em <b>Terminar</b> e responda a umas perguntas curtas sobre a experiência.",
+    ],
+    cardCount: (n, all) => `${n} de ${all}`, cardQuotes: "No texto da unidade curricular",
+    question: "A unidade curricular ensina esta competência, tal como a ESCO a define?",
+    answers: { yes_shown: "Sim, e a página mostra-o", yes_not_shown: "Sim, mas a página não o mostra",
+               partly: "Só em parte: ensina algo próximo", no: "Não", not_sure: "Não sei" },
+    pageError: "A página diz que sim, mas está errada ou desatualizada",
+    onList: "Fica na lista", offList: "Não fica na lista", putOn: "Pôr na lista", takeOff: "Tirar da lista",
+    back: "← Anterior", next: "Seguinte →", reviewDone: "Concluir a revisão",
+    more: n => `Mais sugestões (${n})`, moreHint: "Também sugeridas pelo assistente; não teve de as rever.",
+    notOnList: "Fora da lista", yourAnswer: "A sua resposta:",
+    askText: "Sugerir texto para a página", askTextMsg: x => `A UC já ensina «${x}», mas a página não o mostra. Sugere texto.`,
   },
   en: {
     title: "Skill assistant", eyebrow: "Study · ESCO skills", s1Title: "Before you start", how: "How it works",
@@ -720,6 +805,29 @@ const T = {
     resumed: "Session picked up where you left it.",
     copy: "Copy the result", copied: "Copied.", resultList: "ESCO skills", resultChanges: "Accepted text changes",
     you: "Me", assistant: "Assistant",
+    // the study's review design
+    phases: ["Course unit and expected skills", "Review the suggestions", "Talk to the assistant", "Finish"],
+    phaseHint: ["Name the course unit and write the skills you expect it to develop.",
+                "Answer one question about each skill. The conversation opens when you are done.",
+                "Ask what you need and adjust the list. When you are done, press Finish.",
+                "Answer the closing questions."],
+    phasePaste: "Paste the text of the course unit's page, in English.",
+    reviewSteps: [
+      "<b>First:</b> name the course unit, write in your own words the skills you expect, and paste the page's text in English: the whole page, or just the learning outcomes and contents.",
+      "<b>Next:</b> review up to 15 suggested ESCO skills, one at a time. For each, read the definition and the sentences of your text, and say whether the course unit teaches it.",
+      "<b>In the conversation:</b> ask what you need: which occupations the course unit leads to, whether there is a skill on a topic, or what to change in the text. You can still add or remove skills.",
+      "<b>At the end:</b> press <b>Finish</b> and answer a few short questions about the experience.",
+    ],
+    cardCount: (n, all) => `${n} of ${all}`, cardQuotes: "In the course unit's text",
+    question: "Does the course unit teach this skill, as ESCO defines it?",
+    answers: { yes_shown: "Yes, and the page shows it", yes_not_shown: "Yes, but the page doesn't show it",
+               partly: "Only partly: it teaches something close", no: "No", not_sure: "Not sure" },
+    pageError: "The page says so, but it is wrong or out of date",
+    onList: "On the list", offList: "Not on the list", putOn: "Put on the list", takeOff: "Take off the list",
+    back: "← Back", next: "Next →", reviewDone: "Complete the review",
+    more: n => `More suggestions (${n})`, moreHint: "Also suggested by the assistant; you didn't have to review them.",
+    notOnList: "Not on the list", yourAnswer: "Your answer:",
+    askText: "Suggest text for the page", askTextMsg: x => `The course unit already teaches “${x}”, but the page doesn't show it. Suggest text.`,
   },
 };
 
@@ -729,6 +837,7 @@ const STEPS = {
           "A procurar competências na ESCO (pode demorar até um minuto e meio)" +
           (d.queued ? "\nOutro docente está a usar o assistente: a resposta pode demorar um pouco mais." : ""),
         checking: d => `A verificar ${d.n} competências contra o texto`,
+        ordering: "A preparar a revisão",
         thinking: "A pensar",
         find_skills: d => d.topic ? `A pesquisar “${d.topic}” na ESCO e a verificar no texto` : "A pesquisar na ESCO e a verificar no texto",
         find_occupations: d => d.isco_prefix ? `A procurar ocupações (ISCO ${d.isco_prefix})` : "A procurar ocupações relacionadas com a lista",
@@ -742,6 +851,7 @@ const STEPS = {
           "Searching ESCO skills (may take up to a minute and a half)" +
           (d.queued ? "\nAnother teacher is using the assistant, so this may take a little longer." : ""),
         checking: d => `Checking ${d.n} skills against the text`,
+        ordering: "Preparing the review",
         thinking: "Thinking",
         find_skills: d => d.topic ? `Searching ESCO for “${d.topic}” and checking it in the text` : "Searching ESCO and checking it in the text",
         find_occupations: d => d.isco_prefix ? `Looking for occupations (ISCO ${d.isco_prefix})` : "Looking for occupations related to the list",
@@ -857,7 +967,18 @@ function applyLang() {
   $("keys").textContent = lang === "pt" ? "Enter para enviar · Shift+Enter para mudar de linha"
                                         : "Enter to send · Shift+Enter for a new line";
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  renderChips(); renderPanel(); rerenderReview();
+  renderChips(); renderPanel(); rerenderReview(); renderPhases(); renderCard();
+}
+// The study's review design: where the teacher is (1-4) and what to do now
+const phased = () => me.design === "review";
+function phase() { return stage === "finished" ? 3 : stage === "chat" ? 2 : stage === "review" ? 1 : 0; }
+function renderPhases() {
+  document.body.classList.toggle("phased", phased() && !$("s0").classList.contains("on"));
+  if (!phased()) return;
+  const now = phase(), s = t();
+  $("phases").querySelector("ol").innerHTML = s.phases.map((x, i) =>
+    `<li class="${i < now ? "done" : i === now ? "now" : ""}"${i === now ? ' aria-current="step"' : ""} title="${esc(x)}"><b>${i < now ? "✓" : i + 1}</b><span>${esc(x)}</span></li>`).join("");
+  $("phases").querySelector("p").textContent = now === 0 && session ? s.phasePaste : s.phaseHint[now];
 }
 $("langs").addEventListener("click", e => { if (e.target.dataset.lang) setLanguage(e.target.dataset.lang); });
 // The page switches at once; a session's list and chips come back in the new language,
@@ -868,7 +989,7 @@ async function setLanguage(l) {
   try {
     const r = await api("api/language", { session, language: l });
     if (r.language !== lang) return;               // switched again meanwhile
-    panelState = { ...panelState, ...r }; renderPanel(); renderChips();
+    panelState = { ...panelState, ...r }; renderPanel(); renderChips(); renderCard();
   } catch (e) { /* the page text has switched; the session follows on its next turn */ }
 }
 
@@ -960,7 +1081,8 @@ $("panel").addEventListener("click", e => {
   const kind = d.classList.contains("skill") ? ["skill", d.dataset.n]
     : d.classList.contains("change") ? ["text_change", d.dataset.c]
     : d.classList.contains("occ") ? ["occupation", d.dataset.o]
-    : d.classList.contains("ba") ? ["before_after", d.closest("details.change")?.dataset.c] : null;
+    : d.classList.contains("ba") ? ["before_after", d.closest("details.change")?.dataset.c]
+    : d.classList.contains("more-group") ? ["more", null] : null;
   if (!kind) return;
   authFetch("api/ui", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ session, event: "open", kind: kind[0], number: kind[1] ? +kind[1] : null }) }).catch(() => {});
@@ -972,15 +1094,16 @@ const SAVED = "esco-assistant-session";
 function remember(sid) { try { sid ? localStorage.setItem(SAVED, sid) : localStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } }
 function remembered() { try { return localStorage.getItem(SAVED); } catch (e) { return null; } }
 function showChat() {
-  $("s1").classList.remove("on"); $("s3").classList.remove("on"); $("s2").classList.add("on");
-  $("finish").style.display = ""; $("help").style.display = "";
-  document.body.classList.add("chatting");
+  for (const id of ["s1", "s3", "scards"]) $(id).classList.remove("on");
+  $("s2").classList.add("on");
+  $("finish").style.display = phased() && stage !== "chat" ? "none" : ""; $("help").style.display = "";
+  document.body.classList.add("chatting"); renderPhases();
 }
 async function showReview() {
   const r = await api("api/finish", { session });
   $("s1").classList.remove("on"); $("s2").classList.remove("on"); $("s3").classList.add("on");
   $("finish").style.display = "none"; $("help").style.display = "none";
-  document.body.classList.remove("chatting");
+  document.body.classList.remove("chatting"); stage = "finished"; renderPhases();
   renderReview(r);
 }
 async function tryResume() {
@@ -1000,10 +1123,89 @@ async function tryResume() {
     r.chat.forEach(m => addMessage(m));
     renderPanel(); renderChips();
     $("chat").scrollTop = $("chat").scrollHeight;
+    if (stage === "review") showCards();
     if (switchTo) await setLanguage(switchTo);
     toast(t().resumed);
     return true;
   } catch (e) { remember(null); return false; }                // gone (server restarted) or not theirs
+}
+
+// --- 1b. the review: one card at a time (the study's review design) ---
+// Every answer is saved at once. The time a card was on a visible page before its first answer is
+// measured here; the server keeps the first one.
+let cardAt = 0, cardTime = {}, cardSince = null, cardSaving = Promise.resolve();
+const cards = () => panelState.review || [];
+function clockCard(run) {
+  const c = cards()[cardAt]; if (!c) return;
+  if (cardSince !== null) cardTime[c.number] = (cardTime[c.number] || 0) + performance.now() - cardSince;
+  cardSince = run && !document.hidden ? performance.now() : null;
+}
+document.addEventListener("visibilitychange", () => { if (stage === "review") clockCard(true); });
+function showCards() {
+  for (const id of ["s1", "s2", "s3"]) $(id).classList.remove("on");
+  $("scards").classList.add("on"); $("finish").style.display = "none"; $("help").style.display = "";
+  document.body.classList.remove("chatting"); renderPhases();
+  const open = cards().findIndex(c => !c.answer);
+  goCard(open < 0 ? cards().length - 1 : open);
+}
+function goCard(i) {
+  clockCard(false); cardAt = i; clockCard(true);
+  renderCard(); window.scrollTo(0, 0);
+  $("cardwrap").querySelector("h1")?.focus({ preventScroll: true });
+}
+function renderCard() {
+  const s = t(), all = cards(), c = all[cardAt];
+  if (stage !== "review" || !c) return;
+  const focused = document.activeElement?.closest("#cardwrap") ? document.activeElement.id : "";
+  const opt = (k, small) => `<label class="opt${small ? " small" : ""}"><input type="radio" name="answer" id="a-${k}" value="${k}"
+    ${c.answer === k ? "checked" : ""}>${esc(s.answers[k])}</label>`;
+  const last = cardAt === all.length - 1;
+  $("cardwrap").innerHTML = `
+    <div class="top"><span class="n">${esc(s.cardCount(cardAt + 1, all.length))}</span>
+      <span class="track"><i style="width:${100 * all.filter(x => x.answer).length / all.length}%"></i></span></div>
+    <div class="onecard">
+      <div><h1 tabindex="-1">${esc(c.label)}</h1>
+        <h2>${esc(s.definition)}</h2><p>${esc(c.definition) || "—"}</p>
+        <h2>${esc(s.cardQuotes)}</h2>
+        ${c.evidence.map(e => `<div class="quote">“${esc(e.text)}” <small>(${esc(e.section)})</small></div>`).join("")}
+        <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(s.esco)}</a></div>
+      <div><fieldset><legend>${esc(s.question)}</legend>
+          ${["yes_shown", "yes_not_shown", "partly", "no"].map(k => opt(k) + (k === "no" && c.answer === "no"
+            ? `<label class="tick"><input type="checkbox" id="page-error" ${c.page_error ? "checked" : ""}>${esc(s.pageError)}</label>` : "")).join("")}
+          ${opt("not_sure", true)}</fieldset>
+        <div class="onlist ${c.on_list ? "on" : ""}" role="status">${c.answer ? `<strong>${esc(c.on_list ? s.onList : s.offList)}</strong>
+          <button class="btn small outline" id="flip">${esc(c.on_list ? s.takeOff : s.putOn)}</button>` : ""}</div></div>
+    </div>
+    <div class="cardnav"><button class="btn outline" id="card-back" ${cardAt ? "" : "disabled"}>${esc(s.back)}</button>
+      <button class="btn" id="card-next" ${c.answer ? "" : "disabled"}>${esc(last ? s.reviewDone : s.next)}</button></div>`;
+  if (focused && $(focused)) $(focused).focus({ preventScroll: true });
+  document.querySelectorAll('#cardwrap input[name="answer"]').forEach(x => x.onchange = () => saveCard({ answer: x.value }));
+  if ($("page-error")) $("page-error").onchange = e => saveCard({ answer: c.answer, page_error: e.target.checked, on_list: c.on_list });
+  if ($("flip")) $("flip").onclick = () => saveCard({ answer: c.answer, page_error: c.page_error, on_list: !c.on_list });
+  $("card-back").onclick = () => goCard(cardAt - 1);
+  $("card-next").onclick = () => last ? finishCards() : goCard(cardAt + 1);
+}
+const ON_LIST = { yes_shown: true, yes_not_shown: true, partly: false, no: false, not_sure: false };   // as review.ANSWERS
+function saveCard(v) {
+  clockCard(true);
+  const c = cards()[cardAt], body = { session, number: c.number, ...v, seconds: (cardTime[c.number] || 0) / 1000 };
+  Object.assign(c, { page_error: false, on_list: ON_LIST[v.answer], ...v });       // at once; the server confirms
+  renderCard();
+  cardSaving = cardSaving.then(() => api("api/review", body)).catch(async e => {
+    toast(e.message);                                              // show what the server really has
+    try { panelState = await api("api/resume", { session }); stage = panelState.stage; showCards(); } catch (x) { /* offline */ }
+  });
+}
+async function finishCards() {
+  if (busy) return;
+  busy = true; $("card-next").disabled = true;
+  try {
+    await cardSaving;
+    const r = await api("api/review/done", { session });
+    stage = r.stage; panelState = r; lastStatus = {};
+    showChat(); r.new.forEach(m => addMessage(m)); renderPanel(); renderChips(); $("box").focus();
+  } catch (e) { toast(e.message); renderCard(); }
+  busy = false;
 }
 
 // --- 2. the chat ---
@@ -1171,7 +1373,9 @@ async function send() {
     typing(false);
     // a reply already written token by token appears at once; fixed messages are typed out
     r.new.filter(m => m.role !== "user").forEach(m => addMessage(m, !wasStreamed));
-    stage = r.stage; panelState = r; renderChips(); renderPanel();
+    stage = r.stage; panelState = r; renderChips(); renderPanel(); renderPhases();
+    if (stage === "review") showCards();
+    else if (phased()) showChat();                  // "Finish" appears with the conversation
     if (r.course_name) $("course-name").textContent = r.course_name;
   } catch (e) { typing(false); toast(e.message); $("box").value = text; }
   busy = false; $("send").disabled = false; $("box").focus();
@@ -1195,21 +1399,29 @@ function skillCard(s, open) {
       ? `<button class="btn small" data-act="accept" data-n="${s.number}">${t().keep}</button>`
       : `<button class="btn small" data-act="accept" data-n="${s.number}">${t().keep}</button>
          <button class="btn small outline" data-act="reject-ask" data-n="${s.number}">${t().remove}</button>`;
-  const why = s.status === "rejected" && s.reject_reason && t().reasons[s.reject_reason]
+  // the review design: "yes, but the page doesn't show it" -> ask the assistant for text, in one click
+  const askText = s.answer === "yes_not_shown" && s.status === "accepted" &&
+    !(panelState.text_changes || []).some(x => x.skill_number === s.number && x.status !== "rejected")
+    ? `<button class="btn small" data-act="change-msg" data-key="show_text" data-send="1" data-msg="${esc(t().askTextMsg(s.label))}">${esc(t().askText)}</button>` : "";
+  // off the list by the answer in the review, not removed for a reason
+  const answered = ["partly", "no"].includes(s.reject_reason) && t().answers[s.reject_reason];
+  const offLine = answered ? `${esc(t().yourAnswer)} ${esc(answered)}`
+    : `${esc(t().removedBecause)} ${esc(t().reasons[s.reject_reason] || "—")}${s.reject_note ? `: “${esc(s.reject_note)}”` : ""}`;
+  const why = s.status === "rejected" && answered
+    ? `<p class="removed-why">${offLine}${s.page_error ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : s.status === "rejected" && s.reject_reason && t().reasons[s.reject_reason]
     ? `<p class="removed-why">${esc(t().removedBecause)} ${esc(t().reasons[s.reject_reason])}${
         s.reject_note ? `: “${esc(s.reject_note)}”` : ""}${
         s.reject_reason === "not_taught" && s.in_text ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : "";
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
     <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${
-        s.status === "rejected" ? `<span class="removed-line">${esc(t().removedBecause)} ${
-          esc(t().reasons[s.reject_reason] || "—")}${s.reject_note ? `: “${esc(s.reject_note)}”` : ""}</span>` : ""}${changePills(s)}</span>
+        s.status === "rejected" ? `<span class="removed-line">${offLine}</span>` : ""}${changePills(s)}</span>
       ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}${
       s.status === "accepted" ? `<span class="state">✓ ${esc(t().kept)}</span>` : ""}</summary>
     <div class="body">
       ${why}
       <p><strong>${t().definition}:</strong> ${esc(s.definition) || "—"}</p>
       <p><strong>${t().evidence}:</strong></p>${ev}
-      <div class="actions">${act}<a href="${esc(s.url)}" target="_blank" rel="noopener">${t().esco}</a></div>
+      <div class="actions">${askText}${act}<a href="${esc(s.url)}" target="_blank" rel="noopener">${t().esco}</a></div>
     </div></details>`;
 }
 function changeCard(c, open) {
@@ -1293,7 +1505,8 @@ function renderPanel() {
   const openOcc = new Set([...p.querySelectorAll("details.occ[open]")].map(d => d.dataset.o));
   const rejOpen = !!p.querySelector("details.removed-group[open]");
   const by = st => panelState.skills.filter(s => s.status === st);
-  const acc = by("accepted"), pen = by("pending"), rej = by("rejected");
+  const acc = by("accepted"), pen = by("pending").filter(s => !s.more), rej = by("rejected"), more = by("pending").filter(s => s.more);
+  const moreOpen = !!p.querySelector("details.more-group[open]");
   const changes = panelState.text_changes || [], occs = panelState.occupations || [];
   const first = !Object.keys(lastStatus).length && !Object.keys(lastChanges).length && !lastOcc;
   // new or changed since the last render
@@ -1316,12 +1529,14 @@ function renderPanel() {
     `<p class="hint pageorder">${esc(t().pageOrder)}</p>`;
   h += acc.length ? cards(acc) : `<p class="empty">${t().listEmpty}</p>`;
   if (pen.length) h += `<h2>${t().pending}</h2>` + cards(pen);
+  if (more.length) h += `<details class="more-group" ${moreOpen ? "open" : ""}><summary>${esc(t().more(more.length))}</summary>
+    <p class="hint">${esc(t().moreHint)}</p>${cards(more)}</details>`;
   if (changes.length) h += `<h2>${t().changes} <span class="count">${changes.length}</span></h2>` +
     `<div class="cards">` + changes.map(c => changeCard(c, openChanges.has(String(c.number)) || newChanges.includes(String(c.number)))).join("") + `</div>`;
   if (occs.length) h += `<h2>${t().occupations} <span class="count">${occs.length}</span></h2>` +
     `<p class="hint occlead">${esc(t().occLead(acc.length))}</p>` +
     `<div class="cards">` + occs.map(o => occCard(o, openOcc.has(String(o.rank)) || gapNew.includes(String(o.rank)))).join("") + `</div>`;
-  if (rej.length) h += `<details class="removed-group" ${rejOpen ? "open" : ""}><summary>${t().rejected} (${rej.length})</summary><div class="cards">${rej.map(s => skillCard(s, false)).join("")}</div></details>`;
+  if (rej.length) h += `<details class="removed-group" ${rejOpen ? "open" : ""}><summary>${phased() ? t().notOnList : t().rejected} (${rej.length})</summary><div class="cards">${rej.map(s => skillCard(s, false)).join("")}</div></details>`;
   p.innerHTML = h;
   // a long section: scroll its box to the new text
   p.querySelectorAll(".change .sec mark").forEach(m => {
@@ -1338,7 +1553,7 @@ function renderPanel() {
   ].filter(Boolean);
   fresh.forEach(el => el.classList.add("flash"));
   if (fresh.length) {
-    const target = fresh.find(el => !el.closest("details.removed-group:not([open])")) || fresh[0];
+    const target = fresh.find(el => !el.closest("details.removed-group:not([open]), details.more-group:not([open])")) || fresh[0];
     setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }), 60);
   }
   lastStatus = Object.fromEntries(panelState.skills.map(sk => [sk.number, sk.status]));
@@ -1349,7 +1564,7 @@ function renderPanel() {
 // Open a skill or occupation in the panel (from a link in the chat or the panel itself)
 function reveal(sel) {
   const el = $("panel").querySelector(sel); if (!el) return;
-  const rej = el.closest("details.removed-group"); if (rej) rej.open = true;
+  const rej = el.closest("details.removed-group, details.more-group"); if (rej) rej.open = true;
   el.open = true; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 }
@@ -1477,12 +1692,12 @@ $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") clo
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDialog(); });
 // the steps, the current one marked (fixed text, not user input)
 function howSteps(s, now) {
-  return s.s1Steps.map((x, i) => `<li class="${i === now ? "now" : ""}">${x}${i === now ? ` <span class="tag" style="background:var(--lime);color:#000">${s.helpNow}</span>` : ""}</li>`).join("");
+  return (phased() ? s.reviewSteps : s.s1Steps).map((x, i) => `<li class="${i === now ? "now" : ""}">${x}${i === now ? ` <span class="tag" style="background:var(--lime);color:#000">${s.helpNow}</span>` : ""}</li>`).join("");
 }
 // "Need help?": the steps, with the current one marked, and example questions
 $("help").addEventListener("click", () => {
   const s = t(), d = $("dialog");
-  const now = stage === "chat" ? 2 : stage === "finished" ? 3 : 1;
+  const now = phased() ? phase() : stage === "chat" ? 2 : stage === "finished" ? 3 : 1;
   d.innerHTML = `<h2>${s.helpTitle}</h2>
     <ol class="how">${howSteps(s, now)}</ol>
     ${stage === "chat" ? `<h3>${s.helpAsk}</h3><div class="asks">${s.helpAsks.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : ""}
@@ -1494,7 +1709,8 @@ $("help").addEventListener("click", () => {
 });
 $("finish").addEventListener("click", () => {
   if (busy) return;
-  const pending = panelState.skills.filter(s => s.status === "pending");
+  // the review design: not the ones already answered there, nor the ones under "More suggestions"
+  const pending = panelState.skills.filter(s => s.status === "pending" && !s.more && !s.answer);
   const choice = Object.fromEntries(pending.map(s => [s.number, null]));
   const s = t(), d = $("dialog");
   function draw() {

@@ -1,0 +1,321 @@
+"""The review design in a real browser against the real server (fake models): the step indicator, the cards,
+a reload and a language switch in the middle, a page with 40 suggestions, one with none, and a first turn
+that fails. Skipped without Playwright's Chromium."""
+
+import asyncio
+import json
+import socket
+import threading
+import time
+
+import pytest
+import uvicorn
+from langchain_core.messages import AIMessage
+from langgraph.checkpoint.memory import InMemorySaver
+from test_assistant import FAKE_ESCO, Agent, call
+from test_review import BigJudge
+
+from esco_agent import names
+from esco_agent.assistant import Esco, build_assistant
+from esco_agent.web.app import Sessions, create_app
+from pt_spelling import NOT_PORTUGUESE
+
+sync_api = pytest.importorskip("playwright.sync_api")
+
+LONG = "It covers methods, tools and practices used in laboratories, in the field and in industry. " * 4
+
+
+@pytest.fixture(scope="module")
+def browser():
+    pw = sync_api.sync_playwright().start()
+    try:
+        b = pw.chromium.launch()
+    except Exception as exc:
+        pw.stop()
+        pytest.skip(f"Chromium not available: {exc}")
+    yield b
+    b.close()
+    pw.stop()
+
+
+@pytest.fixture
+def app(tmp_path, monkeypatch):
+    """start(n suggestions, the assistant's replies) -> (address, the server's sessions, the judge)."""
+    monkeypatch.setenv("REVIEW_DESIGN", "1")
+    monkeypatch.delenv("CONTRAST_STEP", raising=False)
+    monkeypatch.setattr(names, "name", lambda i, label, lang: f"tema {i[1:]}" if lang == "pt" else label)
+    running = []
+
+    def start(n=20, *replies):
+        async def link(text, k):
+            return [{"id": f"t{i}", "label": f"topic {i}", "type": "knowledge", "score": 0.5,
+                     "description": f"About topic {i}. {LONG}"} for i in range(1, max(n, 5) + 1)]
+        judge = BigJudge()
+        judge.n = n
+        graph = build_assistant(Esco(link, FAKE_ESCO.search_occupations, FAKE_ESCO.get_occupation_skills),
+                                Agent(*replies), judge, InMemorySaver())
+        sessions = Sessions(graph=graph, model="fake", results_dir=str(tmp_path))
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        server = uvicorn.Server(uvicorn.Config(create_app(sessions, False, False), port=port, log_level="error"))
+        thread = threading.Thread(target=server.run, daemon=True)
+        thread.start()
+        while not server.started:
+            time.sleep(0.02)
+        running.append((server, thread))
+        return f"http://127.0.0.1:{port}/", sessions, judge
+    yield start
+    for server, thread in running:
+        server.should_exit = True
+        thread.join(5)
+
+
+def lines(n):
+    return "\n".join(f"Students practise topic number {i} in the laboratory." for i in range(1, n + 1))
+
+
+def open_page(browser, url, lang="pt", n=20, **kw):
+    """The start screen filled in and the course page pasted."""
+    pg = browser.new_page(**{"viewport": {"width": 1366, "height": 768}, **kw})
+    pg.set_default_timeout(8000)
+    pg.goto(url)
+    pg.locator(f'#langs button[data-lang="{lang}"]').click()
+    assert phase(pg) == 1
+    pg.fill("#email", "t@ua.pt")
+    pg.check('input[name="esco-used"][value="no"]')
+    pg.fill("#uc-name", "Topics")
+    pg.fill("#expected-list input >> nth=0", "practise topics")
+    pg.click("#start")
+    pg.wait_for_selector("#s2.on")
+    assert phase(pg) == 1 and not pg.is_visible("#finish")
+    pg.fill("#box", f"Learning outcomes\n{lines(n)}\nContents\nNothing more is said about these topics here.")
+    pg.click("#send")
+    return pg
+
+
+def phase(pg) -> int:
+    """The current step, from the indicator, which must be in view."""
+    assert pg.is_visible("#phases") and pg.text_content("#phases p").strip()
+    return [x == "step" for x in pg.eval_on_selector_all("#phases li", "e => e.map(x => x.getAttribute('aria-current'))")].index(True) + 1
+
+
+def count(pg) -> str:
+    return pg.text_content("#cardwrap .top .n")
+
+
+def answer(pg, key):
+    with pg.expect_response("**/api/review"):
+        pg.check(f"#a-{key}")
+
+
+def record(sessions) -> dict:
+    (s,) = sessions.sessions.values()
+    return json.loads(s["path"].read_text(encoding="utf-8"))
+
+
+def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, app):
+    url, sessions, _ = app(20, AIMessage("Claro."))
+    pg = open_page(browser, url)
+    pg.wait_for_selector("#scards.on")
+    assert phase(pg) == 2 and count(pg) == "1 de 15"
+    card = pg.text_content("#cardwrap")
+    assert "tema 1" in card and "About topic 1." in card and "Students practise topic number 1 in" in card
+    assert "A unidade curricular ensina esta competência, tal como a ESCO a define?" in card
+    assert "topic 1 " not in card.replace("About topic 1", "")                   # no second name
+    # the chat, the list and Finish are out of reach, and the next card waits for an answer
+    assert not any(pg.is_visible(x) for x in ("#box", "#panel", "#finish", "#page-error", "#flip"))
+    assert pg.is_disabled("#card-next") and pg.is_disabled("#card-back")
+
+    answer(pg, "no")
+    assert "Não fica na lista" in pg.text_content(".onlist")
+    with pg.expect_response("**/api/review"):
+        pg.check("#page-error")
+    pg.click("#card-next")
+    assert count(pg) == "2 de 15" and not pg.is_visible("#page-error") and pg.is_disabled("#card-next")
+    answer(pg, "yes_not_shown")
+    assert "Fica na lista" in pg.text_content(".onlist")
+    pg.click("#card-next")
+    answer(pg, "partly")
+    with pg.expect_response("**/api/review"):
+        pg.click("#flip")
+    assert pg.text_content(".onlist strong") == "Fica na lista"
+    pg.click("#card-back")
+    assert count(pg) == "2 de 15" and pg.is_checked("#a-yes_not_shown")
+    pg.click("#card-next")
+    pg.click("#card-next")
+    for _ in range(4, 16):
+        answer(pg, "not_sure")
+        pg.wait_for_timeout(5)
+        if pg.text_content("#card-next") == "Concluir a revisão":
+            break
+        pg.click("#card-next")
+    assert count(pg) == "15 de 15"
+    pg.click("#card-next")
+    pg.wait_for_selector("#s2.on")
+    assert phase(pg) == 3 and pg.is_visible("#box") and pg.is_visible("#finish")
+    assert "A sua lista, à direita, tem 2 competências" in pg.text_content("#chat")
+    panel = pg.text_content("#panel")
+    assert "Mais sugestões (5)" in panel and "Fora da lista (1)" in panel and "A sua resposta: Não" in panel
+    assert not pg.evaluate("document.querySelector('details.more-group').open")
+    assert "Manter todas" not in pg.text_content("#chips")
+    rec = record(sessions)["review"]["answers"]
+    assert [a["answer"] for a in rec.values()] == ["no", "yes_not_shown", "partly"] + ["not_sure"] * 12
+    assert all(a["seconds"] is not None and 0 <= a["seconds"] < 60 for a in rec.values())
+    assert list(rec.values())[0]["page_error"] and list(rec.values())[2]["override"]
+
+    # one click asks for text for the skill the page doesn't show, and only for that one
+    assert pg.locator('[data-key="show_text"]').count() == 1
+    pg.click('#panel details.skill[data-n="2"] summary')
+    pg.click('[data-key="show_text"]')
+    pg.wait_for_function("document.querySelector('#chat').textContent.includes('Claro.')")
+    sent = [m for m in record(sessions)["chat"] if m["role"] == "user"][-1]
+    assert sent["content"] == "A UC já ensina «tema 2», mas a página não o mostra. Sugere texto."
+    assert sent["from_button"] == "show_text"
+
+    # finishing asks about nothing that was answered in the review, or left under "More suggestions"
+    pg.click("#finish")
+    assert pg.locator("#dialog .item").count() == 0 and pg.locator("#all-keep").count() == 0
+    pg.click("#d-go")
+    pg.wait_for_selector("#s3.on")
+    assert phase(pg) == 4
+    pg.close()
+
+
+def test_a_reload_and_a_language_switch_in_the_middle(browser, app):
+    url, sessions, _ = app()
+    pg = open_page(browser, url, "en")
+    pg.wait_for_selector("#scards.on")
+    for key in ("yes_shown", "partly"):
+        answer(pg, key)
+        pg.click("#card-next")
+    assert count(pg) == "3 of 15"
+    pg.reload()
+    pg.wait_for_selector("#scards.on")
+    assert count(pg) == "3 of 15" and phase(pg) == 2 and not pg.is_visible("#box")
+    pg.click("#card-back")
+    assert pg.is_checked("#a-partly")
+    with pg.expect_response("**/api/language"):              # as POF's toggle does
+        pg.evaluate("setLanguage('pt')")
+    pg.wait_for_function("document.querySelector('#cardwrap h1').textContent === 'tema 2'")
+    assert count(pg) == "2 de 15" and pg.is_checked("#a-partly")
+    assert "Rever as sugestões" in pg.text_content("#phases") and "Only partly" not in pg.text_content("#cardwrap")
+    data = record(sessions)
+    assert data["language_switches"][0]["stage"] == "review" and len(data["resumed"]) == 1
+    assert len(data["review"]["answers"]) == 2
+    pg.close()
+
+
+def test_a_refused_answer_shows_what_the_server_has(browser, app):
+    url, _, _ = app()
+    pg = open_page(browser, url, "en")
+    pg.wait_for_selector("#scards.on")
+    pg.route("**/api/review", lambda r: r.fulfill(status=503, body="{}"), times=1)
+    pg.evaluate("document.getElementById('a-no').click()")       # one click: check() clicks again when the card is redrawn
+    pg.wait_for_selector("#toast:visible")
+    pg.wait_for_function("!document.querySelector('#a-no').checked")
+    assert pg.is_disabled("#card-next") and pg.is_visible("#toast")
+    answer(pg, "no")
+    assert pg.is_enabled("#card-next")
+    pg.close()
+
+
+def test_forty_suggestions_are_fifteen_cards(browser, app):
+    url, _, _ = app(40)
+    pg = open_page(browser, url, "en", n=40)
+    pg.wait_for_selector("#scards.on")
+    assert count(pg) == "1 of 15"
+    for i in range(15):
+        answer(pg, "yes_shown")
+        pg.click("#card-next")
+    pg.wait_for_selector("#s2.on")
+    assert "More suggestions (25)" in pg.text_content("#panel")
+    pg.click("details.more-group > summary")
+    pg.locator("details.more-group details.skill summary").first.click()
+    with pg.expect_response("**/api/skill"):
+        pg.locator('details.more-group [data-act="accept"]').first.click()
+    pg.wait_for_function("document.querySelector('details.more-group > summary').textContent === 'More suggestions (24)'")
+    assert pg.text_content("#panel h2 .count") == "16"
+    pg.close()
+
+
+def test_nothing_suggested_says_so_and_the_contents_open_the_review(browser, app):
+    url, _, judge = app(0)
+    pg = open_page(browser, url, "pt")
+    pg.wait_for_function("document.querySelector('#chat').textContent.includes('não há nada para rever')")
+    assert phase(pg) == 1 and pg.is_visible("#box") and not pg.is_visible("#scards")
+    judge.n = 3
+    pg.fill("#box", lines(20))
+    pg.click("#send")
+    pg.wait_for_selector("#scards.on")
+    assert count(pg) == "1 de 3"
+    pg.close()
+
+
+def test_nothing_suggested_and_no_contents_goes_to_the_conversation(browser, app):
+    url, _, _ = app(0)
+    pg = open_page(browser, url, "pt")
+    pg.wait_for_function("document.querySelector('#chat').textContent.includes('não há nada para rever')")
+    pg.fill("#box", "não tem")
+    pg.click("#send")
+    pg.wait_for_selector("#finish:visible")
+    assert phase(pg) == 3 and pg.is_visible("#box")
+    pg.close()
+
+
+def test_a_first_turn_that_fails_offers_to_try_again_then_the_review(browser, app):
+    url, _, judge = app(5)
+    works = BigJudge.ainvoke
+
+    async def stalls(messages):
+        raise asyncio.TimeoutError
+    judge.ainvoke = stalls
+    pg = open_page(browser, url, "en")
+    pg.wait_for_selector("#chips .chip")
+    assert pg.text_content("#chips") == "Try again" and phase(pg) == 1 and not pg.is_visible("#scards")
+    judge.ainvoke = lambda messages: works(judge, messages)
+    pg.click("#chips .chip")
+    pg.wait_for_selector("#scards.on")
+    assert count(pg) == "1 of 5"
+    pg.close()
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+@pytest.mark.parametrize("width, height, embed", [(1366, 700, True), (1366, 768, False), (1920, 1080, True), (390, 844, False)])
+def test_the_question_and_its_buttons_fit_the_window(browser, app, width, height, embed, lang):
+    url, _, _ = app()
+    pg = open_page(browser, url, lang, viewport={"width": width, "height": height})
+    pg.wait_for_selector("#scards.on")
+    if embed:
+        pg.evaluate("document.body.classList.add('embed')")
+    answer(pg, "no")                                        # the tallest: the tick and the list's status
+    assert pg.evaluate("document.documentElement.scrollWidth") <= width
+    if width > 1000:
+        assert pg.evaluate("document.getElementById('card-next').getBoundingClientRect().bottom") <= height
+    pg.close()
+
+
+def test_the_review_texts_follow_the_house_rules(browser, app):
+    import re
+    url, _, _ = app()
+    pg = browser.new_page()
+    pg.goto(url)
+    pg.wait_for_function("me.design === 'review'")
+    texts = pg.evaluate("""() => ['phases', 'phaseHint', 'phasePaste', 'reviewSteps', 'question', 'answers', 'pageError', 'onList',
+        'offList', 'putOn', 'takeOff', 'reviewDone', 'moreHint', 'notOnList', 'askText'].map(k => [T.pt[k], T.en[k]])""")
+    flat = lambda x: [z for y in (x.values() if isinstance(x, dict) else x) for z in flat(y)] if not isinstance(x, str) else [x]  # noqa: E731
+    pt, en = flat([p for p, _ in texts]), flat([e for _, e in texts])
+    assert len(pt) == len(en)
+    assert not [x for x in en if re.search(r"\bUC\b", x)]
+    assert not [x for x in pt if re.search(NOT_PORTUGUESE, x, re.I)]
+    pg.close()
+
+
+def test_off_the_page_has_no_step_indicator(browser, app, monkeypatch):
+    url, _, _ = app()
+    monkeypatch.delenv("REVIEW_DESIGN")
+    pg = browser.new_page()
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    assert not pg.is_visible("#phases") and "Mantenha ou remova" in pg.text_content("#t-s1-steps")
+    pg.close()
