@@ -410,8 +410,10 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
 
 
 def in_review_words(text: str) -> str:
-    """The review design says "course unit" throughout, and speaks formally in Portuguese."""
-    return re.sub(r"\b([Cc])ourse\b(?! unit)", r"\1ourse unit", text).replace("Sugere ", "Sugira ")
+    """The study is about microcredentials, not course units; and it speaks formally in Portuguese."""
+    text = re.sub(r"\bunidade curricular\b|\bUC\b", "microcredencial", text)
+    return re.sub(r"\b([Cc])ourse( unit)?\b", lambda m: "Microcredential" if m[1] == "C" else "microcredential",
+                  text).replace("Sugere ", "Sugira ")
 
 
 # the review design's fixed messages
@@ -420,24 +422,24 @@ REVIEW_TEXT = {
            "more": " Por baixo dela, em «Mais sugestões», há outras {n} que não teve de rever.",
            "skill": "competência", "skills": "competências",
            "ask": ("Agora pode conversar comigo: pergunte que ocupações combinam com a lista, se há "
-                   "alguma competência sobre um tema que esperava ver, ou peça texto para a página. Pode "
+                   "alguma competência sobre um tema que esperava ver, ou peça texto para a proposta. Pode "
                    "ainda acrescentar ou remover competências. Quando acabar, carregue em **Terminar**."),
-           "no_contents": ("Está bem. Pode na mesma conversar comigo: diga-me um tema que a unidade "
-                           "curricular ensina e procuro-o na ESCO. Quando acabar, carregue em **Terminar**."),
+           "no_contents": ("Está bem. Pode na mesma conversar comigo: diga-me um tema que a "
+                           "microcredencial ensina e procuro-o na ESCO. Quando acabar, carregue em **Terminar**."),
            "still_none": ("Voltei a ler tudo, mas continuo sem encontrar nenhuma competência ESCO que o texto "
                           "suporte claramente, por isso não há nada para rever. Pode na mesma conversar comigo: "
-                          "diga-me um tema que a unidade curricular ensina e procuro-o na ESCO. Quando acabar, "
+                          "diga-me um tema que a microcredencial ensina e procuro-o na ESCO. Quando acabar, "
                           "carregue em **Terminar**.")},
     "en": {"done": "Thank you, the review is done. Your list, on the right, has {n} {skills}.",
            "more": " Below it, under \"More suggestions\", are {n} others you didn't have to review.",
            "skill": "skill", "skills": "skills",
            "ask": ("Now you can talk to me: ask which occupations match the list, whether there is a skill on "
-                   "a topic you expected to see, or for text for the page. You can still add or remove "
+                   "a topic you expected to see, or for text for the proposal. You can still add or remove "
                    "skills. When you are done, press **Finish**."),
-           "no_contents": ("All right. You can still talk to me: name a topic the course unit teaches and I "
+           "no_contents": ("All right. You can still talk to me: name a topic the microcredential teaches and I "
                            "will look for it in ESCO. When you are done, press **Finish**."),
            "still_none": ("I read everything again and still found no ESCO skill that the text clearly supports, "
-                          "so there is nothing to review. You can still talk to me: name a topic the course unit "
+                          "so there is nothing to review. You can still talk to me: name a topic the microcredential "
                           "teaches and I will look for it in ESCO. When you are done, press **Finish**.")},
 }
 # logged changes to the list or the page's text, saved with their phase in the review design
@@ -683,8 +685,8 @@ class Sessions:
             raise Problem("Please write the skills you expect before starting. / "
                           "Escreva as competências que espera antes de começar.")
         if (course_name or "").strip() and not intake.check_name(course_name):
-            raise Problem("Please write only the course's name. / "
-                          "Escreva apenas o nome da unidade curricular.")
+            problem = "Please write only the course's name. / Escreva apenas o nome da unidade curricular."
+            raise Problem(in_review_words(problem) if review.enabled() else problem)
         if esco_familiarity and esco_familiarity not in FAMILIARITY:
             raise Problem("Please say whether you have used ESCO before. / "
                           "Indique se já utilizou a ESCO.")
@@ -708,10 +710,9 @@ class Sessions:
              **({"design": "review"} if review.enabled() else {}),
              "path": self.dir / f"{datetime.now():%Y-%m-%d_%H%M%S}_{participant}_{sid[:6]}.json"}
         self.sessions[sid] = s
-        hello = (intake.MESSAGES[language]["hello_named"].format(name=course_name) if course_name
-                 else intake.MESSAGES[language]["hello"])
-        if s.get("design"):
-            hello = in_review_words(hello)
+        words = (intake.REVIEW_MESSAGES if s.get("design") else intake.MESSAGES)[language]
+        hello = (words["hello_named"].format(name=course_name, ask=words.get("ask_outcomes")) if course_name
+                 else words["hello"])
         self._say(s, "assistant", hello)
         self.save(s)
         return {"session": sid, "language": language, "stage": stage, "chat": s["chat"],
@@ -746,8 +747,9 @@ class Sessions:
         text = (text or "").strip()
         if not text:
             raise Problem("Write a message first. / Escreva primeiro uma mensagem.")
-        if len(text) > (intake.MAX_SECTION_CHARS + 500 if s["stage"] != "chat"
-                        else MAX_MESSAGE_CHARS):
+        collecting = s["stage"] != "chat"
+        if len(text) > (MAX_MESSAGE_CHARS if not collecting else intake.MAX_PROPOSAL_CHARS if s.get("design")
+                        else intake.MAX_SECTION_CHARS + 500):
             raise Problem("That message is too long. / Essa mensagem é demasiado longa.")
         if s["stage"] in ("finished",):
             raise Problem("This session is finished. / Esta sessão terminou.")
@@ -826,16 +828,15 @@ class Sessions:
                             "course_name": s["course_name"], **view}}
 
     async def _intake(self, s: dict, text: str) -> dict:
-        again, before = s.get("asked_again"), s["sections"]      # again: nothing was suggested the first time
+        again, before = s.get("asked_again"), dict(s["sections"])      # again: nothing was suggested the first time
         if again and intake.nothing_more(text):
             text = "none"
-        # asked for the contents, some paste the whole page again: read it by its headings
-        page = again and intake.split_page(text) is not None
-        r = intake.step("outcomes" if page else s["stage"], text, s["language"])
         if s.get("design"):
-            r["reply"] = in_review_words(r["reply"])
-        if page and r["stage"] != "ready":
-            r["stage"] = s["stage"]
+            r = intake.proposal_step(s["stage"], text, s["language"])
+            if r.get("refused"):              # a whole proposal names people and costs: not for the session file
+                s["chat"][-1]["content"] = text[:intake.KEPT_OF_REFUSED] + " […]"
+        else:
+            r = intake.step(s["stage"], text, s["language"])
         if "name" in r:
             s["course_name"] = r["name"]
         if r.get("outcomes"):
@@ -846,7 +847,7 @@ class Sessions:
             s["sections"] = dict(r["sections"])
         if again and r["stage"] == "ready":
             s["asked_again"] = False
-            if not r.get("contents") and s["sections"] == before:              # nothing new to read
+            if s["sections"] == before:              # nothing new to read
                 s["stage"] = "chat"
                 self._say(s, "assistant", REVIEW_TEXT[s["language"]]["no_contents"])
                 return await self._state(s)
@@ -1150,7 +1151,8 @@ class Sessions:
             word = {("pt", "accepted"): "mantida", ("pt", "rejected"): "removida",
                     ("en", "accepted"): "kept", ("en", "rejected"): "removed"}[(s["language"], status)]
             if reason in REASON_WORDS[s["language"]]:
-                word += f" ({REASON_WORDS[s['language']][reason]}" + (f": {note})" if note else ")")
+                why = REASON_WORDS[s["language"]][reason]
+                word += f" ({in_review_words(why) if s.get('design') else why}" + (f": {note})" if note else ")")
             self._say(s, "action", f"{number}. {names.name(skill['id'], skill['label'], s['language'])}: {word}",
                       source=source if source in ("button", "finish") else "button")
             state = (await graph.aget_state(self._config(s))).values

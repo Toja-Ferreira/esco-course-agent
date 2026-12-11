@@ -64,17 +64,19 @@ STATEMENTS = {
 # to answer, not to decide; and the conversation may not have been used.
 REVIEW_STATEMENTS = STATEMENTS | {
     "evidence": {
-        "en": "The course unit's sentence shown with each skill helped me answer.",
-        "pt": "A frase da unidade curricular mostrada com cada competência ajudou-me a responder.",
+        "en": "The microcredential's sentence shown with each skill helped me answer.",
+        "pt": "A frase da microcredencial mostrada com cada competência ajudou-me a responder.",
         "na": {"en": "I didn't use it", "pt": "Não usei"}},                # no skill was shown
     "conversation": STATEMENTS["conversation"] | {"na": {"en": "I didn't use it", "pt": "Não usei"}},
     "text_suggestions": STATEMENTS["text_suggestions"] | {
-        "en": "The suggested text changes were useful for improving the course unit's page."},
+        "en": "The suggested text changes were useful for improving the microcredential's text.",
+        "pt": "As alterações de texto sugeridas foram úteis para melhorar o texto da microcredencial."},
     "vs_pof": STATEMENTS["vs_pof"] | {
-        "en": "Compared with the current skill picker in POF (the University's platform for course unit pages), "
+        "en": "Compared with the current skill picker in POF (the University's platform for microcredential proposals), "
               "I would rather use this assistant.",
-        "pt": "Comparando com o atual seletor de competências do POF (a plataforma da Universidade com as páginas "
-              "das unidades curriculares), prefiro usar este assistente."},
+        "pt": "Comparando com o atual seletor de competências do POF (a plataforma da Universidade para as "
+              "propostas de microcredenciais), prefiro usar este assistente.",
+        "na": {"en": "Not applicable (I have never used it)", "pt": "Não se aplica (nunca o usei)"}},
 }
 
 OPEN = {

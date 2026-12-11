@@ -382,6 +382,8 @@
   .cardnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 10px 0;
              position: sticky; bottom: 0; background: var(--bg); }
   #t-s1-need p { margin: 8px 0; }
+  /* "Continue" stays in view on a low laptop window inside POF, whatever the fonts */
+  @media (max-height: 720px) { body.phased .card.start #expected-list .row input { padding-top: 6px; padding-bottom: 6px; } }
   body.embed .cardwrap { padding: 10px 24px 14px; }
   body.embed .onecard { padding: 14px 24px; }
   body.embed .onecard .opt { padding: 7px 14px; margin-bottom: 6px; }
@@ -710,46 +712,46 @@ const T = {
     copy: "Copiar o resultado", copied: "Copiado.", resultList: "Competências ESCO", resultChanges: "Alterações ao texto aceites",
     you: "Eu", assistant: "Assistente",
     // the study's review design
-    phases: ["Unidade curricular e competências esperadas", "Rever as sugestões", "Conversar com o assistente", "Terminar"],
-    phaseHint: ["Indique a unidade curricular e escreva as competências que espera que desenvolva.",
+    phases: ["Microcredencial e competências esperadas", "Rever as sugestões", "Conversar com o assistente", "Terminar"],
+    phaseHint: ["Indique a microcredencial e escreva as competências que espera que desenvolva.",
                 "Responda a uma pergunta sobre cada competência. A conversa abre quando acabar.",
                 "Pergunte o que precisar e ajuste a lista. Quando acabar, carregue em Terminar.",
                 "Responda às perguntas finais."],
-    phasePaste: "Cole o texto da página da unidade curricular, em inglês.",
+    phasePaste: "Cole os resultados de aprendizagem e depois os conteúdos, só em inglês.",
     reviewSteps: [
-      "<b>Primeiro:</b> indique a unidade curricular, escreva pelas suas palavras as principais competências que espera, cerca de 5 (mais, se quiser), e cole o texto da página em inglês: a página inteira ou só os resultados de aprendizagem e os conteúdos.",
-      "<b>Depois:</b> reveja até 17 competências ESCO sugeridas, uma de cada vez. Para cada uma, leia a definição e as frases do seu texto, e diga se a unidade curricular a ensina.",
-      "<b>Na conversa:</b> pergunte o que precisar: a que ocupações a UC dá acesso, se há uma competência sobre um tema, ou o que mudar no texto. Pode ainda acrescentar ou remover competências.",
+      "<b>Primeiro:</b> indique a microcredencial, escreva pelas suas palavras as principais competências que espera, cerca de 5 (mais, se quiser), e cole duas partes da proposta, só em inglês: primeiro os resultados de aprendizagem, depois os conteúdos.",
+      "<b>Depois:</b> reveja até 17 competências ESCO sugeridas, uma de cada vez. Para cada uma, leia a definição e as frases do seu texto, e diga se a microcredencial a ensina.",
+      "<b>Na conversa:</b> pergunte o que precisar: a que ocupações a microcredencial dá acesso, se há uma competência sobre um tema, ou o que mudar no texto. Pode ainda acrescentar ou remover competências.",
       "<b>No fim:</b> carregue em <b>Terminar</b> e responda a umas perguntas curtas sobre a experiência.",
     ],
-    cardCount: (n, all) => `${n} de ${all}`, cardQuotes: "No texto da unidade curricular",
-    question: "A unidade curricular ensina esta competência, tal como a ESCO a define?",
-    answers: { yes_shown: "Sim, e a página mostra-o", yes_not_shown: "Sim, mas a página não o mostra",
+    cardCount: (n, all) => `${n} de ${all}`, cardQuotes: "No texto da microcredencial",
+    question: "A microcredencial ensina esta competência, tal como a ESCO a define?",
+    answers: { yes_shown: "Sim, e o texto mostra-o", yes_not_shown: "Sim, mas o texto não o mostra",
                partly: "Só em parte: ensina algo próximo", no: "Não", not_sure: "Não sei" },
-    pageError: "A página diz que sim, mas está errada ou desatualizada",
+    pageError: "O texto diz que sim, mas está errado ou desatualizado",
     onList: "Fica na lista", offList: "Não fica na lista", putOn: "Pôr na lista", takeOff: "Tirar da lista",
     back: "← Anterior", next: "Seguinte →", reviewDone: "Concluir a revisão",
     more: n => `Mais sugestões (${n})`, moreHint: "Também sugeridas pelo assistente; não teve de as rever.",
     expectedFew: "Indique as principais competências, cerca de 5; mais, se quiser. Pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve só para comparar, depois, com a lista final.",
     reviewTime: "<b>Duração:</b> cerca de 25 minutos.",
-    reviewLanguage: "<b>Língua:</b> o texto da página da unidade curricular tem de estar em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).",
-    emptyBefore: "Ainda vazia. As competências aparecem depois de colar o texto da página.",
-    emptyChat: "Ainda vazia. Indique na conversa um tema que a unidade curricular ensina.",
+    reviewLanguage: "<b>Língua:</b> vai colar os resultados de aprendizagem e os conteúdos da proposta, só em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).",
+    emptyBefore: "Ainda vazia. As competências aparecem depois de colar o texto em inglês.",
+    emptyChat: "Ainda vazia. Indique na conversa um tema que a microcredencial ensina.",
     reviewOrder: "Cada competência mantém o seu número até ao fim da sessão. Primeiro as específicas, depois as transversais.",
-    addedLater: "Acrescentadas na conversa", notShownByYou: "respondeu que a página não a mostra",
-    quotedInReview: "Respondeu que a unidade curricular ensina esta competência, mas que a página não a mostra. Frases citadas na revisão:",
-    flaggedQuote: q => `⚠ Atenção: esta citação não foi encontrada no texto da unidade curricular nem nos resultados da ESCO: «${q}». Confirme antes de usar.`,
+    addedLater: "Acrescentadas na conversa", notShownByYou: "respondeu que o texto não a mostra",
+    quotedInReview: "Respondeu que a microcredencial ensina esta competência, mas que o texto não a mostra. Frases citadas na revisão:",
+    flaggedQuote: q => `⚠ Atenção: esta citação não foi encontrada no texto da microcredencial nem nos resultados da ESCO: «${q}». Confirme antes de usar.`,
     flaggedNumber: q => `⚠ Atenção: a resposta refere «${q}», que não existe na lista de competências.`,
     nothingToReview: "não havia nada para rever",
     undecidedChanges: n => n === 1 ? "Há uma alteração de texto por decidir. Se terminar agora, não é aplicada. Para a aceitar ou rejeitar, carregue em Voltar."
       : `Há ${n} alterações de texto por decidir. Se terminar agora, não são aplicadas. Para as aceitar ou rejeitar, carregue em Voltar.`,
     toFillIn: "[por preencher]",
-    reviewPrivacy: (until, contact) => `<strong>Os seus dados.</strong> O texto da unidade curricular e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até ${until}. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: ${contact}.`,
+    reviewPrivacy: (until, contact) => `<strong>Os seus dados.</strong> O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até ${until}. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: ${contact}.`,
     notSureLead: n => n === 1 ? "Na revisão, respondeu «Não sei» a esta competência. Se quiser, pode acrescentá-la à lista."
       : `Na revisão, respondeu «Não sei» a estas ${n} competências. Se quiser, pode acrescentá-las à lista.`,
     addToList: "Acrescentar à lista",
     notOnList: "Fora da lista", yourAnswer: "A sua resposta:",
-    askText: "Sugerir texto para a página", askTextMsg: x => `A UC já ensina «${x}», mas a página não o mostra. ${phased() ? "Sugira" : "Sugere"} texto.`,
+    askText: "Sugerir texto para a proposta", askTextMsg: x => `A microcredencial já ensina «${x}», mas o texto não o mostra. Sugira texto.`,
   },
   en: {
     title: "Skill assistant", eyebrow: "Study · ESCO skills", s1Title: "Before you start", how: "How it works",
@@ -837,46 +839,46 @@ const T = {
     copy: "Copy the result", copied: "Copied.", resultList: "ESCO skills", resultChanges: "Accepted text changes",
     you: "Me", assistant: "Assistant",
     // the study's review design
-    phases: ["Course unit and expected skills", "Review the suggestions", "Talk to the assistant", "Finish"],
-    phaseHint: ["Name the course unit and write the skills you expect it to develop.",
+    phases: ["Microcredential and expected skills", "Review the suggestions", "Talk to the assistant", "Finish"],
+    phaseHint: ["Name the microcredential and write the skills you expect it to develop.",
                 "Answer one question about each skill. The conversation opens when you are done.",
                 "Ask what you need and adjust the list. When you are done, press Finish.",
                 "Answer the closing questions."],
-    phasePaste: "Paste the text of the course unit's page, in English.",
+    phasePaste: "Paste the learning outcomes and then the contents, only in English.",
     reviewSteps: [
-      "<b>First:</b> name the course unit, write in your own words the main skills you expect, about 5 (more if you want), and paste the page's text in English: the whole page, or just the learning outcomes and contents.",
-      "<b>Next:</b> review up to 17 suggested ESCO skills, one at a time. For each, read the definition and the sentences of your text, and say whether the course unit teaches it.",
-      "<b>In the conversation:</b> ask what you need: which occupations the course unit leads to, whether there is a skill on a topic, or what to change in the text. You can still add or remove skills.",
+      "<b>First:</b> name the microcredential, write in your own words the main skills you expect, about 5 (more if you want), and paste two parts of the proposal, only in English: first the learning outcomes, then the contents.",
+      "<b>Next:</b> review up to 17 suggested ESCO skills, one at a time. For each, read the definition and the sentences of your text, and say whether the microcredential teaches it.",
+      "<b>In the conversation:</b> ask what you need: which occupations the microcredential leads to, whether there is a skill on a topic, or what to change in the text. You can still add or remove skills.",
       "<b>At the end:</b> press <b>Finish</b> and answer a few short questions about the experience.",
     ],
-    cardCount: (n, all) => `${n} of ${all}`, cardQuotes: "In the course unit's text",
-    question: "Does the course unit teach this skill, as ESCO defines it?",
-    answers: { yes_shown: "Yes, and the page shows it", yes_not_shown: "Yes, but the page doesn't show it",
+    cardCount: (n, all) => `${n} of ${all}`, cardQuotes: "In the microcredential's text",
+    question: "Does the microcredential teach this skill, as ESCO defines it?",
+    answers: { yes_shown: "Yes, and the text shows it", yes_not_shown: "Yes, but the text doesn't show it",
                partly: "Only partly: it teaches something close", no: "No", not_sure: "Not sure" },
-    pageError: "The page says so, but it is wrong or out of date",
+    pageError: "The text says so, but it is wrong or out of date",
     onList: "On the list", offList: "Not on the list", putOn: "Put on the list", takeOff: "Take off the list",
     back: "← Back", next: "Next →", reviewDone: "Complete the review",
     more: n => `More suggestions (${n})`, moreHint: "Also suggested by the assistant; you didn't have to review them.",
     expectedFew: "List the main skills, about 5; more if you want. In your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.",
     reviewTime: "<b>Time:</b> about 25 minutes.",
-    reviewLanguage: "<b>Language:</b> the text of the course unit's page must be in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).",
-    emptyBefore: "Empty so far. The skills appear after you paste the page's text.",
-    emptyChat: "Empty so far. In the conversation, name a topic the course unit teaches.",
+    reviewLanguage: "<b>Language:</b> you will paste the proposal's learning outcomes and contents, only in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).",
+    emptyBefore: "Empty so far. The skills appear after you paste the text in English.",
+    emptyChat: "Empty so far. In the conversation, name a topic the microcredential teaches.",
     reviewOrder: "Each skill keeps its number until the end of the session. Specific skills first, then transversal ones.",
-    addedLater: "Added in the conversation", notShownByYou: "you answered that the page doesn't show it",
-    quotedInReview: "You answered that the course unit teaches this skill but the page doesn't show it. Sentences quoted in the review:",
-    flaggedQuote: q => `⚠ Note: this quote wasn't found in the course unit's text or the ESCO results: “${q}”. Check it before relying on it.`,
+    addedLater: "Added in the conversation", notShownByYou: "you answered that the text doesn't show it",
+    quotedInReview: "You answered that the microcredential teaches this skill but the text doesn't show it. Sentences quoted in the review:",
+    flaggedQuote: q => `⚠ Note: this quote wasn't found in the microcredential's text or the ESCO results: “${q}”. Check it before relying on it.`,
     flaggedNumber: q => `⚠ Note: the reply mentions “${q}”, which is not on the skill list.`,
     nothingToReview: "there was nothing to review",
     undecidedChanges: n => n === 1 ? "One text change is still undecided. If you finish now, it is not applied. To accept or reject it, press Back."
       : `${n} text changes are still undecided. If you finish now, they are not applied. To accept or reject them, press Back.`,
     toFillIn: "[to fill in]",
-    reviewPrivacy: (until, contact) => `<strong>Your data.</strong> The course unit's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until ${until}. Your email is not stored: only a code derived from it, to link your sessions. Contact: ${contact}.`,
+    reviewPrivacy: (until, contact) => `<strong>Your data.</strong> The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until ${until}. Your email is not stored: only a code derived from it, to link your sessions. Contact: ${contact}.`,
     notSureLead: n => n === 1 ? "In the review, you answered “Not sure” to this skill. You can add it to the list if you like."
       : `In the review, you answered “Not sure” to these ${n} skills. You can add them to the list if you like.`,
     addToList: "Add to the list",
     notOnList: "Not on the list", yourAnswer: "Your answer:",
-    askText: "Suggest text for the page", askTextMsg: x => `The course unit already teaches “${x}”, but the page doesn't show it. Suggest text.`,
+    askText: "Suggest text for the proposal", askTextMsg: x => `The microcredential already teaches “${x}”, but the text doesn't show it. Suggest text.`,
   },
 };
 
@@ -1025,11 +1027,40 @@ function applyLang() {
 }
 // The study's review design: where the teacher is (1-4) and what to do now
 const phased = () => me.design === "review";
-// the review design says "course unit" throughout
-function sayCourseUnit() {
-  const unit = x => typeof x === "string" ? x.replace(/\b([Cc])ourse\b(?! unit)/g, "$1ourse unit") : Array.isArray(x) ? x.map(unit)
-    : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, unit(v)])) : x;
-  T.en = unit(T.en); STEPS.en = unit(STEPS.en);
+// the study is about microcredentials, which have a proposal and no page: what the texts shared with the first
+// design say about a "page" is given here, and their "course (unit)" is replaced below
+const REVIEW_T = {
+  pt: {
+    pillFromChange: n => `Da alteração ${n} (por aplicar na proposta)`,
+    accepted: n => `Aceite. ${n ? `A competência ${n} está na sua lista. ` : ""}A proposta não foi alterada: copie o texto destacado para lá.`,
+    recapChanges: "Alterações aceites, por aplicar na proposta da microcredencial",
+    kindShow: "texto para a proposta",
+    resultSections: "Secções com as alterações aceites (para colar na proposta)",
+    updatePage: "O texto diz isto (frase abaixo), mas a microcredencial não o ensina: vale a pena atualizar a proposta.",
+    flaggedPage: "⚠ Atenção: a alteração aceite ainda não está na proposta: tem de a aplicar lá.",
+    thanksLead: "As suas respostas e a lista foram guardadas. Pode copiar o resultado abaixo para usar na proposta da microcredencial.",
+  },
+  en: {
+    pillFromChange: n => `From change ${n} (not yet in the proposal)`,
+    accepted: n => `Accepted. ${n ? `Skill ${n} is on your list. ` : ""}The proposal was not changed: copy the highlighted text into it.`,
+    recapChanges: "Accepted changes, still to apply to the microcredential's proposal",
+    kindShow: "text for the proposal",
+    resultSections: "Sections with the accepted changes (to paste into the proposal)",
+    updatePage: "The text says this (sentence below), but the microcredential doesn't teach it: worth updating the proposal.",
+    flaggedPage: "⚠ Note: the accepted change is not in the proposal yet: you still have to apply it there.",
+    thanksLead: "Your answers and the list have been saved. You can copy the result below to use in the microcredential's proposal.",
+  },
+};
+function sayMicrocredential() {
+  const words = x => typeof x === "string" ? x.replace(/\b(unidade curricular|UC)\b/g, "microcredencial").replace(/\b([Cc])ourse( unit)?\b/g, (_, c) => c === "C" ? "Microcredential" : "microcredential")
+    .replace(/erro da página/, "erro do texto").replace(/mistake on the page/, "mistake in the text")
+    : Array.isArray(x) ? x.map(words)     // not inside functions: their arguments are ESCO names and quotes
+    : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, words(v)])) : x;
+  for (const l of ["pt", "en"]) {
+    const { accepted, ...rest } = REVIEW_T[l];
+    T[l] = { ...words(T[l]), ...rest }; STEPS[l] = words(STEPS[l]);
+    T[l].chDone.accepted = accepted;
+  }
 }
 function phase() { return stage === "finished" ? 3 : stage === "chat" ? 2 : stage === "review" ? 1 : 0; }
 // when the study's data is deleted (STUDY_DATA_UNTIL, YYYY-MM-DD), in the page's language
@@ -1983,7 +2014,7 @@ async function submitAnswers(q) {
   }
   // the step indicator shows the steps already; folded, the data note is in view
   if (phased()) $("t-how").parentElement.open = false;
-  if (phased()) sayCourseUnit();
+  if (phased()) sayMicrocredential();
   applyLang(); canStart();
 })();
 </script>

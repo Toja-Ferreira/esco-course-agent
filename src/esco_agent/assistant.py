@@ -265,12 +265,37 @@ CURRENT STATE
 {state}"""
 
 # The review design's additions to the rules, and the review's answers in words
+REVIEW_WORDS = ("""In Portuguese, call the course "unidade curricular" (or "UC"), never "curso". In English, \
+call it the "course unit", never "UC".""", """Call it "microcredencial" in Portuguese and "microcredential" in English, \
+never "unidade curricular", "UC", "curso" or "course". Its text is part of a proposal ("proposta"), never of a page \
+("página"). Tool names and fields may still say "course": never repeat that word to the teacher.""")
+
+
+def in_study_words(text: str) -> str:
+    """The study is about microcredentials, which have a proposal and no page: the instructions and notes the
+    model repeats to the teacher say so too. Tool names, fields and the <course> markers stay as they are."""
+    text = re.sub(r"\b(?:course unit's |course )?page(?! text)\b", "proposal", text)
+    text = text.replace("page text", "text for the proposal").replace("TO THE COURSE", "TO THE MICROCREDENTIAL")
+    return re.sub(r"(?<![<_/])\bcourse( unit)?\b(?![>_])", "microcredential", text)
+
+
+def study_words(text: str) -> str:
+    return in_study_words(text) if review.enabled() else text
+
+
+def study_system() -> str:
+    before, after = SYSTEM.split(REVIEW_WORDS[0])
+    return in_study_words(before) + REVIEW_WORDS[1] + in_study_words(after)
+
+
+# the fields of a tool's result that the app writes for the model, not ESCO's or the teacher's words
+APP_NOTES = ("note", "page", "check", "redraft")
 REVIEW_RULES = """
 
 ALSO:
 - The teacher already teaches a skill if they said so in any message ("I teach...", "ensino...", \
-"we cover...") or answered in the review that the course unit teaches it but the page doesn't show it. \
-Then use mode "show", and never call the text a change to the course unit or something new.
+"we cover...") or answered in the review that it is taught but the text doesn't show it. \
+Then use mode "show", and never call the text a change to the microcredential or something new.
 - A skill the teacher answered "only partly" or "no" to was never on the list: say it is "not on the \
 list", never that it was removed.
 - The skill numbers are fixed: use the ones in CURRENT STATE."""
@@ -292,11 +317,11 @@ TEXT = {
         "where_one": ("It is in the list on the right, as number 1, with its ESCO definition and the "
                       "course sentences that support it."),
         "none": "I read the course ({sections}) but found no ESCO skill that the text clearly supports.",
-        "review": ("I read the course unit ({sections}). Before we talk, please review {n} ESCO {skills} that "
+        "review": ("I read the microcredential ({sections}). Before we talk, please review {n} ESCO {skills} that "
                    "I suggest, one at a time."),
-        "review_none": ("I read the course unit ({sections}) but found no ESCO skill that the text clearly "
-                        "supports, so there is nothing to review.\n\nIf its page has a **contents** section "
-                        "(topics or syllabus), paste it here in English and I will read everything again. If "
+        "review_none": ("I read the microcredential ({sections}) but found no ESCO skill that the text clearly "
+                        "supports, so there is nothing to review.\n\nIf the proposal has **contents** in English that "
+                        "you haven't pasted yet, paste them here and I will read everything again. If "
                         "it doesn't, write \"none\" and we go on to the conversation."),
         "ask": ("To keep or remove skills, use the Keep / Remove buttons in the list, or write for "
                 "example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a "
@@ -316,11 +341,11 @@ TEXT = {
         "where_one": ("Está na lista à direita, com o número 1, com a definição ESCO e as frases da "
                       "unidade curricular que a sustentam."),
         "none": "Li a unidade curricular ({sections}), mas não encontrei nenhuma competência ESCO que o texto suporte claramente.",
-        "review": ("Li a unidade curricular ({sections}). Antes de conversarmos, reveja {n} {skills} ESCO que "
+        "review": ("Li a microcredencial ({sections}). Antes de conversarmos, reveja {n} {skills} ESCO que "
                    "sugiro, uma de cada vez."),
-        "review_none": ("Li a unidade curricular ({sections}), mas não encontrei nenhuma competência ESCO que o "
-                        "texto suporte claramente, por isso não há nada para rever.\n\nSe a página tem uma secção "
-                        "de **conteúdos** (ou programa), cole-a aqui em inglês e volto a ler tudo. Se não tem, "
+        "review_none": ("Li a microcredencial ({sections}), mas não encontrei nenhuma competência ESCO que o "
+                        "texto suporte claramente, por isso não há nada para rever.\n\nSe a proposta tem "
+                        "**conteúdos** em inglês que ainda não colou, cole-os aqui e volto a ler tudo. Se não tem, "
                         "escreva \"não tem\" e passamos à conversa."),
         "ask": ("Para manter ou remover competências, use os botões Manter / Remover na lista, ou "
                 "escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a "
@@ -586,7 +611,7 @@ def render_state(known: list[dict], occupations: list[dict] | None = None,
                 line += f" - definition: {definition or 'n/a'}"      # whole: "why number N?" quotes it
                 line += (f" - evidence: {_evidence_text(s)}" if s["in_text"]
                          else " - NOT IN TEXT" + (
-                             ": the teacher answered that the course unit teaches it but the page doesn't show it"
+                             ": the teacher answered that it is taught but the text doesn't show it"
                              if s.get("answer") == "yes_not_shown" else ""))
                 line += f" - found by: {_found_by(s['origin'])}"
             lines.append(line)
@@ -597,7 +622,7 @@ def render_state(known: list[dict], occupations: list[dict] | None = None,
         lines.append("SUGGESTED TEXT CHANGES:")
         for n, c in enumerate(text_changes, 1):
             kind = "course change" if c.get("mode") == "teach" else "page text"
-            lines.append(f"  {n}. {kind} for '{nm(c)}', add to {c['section']}: "
+            lines.append(f"  {n}. {study_words(kind)} for '{nm(c)}', add to {c['section']}: "
                          f"\"{c['text']}\" [check {'passed' if c['verified'] else 'FAILED'}; "
                          f"{c['status']}]")
     return "\n".join(lines)
@@ -792,7 +817,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
 
     async def agent(state: AssistantState):
         progress("thinking")
-        system = SYSTEM.format(language=LANGUAGES[state["language"]],
+        system = (study_system() if review.enabled() else SYSTEM).format(language=LANGUAGES[state["language"]],
                                state=render_state(state["known"], state.get("occupations"),
                                                   state.get("text_changes"), state["language"]))
         if review.enabled():
@@ -1032,7 +1057,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         def where(s):
             by_change = change_source(s, accepted)
             if by_change:
-                return f" (from accepted change {by_change[1]}, not yet on the page)"
+                return study_words(f" (from accepted change {by_change[1]}, not yet on the page)")
             return "" if s["in_text"] else " (NOT IN TEXT)"
         return [f"{n}. {nm(w, s)}{where(s)}" for n, s in enumerate(w["known"], 1) if s["status"] == "accepted"]
 
@@ -1360,6 +1385,9 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 except Exception as e:          # e.g. the ESCO server refused the call
                     result = {"error": f"{call['name']} failed: {e}"}
                 tracing.step_done(span, result, linker_use.calls()[linked:])
+            if review.enabled():
+                result = {"proposal" if k == "page" else k: study_words(v) if k in APP_NOTES and isinstance(v, str) else v
+                          for k, v in result.items()}
             messages.append(ToolMessage(json.dumps(result, ensure_ascii=False),
                                         tool_call_id=call["id"], name=call["name"]))
         return {"known": w["known"], "offered": w["offered"], "occupations": w["occupations"],

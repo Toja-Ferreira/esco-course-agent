@@ -241,3 +241,151 @@ def step(stage: str, text: str, language: str) -> dict:
         return {"reply": say("working"), "stage": "ready", "contents": text}
 
     raise ValueError(f"no intake step for stage {stage!r}")
+
+
+# --- the study's review design: a microcredential's proposal, which has Portuguese and English ---
+# The teacher pastes only the English learning outcomes, then the English contents (11 Dec 2026).
+
+REVIEW_MESSAGES = {
+    "pt": {
+        "hello": ("Olá! Vou ajudar a escolher as competências ESCO que descrevem a sua microcredencial. "
+                  "Primeiro, como se chama a microcredencial?"),
+        "hello_named": "Olá! Vamos escolher as competências ESCO de **{name}**.\n\n{ask}",
+        "ask_outcomes": ("Cole **só os resultados de aprendizagem em inglês**. Estão na ficha da microcredencial, perto do "
+                         "fim da proposta, em «Objetivos de Aprendizagem / Learning Outcomes», a seguir à versão "
+                         "portuguesa. Os conteúdos vêm a seguir."),
+        "ask_contents": ("Obrigado. Agora cole **só os conteúdos em inglês**. Estão logo depois, em «Conteúdos "
+                         "programáticos / Training Unit Contents», a seguir à versão portuguesa. Se a proposta não "
+                         "tem conteúdos em inglês, escreva \"não tenho\"."),
+        "whole": ("Isto parece ser a proposta inteira, ou uma parte maior do que a pedida. Preciso só de duas partes, em "
+                  "inglês e uma de cada vez. Agora, cole só **{part}** em inglês: {where}."),
+        "mixed": ("Este texto tem partes em português. Cole só **{part}** em inglês: {where}, a seguir à versão "
+                  "portuguesa."),
+        "portuguese": ("Este texto está em português. Cole **{part}** em inglês: {where}, a seguir à versão "
+                       "portuguesa."),
+        "no_outcomes": ("Sem os resultados de aprendizagem em inglês não consigo procurar competências. Se a proposta só os "
+                        "tem em português, cole aqui uma tradução para inglês."),
+        "outcomes": "os resultados de aprendizagem", "contents": "os conteúdos",
+        "where_outcomes": "estão em «Objetivos de Aprendizagem / Learning Outcomes»",
+        "where_contents": "estão em «Conteúdos programáticos / Training Unit Contents»",
+        "or_none": " Se a proposta não tem conteúdos em inglês, escreva \"não tenho\".",
+        "name_long": "Isso parece mais do que um nome. Qual é só o nome da microcredencial?",
+        "empty": MESSAGES["pt"]["empty"], "too_short": MESSAGES["pt"]["too_short"],
+        "working": "A ler a microcredencial e a procurar competências. Pode demorar um minuto…"},
+    "en": {
+        "hello": ("Hello! I'll help you choose the ESCO skills that describe your microcredential. First, what is the "
+                  "microcredential called?"),
+        "hello_named": "Hello! Let's choose the ESCO skills for **{name}**.\n\n{ask}",
+        "ask_outcomes": ("Paste **only the learning outcomes in English**. They are in the microcredential form, near the "
+                         "end of the proposal, under “Objetivos de Aprendizagem / Learning Outcomes”, after the "
+                         "Portuguese version. The contents come next."),
+        "ask_contents": ("Thank you. Now paste **only the contents in English**. They come right after, under “Conteúdos "
+                         "programáticos / Training Unit Contents”, after the Portuguese version. If the proposal has no "
+                         "contents in English, write \"none\"."),
+        "whole": ("This looks like the whole proposal, or a bigger part than the one I asked for. I need only two parts, "
+                  "in English and one at a time. Now, paste only **{part}** in English: {where}."),
+        "mixed": ("Some of this text is in Portuguese. Paste only **{part}** in English: {where}, after the "
+                  "Portuguese version."),
+        "portuguese": ("This text is in Portuguese. I need **{part}** in English: {where}, after the Portuguese "
+                       "version."),
+        "no_outcomes": ("I can't look for skills without the learning outcomes in English. If the proposal has them only "
+                        "in Portuguese, paste an English translation here."),
+        "outcomes": "the learning outcomes", "contents": "the contents",
+        "where_outcomes": "they are under “Objetivos de Aprendizagem / Learning Outcomes”",
+        "where_contents": "they are under “Conteúdos programáticos / Training Unit Contents”",
+        "or_none": " If the proposal has no contents in English, write \"none\".",
+        "name_long": "That looks like more than a name. What is just the microcredential's name?",
+        "empty": MESSAGES["en"]["empty"], "too_short": MESSAGES["en"]["too_short"],
+        "working": "Reading the microcredential and looking for skills. This can take a minute…"},
+}
+MAX_PROPOSAL_CHARS = 200_000         # a whole proposal has about 20,000: let it in, to say what to paste instead
+KEPT_OF_REFUSED = 300                # a refused proposal names people and costs: only its start is saved
+
+_PROPOSAL_KEEP = {
+    "objetivos de aprendizagem": "Learning outcomes", "learning objectives": "Learning outcomes",
+    "learning outcomes": "Learning outcomes", "conteúdos programáticos": "Contents", "conteúdos": "Contents",
+    "training unit contents": "Contents", "syllabus": "Contents", "contents": "Contents"}
+# the proposal's other headings, as they start a line ("IV. ACESSO", "Metodologias de ensino / Teaching methods")
+_PROPOSAL_OTHER = re.compile(
+    r"(?:[ivx]+\. *)?(introdu[cç][aã]o|introduction|objetivos e destinat[aá]rios|objectives and target|plano de forma"
+    r"|study programme|acesso|entry requirements|parcerias|partnerships|contributo|credita[cç][aã]o|certification|custos|costs"
+    r"|articula[cç][aã]o|articulation|metodologias? de ensino|teaching method|avalia[cç][aã]o|evaluation|assessment"
+    r"|demonstra[cç][aã]o da coer|consistency between|ficha da microcredencial|bibliogra)", re.I)
+
+
+def _proposal_heading(line: str) -> str | None:
+    """"Learning outcomes" or "Contents" for one of their headings, alone or in both languages."""
+    names = {_PROPOSAL_KEEP.get(" ".join(part.split()).lower().rstrip(" .:")) for part in line.split("/")}
+    return names.pop() if len(names) == 1 else None
+
+
+_PT_SHORT = {"da", "em", "nos", "nas", "ou", "sobre", "entre", "pelos", "pelas", "seus", "suas"}
+
+
+def _portuguese_parts(text: str) -> int:
+    """How many lines (or sentences, when pasted as one block) read as Portuguese."""
+    n = 0
+    for part in re.split(r"\n|(?<=[.;:!?])\s+", text.lower()):
+        words = re.findall(r"[a-zà-ú]+", part)
+        # short lines ("Conceitos fundamentais e regras de incidência") have few function words: accents count too
+        pt = sum(w in _PT or w in _PT_SHORT or bool(re.search(r"[áâãàçéêíóôõú]", w)) for w in words) \
+            + 2 * len(re.findall(r"ção|ções", part))
+        if pt >= 2 and pt > sum(w in _EN for w in words):
+            n += 1
+    return n
+
+
+def check_english(text: str) -> str | None:
+    """None if the text is in English only, else "mixed" or "portuguese"."""
+    if looks_portuguese(text) or _portuguese_parts(text) >= 2:
+        english = [ln for ln in text.splitlines() if len(re.findall(r"[a-z]+", ln.lower())) >= 4
+                   and sum(w in _EN for w in re.findall(r"[a-z]+", ln.lower())) >= 2
+                   and not _portuguese_parts(ln)]
+        return "mixed" if english else "portuguese"
+    return None
+
+
+def proposal_step(stage: str, text: str, language: str) -> dict:
+    """step() for the review design: the same returns, plus "refused": True for a whole proposal."""
+    m, text = REVIEW_MESSAGES[language], text.strip()
+    if stage == "name":
+        if not check_name(text):
+            return {"reply": m["name_long" if text else "empty"], "stage": "name"}
+        return {"reply": m["ask_outcomes"], "stage": "outcomes", "name": text}
+    if stage not in ("outcomes", "contents"):
+        raise ValueError(f"no intake step for stage {stage!r}")
+
+    def again(key):
+        reply = m[key].format(part=m[stage], where=m[f"where_{stage}"])
+        return {"reply": reply + (m["or_none"] if stage == "contents" else ""), "stage": stage,
+                **({"refused": True} if key == "whole" else {})}
+
+    if nothing_more(text):
+        return ({"reply": m["working"], "stage": "ready", "contents": ""} if stage == "contents"
+                else {"reply": m["no_outcomes"], "stage": stage})
+    # the headings say which part is which, and are not content
+    parts, part, others = {stage: []}, stage, 0
+    for line in text.splitlines():
+        heading = _proposal_heading(line)
+        if heading:
+            part = "outcomes" if heading == "Learning outcomes" else "contents"
+        elif _PROPOSAL_OTHER.match(line.strip()) and len(line.split()) <= 20:
+            others += 1
+        else:
+            parts.setdefault(part, []).append(line)
+    parts = {k: "\n".join(v).strip() for k, v in parts.items()}
+    parts = {k: v for k, v in parts.items() if v}
+    if others >= 2 or any(len(v) > MAX_SECTION_CHARS for v in parts.values()):
+        return again("whole")
+    problem = check_english("\n".join(parts.values()))
+    if problem:
+        return again(problem)
+    if len(" ".join(parts.values()).split()) < MIN_SECTION_WORDS:
+        return {"reply": m["too_short"] if text else m["empty"], "stage": stage}
+    if stage == "contents" and "contents" not in parts:        # the outcomes again
+        return {"reply": m["ask_contents"], "stage": stage}
+    if "contents" in parts:                                    # both parts at once, or the second one
+        if stage == "outcomes" and "outcomes" not in parts:
+            return {"reply": m["ask_outcomes"], "stage": stage}
+        return {"reply": m["working"], "stage": "ready", **parts}
+    return {"reply": m["ask_contents"], "stage": "contents", **parts}

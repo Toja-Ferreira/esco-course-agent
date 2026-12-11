@@ -48,13 +48,13 @@ MIN_WORDS = 4
 # "the text was added to Contents", "o texto foi acrescentado", "já está na página"
 PAGE_CHANGED = re.compile(
     r"\b(?:foi|foram|está|estão|fica|ficou)\s+(?:agora\s+)?(?:acrescentad|adicionad|inserid|incluíd)[oa]s?\b"
-    r"|\b(?:acrescentei|adicionei|inseri)\b|já\s+(?:está|consta)\s+na\s+página"
+    r"|\b(?:acrescentei|adicionei|inseri)\b|já\s+(?:está|consta)\s+na\s+página|já\s+(?:está|consta)\s+na\s+proposta"
     r"|\b(?:has|have|was|were|is|are)\s+(?:now\s+|been\s+)*(?:added|inserted|included)\s+(?:to|in|into)\b"
-    r"|\bI(?:'ve| have)?\s+added\b|\bis\s+now\s+on\s+the\s+page", re.I)
+    r"|\bI(?:'ve| have)?\s+added\b|\bis\s+now\s+(?:on\s+the\s+page|in\s+the\s+(?:microcredential's\s+)?proposal)", re.I)
 # ...unless it says the change still has to be applied
-STILL_TO_APPLY = re.compile(r"por aplicar|ainda (?:tem|precisa|há) de ser aplicad|aplicar (?:na|à) página"
-                            r"|not (?:yet )?(?:on|applied to) the page|still (?:has|needs) to be applied"
-                            r"|apply it to the (?:UC |course unit's |course )?page", re.I)
+STILL_TO_APPLY = re.compile(r"por aplicar|ainda (?:tem|precisa|há) de ser aplicad|aplicar (?:na|à) (?:página|proposta)"
+                            r"|not (?:yet )?(?:(?:on|applied to) the page|(?:in|applied to) the (?:microcredential's )?proposal)|still (?:has|needs) to be applied"
+                            r"|apply it to the (?:UC |course unit's |course )?page|apply it to the (?:microcredential's )?proposal", re.I)
 COMMAND = re.compile(r"\s*(?:[^\W\d_]+\s+){1,2}\d[\d\s,;e&-]*(?:and\s+\d+\s*)?[.!]?\s*", re.I)
 
 
@@ -73,9 +73,9 @@ def app_wording() -> tuple[str, ...]:
     match templates as patterns if that shows up in sessions."""
     import json
 
-    from esco_agent.assistant import SYSTEM, TEXT, TOOLS
+    from esco_agent.assistant import SYSTEM, TEXT, TOOLS, study_system
     from esco_agent.web.app import REASON_WORDS     # here: app.py imports this module
-    texts = [SYSTEM, json.dumps(TOOLS, ensure_ascii=False)]
+    texts = [SYSTEM, study_system(), json.dumps(TOOLS, ensure_ascii=False)]
     texts += [t for words in TEXT.values() for t in words.values()]
     texts += [t for words in REASON_WORDS.values() for t in words.values()]
     return tuple(n for t in texts for piece in re.split(r"\{\w*\}", t) if (n := _norm(piece)))

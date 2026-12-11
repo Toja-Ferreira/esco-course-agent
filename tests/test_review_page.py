@@ -126,7 +126,7 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     assert phase(pg) == 2 and count(pg) == "1 de 16"
     card = pg.text_content("#cardwrap")
     assert "tema 1" in card and "About topic 1." in card and "Students practise topic number 1 in" in card
-    assert "A unidade curricular ensina esta competência, tal como a ESCO a define?" in card
+    assert "A microcredencial ensina esta competência, tal como a ESCO a define?" in card
     assert "topic 1 " not in card.replace("About topic 1", "")                   # no second name
     # the chat, the list and Finish are out of reach, and the next card waits for an answer
     assert not any(pg.is_visible(x) for x in ("#box", "#panel", "#finish", "#page-error", "#flip"))
@@ -172,14 +172,14 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     # one click asks for text for the skill the page doesn't show, and only for that one
     assert pg.locator('[data-key="show_text"]').count() == 1
     card = pg.locator('#panel details.skill[data-n="1"]')                     # first on the list: now number 1
-    assert "respondeu que a página não a mostra" in card.text_content() and "não está no texto" not in card.text_content()
+    assert "respondeu que o texto não a mostra" in card.text_content() and "não está no texto" not in card.text_content()
     assert card.locator(".label .tag.warn").count() == 1                      # under the name, not beside it
     card.locator("summary").click()
     assert "Students practise topic number 2 in" in card.text_content()
     pg.click('[data-key="show_text"]')
     pg.wait_for_function("document.querySelector('#chat').textContent.includes('Claro.')")
     sent = [m for m in record(sessions)["chat"] if m["role"] == "user"][-1]
-    assert sent["content"] == "A UC já ensina «tema 2», mas a página não o mostra. Sugira texto."
+    assert sent["content"] == "A microcredencial já ensina «tema 2», mas o texto não o mostra. Sugira texto."
     assert sent["from_button"] == "show_text"
 
     # finishing offers the 13 "not sure" skills, to add or not, and nothing else from the review
@@ -408,7 +408,7 @@ def test_the_start_screen_shows_the_data_note_and_continue_without_scrolling(bro
     if embed:                                              # inside POF the login gives the email
         pg.evaluate("document.getElementById('email-block').style.display = 'none'")
     for x in ("t-privacy", "start"):
-        assert pg.evaluate(f"document.getElementById('{x}').getBoundingClientRect().bottom") <= height, x
+        assert pg.evaluate(f"document.getElementById('{x}').getBoundingClientRect().bottom") <= height - 8, x      # CI's fonts are a little taller
     pg.close()
 
 
@@ -526,9 +526,14 @@ def test_the_start_screen_gives_the_time_and_the_language(browser, app):
     pg.wait_for_selector("#s1.on")
     assert "cerca de 25 minutos" in pg.text_content("#t-s1-need") and "em inglês" in pg.text_content("#t-s1-need")
     assert pg.is_visible("#t-s1-need")
-    left = pg.evaluate("""() => { const out = []; const walk = (x, k) => typeof x === 'string' ? (/\\bcourses?\\b(?! unit)/i.test(x) && out.push(k + ': ' + x))
-        : x && typeof x === 'object' && Object.entries(x).forEach(([i, v]) => walk(v, k + '.' + i)); walk(T.en, 'en'); walk(STEPS.en, 'steps'); return out; }""")
+    # the study is about microcredentials, which have no page (s1Steps and pageOrder are the first design's)
+    left = pg.evaluate("""() => { const out = [], bad = /\\bcourses?\\b|\\bpages?\\b|unidades? curricular|\\bUCs?\\b|página/i;
+        const walk = (x, k) => typeof x === 'string' || typeof x === 'function' ? bad.test(String(x)) && out.push(k + ': ' + x)
+            : x && typeof x === 'object' && Object.entries(x).forEach(([i, v]) => walk(v, k + '.' + i));
+        walk(T, 'T'); walk(STEPS, 'STEPS'); return out.filter(x => !/^T\\...\\.(s1Steps|pageOrder)/.test(x)); }""")
     assert left == []
+    # an ESCO name with one of those words stays as it is
+    assert "develop course outline" in pg.evaluate("T.en.askTextMsg('develop course outline') + STEPS.en.drafting({skill: 'develop course outline'})")
     pg.close()
 
 

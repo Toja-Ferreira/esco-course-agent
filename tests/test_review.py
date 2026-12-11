@@ -4,6 +4,7 @@ stage. Fakes only: no data, no API."""
 import asyncio
 import json
 import random
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -261,7 +262,7 @@ def test_nothing_suggested_skips_the_review_and_asks_for_the_contents_once(tmp_p
     c, sessions = client(tmp_path, judge)
     sid, r = begin(c)
     assert r["stage"] == "contents" and "nothing to review" in r["new"][-1]["content"]
-    assert "**contents** section" in r["new"][-1]["content"]
+    assert "**contents** in English" in r["new"][-1]["content"]
     judge.n = 5                                              # the contents say more
     r = c.post("/api/message", json={"session": sid, "text": "\n".join(LINES)}).json()
     assert r["stage"] == "review" and len(r["review"]) == 5
@@ -507,7 +508,7 @@ def test_portuguese_contents_are_still_asked_for_in_english(tmp_path, on):
     c, _ = client(tmp_path, Nothing())
     sid, _ = begin(c, lang="pt")
     r = c.post("/api/message", json={"session": sid, "text": "Os estudantes aprendem a programar com uma linguagem de alto nível."}).json()
-    assert r["stage"] == "contents" and "inglesa" in r["new"][-1]["content"]
+    assert r["stage"] == "contents" and "está em português" in r["new"][-1]["content"]
 
 
 def test_keep_the_suggested_ones_names_only_what_the_conversation_added():
@@ -646,13 +647,71 @@ def test_the_assistant_sees_answered_and_removed_skills_apart(monkeypatch, on):
     assert "1. topic [skill] - answered: only partly" in answered and "2. topic" in removed
 
 
-def test_the_fixed_messages_say_course_unit(tmp_path, on):
+def test_the_fixed_messages_say_microcredential_and_where_the_text_is(tmp_path, on):
     c, _ = client(tmp_path)
     r = c.post("/api/session", json={"email": "t@ua.pt", "language": "en", "expected": "some skills", "course_name": "Topics"}).json()
-    assert "course unit page's text" in r["chat"][0]["content"]
+    hello = r["chat"][0]["content"]
+    assert "learning outcomes in English" in hello and "Objetivos de Aprendizagem / Learning Outcomes" in hello
+    from esco_agent.assistant import TEXT
+    from esco_agent.web import intake
+    from esco_agent.web.app import CHIPS, REVIEW_TEXT, in_review_words
+    shown = [*intake.REVIEW_MESSAGES.values(), *REVIEW_TEXT.values(), *({k: t[k] for k in ("review", "review_none")} for t in TEXT.values()),
+             *({k: in_review_words(v) for k, v in c.items()} for c in CHIPS.values())]
+    assert not [x for d in shown for x in d.values() if re.search(r"\bcourse|\bpages?\b|unidade curricular|\bUC\b|página", x, re.I)]
+
+
+# invented, laid out like a proposal's form: the Portuguese, then the English
+PT_OUT = "Objetivos de Aprendizagem / Learning Outcomes\nO1. Planear uma horta pequena;\nO2. Escolher as plantas para cada estação."
+EN_OUT = "O1. Plan a small vegetable garden;\nO2. Choose the plants for each season of the year."
+PT_CON = "Conteúdos programáticos / Training Unit Contents\nC1. Conceitos fundamentais e regras de rega\nC2. As estações e as plantas"
+EN_CON = "C1. Basic concepts and watering rules\nC2. Seasons, plants and the vegetable garden"
+WHOLE = ("I. INTRODUÇÃO\nEsta microcredencial é nova.\nI. INTRODUCTION\nThis is new.\nIV. ACESSO\nTodos.\nVIII. CUSTOS\nA definir.\n"
+         f"{PT_OUT}\n{EN_OUT}\n{PT_CON}\n{EN_CON}\nMetodologias de ensino / Teaching methods\nAulas.")
+
+
+@pytest.mark.parametrize("stage, text, then, says", [
+    ("outcomes", EN_OUT, "contents", "only the contents in English"),
+    ("outcomes", f"Learning Outcomes\n{EN_OUT}\nTraining Unit Contents\n{EN_CON}", "ready", ""),
+    ("outcomes", f"{PT_OUT}\n\n{EN_OUT}", "outcomes", "Some of this text is in Portuguese"),
+    ("outcomes", PT_OUT, "outcomes", "This text is in Portuguese"),
+    ("outcomes", WHOLE, "outcomes", "only **the learning outcomes** in English"),
+    ("outcomes", "word " * 4000, "outcomes", "whole proposal"),
+    ("outcomes", "I don't have them", "outcomes", "English translation"),
+    ("contents", EN_CON, "ready", ""), ("contents", "não tenho", "ready", ""), ("contents", "none", "ready", ""),
+    ("contents", f"{PT_CON}\n\n{EN_CON}", "contents", 'in Portuguese. Paste only **the contents** in English'),
+    ("contents", WHOLE, "contents", 'write "none"'), ("contents", f"Learning Outcomes\n{EN_OUT}", "contents", "only the contents")])
+def test_the_proposal_intake_takes_only_the_english_parts(stage, text, then, says):
+    from esco_agent.web.intake import proposal_step
+    r = proposal_step(stage, text, "en")
+    assert r["stage"] == then and says in r["reply"], r["reply"]
+    if then != stage:
+        kept = r.get("outcomes", "") + r.get("contents", "")
+        assert "Learning Outcomes" not in kept and "Contents" not in kept              # headings are not content
+    if "O1. Plan " in text and then in ("contents", "ready") and stage == "outcomes":
+        assert r["outcomes"] == EN_OUT
+
+
+def test_a_refused_proposal_is_not_kept_in_the_session_file(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid = c.post("/api/session", json={"email": "t@ua.pt", "language": "pt", "expected": "grow plants", "course_name": "Horta"}).json()["session"]
+    r = c.post("/api/message", json={"session": sid, "text": WHOLE + "\nCoordenador: Nome Inventado\n" + "texto " * 3000})
+    assert r.status_code == 200 and "proposta inteira" in r.json()["new"][-1]["content"]
+    assert "Nome Inventado" not in sessions.sessions[sid]["path"].read_text(encoding="utf-8")
 
 
 def test_the_session_says_whether_there_was_a_review(tmp_path, on):
     c, _ = client(tmp_path, Nothing())
     sid, _ = begin(c)
     assert c.post("/api/message", json={"session": sid, "text": "none"}).json()["reviewed"] is False
+
+
+def test_the_assistants_instructions_say_microcredential_and_proposal():
+    from esco_agent.assistant import study_system, study_words
+    from esco_agent.grounding import PAGE_CHANGED, STILL_TO_APPLY
+    text = study_system()
+    left = re.sub(r"<course>|(?:not_in_course_text|add_to_course)", "", text).split("Its text is part of a proposal")
+    assert len(left) == 2 and not re.search(r"\bcourse\b|\bpage\b", left[1].split("to the teacher.", 1)[1], re.I)
+    assert "<course>" in text and "not_in_course_text" in text and "{state}" in text
+    assert study_words("not yet on the page") == "not yet on the page"                 # the first design's words stay
+    assert PAGE_CHANGED.search("O texto já está na proposta") and PAGE_CHANGED.search("It is now in the proposal")
+    assert STILL_TO_APPLY.search("por aplicar na proposta") and STILL_TO_APPLY.search("not yet in the proposal")
