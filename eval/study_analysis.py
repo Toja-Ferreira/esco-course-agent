@@ -3,7 +3,7 @@ folder of session files.
 
     python eval/study_analysis.py <sessions dir> [--codes DIR] [--out result.json]
         [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--release COMMIT ...] [--team CODE ...]
-        [--invited CODE ...] [--insider CODE ...] [--pilot CODE ...]
+        [--invited CODES_FILE] [--pilot CODES_FILE]     (written by eval/invite_codes.py)
 
 Section numbers below are the plan's. The hand-coded parts (2.2 notes, 2.7 open answers,
 2.8 expected skills) are written as sheets to --codes the first time, and counted once filled.
@@ -274,7 +274,8 @@ def text_changes(sessions: list[dict]) -> dict:
         for ch in d["agent"].get("text_changes") or []:
             c["drafted"] += 1
             c["passed_check" if ch.get("verified") else "failed_check"] += 1
-            c[ch["status"]] += 1
+            # closed because its skill was removed: not a decision on the text
+            c["closed_with_its_skill" if ch.get("closed_with_skill") else ch["status"]] += 1
             if ch["status"] == "accepted" and ch.get("edited_by_teacher"):
                 c["accepted_in_own_words"] += 1
             c[f"mode_{ch.get('mode')}"] += 1
@@ -672,7 +673,7 @@ def removals_after_review(sessions: list[dict]) -> dict:
     return dict(c)
 
 
-def sensitivity_sets(sessions: list[dict], insiders) -> dict:
+def sensitivity_sets(sessions: list[dict]) -> dict:
     """A7: the sessions left in each sensitivity analysis."""
     by_person = {}
     for d in sessions:
@@ -686,19 +687,17 @@ def sensitivity_sets(sessions: list[dict], insiders) -> dict:
             len(cs) >= SAME_ANSWER_CARDS and len({c["answer"] for c in cs}) == 1)
     return {"degraded sessions or v3 failed": [d for d in sessions if not (d.get("linker") or {}).get("degraded")
                                                and suggested_event(d)["review"]["v3"] == "ok"],
-            "insiders": [d for d in sessions if d["participant"] not in insiders],
             "teachers not sure on more than 30%": [d for d in sessions if d["participant"] not in unsure],
             "fast or identical answers": [d for d in sessions if not careless(d)]}
 
 
-def analyse_review(sessions: list[dict], codes: Path | None, insiders=frozenset()) -> dict:
+def analyse_review(sessions: list[dict], codes: Path | None) -> dict:
     done = [d for d in sessions if d.get("finished")]
     sheets = coded(codes, done, REVIEW_SHEETS) if codes else {}        # first: conversation() reads its codes
     overrides = Counter("put on the list" if c["on_list"] else "taken off" for d in sessions for c in cards(d) if c["override"])
     return {
         "reviews completed": len(sessions), "of which finished": len(done),
         "participants": len({d["participant"] for d in sessions}),
-        "insiders": sum(d["participant"] in insiders for d in sessions),
         "A5 answers": review_shares(sessions), "A5 position and rank": review_position(sessions),
         "A5 answer times": answer_times(sessions), "A5 time per phase": phase_times(sessions),
         "A5 overrides": dict(overrides),
@@ -714,7 +713,7 @@ def analyse_review(sessions: list[dict], codes: Path | None, insiders=frozenset(
                                          bool(m.get("grounding_issues")) for d in sessions for m in d["chat"])},
         "A7 sensitivity, without": {k: {"left out": [d["_file"] for d in sessions if d not in ss],
                                         **(review_shares(ss) if ss else {})}
-                                    for k, ss in sensitivity_sets(sessions, insiders).items()},
+                                    for k, ss in sensitivity_sets(sessions).items()},
     }
 
 
@@ -748,9 +747,10 @@ def main() -> None:
     ap.add_argument("--until", default=STUDY_END)
     ap.add_argument("--release", action="append", help=f"study release commit (default {RELEASES})")
     ap.add_argument("--team", action="append", default=list(TEAM), help="a research team participant code")
-    ap.add_argument("--invited", action="append", default=[], help="an invited participant's code (review design)")
-    ap.add_argument("--insider", action="append", default=[], help="an insider's code: included, flagged (review design)")
-    ap.add_argument("--pilot", action="append", default=[], help="a pilot participant's code: never counted (review design)")
+    # files, not codes: the codes are private and stay out of the repo, the output and the shell's history
+    codes_of = lambda path: Path(path).read_text(encoding="utf-8").split()  # noqa: E731
+    ap.add_argument("--invited", type=codes_of, default=[], help="file of the invited participants' codes (review design)")
+    ap.add_argument("--pilot", type=codes_of, default=[], help="file of the pilot participants' codes: never counted (review design)")
     a = ap.parse_args()
     files = sorted(Path(a.sessions).glob("*.json"))
     sessions = []
@@ -762,15 +762,15 @@ def main() -> None:
     codes, releases = Path(a.codes) if a.codes else None, tuple(a.release or RELEASES)
     if any(d.get("design") == "review" for d in sessions):
         if not a.invited:
-            print("note: no --invited codes: rule 3b not applied", file=sys.stderr)
+            print("note: no --invited file: rule 3b not applied", file=sys.stderr)
         included, flow = select_review(sessions, a.since, a.until, releases, set(a.team), set(a.invited), set(a.pilot))
-        result = analyse_review(included, codes, set(a.insider))
+        result = analyse_review(included, codes)
     else:
         included, flow = select(sessions, a.since, a.until, releases, set(a.team))
         result = analyse(included, codes)
     out = {"plan": "docs/study_analysis_plan.md", "files": len(files),
            "settings": {"since": a.since, "until": a.until, "releases": list(releases), "team_codes": len(a.team),
-                        "invited_codes": len(a.invited), "insider_codes": len(a.insider), "pilot_codes": len(a.pilot)},
+                        "invited_codes": len(a.invited), "pilot_codes": len(a.pilot)},
            "1 exclusions": flow, **result}
     text = json.dumps(out, indent=1, ensure_ascii=False, default=str)
     if a.out:

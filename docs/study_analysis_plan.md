@@ -162,7 +162,8 @@ study session exists: no study data had been seen. The sessions saved so far are
 **To fill in before the first invitation**
 - Study dates (rule 1): **14 to 20 December 2026**, both days included.
 - TODO release commit(s) the study runs on (rule 2; replaces 1608711, which has no review).
-- TODO the team's, the pilot participants', the insiders' and the invited participants' codes (rules 3a-3c below).
+- TODO the team's codes (rule 3a), and, on the VM, the code files of the invited and of the pilot participants
+  (A6; `docs/study_runbook.md`).
 - TODO the contact and the date the data is deleted (A8), in the settings `STUDY_CONTACT` and
   `STUDY_DATA_UNTIL`. Without them the start screen says "[por preencher]" / "[to fill in]".
 
@@ -320,9 +321,15 @@ skill picker is kept, reworded: POF is "the University's platform for microcrede
 #### A6. Which sessions count (changes to section 1)
 
 - **Rule 3, people.** In this order: (3a) login `typed`, a team code or a pilot
-  participant's code: left out. (3b) Not on the list of
-  invited participants: left out. (3c) Insider codes, people who knew the system or helped to design it:
-  **included and flagged**; every primary and secondary measure is also given without them.
+  participant's code (António, and the teacher of the 11 Dec pilot): **left out**, even if invited. (3b) Not
+  invited: left out. There is no "insider" category. If someone else who knew the system turns out to be
+  invited, that is written here before their session.
+- **How "invited" is decided.** A participant's code is computed from the email, as the app does it, with the app's
+  secret salt. The codes of the invited emails are computed on the VM (`eval/invite_codes.py`) and kept in a private
+  file that git ignores; the pilot participants' codes in another. The analysis reads both files (`--invited`,
+  `--pilot`) and reports only how many codes each has. **No email enters the repository.** If someone signs in with
+  another address than the one invited, the code of that address is added to the file, and how many times that
+  happened is reported.
 - **Rule 4 is split:**
   - *The first turn failed* and no later attempt worked: a degraded session, reported, in no measure.
   - *Nothing was suggested:* the review is skipped. Reported with the text's length, in no share; it
@@ -338,9 +345,8 @@ skill picker is kept, reworded: POF is "the University's platform for microcrede
 
 The primary and the secondary shares are also given without:
 1. sessions with `linker.degraded`, and sessions in which v3 failed, wholly or for a group;
-2. insider codes;
-3. teachers who answered `not_sure` on **more than 30%** of their reviewed skills (6 or more of 17 cards);
-4. fast or identical answers: sessions with a median answer time under **3 seconds** per card, or with the
+2. teachers who answered `not_sure` on **more than 30%** of their reviewed skills (6 or more of 17 cards);
+3. fast or identical answers: sessions with a median answer time under **3 seconds** per card, or with the
    same answer on every card when there are 5 or more. This limit serves the sensitivity analysis only: no
    session is excluded from the main results for it.
 
@@ -374,9 +380,9 @@ normal page, a page with about 40 suggestions, a page with no suggestions, and a
 review. They report flows that break and texts that are unclear. Their answers are not data of any kind: not
 labels, not teachers' answers, not times.
 
-**2. Human pilot.** António, plus one colleague who is not in the study if one is available. It runs inside the real
-POF and measures the time per phase (A5) and where people get confused. **Pilot participants don't take part in
-the study,** and their codes are left out by rule 3a.
+**2. Human pilot.** António. It runs inside the real
+POF and measures the time per phase (A5) and where people get confused. **Pilot participants, António and the
+teacher of pilot 1 below, don't take part in the study:** their codes are left out by rule 3a.
 
 **What the pilot may change:** wording, layout, and the number of review cards if the review takes over
 **12 minutes**.
@@ -416,5 +422,9 @@ None of the changes above touches the review question, the cap, the order of the
 | 11 Dec | "Microcredential" instead of "course unit" in every text, **the review question included: only its noun changes** | the study's population is microcredentials |
 | 11 Dec | "The text" instead of "the page" in the answers to the review question and their labels; "the proposal" where the teacher applies a text change | a microcredential has a proposal, not a page; the teacher only pastes the English outcomes and contents |
 | 11 Dec | The comparison with POF is reworded for microcredentials, with "not applicable", and analysed only among those who didn't choose it | the study's population is microcredentials; few of these teachers are expected to have used POF's picker |
+| 11 Dec | Pilot participants are left out, and the category "insider, flagged" is dropped, with its sensitivity analysis | decided by the author: no one else qualifies |
+| 11 Dec | Removing a skill closes its undecided text changes; they open again if the skill is put back. They are counted apart, not as rejected by the teacher, so the share of accepted changes (2.4) keeps its definition | dry run: they stayed "to decide" |
+| 11 Dec | A skill the teacher leaves undecided in the conversation is shown in the list as suggested, undecided, and asked about at Finish | dry run: the assistant said so, but the list didn't show it |
+| 11 Dec | "Finish" pressed during a reply says so and opens when the reply ends; a button's message no longer wipes what the teacher was writing; an answered question is no longer red | dry run |
 
 The answers' codes, the cap, the order of the suggestions and the measures stay the same.

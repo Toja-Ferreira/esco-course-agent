@@ -1,0 +1,222 @@
+# Study runbook: 14 to 20 December 2026
+
+Every block says where it runs: **VM** or **laptop**. Emails stay in POF's `.env` on the VM; never put them in this
+repository, in a commit or in a file on the laptop.
+
+**To fill in**
+- TODO the folder POF is in on the VM (`POF=` below).
+- TODO the release commit (`RELEASE=` below); the same one goes in the plan's amendment, rule 2.
+- TODO the pilot participants' emails are typed once, in step 1.9. They are not written here.
+
+**VM**, first thing in every new terminal (`<...>` as in `deploy/DEPLOY.md`):
+```bash
+BASE=<base-dir>
+POF=TODO                                # the folder POF is in
+BACKEND=<pof-backend-container>
+RELEASE=TODO                            # the release commit, 7 characters
+C="docker compose -f docker-compose.yml -f docker-compose.gpu.yml"     # always both files, or the app loses the GPU
+cd $BASE/esco-course-agent
+
+roles() { docker exec -i -e ACTION="$1" "$BACKEND" python manage.py shell -v 0 -c "$(cat $BASE/esco-course-agent/deploy/pof_roles.py)"; }
+codes() { docker exec "$BACKEND" printenv ESCO_INVITED_EMAILS | tr ',' '\n' \
+          | docker exec -i esco-assistant python -c "$(cat $BASE/esco-course-agent/eval/invite_codes.py)"; }
+```
+- `roles count`, `roles switch` and `roles restore` read and change POF roles (`deploy/pof_roles.py`).
+- `codes` turns the invited emails into participant codes, in `results/invited_codes.txt`. Both can be run again
+  safely, and neither prints an email.
+
+**Why roles need a switch.** POF opens the assistant only to the roles `esco_test` and `administrator`. The invite gives
+`esco_test` only on a person's **first** login. Teachers who already have an account (as `teacher`, `staff` or
+`pending`) don't see the assistant until `roles switch`. During the study they then see only the assistant in POF.
+
+## 1. Before launch
+
+**1.1 VM. Nobody in a session:**
+```bash
+find results/sessions -mmin -30 -type f | wc -l       # must print 0; if not, wait
+```
+
+**1.2 VM. Move the test and pilot sessions away** (never the `.salt`: without it, codes no longer match):
+```bash
+mkdir -p $BASE/esco-backups/before-study
+tar czf $BASE/esco-backups/before-study-$(date +%F).tgz -C results sessions .salt
+find results/sessions -type f -exec mv -t $BASE/esco-backups/before-study {} +
+```
+
+**1.3 VM. Settings.** `nano .env`, and check these lines:
+```
+REVIEW_DESIGN=1
+LINKER_PROFILE=course_lines_rerank
+STUDY_CONTACT=...                       # as in the invitation
+STUDY_DATA_UNTIL=YYYY-MM-DD             # as in the invitation
+ESCO_DAILY_LIMIT=400                    # messages to the assistant per day, all teachers together
+```
+`LANGFUSE_TRACING` must not be 1: the plan says the study runs with tracing off.
+
+**1.4 VM. Deploy the release:**
+```bash
+git fetch origin && git checkout --detach $RELEASE
+sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d --build
+docker exec esco-assistant printenv ESCO_VERSION       # prints the release commit
+docker exec esco-assistant printenv REVIEW_DESIGN STUDY_CONTACT STUDY_DATA_UNTIL
+docker exec esco-assistant printenv | grep -c ^LANGFUSE_TRACING=1     # must print 0
+```
+
+**1.5 VM. Health** (the port doesn't answer for about 45 s):
+```bash
+sleep 60; curl -s 127.0.0.1:8090/api/health | python3 -m json.tool
+```
+`warm_up` is ok; `linker.server_profile` and `linker.active_profile` are `course_lines_rerank`;
+`linker.fallback_reason` is null; `linker.unavailable` is `{}`; `linker.rerank_mean_s` has a value.
+
+**1.6 VM. DeepSeek balance** (a session costs a few cents; keep at least US$ 5):
+```bash
+docker exec esco-assistant python -c "import os, urllib.request as u; print(u.urlopen(u.Request('https://api.deepseek.com/user/balance', headers={'Authorization': 'Bearer ' + os.environ['DEEPSEEK_API_KEY']}), timeout=20).read().decode())"
+```
+
+**1.7 VM. POF, with the invited emails.** POF's `main` must include the invite change (`cd312ec`, merged as `fee67b3`):
+```bash
+cd $POF && git checkout main && git pull --ff-only
+git merge-base --is-ancestor cd312ec HEAD && echo "invite change: yes"
+nano .env                # one line, commas between: ESCO_INVITED_EMAILS=first@...,second@...
+sudo docker compose up -d --build --no-deps backend     # not "restart": that does not read .env again
+docker exec "$BACKEND" printenv ESCO_INVITED_EMAILS | tr ',' '\n' | grep -c @      # how many are invited
+cd $BASE/esco-course-agent
+```
+
+**1.8 VM. Roles and codes.** Wait until POF opens in the browser, then:
+```bash
+roles count
+roles switch >> $BASE/esco-backups/pof_roles_before_study.txt     # ">>", never ">": it is what gives the roles back
+wc -l < $BASE/esco-backups/pof_roles_before_study.txt             # teachers and staff to restore after the study
+roles count                                                       # invited: only esco_test (and administrator)
+codes                                                             # "N added"
+```
+- TODO confirm: I expect 11 lines in that file, the "11 roles" to restore. Fewer means some accounts were already
+  switched by hand: add their lines yourself, `id role`, from POF → Gestão de utilizadores.
+
+**1.9 VM. The pilot participants** (António and the teacher of the 11 Dec pilot), so that the analysis leaves them out.
+Type their emails, one per line, then Ctrl+D:
+```bash
+docker exec -i esco-assistant python -c "$(cat eval/invite_codes.py)" --pilot
+```
+
+**1.10 Browser, then VM. One whole session inside POF,** with a made-up or your own microcredential, to the thank-you
+screen. Then close the tab, and move the test away:
+```bash
+python3 -c "import json,glob; [print(d['app_version']['commit'], d['design'], d['login'], d['role'], d['linker']['degraded'], bool(d['finished'])) for d in map(json.load, map(open, glob.glob('results/sessions/*.json')))]"
+                                                      # release commit, review, pof, your role, False, True
+find results/sessions -type f -exec mv -t $BASE/esco-backups/before-study {} +
+ls results/sessions | wc -l                           # 0
+```
+
+**1.11 Laptop. The plan.** Fill in the release commit in `docs/study_analysis_plan.md`, remove its "Draft" line and
+commit, **before the first invitation is sent**. Don't deploy again after this: the analysis counts one release.
+
+**1.12** Send the invitation (`docs/study_texts.md`, section 2).
+
+## 2. Each new batch of emails
+
+Before the invitation goes out. **VM:**
+```bash
+find results/sessions -mmin -30 -type f | wc -l       # 0 if possible: the restart cuts POF for a few seconds
+nano $POF/.env                                        # add the new emails to ESCO_INVITED_EMAILS; keep the old ones
+(cd $POF && sudo docker compose up -d --no-deps backend)
+```
+When POF opens in the browser again:
+```bash
+roles switch >> $BASE/esco-backups/pof_roles_before_study.txt
+roles count
+codes                                                 # prints how many are new
+```
+
+## 3. Every day, 14 to 20 December
+
+**VM. Sessions** (no names, no text):
+```bash
+python3 - <<'PY'
+import glob, json
+rows = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob("results/sessions/*.json"))]
+review = lambda d: d.get("review") or {}
+print("sessions", len(rows), "| teachers", len({d["participant"] for d in rows}),
+      "| review completed", sum(bool(review(d).get("finished")) for d in rows),
+      "| finished", sum(bool(d["finished"]) for d in rows), "| releases", {d["app_version"]["commit"] for d in rows})
+for d in sorted(rows, key=lambda d: d["started"]):
+    first = [e["event"] for e in d["first_turn"]]
+    v3 = next((e["review"]["v3"] for e in (d["agent"] or {}).get("events", []) if e.get("review")), "ok")
+    bad = [name for name, is_so in (("DEGRADED", d["linker"]["degraded"]), ("FIRST ANSWER FAILED", "gave up" in first),
+                                    ("nothing suggested", "nothing suggested" in first), ("v3 " + v3, v3 != "ok"),
+                                    ("not finished", not d["finished"])) if is_so]
+    if bad:
+        print(d["started"][:16], d["session"][:8], ", ".join(bad))
+PY
+```
+- **DEGRADED** or **FIRST ANSWER FAILED**: run the health check (1.5) and look at
+  `docker logs --since 24h esco-assistant 2>&1 | tail -50`. If health is bad, wait for 0 sessions (1.1) and restart the
+  same release: `sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d --force-recreate`, then 1.5 again.
+- **Two releases** in the first line: something was deployed. Write down when, and why.
+
+**VM. Balance:** the command in 1.6. **Backup:** `ls -l $BASE/esco-backups/` has today's `sessions-...tgz`.
+
+## 4. Someone can't get in
+
+**"A aguardar atribuição de perfil" / "Awaiting Role Assignment".** The email they signed in with is not in the list:
+a different address (an alias, a shorter form) or a typing mistake.
+1. **Browser.** POF as administrator → Gestão de utilizadores → find the person → role **Teste ESCO**. Their page
+   updates by itself.
+2. Is it someone who was invited? Then the address shown there **must also go on the list**, or the analysis leaves the
+   session out: section 2, with that address. Note that it happened (the plan, A6, reports how many).
+3. If they were not invited, leave them waiting.
+
+**They see all of POF, or the statistics page, but no assistant.** They have an older account: run section 2's second
+block (`roles switch >> ...`), and ask them to reload the page.
+
+**They closed the page.** Nothing is lost: they open the assistant again in the same browser, or start again.
+Only the first session with a completed review counts.
+
+## 5. After the deadline (from 21 December)
+
+**5.1 VM. Freeze.** Nobody in a session, then stop the assistant, so that nothing more is written:
+```bash
+find results/sessions -mmin -30 -type f | wc -l       # must print 0; if not, wait
+sudo $C stop
+```
+
+**5.2 VM. Copy:**
+```bash
+ls results/sessions/*.json | wc -l
+tar czf $BASE/esco-backups/study-final.tgz -C results sessions .salt invited_codes.txt pilot_codes.txt
+(cd results && sha256sum sessions/*.json) > $BASE/esco-backups/study-final.sha256
+tar czf $BASE/esco-backups/study-for-laptop.tgz -C results sessions invited_codes.txt pilot_codes.txt    # no salt
+```
+The salt stays on the VM. **Laptop** (`data/` is not in git):
+```bash
+cd ~/esco-course-agent && mkdir -p data/study
+scp "<user>@<vm-host>:<base-dir>/esco-backups/study-for-laptop.tgz" "<user>@<vm-host>:<base-dir>/esco-backups/study-final.sha256" data/study/
+cd data/study && tar xzf study-for-laptop.tgz && sha256sum -c --quiet study-final.sha256 && ls sessions/*.json | wc -l
+```
+No error, and the same number as on the VM.
+
+**5.3 VM. Give the roles back, then empty the invite list** (in this order):
+```bash
+wc -l < $BASE/esco-backups/pof_roles_before_study.txt
+roles restore < $BASE/esco-backups/pof_roles_before_study.txt       # "N restored", the same number
+roles count                                                         # before the list is emptied
+nano $POF/.env                                                      # ESCO_INVITED_EMAILS=
+(cd $POF && sudo docker compose up -d --no-deps backend)
+docker exec "$BACKEND" printenv ESCO_INVITED_EMAILS | grep -c @     # 0
+```
+The accounts created by the study stay as `esco_test`, with nothing but the assistant, until an administrator changes
+or deletes them.
+
+**5.4 Laptop. The analysis:**
+```bash
+cd ~/esco-course-agent
+.venv/bin/python eval/study_analysis.py data/study/sessions --since 2026-12-14 --until 2026-12-20 --release <release commit> \
+    --invited data/study/invited_codes.txt --pilot data/study/pilot_codes.txt \
+    --codes data/study/sheets --out data/study/result.json
+```
+Fill in the sheets in `data/study/sheets` and run it again. `--team CODE` leaves out a team member's code.
+
+**5.5 On the deletion date:** delete `results/sessions` and the code files on the VM, the backups that hold them in
+`esco-backups`, and `data/study` on the laptop.

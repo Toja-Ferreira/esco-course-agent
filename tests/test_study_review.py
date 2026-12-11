@@ -146,10 +146,10 @@ def test_the_sensitivity_analyses_leave_out_the_right_sessions(tmp_path, on):  #
     v3 = run(tmp_path, "v3", mixed, "p7")
     sa.suggested_event(v3)["review"]["v3"] = "partly failed"
     ds = [run(tmp_path, "good", mixed), unsure, just, fast, same, degraded, v3]
-    out = sa.analyse_review(ds, None, {"p1"})
-    assert out["insiders"] == 1 and out["2.10 degraded and failed"]["v3"] == {"ok": 6, "partly failed": 1}
+    out = sa.analyse_review(ds, None)
+    assert out["2.10 degraded and failed"]["v3"] == {"ok": 6, "partly failed": 1}
     assert {k: v["left out"] for k, v in out["A7 sensitivity, without"].items()} == {
-        "degraded sessions or v3 failed": ["degraded", "v3"], "insiders": ["good"],
+        "degraded sessions or v3 failed": ["degraded", "v3"],
         "teachers not sure on more than 30%": ["unsure"], "fast or identical answers": ["fast", "same"]}
     assert out["A5 answer times"]["by answer"]["no"]["median"] == 8
     lo, hi = out["A5 answers"]["PRIMARY yes_shown"]["first 12"]["ci95"]
@@ -160,12 +160,45 @@ def test_the_command_line_picks_the_design_from_the_files(tmp_path, on):  # noqa
     folder = tmp_path / "sessions"
     folder.mkdir()
     (folder / "s.json").write_text(json.dumps(run(tmp_path, "s.json", ["yes_shown"] * 8 + ["no"] * 8)), encoding="utf-8")
-    out = subprocess.run([sys.executable, "eval/study_analysis.py", str(folder), "--release", "r1", "--codes", str(tmp_path / "c")],
-                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    analysis = lambda *more: subprocess.run([sys.executable, "eval/study_analysis.py", str(folder), "--release", "r1",  # noqa: E731
+                                             *more], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    out = analysis("--codes", str(tmp_path / "c"))
     assert out.returncode == 0, out.stderr
     got = json.loads(out.stdout)
     assert got["reviews completed"] == 1 and "3b not applied" in out.stderr
     assert (tmp_path / "c" / "grounding_flags.csv").exists()
+
+    (tmp_path / "in.txt").write_text("p1\np2\n")
+    (tmp_path / "others.txt").write_text("p2\n")
+    kept = lambda *more: json.loads(analysis(*more).stdout)["reviews completed"]  # noqa: E731
+    assert kept("--invited", str(tmp_path / "in.txt")) == 1 and kept("--invited", str(tmp_path / "others.txt")) == 0
+    assert kept("--invited", str(tmp_path / "in.txt"), "--pilot", str(tmp_path / "in.txt")) == 0
+
+
+def test_invite_codes_are_the_apps_codes_and_no_email_is_shown(tmp_path):
+    from esco_agent.web.app import hash_email
+    script = (ROOT / "eval" / "invite_codes.py").read_text(encoding="utf-8")
+
+    def add(emails, *more):                      # as on the VM: the script is passed with -c, the emails on stdin
+        out = subprocess.run([sys.executable, "-c", script, "--results", str(tmp_path), *more], input=emails,
+                             cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        assert "@" not in out.stdout + out.stderr and "ana.silva" not in out.stdout + out.stderr
+        return out
+    refused = add("ana.silva@example.test\n")
+    assert refused.returncode and list(tmp_path.iterdir()) == []           # no salt: none is made
+    (tmp_path / ".salt").write_text("made-up salt")
+    assert add(" Ana.Silva@Example.test \n\nrui@example.test\nrui@example.test\n").stdout == "2 added\n"
+    assert add("rui@example.test\neva@example.test").stdout == "1 added\n"
+    code = lambda e: hash_email(e, b"made-up salt")  # noqa: E731
+    invited = tmp_path / "invited_codes.txt"
+    assert sorted(invited.read_text().split()) == sorted(map(code, ["ana.silva@example.test", "rui@example.test", "eva@example.test"]))
+    bad = add("luis@example.test\nana.silva@example.test, rui@example.test\n")
+    assert bad.returncode and "[2]" in bad.stderr and len(invited.read_text().split()) == 3
+    assert add("luis@example.test\n", "--pilot").stdout == "1 added\n"
+    assert (tmp_path / "pilot_codes.txt").read_text() == code("luis@example.test") + "\n"
+    assert invited.stat().st_mode & 0o077 == 0
+    assert subprocess.run(["git", "check-ignore", "-q", "results/invited_codes.txt"], cwd=ROOT).returncode == 0
+    assert subprocess.run(["git", "check-ignore", "-q", "results/pilot_codes.txt"], cwd=ROOT).returncode == 0
 
 
 def test_no_session_at_all_is_not_a_crash(on):  # noqa: F811

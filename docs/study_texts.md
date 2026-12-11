@@ -25,77 +25,72 @@ The PT page gave 13 cards; its 17 are scaled up. Pages with fewer than 21 sugges
 
 ## 2. Invitation email
 
+Sent by the project director. To fill in: [nome do projeto], [endereço do POF], [data de eliminação], [contacto],
+[Nome], [Cargo].
+
 ### PT
 
-**Assunto:** Convite: 25 minutos para rever as competências ESCO de uma microcredencial sua
+**Assunto:** Convite: avaliação do assistente de competências ESCO para microcredenciais
 
-Bom dia,
+Caros Professores,
 
-Estou a estudar, na Universidade de Aveiro, um assistente que ajuda a escolher as competências ESCO (a
-classificação europeia de competências, qualificações e ocupações) que descrevem uma microcredencial.
-Gostaria de contar com a sua ajuda para perceber se as sugestões que ele faz estão certas. Só quem ensina a
-microcredencial o pode dizer.
+No âmbito do projeto [nome do projeto], a Universidade de Aveiro está a avaliar um assistente que sugere as
+competências ESCO (a classificação europeia de competências, qualificações e ocupações) de uma microcredencial. Só quem
+ensina a microcredencial pode dizer se as sugestões estão certas, pelo que venho convidar-vos a participar neste estudo.
 
-**O que lhe peço:** uma sessão de cerca de 25 minutos (estimativa), no computador, sobre uma microcredencial
-que ensine.
+Pedimos a cada docente uma única sessão, de cerca de 25 minutos, com uma das suas microcredenciais, em qualquer momento
+até domingo, 20 de dezembro de 2026. Pedimos que não a deixem para o último dia.
 
-1. Escreve, pelas suas palavras, as principais competências que a microcredencial desenvolve: cerca de 5, mais se quiser.
-2. Revê até 17 competências sugeridas, uma de cada vez, respondendo a uma pergunta sobre cada uma.
-3. Conversa com o assistente: pode fazer perguntas, ajustar a lista e pedir texto para a proposta.
-4. Responde a umas perguntas finais sobre a experiência.
+**Como participar.** Entre no POF, em [endereço do POF], com a sua conta da Universidade de Aveiro. O assistente de
+competências é a única opção disponível: abra-o e siga os passos indicados no ecrã. Tenha à mão os resultados de
+aprendizagem e os conteúdos da microcredencial em inglês, que constam da proposta. Não é necessário conhecer a ESCO.
 
-**Do que precisa:** a proposta da microcredencial à mão. Vai copiar duas partes, só em inglês: os resultados de
-aprendizagem («Learning Outcomes») e os conteúdos («Training Unit Contents»). Não precisa de conhecer a ESCO.
+**Os seus dados.** O acesso é feito com a autenticação da Universidade de Aveiro: a sua palavra-passe nunca passa pelo
+POF nem pelo assistente. A conversa, as suas respostas e a utilização do assistente ficam registadas, associadas a um
+código e não ao seu email. O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa,
+fora da União Europeia. Os registos do estudo são eliminados em [data de eliminação]. Para qualquer questão sobre os seus
+dados: [contacto].
 
-**Não há respostas certas ou erradas.** É o assistente que está a ser avaliado, não a microcredencial nem quem a
-ensina. Se uma sugestão estiver errada, é isso mesmo que preciso de saber.
+A participação é voluntária e pode ser interrompida a qualquer momento. É o assistente que está a ser avaliado, não as
+microcredenciais nem quem as ensina.
 
-**Os seus dados.** O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora
-da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas
-e a forma como usa a ferramenta, até [DATA DE ELIMINAÇÃO]. O seu email não é guardado: apenas um código derivado dele,
-para ligar as suas sessões. Contacto para questões sobre os dados: [CONTACTO].
+Agradeço desde já a vossa colaboração.
 
-**Para participar:** [LIGAÇÃO], de 14 a 20 de dezembro de 2026. Entre com as credenciais da Universidade de Aveiro.
-
-A participação é voluntária e pode parar quando quiser. Se tiver dúvidas, responda a este email.
-
-Obrigado,
-[NOME E CONTACTO]
+Com os melhores cumprimentos,
+[Nome]
+[Cargo]
 
 ### EN
 
-**Subject:** Invitation: 25 minutes to review the ESCO skills of one of your microcredentials
+**Subject:** Invitation: evaluation of the ESCO skills assistant for microcredentials
 
-Hello,
+Dear Professors,
 
-At the University of Aveiro I am studying an assistant that helps choose the ESCO skills (the European
-classification of skills, competences, qualifications and occupations) that describe a microcredential. I would like
-your help to find out whether its suggestions are right. Only the people who teach the microcredential can say.
+As part of the project [project name], the University of Aveiro is evaluating an assistant that suggests the ESCO skills
+(the European classification of skills, competences, qualifications and occupations) of a microcredential. Only the
+people who teach a microcredential can say whether the suggestions are right, so I am writing to invite you to take part
+in this study.
 
-**What I am asking for:** one session of about 25 minutes (an estimate), on a computer, about a microcredential you teach.
+We ask each teacher for a single session of about 25 minutes, with one of their microcredentials, at any time until
+Sunday, 20 December 2026. Please don't leave it to the last day.
 
-1. You write, in your own words, the main skills the microcredential develops: about 5, more if you want.
-2. You review up to 17 suggested skills, one at a time, answering one question about each.
-3. You talk to the assistant: you can ask questions, adjust the list and ask for text for the proposal.
-4. You answer a few closing questions about the experience.
+**How to take part.** Sign in to POF, at [POF address], with your University of Aveiro account. The skills assistant is
+the only option available: open it and follow the steps on the screen. Have the microcredential's learning outcomes and
+contents in English at hand; they are in the proposal. You don't need to know ESCO.
 
-**What you need:** the microcredential's proposal at hand. You will copy two parts, only in English: the learning
-outcomes and the contents (“Training Unit Contents”). You don't need to know ESCO.
+**Your data.** You sign in through the University of Aveiro's own authentication: your password never passes through POF
+or the assistant. The conversation, your answers and your use of the assistant are recorded, linked to a code and not to
+your email. The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the
+European Union. The study's records are deleted on [deletion date]. For any question about your data: [contact].
 
-**There are no right or wrong answers.** The assistant is being evaluated, not the microcredential or the person who
-teaches it. If a suggestion is wrong, that is exactly what I need to know.
+Taking part is voluntary and you can stop at any time. The assistant is being evaluated, not the microcredentials or the
+people who teach them.
 
-**Your data.** The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the
-European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use
-the tool, until [DELETION DATE]. Your email is not stored: only a code derived from it, to link your sessions. Contact
-for questions about your data: [CONTACT].
+Thank you in advance for your help.
 
-**To take part:** [LINK], from 14 to 20 December 2026. Sign in with your University of Aveiro credentials.
-
-Taking part is voluntary and you can stop whenever you like. If you have any questions, reply to this email.
-
-Thank you,
-[NAME AND CONTACT]
+Yours sincerely,
+[Name]
+[Position]
 
 ## 3. Short instructions, per step
 
