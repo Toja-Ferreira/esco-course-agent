@@ -472,3 +472,13 @@ def test_a_missing_answer_and_then_the_thanks_are_brought_into_view(browser, app
     assert in_view(pg, "#form .done h1") and not pg.is_visible("#toast")
     assert pg.locator("#phases li.done").count() == 4 and pg.text_content("#phases p") == ""
     pg.close()
+
+
+def test_the_ratings_can_be_given_with_the_keyboard(browser, app):
+    pg, _ = closing(browser, app)
+    pg.focus("input[name=sus0][value='1']")
+    pg.keyboard.press("ArrowRight")
+    assert pg.evaluate("formValues().sus0") == "2"
+    pg.keyboard.press("Tab")
+    assert pg.evaluate("document.activeElement.name") == "sus1"
+    pg.close()
