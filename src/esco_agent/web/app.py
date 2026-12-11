@@ -809,7 +809,14 @@ class Sessions:
                             "course_name": s["course_name"], **view}}
 
     async def _intake(self, s: dict, text: str) -> dict:
-        r = intake.step(s["stage"], text, s["language"])
+        again, before = s.get("asked_again"), s["sections"]      # again: nothing was suggested the first time
+        if again and intake.nothing_more(text):
+            text = "none"
+        # asked for the contents, some paste the whole page again: read it by its headings
+        page = again and intake.split_page(text) is not None
+        r = intake.step("outcomes" if page else s["stage"], text, s["language"])
+        if page and r["stage"] != "ready":
+            r["stage"] = s["stage"]
         if "name" in r:
             s["course_name"] = r["name"]
         if r.get("outcomes"):
@@ -818,9 +825,9 @@ class Sessions:
             s["sections"]["Contents"] = r["contents"]
         if r.get("sections"):                 # a whole page, split by its headings
             s["sections"] = dict(r["sections"])
-        if s.get("asked_again") and r["stage"] == "ready":       # nothing was suggested the first time
+        if again and r["stage"] == "ready":
             s["asked_again"] = False
-            if not r.get("contents"):
+            if not r.get("contents") and s["sections"] == before:              # nothing new to read
                 s["stage"] = "chat"
                 self._say(s, "assistant", REVIEW_TEXT[s["language"]]["no_contents"])
                 return await self._state(s)

@@ -75,6 +75,18 @@ MESSAGES = {
 NONE_ANSWERS = {"não tenho", "nao tenho", "não tem", "nao tem", "não", "nao", "none", "no",
                 "n/a", "-", "nenhum", "nenhuns", "sem conteúdos", "sem conteudos"}
 
+# the same said in a sentence ("Não tenho outro texto."), for the review design's second request
+_NOTHING_MORE = re.compile(r"\bn[ãa]o (h[áa]|tenho|tem|temos|existe)\b|\bmais nada\b|\b(do|does)(n['’]t| not) have\b"
+                           r"|\bnothing (else|more)\b|\bthere('s| is) no", re.I)
+
+
+def nothing_more(text: str) -> bool:
+    """A short answer, not a pasted section, that says there is no other text."""
+    text = text.strip()
+    return text.lower().strip(" .!\"'") in NONE_ANSWERS or (
+        "\n" not in text and len(text.split()) <= 30 and bool(_NOTHING_MORE.search(text)))
+
+
 _PT = {"de", "que", "para", "os", "das", "dos", "uma", "um", "com", "não", "são", "pelo",
        "pela", "estudantes", "alunos", "aprendizagem", "conteúdos", "ao", "às", "na", "no"}
 _EN = {"the", "and", "of", "to", "students", "will", "be", "with", "for", "is", "are",

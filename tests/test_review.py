@@ -472,3 +472,33 @@ def test_the_time_per_phase_adds_up_and_is_checked(tmp_path, on, monkeypatch):
     old, _ = begin(c)
     assert c.post("/api/time", json={"session": old, "phase": "chat", "seconds": 5}).status_code == 400
     assert "phase_seconds" not in saved(sessions, old)
+
+
+# --- from the technical dry run (11 Dec) --------------------------------------------------------------
+
+@pytest.mark.parametrize("lang, reply", [
+    ("pt", "A página ainda só diz isto, os conteúdos são anunciados no início do semestre. Não tenho outro texto."),
+    ("pt", "Não tem mais nada, nem em inglês."), ("en", "The page doesn't have anything else."), ("en", PAGE)])
+def test_asked_for_the_contents_no_in_a_sentence_or_the_same_page_opens_the_chat(tmp_path, on, lang, reply):
+    c, sessions = client(tmp_path, Nothing())
+    sid, _ = begin(c, lang=lang)
+    r = c.post("/api/message", json={"session": sid, "text": reply}).json()
+    assert r["stage"] == "chat" and len(saved(sessions, sid)["first_turn"]) == 1      # not read again
+
+
+def test_asked_for_the_contents_a_fuller_page_is_read_by_its_headings(tmp_path, on):
+    judge = Nothing()
+    c, sessions = client(tmp_path, judge)
+    sid, _ = begin(c, "Learning outcomes\nTo be announced at the start of the semester.\nContents\nTo be announced at the start of the semester.")
+    judge.n = 5
+    r = c.post("/api/message", json={"session": sid, "text": PAGE}).json()
+    course = saved(sessions, sid)["agent"]["course"]
+    assert r["stage"] == "review" and course["Contents"] == "Nothing more is said about these topics here."
+    assert course["Learning outcomes"] == "\n".join(LINES)
+
+
+def test_portuguese_contents_are_still_asked_for_in_english(tmp_path, on):
+    c, _ = client(tmp_path, Nothing())
+    sid, _ = begin(c, lang="pt")
+    r = c.post("/api/message", json={"session": sid, "text": "Os estudantes aprendem a programar com uma linguagem de alto nível."}).json()
+    assert r["stage"] == "contents" and "inglesa" in r["new"][-1]["content"]
