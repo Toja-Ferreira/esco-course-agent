@@ -485,6 +485,27 @@ def chat_decisions(d: dict) -> list[tuple[int, dict]]:
             if e["type"] in ("accepted", "rejected") and e.get("phase") == "chat" and not e.get("source")]
 
 
+def own_list(sessions: list[dict]) -> dict:
+    """A10. The teacher's own list in the conversation: clicks on "Ask ESCO", and the final-list skills added in the
+    conversation when one of the teacher's last two messages before it was such a click (reported apart in 2.8)."""
+    clicks = {d["_file"]: [u for u in d.get("ui") or [] if u.get("kind") == "ask_expected"] for d in sessions}
+    after = 0
+    for d in sessions:
+        said = [m for m in d.get("chat") or [] if m.get("role") == "user"]
+        final = {s["uri"].rsplit("/", 1)[-1] for s in d["agent"]["skills"]}
+        last = {}                                    # a skill's last decision in the conversation, if it was "keep"
+        for e in d["agent"].get("events", []):
+            if e["type"] in ("accepted", "rejected") and e.get("phase") == "chat":
+                last[e["skill"]] = e
+        for sk, e in last.items():
+            before = [m for m in said if m["t"] <= e["t"]][-2:]
+            after += (e["type"] == "accepted" and sk in final
+                      and any(m.get("from_button") == "ask_expected" for m in before))
+    return {"clicks": sum(map(len, clicks.values())), "sessions with a click": sum(bool(c) for c in clicks.values()),
+            "items asked (distinct)": sum(len({u["number"] for u in c}) for c in clicks.values()),
+            "final-list skills added just after a click": after}
+
+
 def select_review(sessions: list[dict], since, until, releases, team, invited, pilot=frozenset()) -> tuple[list[dict], dict]:
     """A6. Included: the sessions with a completed review, with or without Finish."""
     flow, left = {}, sessions
@@ -706,6 +727,7 @@ def analyse_review(sessions: list[dict], codes: Path | None) -> dict:
         "2.4 text changes": text_changes(done), "2.5 skills from accepted changes": from_changes(done),
         "2.6 page length": page_length(done), "2.7 SUS and statements": sus(done),
         "2.8 expected vs final": {"expected_lines_per_session": spread([len(expected(d)) for d in sessions]), **sheets},
+        "A10 own list in the conversation": own_list(done),
         "2.9 cost and time": cost_time(done),
         "2.10 degraded and failed": {**degraded(sessions),
                                      "v3": dict(Counter(suggested_event(d)["review"]["v3"] for d in sessions)),

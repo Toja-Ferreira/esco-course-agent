@@ -71,7 +71,8 @@ OCCUPATION_URI = "http://data.europa.eu/esco/occupation/"
 
 FAMILIARITY = ("none", "low", "medium", "high")    # "Have you used ESCO before?" -> how well
 UI_EVENTS = {"open": ("skill", "text_change", "occupation", "before_after", "more"),
-             "button": ("occupation_gap",)}   # "Aproximar a UC desta ocupação"
+             "button": ("occupation_gap",       # "Aproximar a UC desta ocupação"
+                        "ask_expected")}        # the review design: "Perguntar à ESCO" on an item of the teacher's own list
 MAX_UI_EVENTS = 3000
 
 
@@ -594,7 +595,12 @@ class Sessions:
             await self._topic_names(s, state)          # the conversation's chips, ready when it opens
             return {**panel({}, s["language"]), "chips": [], "reviewed": True,
                     "review": review_cards(state, s["review"]["answers"], s["language"])}
-        return {**panel(state, s["language"]), **({"reviewed": bool(s.get("review"))} if s.get("design") else {}),
+        # the review design: the teacher's own list from the start screen, and which items they asked about (the
+        # assistant sees an item only in the message a click sends)
+        mine = {"mine": {"items": [ln.strip() for ln in s["expected"].splitlines() if ln.strip()],
+                         "asked": sorted({u["number"] for u in s.get("ui", []) if u["kind"] == "ask_expected"})}
+                } if s.get("design") else {}
+        return {**panel(state, s["language"]), **({"reviewed": bool(s.get("review"))} if s.get("design") else {}), **mine,
                 "chips": suggestions(state, s["language"], self._asked(s),
                                      await self._topic_names(s, state))}
 

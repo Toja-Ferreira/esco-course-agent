@@ -263,6 +263,14 @@
   .skill .actions a { margin-left: auto; font-size: 13px; }
   .skill.rejected .label { font-weight: 500; }
   details.removed-group > summary { cursor: pointer; color: var(--grey-3); font-size: 14px; margin-top: 16px; }
+  /* the review design: the teacher's own list, above the skill list */
+  details.mine { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+  details.mine > summary { cursor: pointer; font-weight: 600; }
+  details.mine .hint { margin: 6px 0 8px; }
+  details.mine ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+  details.mine li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  details.mine li span { overflow-wrap: anywhere; }
+  details.mine li button { flex: none; }
   .change .st { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
                 background: var(--bg); color: var(--grey-2); border: 1px solid var(--line); }
   .change.st-accepted .st { background: var(--lime); color: var(--black); border-color: var(--lime); }
@@ -752,6 +760,8 @@ const T = {
     emptyBefore: "Ainda vazia. As competências aparecem depois de colar o texto em inglês.",
     emptyChat: "Ainda vazia. Indique na conversa um tema que a microcredencial ensina.",
     reviewOrder: "Cada competência mantém o seu número até ao fim da sessão. Primeiro as específicas, depois as transversais.",
+    mine: "A sua lista", mineHint: "As competências que escreveu no início. O assistente só vê as que perguntar.",
+    askEsco: "Perguntar à ESCO", asked: "Perguntado", askMine: x => `A ESCO tem uma competência para "${x}"?`,
     addedLater: "Acrescentadas na conversa", notShownByYou: "respondeu que o texto não a mostra",
     quotedInReview: "Respondeu que a microcredencial ensina esta competência, mas que o texto não a mostra. Frases citadas na revisão:",
     flaggedQuote: q => `⚠ Atenção: esta citação não foi encontrada no texto da microcredencial nem nos resultados da ESCO: «${q}». Confirme antes de usar.`,
@@ -881,6 +891,8 @@ const T = {
     emptyBefore: "Empty so far. The skills appear after you paste the text in English.",
     emptyChat: "Empty so far. In the conversation, name a topic the microcredential teaches.",
     reviewOrder: "Each skill keeps its number until the end of the session. Specific skills first, then transversal ones.",
+    mine: "Your list", mineHint: "The skills you wrote at the start. The assistant only sees those you ask about.",
+    askEsco: "Ask ESCO", asked: "Asked", askMine: x => `Does ESCO have a skill for "${x}"?`,
     addedLater: "Added in the conversation", notShownByYou: "you answered that the text doesn't show it",
     quotedInReview: "You answered that the microcredential teaches this skill but the text doesn't show it. Sentences quoted in the review:",
     flaggedQuote: q => `⚠ Note: this quote wasn't found in the microcredential's text or the ESCO results: “${q}”. Check it before relying on it.`,
@@ -1210,6 +1222,15 @@ $("start").addEventListener("click", async () => {
 // Which cards the teacher opens (definition, evidence, a text change) before deciding.
 // Recorded in the session file; nothing changes on the page.
 $("panel").addEventListener("click", e => {
+  const ask = e.target.closest("button[data-ask]");
+  if (ask) {
+    if (busy) { toast(t().stillReplying); return; }
+    const n = +ask.dataset.ask, item = panelState.mine.items[n - 1];
+    api("api/ui", { session, event: "button", kind: "ask_expected", number: n }).catch(() => {});
+    panelState.mine.asked = [...panelState.mine.asked, n]; renderPanel();
+    useText({ key: "ask_expected", text: t().askMine(item) }, true);
+    return;
+  }
   const summary = e.target.closest("summary");
   if (!summary || !session) return;
   const d = summary.parentElement;
@@ -1657,7 +1678,7 @@ function occCard(o, open) {
     </div></details>`;
 }
 // what was on the panel last time, to find what is new
-let lastStatus = {}, lastChanges = {}, lastOcc = "";
+let lastStatus = {}, lastChanges = {}, lastOcc = "", mineOpen = true;
 function renderPanel() {
   const p = $("panel"); if (!p) return;
   const openSkills = new Set([...p.querySelectorAll("details.skill[open]")].map(d => d.dataset.n));
@@ -1684,7 +1705,16 @@ function renderPanel() {
       ? `<p class="subhead" title="${esc(t().transversalHint)}">${t().transversal} <span>· ${esc(t().transversalHint)}</span></p>` + generic.map(card).join("")
       : "") + `</div>`;
   };
-  let h = `<h2>${t().list} <span class="count">${acc.length}</span></h2>`;
+  // the review design: the teacher's own list, open until they close it; a click asks about one item in the chat
+  const mine = phased() && stage === "chat" ? panelState.mine?.items || [] : [];
+  const mineDetails = p.querySelector("details.mine");
+  if (mineDetails) mineOpen = mineDetails.open;
+  let h = !mine.length ? "" : `<details class="mine" ${mineOpen ? "open" : ""}><summary>${esc(t().mine)} (${mine.length})</summary>
+    <p class="hint">${esc(t().mineHint)}</p><ol>${mine.map((x, i) => {
+      const done = (panelState.mine.asked || []).includes(i + 1);
+      return `<li><span>${esc(x)}</span><button class="btn small outline" data-ask="${i + 1}" ${done ? "disabled" : ""}>${
+        esc(done ? t().asked : t().askEsco)}</button></li>`; }).join("")}</ol></details>`;
+  h += `<h2>${t().list} <span class="count">${acc.length}</span></h2>`;
   if (panelState.skills.length) h += `<p class="hint">${esc(t().readDefinition)}</p>` +
     `<p class="hint pageorder">${esc(phased() ? t().reviewOrder : t().pageOrder)}</p>`;
   // after a review the numbers run 1, 2, 3...: what is added later comes below, with its own number

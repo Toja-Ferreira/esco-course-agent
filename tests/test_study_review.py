@@ -233,3 +233,20 @@ def test_pilot_sessions_never_count(tmp_path, on):  # noqa: F811
     d = run(tmp_path, "pilot", ["no"] * 16, "antonio")
     left, flow = sa.select_review([d], None, None, ("r1",), set(), {"antonio"}, {"antonio"})     # even if also invited
     assert left == [] and flow["3a pilot"] == ["pilot"]
+
+
+def test_clicks_on_the_teachers_own_list_are_counted_apart():
+    T = lambda s: f"2026-12-15T10:00:{s:02d}+00:00"  # noqa: E731
+    clicked = {"_file": "a", "ui": [{"kind": "ask_expected", "number": 2}, {"kind": "ask_expected", "number": 2},
+                                    {"kind": "skill", "number": 1}],
+               "chat": [{"role": "user", "t": T(1), "from_button": "ask_expected"}, {"role": "assistant", "t": T(2)},
+                        {"role": "user", "t": T(3)}],
+               "agent": {"skills": [{"uri": "e/s1"}, {"uri": "e/s3"}],
+                         "events": [{"type": "accepted", "skill": "s1", "phase": "chat", "t": T(4)},   # "yes" after the reply
+                                    {"type": "accepted", "skill": "s2", "phase": "chat", "t": T(4)},   # then removed
+                                    {"type": "rejected", "skill": "s2", "phase": "chat", "t": T(5)},
+                                    {"type": "accepted", "skill": "s3", "phase": "review", "t": T(0)}]}}
+    typed = {"_file": "b", "chat": [{"role": "user", "t": T(1), "from_button": "ask_expected"}] + [{"role": "user", "t": T(i)} for i in (2, 3)],
+             "agent": {"skills": [{"uri": "e/s1"}], "events": [{"type": "accepted", "skill": "s1", "phase": "chat", "t": T(4)}]}}
+    assert sa.own_list([clicked, typed]) == {"clicks": 2, "sessions with a click": 1, "items asked (distinct)": 1,
+                                             "final-list skills added just after a click": 1}

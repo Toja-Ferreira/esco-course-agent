@@ -699,3 +699,19 @@ def test_no_closing_answer_is_chosen_without_a_click_and_pointing_does_not_look_
     assert pg.locator(".q.missing").count() > 0
     assert record(sessions)["answers"] is None
     pg.close()
+
+
+def test_the_teachers_own_list_comes_back_in_the_conversation_and_asks_one_item_per_click(browser, app):
+    url, sessions, _ = app(0, AIMessage("Sim."))
+    pg = to_the_conversation(browser, url)
+    assert pg.is_visible("#panel details.mine[open]") and "practise topics" in pg.text_content("#panel details.mine")
+    assert not record(sessions).get("ui")                                    # nothing asked: the assistant saw nothing
+    pg.click('#panel button[data-ask="1"]')
+    pg.wait_for_function("!busy && document.querySelector('#chat').textContent.includes('Sim.')")
+    said = [m for m in record(sessions)["chat"] if m["role"] == "user"][-1]
+    assert said["content"] == 'A ESCO tem uma competência para "practise topics"?' and said["from_button"] == "ask_expected"
+    assert [(u["event"], u["kind"], u["number"]) for u in record(sessions)["ui"]] == [("button", "ask_expected", 1)]
+    pg.reload()
+    pg.wait_for_selector("#panel details.mine")
+    assert pg.is_disabled('#panel button[data-ask="1"]') and pg.text_content('#panel button[data-ask="1"]') == "Perguntado"
+    pg.close()

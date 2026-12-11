@@ -361,7 +361,7 @@ line is always shown (stored under a code, not the email); the full note is one 
 and is in the invitation.
 - **Who processes it.** The microcredential's name and text and the conversation are sent to DeepSeek, a third party outside the
   European Union, which runs the language model. The expected skills, the review's answers and the questionnaire
-  are not sent as such; the assistant is told which skills are on the list, and which are not, as that is
+  are not sent as such (an expected skill is sent only if the teacher clicks "Ask ESCO" on it, as a chat message; A10); the assistant is told which skills are on the list, and which are not, as that is
   needed for the conversation.
 - **What the study stores,** one file per session: the microcredential's name and text, the expected skills, the
   review's answers and times, the conversation, the list and its changes, what was opened on the screen, the
@@ -417,6 +417,7 @@ about the review or its time. It doesn't count in the study. The dry run was the
 | 11 Dec | The start screen says the page's text must be in English and the conversation can be in Portuguese or English | pilot 1 |
 | 11 Dec | Expected skills: the assistant doesn't see the list; it is only used afterwards, for comparison | pilot 1 |
 | 11 Dec | Expected skills: "list the main skills, about 5; more if you want", instead of at most 5. Still 3 empty fields and a button to add more. The session takes about 25 minutes with about 5 skills, up to about 35 with a dozen (an estimate) | pilot 1: the teacher listed 13 |
+| 11 Dec | In the conversation, the teacher's own list comes back, with "Ask ESCO" on each item (A10) | pilot 1: the teacher wrote the list and never saw it again |
 | 11 Dec | Closing questions: "I didn't use it" for the evidence statement, what POF is, all comments marked optional, gender-neutral Portuguese | dry run |
 | 11 Dec | Closing questions: the thank-you screen and missing answers are brought into view, ratings work with the keyboard, a reload keeps the answers | dry run |
 | 11 Dec | A page with no suggestions: "there is no other text" is accepted in a sentence; step 2 is not ticked; the empty list says what to do | dry run |
@@ -445,3 +446,23 @@ None of the changes above touches the review question, the cap, the order of the
 | 11 Dec | "Finish" pressed during a reply says so and opens when the reply ends; a button's message no longer wipes what the teacher was writing; an answered question is no longer red | dry run |
 
 The answers' codes, the cap, the order of the suggestions and the measures stay the same.
+
+#### A10. The teacher's own list in the conversation
+
+**Draft, decided by the author on 11 Dec 2026, before the first invitation.**
+
+- **What changed.** In the conversation (phase 3) the list the teacher wrote on the start screen is shown again, read-only,
+  above the skill list ("A sua lista" / "Your list"). Each item has a button, "Perguntar à ESCO" / "Ask ESCO", that sends a
+  normal chat message: «A ESCO tem uma competência para "…"?» / «Does ESCO have a skill for "…"?». The item is then marked
+  as asked. The assistant sees an item only if the teacher clicks it or writes it, so the start screen's "the assistant
+  doesn't see this list" stays true. Each click is saved in the session file (`ui`: kind `ask_expected`, the item's
+  number, the time); the message carries `from_button: ask_expected`.
+- **Why.** Pilot 1: the teacher wrote the list and never saw it again, and felt it was wasted effort.
+- **What it can and can't change.** The review (phase 2, the primary measure, A5) comes before it and is untouched. The
+  first-turn suggestions are fixed before it. It can raise the coverage of expected lines (2.8) through skills added in
+  the conversation, and the share of sessions that used the conversation (A5).
+- **How the analysis treats it.** Reported apart (`A10 own list in the conversation`): clicks, sessions with a click,
+  items asked, and **final-list skills added just after a click** (their last decision in the conversation is "keep",
+  and one of the teacher's last two messages before it was a click). 2.8's coverage is reported both ways: by the
+  first-turn suggestions (unaffected) and over the final list, with the skills added after a click given apart. A click is
+  the teacher asking: its decisions count, as buttons do (A5).

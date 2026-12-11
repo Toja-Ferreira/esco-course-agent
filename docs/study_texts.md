@@ -135,6 +135,16 @@ The time and the English-only pasting are in the invitation and the first step; 
 | Only Portuguese | Este texto está em português. Cole **os resultados de aprendizagem** em inglês: estão em «Objetivos de Aprendizagem / Learning Outcomes», a seguir à versão portuguesa. | This text is in Portuguese. I need **the learning outcomes** in English: they are under “Objetivos de Aprendizagem / Learning Outcomes”, after the Portuguese version. |
 | No learning outcomes in English | Sem os resultados de aprendizagem em inglês não consigo procurar competências. Se a proposta só os tem em português, cole aqui uma tradução para inglês. | I can't look for skills without the learning outcomes in English. If the proposal has them only in Portuguese, paste an English translation here. |
 
+**Your list, in the conversation** (right-hand panel, above the skill list).
+
+| Where | PT | EN |
+|---|---|---|
+| Title | A sua lista (5) | Your list (5) |
+| Under it | As competências que escreveu no início. O assistente só vê as que perguntar. | The skills you wrote at the start. The assistant only sees those you ask about. |
+| Button | Perguntar à ESCO | Ask ESCO |
+| After the click | Perguntado | Asked |
+| The message it sends | A ESCO tem uma competência para "…"? | Does ESCO have a skill for "…"? |
+
 ## 4. The review screen
 
 | Where | PT | EN |
