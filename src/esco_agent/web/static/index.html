@@ -1154,6 +1154,11 @@ async function showReview(notSure) {
   $("finish").style.display = "none"; $("help").style.display = "none";
   document.body.classList.remove("chatting"); stage = "finished"; renderPhases();
   renderReview(r);
+  if (!phased()) return;
+  // the closing answers are sent all together: until then this tab keeps them, for a reload
+  const draft = "esco-closing-" + session;
+  try { restoreValues(JSON.parse(sessionStorage.getItem(draft) || "{}")); } catch (e) { /* storage blocked */ }
+  $("form").oninput = () => { try { sessionStorage.setItem(draft, JSON.stringify(formValues())); } catch (e) { /* storage blocked */ } };
 }
 async function tryResume() {
   const sid = remembered(); if (!sid) return false;
@@ -1876,6 +1881,7 @@ async function submitAnswers(q) {
   try {
     await api("api/answers", body);
     submitted = true; renderPhases(); remember(null);
+    try { sessionStorage.removeItem("esco-closing-" + session); } catch (e) { /* storage blocked */ }
     $("form").innerHTML = `<div class="done"><h1>${t().thanks}</h1><p class="lead">${t().thanksLead}</p>
       <div class="pre result" id="result"></div>
       <button class="btn" id="copy">${t().copy}</button></div>`;

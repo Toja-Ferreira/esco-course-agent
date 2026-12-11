@@ -482,3 +482,17 @@ def test_the_ratings_can_be_given_with_the_keyboard(browser, app):
     pg.keyboard.press("Tab")
     assert pg.evaluate("document.activeElement.name") == "sus1"
     pg.close()
+
+
+def test_a_reload_keeps_the_closing_answers_until_they_are_sent(browser, app):
+    pg, sessions = closing(browser, app)
+    pg.evaluate("document.querySelector('input[name=sus0][value=\"3\"]').click()")
+    pg.fill("#form textarea >> nth=0", "A comment.")
+    pg.reload()
+    pg.wait_for_selector("#s3.on")
+    assert pg.evaluate("formValues().sus0") == "3" and pg.input_value("#form textarea >> nth=0") == "A comment."
+    pg.evaluate(RATE)
+    pg.click("#submit")
+    pg.wait_for_selector("#form .done")
+    assert pg.evaluate("Object.keys(sessionStorage).length") == 0 and "A comment." in str(record(sessions)["answers"])
+    pg.close()
