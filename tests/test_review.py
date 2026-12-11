@@ -715,3 +715,53 @@ def test_the_assistants_instructions_say_microcredential_and_proposal():
     assert study_words("not yet on the page") == "not yet on the page"                 # the first design's words stay
     assert PAGE_CHANGED.search("O texto já está na proposta") and PAGE_CHANGED.search("It is now in the proposal")
     assert STILL_TO_APPLY.search("por aplicar na proposta") and STILL_TO_APPLY.search("not yet in the proposal")
+
+
+def test_removing_a_skill_closes_its_undecided_text_change(tmp_path, on, monkeypatch):
+    """By the button or in the conversation; it opens again if the skill comes back. Never an accepted one."""
+    c, sessions, sid = drafting(tmp_path, monkeypatch, ["Content tools"] * 2, [True, True, True, True],
+                                call("find_skills", topic="topic"), AIMessage("Found."),
+                                call("update_skill_list", add_not_in_text=["topic 1"]), AIMessage("Added."),
+                                call("suggest_text_change", skill="topic 1", mode="show"), AIMessage("Here."),
+                                call("update_skill_list", reject=[1], reject_reason="not_taught"), AIMessage("Removed."),
+                                call("update_skill_list", accept=[1]), AIMessage("Back."),
+                                call("decide_text_change", change=1, decision="accept"), AIMessage("Accepted."))
+    status = lambda r: [x["status"] for x in r["text_changes"]]  # noqa: E731
+    button = lambda **kw: c.post("/api/skill", json={"session": sid, "number": 1, **kw}).json()  # noqa: E731
+    say(c, sid), say(c, sid)
+    assert status(say(c, sid)) == ["proposed"]
+    assert status(button(action="reject", reason="not_taught")) == ["rejected"]
+    assert status(button(action="accept")) == ["proposed"]
+    assert status(say(c, sid)) == ["rejected"]
+    (change,) = saved(sessions, sid)["agent"]["text_changes"]
+    assert change["closed_with_skill"] == "proposed"                  # the analysis: not a decision on the text
+    told = json.loads([m for m in saved(sessions, sid)["agent"]["transcript"] if m["role"] == "tool"][-1]["content"])
+    assert told["text_changes_now"] == [{"change": 1, "status": "rejected"}]
+    assert status(say(c, sid)) == ["proposed"]
+    assert status(say(c, sid)) == ["accepted"]
+    assert status(button(action="reject", reason="not_taught")) == ["accepted"]
+    types = [e["type"] for e in saved(sessions, sid)["agent"]["events"] if e["type"].startswith("text_change_")]
+    assert [t for t in types if t != "text_change_recheck"] == [
+        "text_change_proposed"] + ["text_change_closed", "text_change_reopened"] * 2 + ["text_change_accepted"]
+
+
+def test_a_skill_left_undecided_in_the_conversation_is_in_the_list(tmp_path, on, monkeypatch):
+    c, sessions, sid = drafting(tmp_path, monkeypatch, [], [], call("find_skills", topic="topic"), AIMessage("Found."),
+                                call("update_skill_list", add_not_in_text=["topic 1"], add_undecided=["topic 2"]),
+                                AIMessage("Topic 2 stays undecided."))
+    say(c, sid)
+    r = say(c, sid)
+    assert [(s["number"], s["label"], s["status"]) for s in r["skills"]] == [
+        (1, "topic 1", "accepted"), (2, "topic 2", "pending")]
+    assert not r["skills"][1].get("more") and not r["skills"][1].get("answer")      # so Finish asks about it
+    assert [s["label"] for s in saved(sessions, sid)["agent"]["undecided"]] == ["topic 2"]
+
+
+def test_the_undecided_option_is_only_in_the_review_design(on, monkeypatch):
+    agent = Agent()
+    bound = []
+    monkeypatch.setattr(agent, "bind_tools", lambda tools: bound.append(json.dumps(tools)) or agent)
+    build_assistant(FAKE_ESCO, agent, BigJudge(), InMemorySaver())
+    monkeypatch.delenv("REVIEW_DESIGN")
+    build_assistant(FAKE_ESCO, agent, BigJudge(), InMemorySaver())
+    assert "add_undecided" in bound[0] and bound[1] == json.dumps(assistant_module.TOOLS)

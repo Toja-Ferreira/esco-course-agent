@@ -51,7 +51,7 @@ from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
 from esco_agent import linker_use, llm_calls, names, review, tracing, usage
-from esco_agent.assistant import MAX_NOTE, insert_text, place_by_number, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
+from esco_agent.assistant import MAX_NOTE, insert_text, place_by_number, settle_changes, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
 from esco_agent.grounding import check_reply
 from esco_agent.suggest import course_text
 from esco_core import linker_settings
@@ -1144,9 +1144,12 @@ class Sessions:
                 skill["status"] = status
             skill["reject_reason"] = reason
             skill["reject_note"] = note
+            changes = [dict(c) for c in state.get("text_changes") or []]
+            if s.get("design"):
+                events += settle_changes(changes, skill)
             # as_node="first_turn": a node that leads to END, so the next chat
             # message starts a normal turn.
-            await graph.aupdate_state(self._config(s), {"known": known, "events": events},
+            await graph.aupdate_state(self._config(s), {"known": known, "text_changes": changes, "events": events},
                                       as_node="first_turn")
             word = {("pt", "accepted"): "mantida", ("pt", "rejected"): "removida",
                     ("en", "accepted"): "kept", ("en", "rejected"): "removed"}[(s["language"], status)]

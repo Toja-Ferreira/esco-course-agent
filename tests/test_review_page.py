@@ -587,3 +587,74 @@ def test_the_warning_says_which_quote(browser, app):
     flags = pg.locator("#chat .flag").all_text_contents()
     assert "«a made up <b>quote</b>»" in flags[0] and "«número 99»" in flags[1]
     pg.close()
+
+
+def to_the_conversation(browser, url, lang="pt"):
+    pg = open_page(browser, url, lang)
+    pg.wait_for_function("document.querySelector('#chat').textContent.includes('não há nada para rever') && !busy")
+    pg.fill("#box", "não tem")
+    pg.click("#send")
+    pg.wait_for_function("stage === 'chat' && !busy")
+    return pg
+
+
+def test_finish_pressed_during_a_reply_says_so_and_opens_after_it(browser, app):
+    url, _, _ = app(0, AIMessage("Claro."))
+    pg = to_the_conversation(browser, url)
+    held = []
+    pg.route("**/api/message/stream", lambda r: held.append(r))
+    pg.fill("#box", "olá")
+    pg.click("#send")
+    pg.wait_for_function("busy")
+    pg.click("#finish")
+    assert "ainda está a responder" in pg.text_content("#toast")
+    assert not pg.evaluate("document.querySelector('#overlay').classList.contains('on')")
+    pg.wait_for_timeout(100)
+    held[0].continue_()
+    pg.wait_for_selector("#overlay.on #d-go")
+    assert "Claro." in pg.text_content("#chat")
+    pg.close()
+
+
+def test_a_button_never_wipes_the_teachers_draft(browser, app):
+    url, sessions, _ = app(0, AIMessage("Um."), AIMessage("Dois."))
+    pg = to_the_conversation(browser, url)
+    use = lambda **kw: pg.evaluate("([m, s]) => useText(m, s)", [{k: v for k, v in kw.items() if k != "sends"}, kw.get("sends", False)])  # noqa: E731
+    pg.fill("#box", "a minha mensagem")
+    use(key="show_text", text="Sugira texto.", sends=True)
+    assert pg.input_value("#box") == "a minha mensagem"
+    pg.wait_for_function("!busy")
+    assert pg.input_value("#box") == "a minha mensagem"
+    sent = [m for m in record(sessions)["chat"] if m["role"] == "user"][-1]
+    assert (sent["content"], sent["from_button"]) == ("Sugira texto.", "show_text")
+    use(key="search", text="Há algo sobre ")                              # a text to complete comes after the draft
+    assert pg.input_value("#box") == "a minha mensagem\nHá algo sobre "
+    pg.fill("#box", "")
+    use(key="search", text="Há algo sobre ")
+    use(key="rewrite", text="Quero reescrever: ")                         # an untouched text to complete is replaced
+    assert pg.input_value("#box") == "Quero reescrever: "
+    # a message that failed comes back, before what was written meanwhile
+    held = []
+    pg.route("**/api/message/stream", lambda r: held.append(r))
+    pg.fill("#box", "primeira")
+    pg.click("#send")
+    pg.fill("#box", "segunda")
+    pg.wait_for_timeout(100)
+    held[0].abort()
+    pg.wait_for_function("!busy")
+    assert pg.input_value("#box") == "primeira\nsegunda"
+    pg.close()
+
+
+def test_an_answered_question_is_no_longer_red(browser, app):
+    url, _, _ = app(0)
+    pg = to_the_conversation(browser, url)
+    pg.click("#finish")
+    pg.click("#d-go")
+    pg.wait_for_selector("#s3.on")
+    pg.click("#submit")
+    red = pg.locator(".q.missing").count()
+    assert red > 10
+    pg.locator('[data-q="sus0"] label').first.click()
+    assert pg.locator(".q.missing").count() == red - 1 and pg.locator('[data-q="sus0"].missing').count() == 0
+    pg.close()

@@ -743,6 +743,8 @@ const T = {
     flaggedQuote: q => `⚠ Atenção: esta citação não foi encontrada no texto da microcredencial nem nos resultados da ESCO: «${q}». Confirme antes de usar.`,
     flaggedNumber: q => `⚠ Atenção: a resposta refere «${q}», que não existe na lista de competências.`,
     nothingToReview: "não havia nada para rever",
+    finishWaits: "O assistente ainda está a responder. A janela para terminar abre assim que a resposta acabar.",
+    stillReplying: "O assistente ainda está a responder. Espere pela resposta e carregue outra vez.",
     undecidedChanges: n => n === 1 ? "Há uma alteração de texto por decidir. Se terminar agora, não é aplicada. Para a aceitar ou rejeitar, carregue em Voltar."
       : `Há ${n} alterações de texto por decidir. Se terminar agora, não são aplicadas. Para as aceitar ou rejeitar, carregue em Voltar.`,
     toFillIn: "[por preencher]",
@@ -870,6 +872,8 @@ const T = {
     flaggedQuote: q => `⚠ Note: this quote wasn't found in the microcredential's text or the ESCO results: “${q}”. Check it before relying on it.`,
     flaggedNumber: q => `⚠ Note: the reply mentions “${q}”, which is not on the skill list.`,
     nothingToReview: "there was nothing to review",
+    finishWaits: "The assistant is still replying. The window to finish opens as soon as the reply ends.",
+    stillReplying: "The assistant is still replying. Wait for the reply and press again.",
     undecidedChanges: n => n === 1 ? "One text change is still undecided. If you finish now, it is not applied. To accept or reject it, press Back."
       : `${n} text changes are still undecided. If you finish now, they are not applied. To accept or reject them, press Back.`,
     toFillIn: "[to fill in]",
@@ -1471,12 +1475,21 @@ function renderChips() {
     const b = document.createElement("button"); b.className = "chip";
     b.textContent = c.send ? c.text : c.text.trimEnd() + "…";
     b.onclick = () => {
-      chip = { key: c.key, text: c.text, topic: c.topic };
-      $("box").value = c.text; autosize();
-      if (c.send) send(); else $("box").focus();
+      useText({ key: c.key, text: c.text, topic: c.topic }, c.send);
     };
     box.appendChild(b);
   }
+}
+// A button's message, sent or put in the box. What the teacher was writing is never lost (review design):
+// it stays in the box after a sent message, and comes before a text to complete.
+function useText(from, sends) {
+  const box = $("box"), draft = phased() && !(chip && box.value.trim() === chip.text.trim()) ? box.value.trimEnd() : "";
+  if (phased() && sends && busy) { toast(t().stillReplying); return; }
+  chip = from.key ? from : null;
+  if (sends) {
+    box.value = from.text; send();
+    if (draft) { box.value = draft; autosize(); }
+  } else { box.value = draft ? `${draft}\n${from.text}` : from.text; autosize(); box.focus(); }
 }
 function autosize() { const b = $("box"); b.style.height = "auto"; b.style.height = Math.min(b.scrollHeight, 200) + "px"; }
 $("box").addEventListener("input", autosize);
@@ -1502,8 +1515,13 @@ async function send() {
     if (stage === "review") showCards();
     else if (phased()) showChat();                  // "Finish" appears with the conversation
     if (r.course_name) $("course-name").textContent = r.course_name;
-  } catch (e) { typing(false); toast(e.message); $("box").value = text; }
-  busy = false; $("send").disabled = false; $("box").focus();
+  } catch (e) {
+    typing(false); toast(e.message);
+    const later = phased() ? $("box").value.trim() : "";       // written while waiting
+    $("box").value = !later ? text : fromButton ? later : `${text}\n${later}`;
+    autosize();
+  }
+  $("send").disabled = false; $("box").focus(); idle();
 }
 
 // a skill whose evidence is an accepted text change, not yet on the page
@@ -1774,14 +1792,11 @@ $("panel").addEventListener("click", async e => {
   if (b.dataset.act === "occ-gap") {               // the gap check, as a message; logged as a button
     authFetch("api/ui", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
       body: JSON.stringify({ session, event: "button", kind: "occupation_gap", number: +b.dataset.o }) }).catch(() => {});
-    chip = { key: "occupation_gap", text: b.dataset.msg };
-    $("box").value = b.dataset.msg; send();
+    useText({ key: "occupation_gap", text: b.dataset.msg }, true);
     return;
   }
   if (b.dataset.act === "change-msg") {
-    chip = { key: b.dataset.key, text: b.dataset.msg };
-    $("box").value = b.dataset.msg; autosize();
-    if (b.dataset.send) send(); else $("box").focus();
+    useText({ key: b.dataset.key, text: b.dataset.msg }, b.dataset.send);
     return;
   }
   if (b.dataset.act === "reject-ask") {           // removing needs a reason: ask in place
@@ -1816,7 +1831,7 @@ $("panel").addEventListener("click", async e => {
                                            ? { note: b.closest(".actions").querySelector(".note").value } : {}) });
     r.new.forEach(addMessage); panelState = r; renderPanel(); renderChips();
   } catch (err) { toast(err.message); }
-  busy = false;
+  idle();
 });
 
 // --- 3. closing questions ---
@@ -1836,12 +1851,19 @@ $("help").addEventListener("click", () => {
     ${stage === "chat" ? `<h3>${s.helpAsk}</h3><div class="asks">${s.helpAsks.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : ""}
     <div class="foot"><button class="btn small" id="d-cancel">${s.close}</button></div>`;
   d.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
-    closeDialog(); $("box").value = b.dataset.q; autosize(); $("box").focus(); });
+    closeDialog(); useText({ text: b.dataset.q }); });
   $("d-cancel").onclick = closeDialog;
   $("overlay").classList.add("on");
 });
-$("finish").addEventListener("click", () => {
-  if (busy) return;
+// Finish pressed while the assistant works (review design): say so, and open the box when it is done
+let finishAsked = false;
+function idle() {
+  busy = false;
+  if (finishAsked) { finishAsked = false; if (stage === "chat") openFinish(); }
+}
+$("finish").addEventListener("click", openFinish);
+function openFinish() {
+  if (busy) { if (phased()) { finishAsked = true; toast(t().finishWaits); } return; }
   // the review design: not the ones already answered there, nor the ones under "More suggestions"
   const pending = panelState.skills.filter(s => s.status === "pending" && !s.more && !s.answer);
   const unsure = panelState.skills.filter(s => s.status === "pending" && s.answer === "not_sure");
@@ -1881,7 +1903,7 @@ $("finish").addEventListener("click", () => {
     $("d-go").onclick = () => finishSession(choice, unsure.map(k => k.number));
   }
   draw(); $("overlay").classList.add("on");
-});
+}
 async function finishSession(choice, notSure) {
   busy = true;
   try {
@@ -1953,6 +1975,7 @@ function resultText() {
     out += `\n\n${s.resultSections}\n` + after.map(([sec, text]) => `\n[${sec}]\n${text}`).join("\n");
   return out.trim();
 }
+$("form").addEventListener("change", e => { if (phased()) e.target.closest(".q.missing")?.classList.remove("missing"); });
 async function submitAnswers(q) {
   const val = n => { const x = document.querySelector(`input[name="${n}"]:checked`); return x ? (x.value === "na" ? "na" : Number(x.value)) : null; };
   let missing = false;

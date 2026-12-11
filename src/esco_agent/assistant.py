@@ -53,6 +53,7 @@ Every session is saved under results/sessions/ after each turn.
 from __future__ import annotations
 
 import asyncio
+import copy
 import json
 import logging
 import re
@@ -298,7 +299,36 @@ ALSO:
 Then use mode "show", and never call the text a change to the microcredential or something new.
 - A skill the teacher answered "only partly" or "no" to was never on the list: say it is "not on the \
 list", never that it was removed.
-- The skill numbers are fixed: use the ones in CURRENT STATE."""
+- The skill numbers are fixed: use the ones in CURRENT STATE.
+- A skill the teacher wants to leave undecided, from a 'not_in_course_text' result, must be recorded: call \
+update_skill_list with add_undecided in the same turn. Saying that it stays undecided records nothing."""
+
+
+def study_tools() -> list[dict]:
+    """The tools of the review design: an offered skill can also be kept as undecided, so that the teacher sees
+    it in the list and is asked about it at Finish (dry run of 11 Dec: the reply said so, the list didn't)."""
+    tools = copy.deepcopy(TOOLS)
+    tools[0]["function"]["parameters"]["properties"]["add_undecided"] = {
+        "type": "array", "items": {"type": "string"},
+        "description": "Exact names of skills from a 'not_in_course_text' result that the teacher has not decided "
+                       "on yet: they are shown as suggested, undecided, and not put on the list."}
+    return tools
+
+
+def settle_changes(changes: list[dict], skill: dict) -> list[dict]:
+    """Review design: a removed skill's undecided text changes are closed with it, and open again if the skill
+    comes back. Returns the events. An accepted change stays: the teacher decided it."""
+    events = []
+    for n, c in enumerate(changes, 1):
+        if c["skill_id"] != skill["id"]:
+            continue
+        if skill["status"] == "rejected" and c["status"] in ("proposed", "failed"):
+            c["closed_with_skill"], c["status"] = c["status"], "rejected"
+            events.append({"t": _now(), "type": "text_change_closed", "change": n, "skill": c["skill_id"]})
+        elif skill["status"] == "accepted" and c.get("closed_with_skill"):
+            c["status"] = c.pop("closed_with_skill")
+            events.append({"t": _now(), "type": "text_change_reopened", "change": n, "skill": c["skill_id"]})
+    return events
 REVIEW_ANSWERS = {"partly": "only partly", "no": "no", "not_sure": "not sure",
                   "yes_shown": "yes, but not wanted on the list", "yes_not_shown": "yes, but not wanted on the list"}
 
@@ -720,7 +750,7 @@ def export(state: dict) -> dict:
 def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
     """llm: chat model for the conversation. judge_llm: chat model bound to JSON
     output, for the query and judge steps."""
-    llm_with_tools = llm.bind_tools(TOOLS)
+    llm_with_tools = llm.bind_tools(study_tools() if review.enabled() else TOOLS)
 
     async def first_turn(state: AssistantState):
         sections = state["sections"]
@@ -840,7 +870,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         return wanted in (x["label"].casefold(), nm(w, x).casefold())
 
     def update_skill_list(w, accept=None, reject=None, add_not_in_text=None,
-                          reject_reason=None, reject_note=None):
+                          reject_reason=None, reject_note=None, add_undecided=None):
         known, offered = w["known"], w["offered"]
         if reject and reject_reason not in REJECT_REASONS:
             raise ToolProblem("reject needs reject_reason (not_in_text, not_taught, "
@@ -850,6 +880,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             raise ToolProblem("reject_reason other needs reject_note, the teacher's reason in a "
                               "few words; if they haven't said it, ask them")
         accept, reject, add_names = list(accept or []), list(reject or []), list(add_not_in_text or [])
+        undecided = list(add_undecided or []) if review.enabled() else []
         bad = [n for n in accept + reject
                if not isinstance(n, int) or not 1 <= n <= len(known)]
         if bad:
@@ -859,7 +890,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             raise ToolProblem(f"numbers {both} are in both accept and reject")
         by_name = {**{s["label"].casefold(): i for i, s in offered.items()},
                    **{nm(w, s).casefold(): i for i, s in offered.items()}}
-        unknown = [x for x in add_names if not isinstance(x, str) or x.strip().casefold() not in by_name]
+        unknown = [x for x in add_names + undecided if not isinstance(x, str) or x.strip().casefold() not in by_name]
         if unknown:
             raise ToolProblem(
                 f"{unknown} did not match a skill from a not_in_course_text result; names "
@@ -883,15 +914,24 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 if reason == "not_taught" and skill["evidence"]:
                     update_page.append({"number": n, "label": nm(w, skill),
                                         "page_sentences": [e["text"] for e in skill["evidence"]]})
-        for name in add_names:
+        for name in add_names + undecided:
             skill = offered.pop(by_name[name.strip().casefold()], None)
             if skill is None:      # the same name twice in one call
                 continue
-            skill["status"] = "accepted"
+            skill["status"] = "accepted" if name in add_names else "pending"
             known.append(skill)
-            events.append({"t": _now(), "type": "accepted", "skill": skill["id"],
-                           "was": "offered", "in_text": False})
+            events.append({"t": _now(), "type": "accepted" if name in add_names else "left_undecided",
+                           "skill": skill["id"], "was": "offered", "in_text": False})
         out = {"list_now": _on_list(w)}
+        if undecided:
+            out["undecided_now"] = [{"number": n, "label": nm(w, s)} for n, s in enumerate(known, 1)
+                                    if s["status"] == "pending" and not s.get("more")]
+        if review.enabled():
+            settled = [e for n in accept + reject for e in settle_changes(w["text_changes"], known[n - 1])]
+            events += settled
+            if settled:
+                out["text_changes_now"] = [{"change": e["change"], "status": w["text_changes"][e["change"] - 1]["status"]}
+                                           for e in settled]
         if update_page:
             out["update_page"] = update_page
             out["note"] = ("the page claims these, but the course doesn't teach them: quote the "
@@ -1311,6 +1351,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                                         course_name=w["course_name"])
                 c.update(text=text, edited_by_teacher=True, verified=ok, reason=why)
         c["status"] = "accepted" if decision == "accept" else "rejected"
+        c.pop("closed_with_skill", None)           # now the teacher's own decision
         events = [{"t": _now(), "type": f"text_change_{c['status']}", "change": change,
                    "skill": c["skill_id"], "verified": c["verified"],
                    "edited_by_teacher": c["edited_by_teacher"]}]
