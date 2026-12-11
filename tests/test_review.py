@@ -1,0 +1,320 @@
+"""The study's review design (REVIEW_DESIGN=1): which suggestions become cards, and the server's review
+stage. Fakes only: no data, no API."""
+
+import asyncio
+import json
+import random
+
+import pytest
+from fastapi.testclient import TestClient
+from langchain_core.messages import AIMessage
+from langgraph.checkpoint.memory import InMemorySaver
+from test_assistant import FAKE_ESCO, SECTIONS, Agent, Judge, call
+
+from esco_agent import review
+from esco_agent.assistant import Esco, build_assistant
+from esco_agent.web.app import Sessions, create_app
+
+N = 20                                   # suggestions of the big page
+LINES = [f"Students practise topic number {i} in the laboratory." for i in range(1, N + 1)]
+PAGE = "Learning outcomes\n" + "\n".join(LINES) + "\nContents\nNothing more is said about these topics here."
+
+
+class BigJudge:
+    """Suggests topics 1..n, each with its own sentence; 3 and 4 also share one. v3 calls 4 related."""
+    n, v3 = N, "ok"
+
+    async def ainvoke(self, messages):
+        prompt = messages[0][1]
+        if '{"queries"' in prompt:
+            return AIMessage(json.dumps({"queries": ["topics"]}))
+        if "Suggested skills, each with" in prompt:
+            if self.v3 == "broken":
+                raise RuntimeError("no answer")
+            if self.v3 == "bad reply":
+                return AIMessage("not json")
+            return AIMessage(json.dumps({"judgements": [{"skill": 1, "verdict": "shown"},
+                                                        {"skill": 2, "verdict": "related"}]}))
+        if '"translations"' in prompt:
+            return AIMessage(json.dumps({"translations": ["temas"]}))
+        out = []
+        for line in prompt.split("For EVERY")[0].rstrip().rsplit("\n\n", 1)[-1].splitlines():
+            head, _, rest = line.partition(". ")
+            if head.isdigit():
+                i = int(rest.split(":")[0].split()[-1])
+                out.append({"skill": int(head), "verdict": "covered" if i <= self.n else "missing",
+                            "sentences": ([i, 3] if i == 4 else [i]) if i <= self.n else []})
+        return AIMessage(json.dumps({"judgements": out}))
+
+
+async def many(text, k):
+    """The whole text finds the topics in order, the one phrase in the opposite order."""
+    order = range(1, N + 1) if "\n" in text else range(N, 0, -1)
+    return [{"id": f"t{i}", "label": f"topic {i}", "type": "knowledge", "score": 0.5,
+             "description": f"About topic {i}."} for i in order]
+
+
+@pytest.fixture
+def on(monkeypatch):
+    monkeypatch.setenv("REVIEW_DESIGN", "1")
+    monkeypatch.delenv("CONTRAST_STEP", raising=False)
+
+
+def client(tmp_path, judge=None, esco=None, *replies):
+    esco = esco or Esco(many, FAKE_ESCO.search_occupations, FAKE_ESCO.get_occupation_skills)
+    sessions = Sessions(graph=build_assistant(esco, Agent(*replies), judge or BigJudge(), InMemorySaver()),
+                        model="fake", results_dir=str(tmp_path))
+    return TestClient(create_app(sessions)), sessions
+
+
+def begin(c, *texts, lang="en"):
+    sid = c.post("/api/session", json={"email": "t@ua.pt", "language": lang, "expected": "some skills",
+                                       "course_name": "Topics"}).json()["session"]
+    for text in texts or [PAGE]:
+        r = c.post("/api/message", json={"session": sid, "text": text})
+        assert r.status_code == 200, r.text
+    return sid, r.json()
+
+
+def answer(c, sid, number, ans, **kw):
+    r = c.post("/api/review", json={"session": sid, "number": number, "answer": ans, **kw})
+    assert r.status_code == 200, r.text
+    return r.json()["review"]
+
+
+def saved(sessions, sid):
+    return json.loads(sessions.sessions[sid]["path"].read_text(encoding="utf-8"))
+
+
+# --- which suggestions become cards ------------------------------------------------------------
+
+def test_the_first_twelve_and_three_drawn_with_their_probabilities():
+    shown = [f"s{i}" for i in range(20)]
+    related = {"groups": [{"skills": ["s0", "s1"], "verdicts": ["related", "shown"]},
+                          {"skills": ["s2", "s3"], "verdicts": None}]}
+    got = review.choose(shown, related, [shown], seed="x")
+    s = got["skills"]
+    assert s["s1"]["rank"] == 1 and s["s0"]["rank"] == 20                    # "related" goes last, not away
+    assert [s[i]["v3"] for i in ("s0", "s1", "s2", "s4")] == ["related", "shown", "failed", "no shared sentence"]
+    assert got["v3"] == "partly failed" and len(s) == 20
+    cards = [i for i in shown if s[i]["card"]]
+    assert len(cards) == 15 and all(s[i]["card"] and s[i]["p"] == 1 for i in shown if s[i]["rank"] <= 12)
+    assert all(s[i]["p"] == 3 / 8 for i in shown if s[i]["rank"] > 12)
+    assert got == review.choose(shown, related, [shown], seed="x")
+    rest = sorted((i for i in shown if s[i]["rank"] > 12), key=lambda i: s[i]["rank"])
+    assert {i for i in rest if s[i]["card"]} == set(random.Random("x").sample(rest, 3))
+
+
+@pytest.mark.parametrize("n, cards", [(1, 1), (12, 12), (13, 13), (15, 15), (16, 15), (40, 15)])
+def test_never_more_than_fifteen_cards(n, cards):
+    got = review.choose([str(i) for i in range(n)], None, [], seed="x")["skills"].values()
+    assert sum(s["card"] for s in got) == cards
+    weights = sum(1 / s["p"] for s in got if s["card"])
+    assert weights == pytest.approx(n)                          # the weights add up to the suggestions
+
+
+def test_without_v3_the_ranks_alone_order():
+    got = review.choose(["a", "b"], None, [["b", "a"]])
+    assert got["v3"] == "failed" and got["skills"]["b"]["rank"] == 1 and got["skills"]["a"]["v3"] == "not judged"
+
+
+# --- the review stage --------------------------------------------------------------------------
+
+def test_off_by_default_nothing_changes(tmp_path, monkeypatch):
+    monkeypatch.delenv("REVIEW_DESIGN", raising=False)
+    c, sessions = client(tmp_path)
+    assert "design" not in c.get("/api/me").json()
+    sid, r = begin(c)
+    assert r["stage"] == "chat" and len(r["skills"]) == N and "review" not in r
+    assert not any("more" in s for s in r["skills"])
+    data = saved(sessions, sid)
+    assert "design" not in data and "review" not in data
+    assert "cap" not in data["agent"]["undecided"][0] and "review" not in data["agent"]["events"][0]
+    assert c.post("/api/review", json={"session": sid, "number": 1, "answer": "no"}).status_code == 400
+
+
+def test_the_review_blocks_the_chat_until_every_card_is_answered(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid, r = begin(c)
+    assert c.get("/api/me").json()["design"] == "review"
+    assert r["stage"] == "review" and len(r["review"]) == 15 and r["skills"] == [] and r["chips"] == []
+    assert "review 15 ESCO skills" in r["new"][-1]["content"]
+    # in the page's order, unmarked: nothing in a card says whether it was drawn
+    topics = [int(x["label"].split()[1]) for x in r["review"]]
+    assert topics == sorted(topics) and [x["number"] for x in r["review"]] == list(range(1, 16))
+    assert set(r["review"][0]) == {"number", "label", "definition", "evidence", "url", "answer", "page_error", "on_list"}
+
+    def refused(path, **body):
+        x = c.post(path, json={"session": sid, **body})
+        return x.status_code == 400
+    assert refused("/api/message", text="hello") and refused("/api/finish")
+    assert refused("/api/skill", number=1, action="accept")
+    assert refused("/api/review/done")
+    assert refused("/api/review", number=2, answer="no")              # not before card 1
+    assert refused("/api/review", number=16, answer="no") and refused("/api/review", number=1, answer="maybe")
+    for n in range(1, 16):
+        answer(c, sid, n, "yes_shown")
+    r = c.post("/api/review/done", json={"session": sid}).json()
+    assert r["stage"] == "chat" and "review" not in r
+    assert sum(s["status"] == "accepted" for s in r["skills"]) == 15
+    assert sum(bool(s.get("more")) for s in r["skills"]) == 5
+    assert "has 15 skills" in r["new"][0]["content"] and "5 others" in r["new"][0]["content"]
+    assert not any(x["key"] in ("keep_all", "why") for x in r["chips"])
+    assert refused("/api/review", number=1, answer="no")              # closed
+
+
+def test_every_suggestion_is_logged_with_its_rank_probability_and_v3_verdict(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)
+    data = saved(sessions, sid)
+    skills = {s["label"]: s for s in data["agent"]["undecided"]}
+    assert len(skills) == N and data["design"] == "review"
+    assert skills["topic 4"]["cap"]["v3"] == "related" and skills["topic 3"]["cap"]["v3"] == "shown"
+    assert skills["topic 4"]["cap"]["rank"] == N
+    cards = [s for s in skills.values() if s["cap"]["card"]]
+    assert sorted(s["shown_position"] for s in cards) == list(range(1, 16))
+    assert all(s["shown_position"] is None and s["more"] for s in skills.values() if not s["cap"]["card"])
+    e = data["agent"]["events"][0]
+    assert (e["review"]["top"], e["review"]["drawn"], e["review"]["v3"]) == (12, 3, "ok") and e["review"]["seed"]
+    assert len(e["skills"]) == 15 and len(e["more"]) == 5 and "contrast_dropped" not in e
+
+
+@pytest.mark.parametrize("how, state, verdict", [("broken", "failed", "not judged"), ("bad reply", "partly failed", "failed")])
+def test_if_v3_fails_the_linkers_ranks_order_the_cards(tmp_path, on, how, state, verdict):
+    judge = BigJudge()
+    judge.v3 = how
+    c, sessions = client(tmp_path, judge)
+    sid, r = begin(c)
+    assert r["stage"] == "review"
+    data = saved(sessions, sid)
+    four = next(s for s in data["agent"]["undecided"] if s["label"] == "topic 4")
+    assert data["agent"]["events"][0]["review"]["v3"] == state
+    assert four["cap"]["v3"] == verdict and four["cap"]["rank"] < N
+
+
+def test_a_reload_and_a_language_switch_keep_the_answers(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)
+    answer(c, sid, 1, "no", page_error=True, seconds=7.26)
+    answer(c, sid, 2, "partly", on_list=True)
+    back = c.post("/api/resume", json={"session": sid}).json()
+    assert back["stage"] == "review" and back["skills"] == []
+    assert [(x["answer"], x["page_error"], x["on_list"]) for x in back["review"][:3]] == [
+        ("no", True, False), ("partly", False, True), (None, False, None)]
+    pt = c.post("/api/language", json={"session": sid, "language": "pt"}).json()
+    assert pt["stage"] == "review" and pt["language"] == "pt"
+    assert [x["answer"] for x in pt["review"][:3]] == ["no", "partly", None]
+    for n in range(3, 16):
+        answer(c, sid, n, "no")
+    done = c.post("/api/review/done", json={"session": sid}).json()
+    assert done["new"][0]["content"].startswith("Obrigado, a revisão está feita. A sua lista, à direita, tem 1 competência.")
+
+
+def test_the_answers_become_the_list(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)
+    for n, (a, kw) in enumerate([("yes_shown", {}), ("yes_not_shown", {}), ("partly", {}), ("no", {"page_error": True}),
+                                 ("not_sure", {}), ("yes_shown", {"on_list": False}), ("partly", {"on_list": True})], 1):
+        answer(c, sid, n, a, **kw)
+    for n in range(8, 16):
+        answer(c, sid, n, "no")
+    r = c.post("/api/review/done", json={"session": sid}).json()
+    s = {x["number"]: x for x in r["skills"]}
+    assert [s[n]["status"] for n in range(1, 8)] == [
+        "accepted", "accepted", "rejected", "rejected", "pending", "rejected", "accepted"]
+    assert [s[n]["reject_reason"] for n in (3, 4, 6)] == ["partly", "no", "not_wanted"]
+    assert s[4]["page_error"] and not s[8]["page_error"]
+    assert s[2]["answer"] == "yes_not_shown" and not s[2]["in_text"] and s[2]["evidence"] == []
+    data = saved(sessions, sid)
+    assert len(data["review"]["list"]) == 3
+
+
+def test_only_a_no_can_say_the_page_is_wrong_and_a_new_answer_resets_the_override(tmp_path, on):
+    c, _ = client(tmp_path)
+    sid, _ = begin(c)
+    assert answer(c, sid, 1, "partly", page_error=True, on_list=True)[0]["page_error"] is False
+    assert answer(c, sid, 1, "no")[0]["on_list"] is False
+
+
+# --- nothing suggested, and a first turn that fails -----------------------------------------------
+
+class Nothing(BigJudge):
+    n = 0
+
+
+def test_nothing_suggested_skips_the_review_and_asks_for_the_contents_once(tmp_path, on):
+    judge = Nothing()
+    c, sessions = client(tmp_path, judge)
+    sid, r = begin(c)
+    assert r["stage"] == "contents" and "nothing to review" in r["new"][-1]["content"]
+    assert "**contents** section" in r["new"][-1]["content"]
+    judge.n = 5                                              # the contents say more
+    r = c.post("/api/message", json={"session": sid, "text": "\n".join(LINES)}).json()
+    assert r["stage"] == "review" and len(r["review"]) == 5
+    data = saved(sessions, sid)
+    assert [e["event"] for e in data["first_turn"]] == ["nothing suggested", "ok"]
+    assert "topic number 1 " in data["agent"]["course"]["Contents"]
+
+
+@pytest.mark.parametrize("reply, says", [("none", "You can still talk to me"), ("\n".join(LINES), "still found no ESCO skill")])
+def test_nothing_suggested_twice_or_no_contents_opens_the_chat(tmp_path, on, reply, says):
+    c, _ = client(tmp_path, Nothing(), None, AIMessage("Hello."))
+    sid, _ = begin(c)
+    r = c.post("/api/message", json={"session": sid, "text": reply}).json()
+    assert r["stage"] == "chat" and says in r["new"][-1]["content"]
+    assert c.post("/api/message", json={"session": sid, "text": "hi"}).json()["new"][-1]["content"] == "Hello."
+
+
+def test_a_first_turn_that_fails_is_retried_as_before(tmp_path, on):
+    class Stalls(BigJudge):
+        stalled = True
+
+        async def ainvoke(self, messages):
+            if self.stalled:
+                raise asyncio.TimeoutError
+            return await super().ainvoke(messages)
+    judge = Stalls()
+    c, sessions = client(tmp_path, judge)
+    sid, r = begin(c)
+    assert r["stage"] == "first_turn_failed" and r["chips"][0]["key"] == "retry_first_turn"
+    assert saved(sessions, sid)["review"] is None
+    judge.stalled = False
+    r = c.post("/api/message", json={"session": sid, "text": "Try again", "from_button": "retry_first_turn"}).json()
+    assert r["stage"] == "review" and len(r["review"]) == 15
+
+
+# --- after the review ----------------------------------------------------------------------------
+
+def test_every_change_to_the_list_has_its_phase(tmp_path, on):
+    c, sessions = client(tmp_path, None, None, call("update_skill_list", accept=[2]), AIMessage("Added 2."))
+    sid, _ = begin(c)
+    for n in range(1, 16):
+        answer(c, sid, n, "yes_shown" if n == 1 else "not_sure" if n == 3 else "no")
+    c.post("/api/review/done", json={"session": sid})
+    c.post("/api/message", json={"session": sid, "text": "add number 2"})
+    c.post("/api/skill", json={"session": sid, "number": 16, "action": "accept"})          # "More suggestions"
+    c.post("/api/skill", json={"session": sid, "number": 3, "action": "accept", "source": "finish"})
+    events = [e for e in saved(sessions, sid)["agent"]["events"] if e["type"] in ("accepted", "rejected")]
+    assert [e["phase"] for e in events] == ["review"] * 14 + ["chat", "chat", "finish"]
+    assert c.post("/api/finish", json={"session": sid}).status_code == 200
+
+
+def test_text_can_be_drafted_for_a_skill_the_page_does_not_show(tmp_path, on):
+    """The judge had found a sentence; the teacher says the page doesn't show it, and the teacher wins."""
+    class Cites(Judge):                      # the new text too, once it is on the page
+        async def ainvoke(self, messages):
+            new = next((ln for ln in messages[0][1].splitlines() if "Write and test C programs." in ln), "0.")
+            self.COVERED = {**Judge.COVERED, **({"computer programming": [int(n)]} if (n := new.split(".")[0]).isdigit()
+                                                and int(n) else {})}
+            return await super().ainvoke(messages)
+    Judge.drafts = [json.dumps({"section": "Contents", "after": "", "text": "Write and test C programs."})]
+    c, sessions = client(tmp_path, Cites(), FAKE_ESCO,
+                         call("suggest_text_change", skill="computer programming", mode="show"), AIMessage("Here."))
+    sid, r = begin(c, SECTIONS["Learning outcomes"] + " Students learn to structure programs into functions.", SECTIONS["Contents"] + "\n- arrays, strings and structures in the C language")
+    assert r["stage"] == "review"
+    for x in r["review"]:
+        answer(c, sid, x["number"], "yes_not_shown")
+    c.post("/api/review/done", json={"session": sid})
+    r = c.post("/api/message", json={"session": sid, "text": "The course unit already teaches “computer programming”, "
+                                     "but the page doesn't show it. Suggest text."}).json()
+    assert [(x["label"], x["status"]) for x in r["text_changes"]] == [("computer programming", "proposed")]

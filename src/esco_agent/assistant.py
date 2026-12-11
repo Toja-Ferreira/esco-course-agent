@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import re
 import operator
 from dataclasses import dataclass
@@ -64,11 +65,13 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from esco_agent import contrast, linker_use, llm_calls, names, tracing, usage
+from esco_agent import contrast, linker_use, llm_calls, names, review, tracing, usage
 from esco_core.occupations import min_matched_for
 from esco_agent.coverage import split_sentences
 from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
                                 propose_queries, suggest_skills)
+
+log = logging.getLogger(__name__)
 
 SKILL_URI = "http://data.europa.eu/esco/skill/"
 FIND_K = 8          # ESCO skills fetched per "anything on X?" search
@@ -276,6 +279,12 @@ TEXT = {
         "where_one": ("It is in the list on the right, as number 1, with its ESCO definition and the "
                       "course sentences that support it."),
         "none": "I read the course ({sections}) but found no ESCO skill that the text clearly supports.",
+        "review": ("I read the course unit ({sections}). Before we talk, please review {n} ESCO {skills} that "
+                   "I suggest, one at a time."),
+        "review_none": ("I read the course unit ({sections}) but found no ESCO skill that the text clearly "
+                        "supports, so there is nothing to review.\n\nIf its page has a **contents** section "
+                        "(topics or syllabus), paste it here in English and I will read everything again. If "
+                        "it doesn't, write \"none\" and we go on to the conversation."),
         "ask": ("To keep or remove skills, use the Keep / Remove buttons in the list, or write for "
                 "example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a "
                 "skill was suggested, or \"anything on …?\" for a topic you expected to see."),
@@ -294,6 +303,12 @@ TEXT = {
         "where_one": ("Está na lista à direita, com o número 1, com a definição ESCO e as frases da "
                       "unidade curricular que a sustentam."),
         "none": "Li a unidade curricular ({sections}), mas não encontrei nenhuma competência ESCO que o texto suporte claramente.",
+        "review": ("Li a unidade curricular ({sections}). Antes de conversarmos, reveja {n} {skills} ESCO que "
+                   "sugiro, uma de cada vez."),
+        "review_none": ("Li a unidade curricular ({sections}), mas não encontrei nenhuma competência ESCO que o "
+                        "texto suporte claramente, por isso não há nada para rever.\n\nSe a página tem uma secção "
+                        "de **conteúdos** (ou programa), cole-a aqui em inglês e volto a ler tudo. Se não tem, "
+                        "escreva \"não tem\" e passamos à conversa."),
         "ask": ("Para manter ou remover competências, use os botões Manter / Remover na lista, ou "
                 "escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a "
                 "número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um "
@@ -519,6 +534,13 @@ def format_first_answer(known: list[dict], sections: Sections, language: str) ->
     return "\n\n".join([intro, t["where_one" if one else "where"], t["ask"]])
 
 
+def format_review_intro(cards: list[dict], sections: Sections, language: str) -> str:
+    """The first answer in the review design: the cards come next, the conversation after them."""
+    t = TEXT[language]
+    return t["review" if cards else "review_none"].format(
+        sections=", ".join(sections), n=len(cards), skills=t["skill" if len(cards) == 1 else "skills"])
+
+
 def course_message(sections: Sections) -> str:
     """The first message of a conversation: the course, marked as content."""
     return f"<course>\n{course_text(sections)}\n</course>"
@@ -571,7 +593,9 @@ def export(state: dict) -> dict:
                 "found_by": s.get("found_by", []),
                 # its place in the list as first shown, and its first evidence sentence's in the page
                 "shown_position": s.get("shown_position"), "first_sentence": s.get("first_sentence"),
-                "reject_reason": s.get("reject_reason"), "reject_note": s.get("reject_note")}
+                "reject_reason": s.get("reject_reason"), "reject_note": s.get("reject_note"),
+                # the review design only: rank, probability of being a card, v3's verdict; not a card
+                **{k: s[k] for k in ("cap", "more") if k in s}}
     known = list(enumerate(state.get("known") or [], 1))
     return {"language": state.get("language"), "course": state.get("sections", {}),
             "skills": [out(n, s) for n, s in known if s["status"] == "accepted"],
@@ -607,15 +631,22 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("searching", n=len(queries), **({"slow": True} if reranked else {}),
                  **({"queued": True} if reranked and plan and plan["queued_phrases"] else {}))
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
+        hits: list[list[str]] = []                          # each search's ranking, for the review's cap
+
+        async def link(text, k):
+            found = await esco.link(text, k)
+            hits.append([h["id"] for h in found])
+            return found
         # with tracing on: one span for the searches, the GPU queue wait included
         with tracing.step("candidate search", "retriever",
                           {"phrases": len(queries), "profile": linker_use.profile()}) as span:
             try:
                 async with linker_use.gpu_turn():      # first come, first served by turn
-                    candidates = await gather_candidates(esco.link, sections, queries)
+                    candidates = await gather_candidates(link, sections, queries)
                 if linker_use.redo_on_default():
                     linker_use.set_budget(None)
-                    candidates = await gather_candidates(esco.link, sections, queries)
+                    hits.clear()
+                    candidates = await gather_candidates(link, sections, queries)
             finally:
                 linker_use.set_budget(None)
                 linker_use.end_turn()
@@ -624,8 +655,14 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("checking", n=len(candidates))
         result = await suggest_skills(candidates, judge_llm, sections,
                                       course_name=state.get("course_name") or "")
-        contrasted = None
-        if contrast.enabled():
+        contrasted, reviewing = None, review.enabled() and bool(result["suggested"])
+        if reviewing:                    # v3 only orders the suggestions; none is dropped
+            progress("ordering")
+            try:
+                contrasted = await contrast.contrast(result["suggested"], judge_llm, state.get("course_name") or "")
+            except Exception:
+                log.warning("contrast step failed: the linker's ranks alone order the review", exc_info=True)
+        elif contrast.enabled() and not review.enabled():
             contrasted = await contrast.contrast(result["suggested"], judge_llm, state.get("course_name") or "")
             result["suggested"] = contrasted["kept"]
         known = []
@@ -634,24 +671,36 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         # list as first shown runs 1, 2, 3... (logged: shown_position, first_sentence)
         suggested = sorted(result["suggested"],
                            key=lambda s: (s.get("reuse") == "transversal", page_position(s)))
+        cap = review.choose([s["id"] for s in suggested], contrasted, hits) if reviewing else None
+        if cap:                          # the cards first, then the rest, each in the page's order
+            suggested.sort(key=lambda s: not cap["skills"][s["id"]]["card"])
         for n, s in enumerate(suggested, 1):
             via = [q for q in s.get("found_by", []) if q != "whole text"]
             known.append({**_entry(s, f"search '{via[0]}'" if via else "the whole course text", True),
                           "shown_position": n, "first_sentence": page_position(s)})
+            if cap:
+                known[-1]["cap"] = cap["skills"][s["id"]]
+                if not known[-1]["cap"]["card"]:
+                    known[-1].update(shown_position=None, more=True)
+        cards = [k for k in known if not k.get("more")]
         language = state.get("language") or "en"
         return {
             "known": known, "offered": {}, "occupations": [], "text_changes": [],
             "queries": queries,
             "language": language,
-            "messages": [AIMessage(format_first_answer(known, sections, language))],
+            "messages": [AIMessage((format_review_intro if review.enabled() else format_first_answer)(
+                cards, sections, language))],
             "events": [{"t": _now(), "type": "suggested", "queries": queries,
                         "n_candidates": result["n_candidates"],
-                        "skills": [s["id"] for s in known],
+                        "skills": [s["id"] for s in cards],
                         "order": "course-specific then transversal, each in page order",
                         "judge_rejected": [s["id"] for s in result["rejected"]],
                         "first_attempt_valid": result["first_attempt_valid"],
-                        **({"contrast_dropped": [s["id"] for s in contrasted["dropped"]],
-                            "contrast_groups": contrasted["groups"]} if contrasted else {})}],
+                        **({"contrast_dropped": [s["id"] for s in contrasted["dropped"]]}
+                           if contrasted and not reviewing else {}),
+                        **({"contrast_groups": contrasted["groups"]} if contrasted else {}),
+                        **({"review": {k: v for k, v in cap.items() if k != "skills"},
+                            "more": [k["id"] for k in known if k.get("more")]} if cap else {})}],
         }
 
     async def agent(state: AssistantState):

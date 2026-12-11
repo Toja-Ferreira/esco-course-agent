@@ -13,6 +13,8 @@ Flow (see the spec's page design):
   2. POST /api/message    intake (fixed messages: course name, learning outcomes,
                           contents), then the first suggestions, then the conversation
      POST /api/skill      keep / remove a skill from the list panel
+     POST /api/review     the review design only (REVIEW_DESIGN=1): the answer on one card
+     POST /api/review/done   the review is complete: the conversation opens
   3. POST /api/finish     the review data for the closing questions
      POST /api/answers    the closing questions
      GET  /api/download/{id}   the session file
@@ -48,7 +50,7 @@ from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
-from esco_agent import linker_use, llm_calls, names, tracing, usage
+from esco_agent import linker_use, llm_calls, names, review, tracing, usage
 from esco_agent.assistant import MAX_NOTE, insert_text, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
 from esco_agent.grounding import check_reply
 from esco_agent.suggest import course_text
@@ -167,6 +169,23 @@ def essential_now(essential: list[dict], known: list[dict], name=_english) -> li
     return sorted(out, key=lambda sk: not sk["on_list"])
 
 
+def review_cards(state: dict, answers: dict, language: str) -> list[dict]:
+    """The review's cards, in the order shown, with the teacher's answers so far. Nothing here says
+    which were drawn at random. Every cited sentence is given, as the labellers saw them."""
+    out = []
+    for n, s in enumerate(state.get("known") or [], 1):
+        if s.get("more"):
+            continue
+        a = answers.get(s["id"]) or {}
+        out.append({"number": n, "label": names.name(s["id"], s["label"], language),
+                    "definition": names.described(s["id"], s["description"], language),
+                    "evidence": [{"section": e["section"], "text": e["text"]} for e in s["evidence"]],
+                    "url": ESCO_PAGE + quote(SKILL_URI + s["id"], safe=""),
+                    "answer": a.get("answer"), "page_error": bool(a.get("page_error")),
+                    "on_list": a.get("on_list")})
+    return out
+
+
 def panel(state: dict, language: str | None = None) -> dict:
     """The skill list and suggested text changes, as the page renders them: every ESCO
     name and description in the session's language (`language`, else the state's), the
@@ -198,6 +217,9 @@ def panel(state: dict, language: str | None = None) -> dict:
             "reject_note": s.get("reject_note"), "in_text": s["in_text"], "definition": described(s["id"], s["description"]),
             "evidence": [{"section": e["section"], "text": e["text"]} for e in s["evidence"][:3]],
             "url": ESCO_PAGE + quote(SKILL_URI + s["id"], safe=""),
+            # the review design only: under "More suggestions"; the answer given in the review
+            **({"more": True} if s.get("more") and s["status"] == "pending" else {}),
+            **({"answer": s["answer"], "page_error": bool(s.get("page_error"))} if s.get("answer") else {}),
         })
     skill_no = {s["id"]: n for n, s in enumerate(state.get("known") or [], 1)}
     changes = [{"number": n, "label": name(c.get("skill_id"), c["label"]),
@@ -345,7 +367,8 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
                     and presented(nm(skill), reply)):
                 add("text", c["text"].format(skill=nm(skill)))
                 break
-    pending = [n for n, k in enumerate(known, 1) if k["status"] == "pending"]
+    # not the ones answered in the review or under "More suggestions" (the review design)
+    pending = [n for n, k in enumerate(known, 1) if k["status"] == "pending" and "cap" not in k]
     accepted = [k for k in known if k["status"] == "accepted"]
     for n in pending:                          # the first undecided one not asked about yet
         if c["why"].format(n=n).lower() not in asked:
@@ -375,6 +398,35 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
     add("anything", c["anything"], send=False)
     return out
 
+
+# the review design's fixed messages
+REVIEW_TEXT = {
+    "pt": {"done": "Obrigado, a revisão está feita. A sua lista, à direita, tem {n} {skills}.",
+           "more": " Por baixo dela, em «Mais sugestões», há outras {n} que não teve de rever.",
+           "skill": "competência", "skills": "competências",
+           "ask": ("Agora pode conversar comigo: pergunte que ocupações combinam com a lista, se há "
+                   "alguma competência sobre um tema que esperava ver, ou peça texto para a página. Pode "
+                   "ainda acrescentar ou remover competências. Quando acabar, carregue em **Terminar**."),
+           "no_contents": ("Está bem. Pode na mesma conversar comigo: diga-me um tema que a unidade "
+                           "curricular ensina e procuro-o na ESCO. Quando acabar, carregue em **Terminar**."),
+           "still_none": ("Voltei a ler tudo, mas continuo sem encontrar nenhuma competência ESCO que o texto "
+                          "suporte claramente, por isso não há nada para rever. Pode na mesma conversar comigo: "
+                          "diga-me um tema que a unidade curricular ensina e procuro-o na ESCO. Quando acabar, "
+                          "carregue em **Terminar**.")},
+    "en": {"done": "Thank you, the review is done. Your list, on the right, has {n} {skills}.",
+           "more": " Below it, under \"More suggestions\", are {n} others you didn't have to review.",
+           "skill": "skill", "skills": "skills",
+           "ask": ("Now you can talk to me: ask which occupations match the list, whether there is a skill on "
+                   "a topic you expected to see, or for text for the page. You can still add or remove "
+                   "skills. When you are done, press **Finish**."),
+           "no_contents": ("All right. You can still talk to me: name a topic the course unit teaches and I "
+                           "will look for it in ESCO. When you are done, press **Finish**."),
+           "still_none": ("I read everything again and still found no ESCO skill that the text clearly supports, "
+                          "so there is nothing to review. You can still talk to me: name a topic the course unit "
+                          "teaches and I will look for it in ESCO. When you are done, press **Finish**.")},
+}
+# logged changes to the list or the page's text, saved with their phase in the review design
+CHANGES = ("accepted", "rejected", "text_change_proposed", "text_change_accepted", "text_change_rejected")
 
 LANGUAGE_NAMES = {"en": "English", "pt": "European Portuguese"}
 
@@ -518,6 +570,10 @@ class Sessions:
         """The list and the next-message chips, in the session's language."""
         if not state:
             return {**panel({}, s["language"]), "chips": []}
+        if s["stage"] == "review":
+            await self._topic_names(s, state)          # the conversation's chips, ready when it opens
+            return {**panel({}, s["language"]), "chips": [],
+                    "review": review_cards(state, s["review"]["answers"], s["language"])}
         return {**panel(state, s["language"]),
                 "chips": suggestions(state, s["language"], self._asked(s),
                                      await self._topic_names(s, state))}
@@ -583,6 +639,11 @@ class Sessions:
             "answers": s.get("answers"),
             "agent": export(state) if state else None,   # list, events, full transcript
         }
+        if s.get("design"):
+            data["design"], data["review"] = s["design"], s.get("review")
+            for e in (data["agent"] or {}).get("events", []):      # when each change was made
+                if e["type"] in CHANGES:
+                    e["phase"] = e.get("source") if e.get("source") in ("review", "finish") else "chat"
         self.dir.mkdir(parents=True, exist_ok=True)
         tmp = s["path"].with_suffix(".tmp")
         tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -625,6 +686,7 @@ class Sessions:
              "sections": {}, "started": False, "turns": 0, "chat": [],
              "created": _now(), "lock": asyncio.Lock(),
              "linker": choice, "linker_calls": [], "linker_turns": [],
+             **({"design": "review"} if review.enabled() else {}),
              "path": self.dir / f"{datetime.now():%Y-%m-%d_%H%M%S}_{participant}_{sid[:6]}.json"}
         self.sessions[sid] = s
         hello = (intake.MESSAGES[language]["hello_named"].format(name=course_name) if course_name
@@ -668,6 +730,8 @@ class Sessions:
             raise Problem("That message is too long. / Essa mensagem é demasiado longa.")
         if s["stage"] in ("finished",):
             raise Problem("This session is finished. / Esta sessão terminou.")
+        if s["stage"] == "review":
+            raise Problem("Please review the suggestions first. / Reveja primeiro as sugestões.")
         retry = s["stage"] == "first_turn_failed"
         if retry and from_button != "retry_first_turn" and \
                 text.lower() != RETRY_FIRST_TURN.get(s["language"], RETRY_FIRST_TURN["en"]).lower():
@@ -750,6 +814,13 @@ class Sessions:
             s["sections"]["Contents"] = r["contents"]
         if r.get("sections"):                 # a whole page, split by its headings
             s["sections"] = dict(r["sections"])
+        if s.get("asked_again") and r["stage"] == "ready":       # nothing was suggested the first time
+            s["asked_again"] = False
+            if not r.get("contents"):
+                s["stage"] = "chat"
+                self._say(s, "assistant", REVIEW_TEXT[s["language"]]["no_contents"])
+                return await self._state(s)
+            s["thread_n"] = s.get("thread_n", 0) + 1             # read it all again, on a fresh thread
         s["stage"] = r["stage"]
         if r["stage"] != "ready" or r.get("sections"):
             self._say(s, "assistant", r["reply"])    # for a page: which sections were used
@@ -792,7 +863,104 @@ class Sessions:
             s["first_turn_log"].append({"t": _now(), "event": "ok"})
         self._say(s, "assistant", state["messages"][-1].content)
         s["stage"] = "chat"
+        if s.get("design") == "review":
+            if state["known"]:
+                s["stage"] = "review"
+                s["review"] = {"started": _now(), "finished": None, "answers": {}, "log": []}
+            else:
+                s.setdefault("first_turn_log", []).append({"t": _now(), "event": "nothing suggested"})
+                if "asked_again" not in s:                       # once: the contents may have been left out
+                    s["stage"], s["asked_again"] = "contents", True
+                else:
+                    s["chat"][-1]["content"] = REVIEW_TEXT[s["language"]]["still_none"]
         return state
+
+    # --- the review design: one question per card, before the conversation ---
+
+    def _in_review(self, sid: str) -> dict:
+        s = self.get(sid)
+        if s["stage"] != "review":
+            raise Problem("There is no review open. / Não há nenhuma revisão em curso.")
+        return s
+
+    async def review_answer(self, sid: str, number: int, answer: str, page_error: bool = False,
+                            on_list: bool | None = None, seconds: float | None = None) -> dict:
+        """The answer on one card, saved at once. page_error: the tick after "no". on_list: the teacher's
+        own choice, if it differs from what the answer implies. seconds: how long the card was on a
+        visible page before its first answer (measured by the page)."""
+        s = self._in_review(sid)
+        async with s["lock"]:
+            self._in_review(sid)
+            state = await self._state(s)
+            cards = [k for k in state["known"] if not k.get("more")]
+            if not 1 <= number <= len(cards):
+                raise Problem(f"No card number {number}.")
+            if answer not in review.ANSWERS:
+                raise Problem("Unknown answer.")
+            done = s["review"]["answers"]
+            if any(k["id"] not in done for k in cards[:number - 1]):
+                raise Problem("Please answer the cards in order. / Responda aos cartões pela ordem.")
+            card, implied = cards[number - 1], review.ANSWERS[answer]
+            old = done.get(card["id"])
+            new = {"answer": answer, "page_error": bool(page_error) and answer == "no",
+                   "on_list": implied if on_list is None else on_list}
+            new["override"] = new["on_list"] != implied
+            if old is None or any(old[k] != v for k, v in new.items()):
+                now = _now()
+                s["review"]["log"].append({"t": now, "skill": card["id"], "number": number, **new,
+                                           "was": old and {k: old[k] for k in new}})
+                if old is None:
+                    old = {"number": number, "t": now,
+                           "seconds": round(min(max(seconds, 0), 86400), 1) if seconds is not None else None,
+                           "changed": 0, "sentences": [e["sentence"] for e in card["evidence"]]}
+                elif old["answer"] != answer:
+                    old["changed"] += 1
+                done[card["id"]] = {**old, **new}
+                self.save(s, state)
+            return {"stage": s["stage"], **await self._view(s, state)}
+
+    async def review_done(self, sid: str) -> dict:
+        """Every card is answered: the answers become the list, and the conversation opens."""
+        s = self._in_review(sid)
+        async with s["lock"]:
+            self._in_review(sid)
+            graph = await self.graph()
+            state = (await graph.aget_state(self._config(s))).values
+            known, done = [dict(k) for k in state["known"]], s["review"]["answers"]
+            if any(k["id"] not in done for k in known if not k.get("more")):
+                raise Problem("Some cards have no answer yet. / Ainda há cartões sem resposta.")
+            events = []
+            for k in known:
+                a = done.get(k["id"])
+                if a is None:
+                    continue
+                k["answer"], k["page_error"] = a["answer"], a["page_error"]
+                if a["on_list"]:
+                    k["status"] = "accepted"
+                elif a["answer"] != "not_sure":                  # "not sure" stays undecided
+                    k["status"] = "rejected"
+                    k["reject_reason"] = "not_wanted" if a["override"] else a["answer"]
+                if k["status"] != "pending":
+                    events.append({"t": _now(), "type": k["status"], "skill": k["id"], "was": "pending",
+                                   "in_text": k["in_text"], "source": "review", "answer": a["answer"],
+                                   **({"reason": k["reject_reason"]} if k.get("reject_reason") else {})})
+                if a["answer"] == "yes_not_shown":
+                    # the teacher says the page doesn't show it: so the assistant can draft text for it
+                    k["in_text"], k["evidence"] = False, []
+            await graph.aupdate_state(self._config(s), {"known": known, "events": events},
+                                      as_node="first_turn")
+            start = len(s["chat"])
+            on_list = [k["id"] for k in known if k["status"] == "accepted"]
+            s["review"].update(finished=_now(), list=on_list)
+            s["stage"] = "chat"
+            text = REVIEW_TEXT[s["language"]]
+            more = sum(bool(k.get("more")) for k in known)
+            self._say(s, "assistant", text["done"].format(
+                n=len(on_list), skills=text["skill" if len(on_list) == 1 else "skills"])
+                + (text["more"].format(n=more) if more else "") + "\n\n" + text["ask"])
+            state = (await graph.aget_state(self._config(s))).values
+            self.save(s, state)
+            return {"stage": s["stage"], "new": s["chat"][start:], **await self._view(s, state)}
 
     async def _retry_first_turn(self, s: dict) -> dict:
         """The teacher pressed "Try again" after the first turn gave up: the same course
@@ -969,6 +1137,8 @@ class Sessions:
     async def finish(self, sid: str) -> dict:
         s = self.get(sid)
         async with s["lock"]:
+            if s["stage"] == "review":
+                raise Problem("Please complete the review first. / Complete primeiro a revisão.")
             state = await self._state(s)
             s["stage"] = "finished"
             s["finished"] = s.get("finished") or _now()
@@ -1038,6 +1208,15 @@ class SkillIn(BaseModel):
 
 class SessionIn(BaseModel):
     session: str
+
+
+class ReviewIn(BaseModel):
+    session: str
+    number: int
+    answer: str
+    page_error: bool = False
+    on_list: bool | None = None
+    seconds: float | None = None
 
 
 class AnswersIn(BaseModel):
@@ -1126,8 +1305,9 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
 
     @app.get("/api/me")
     async def me(request: Request):
+        design = {"design": "review"} if review.enabled() else {}
         if pof:
-            out = {"login_required": True, "mode": "pof", "logged_in": False, "allowed": False,
+            out = {**design, "login_required": True, "mode": "pof", "logged_in": False, "allowed": False,
                    "first_name": "", "error": None,
                    "login_url": pof.login_url, "logout_url": pof.logout_url}
             try:
@@ -1140,7 +1320,7 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
                                                  "This experiment isn't open to your account.")
             return out
         user = current_user(request)
-        return {"login_required": bool(oauth), "mode": "ua" if oauth else "none",
+        return {**design, "login_required": bool(oauth), "mode": "ua" if oauth else "none",
                 "logged_in": bool(user), "allowed": bool(user) or not oauth,
                 "first_name": (user or {}).get("first_name", ""),
                 "error": request.session.pop("login_error", None),
@@ -1236,6 +1416,17 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
         check(body.session, user)
         return await run(sessions.decide(body.session, body.number, body.action, body.source,
                                          body.reason, body.note))
+
+    @app.post("/api/review", dependencies=[Depends(login)])
+    async def review_answer(body: ReviewIn, user: dict | None = Depends(require_user)):
+        check(body.session, user)
+        return await run(sessions.review_answer(body.session, body.number, body.answer, body.page_error,
+                                                body.on_list, body.seconds))
+
+    @app.post("/api/review/done", dependencies=[Depends(login)])
+    async def review_done(body: SessionIn, user: dict | None = Depends(require_user)):
+        check(body.session, user)
+        return await run(sessions.review_done(body.session))
 
     @app.post("/api/language", dependencies=[Depends(login)])
     async def language(body: LanguageIn, user: dict | None = Depends(require_user)):

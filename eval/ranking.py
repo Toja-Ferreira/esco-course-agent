@@ -27,31 +27,16 @@ import contrast_step as cs  # noqa: E402
 import page_length as pl  # noqa: E402
 import subject_area_run as sr  # noqa: E402
 
+# the recommended order, also used by the fresh test (eval/ranking_cap.py): the app's own code
+from esco_agent.review import combined_ranks, v3_then_ranks  # noqa: E402, F401
+
 RES = ROOT / "results"
 SCORES = RES / "2026-12-10_ranking_linker_scores.json"
 OUT = RES / "2026-12-10_ranking.json"
 ARMS = {"all": "ACDEH", "D+E": "DE", "A": "A", "C": "C", "D": "D", "E": "E", "H": "H"}
 NS = (5, 8, 10, 12, 15, 20)
 TIES = 20                     # random tie-breaks averaged
-SMOOTH = 10                   # combined ranks: the sum of 1 / (SMOOTH + rank) over the searches
 VERDICTS = ("right", "borderline", "wrong")
-
-
-# --- the recommended order, also used by the fresh test (eval/ranking_cap.py) -------------------
-
-def combined_ranks(hits: list[list[str]]) -> dict[str, float]:
-    """hits: the skill ids each search returned, best first (the whole text, then every phrase)."""
-    out: dict[str, float] = defaultdict(float)
-    for ids in hits:
-        for rank, i in enumerate(ids, 1):
-            out[i] += 1 / (SMOOTH + rank)
-    return out
-
-
-def v3_then_ranks(shown: list[str], dropped: set[str], hits: list[list[str]]) -> list[str]:
-    """The skills v3 keeps, then the ones it would drop, each by combined ranks; ties in the shown order."""
-    score = combined_ranks(hits)
-    return sorted(shown, key=lambda i: (i in dropped, -score[i]))
 
 
 # --- linker scores ----------------------------------------------------------------------------
