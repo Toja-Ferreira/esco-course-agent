@@ -8,14 +8,18 @@ repository, in a commit or in a file on the laptop.
 - TODO the release commit (`RELEASE=` below); the same one goes in the plan's amendment, rule 2.
 - TODO the pilot participants' emails are typed once, in step 1.9. They are not written here.
 
-**VM**, first thing in every new terminal (`<...>` as in `deploy/DEPLOY.md`):
+**VM**, first thing in every new terminal (`<...>` as in `deploy/DEPLOY.md`). The VM's shell is zsh, so the blocks are
+written for zsh:
 ```bash
+setopt interactive_comments             # so that "# ..." after a command is a comment (zsh's default: an argument)
 BASE=<base-dir>
 POF=TODO                                # the folder POF is in
 BACKEND=pof-backend
 RELEASE=TODO                            # the release commit, 7 characters
-# always the three files: without the second the app loses the GPU, without the third the way to Langfuse
-C="docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f docker-compose.tracing.yml"
+# docker compose with the three files: without the second the app loses the GPU, without the third the way to
+# Langfuse. GIT_COMMIT is set inside sudo (which drops the environment): a build without it saves "unknown" as the
+# commit, and the analysis then leaves the session out (rule 2). Run c from this folder.
+c() { sudo GIT_COMMIT=$(git rev-parse --short HEAD) docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f docker-compose.tracing.yml "$@"; }
 cd $BASE/esco-course-agent
 
 roles() { sudo docker exec -i -e ACTION="$1" "$BACKEND" python manage.py shell -v 0 -c "$(cat $BASE/esco-course-agent/deploy/pof_roles.py)"; }
@@ -80,7 +84,7 @@ LANGFUSE_SECRET_KEY=...
 **1.4 VM. Deploy the release:**
 ```bash
 git fetch origin && git checkout --detach $RELEASE
-sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d --build
+c up -d --build
 docker exec esco-assistant printenv ESCO_VERSION       # prints the release commit
 docker exec esco-assistant printenv REVIEW_DESIGN STUDY_CONTACT STUDY_DATA_UNTIL
 docker exec esco-assistant printenv LANGFUSE_TRACING LANGFUSE_HOST    # 1, and the address
@@ -185,7 +189,7 @@ PY
 ```
 - **DEGRADED** or **FIRST ANSWER FAILED**: run the health check (1.5) and look at
   `docker logs --since 24h esco-assistant 2>&1 | tail -50`. If health is bad, wait for 0 sessions (1.1) and restart the
-  same release: `sudo GIT_COMMIT=$(git rev-parse --short HEAD) $C up -d --force-recreate`, then 1.5 again.
+  same release: `c up -d --force-recreate`, then 1.5 again.
 - **Two releases** in the first line: something was deployed. Write down when, and why.
 
 **VM. Traces:** `traces` prints how many are expected and how many are missing.
@@ -217,7 +221,7 @@ Only the first session with a completed review counts.
 **5.1 VM. Freeze.** Nobody in a session, then stop the assistant, so that nothing more is written:
 ```bash
 find results/sessions -mmin -30 -type f | wc -l       # must print 0; if not, wait
-sudo $C stop
+c stop
 ```
 
 **5.2 VM. Copy:**
