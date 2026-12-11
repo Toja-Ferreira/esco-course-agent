@@ -25,7 +25,8 @@ SHEET = ROOT / "results" / "2026-12-10_ranking_test_labels_author.csv"
 PAGES = ROOT / "results" / "2026-12-10_ranking_test_pages.json"
 RULE = ROOT / "results" / "2026-12-03_heldout_labels_claude.prompt.md"
 VERDICTS = {"r": "right", "b": "borderline", "w": "wrong"}
-KEYS = "r right   b borderline   w wrong   |   t page text   h rule   n note   s skip   z back   q save and quit"
+UNSURE = "not_sure"          # a mark beside the verdict, so a result can be given with and without these
+KEYS = "r right   b borderline   w wrong   |   u not sure (then your best guess)\nt page text   h rule   n note   s skip   z back   q save and quit"
 
 
 def read(path: Path) -> list[dict]:
@@ -34,6 +35,8 @@ def read(path: Path) -> list[dict]:
         rows = list(csv.DictReader(f))
     if not rows or not {"course", "skill", "esco_definition", "evidence", "verdict", "note", "esco_type"} <= set(rows[0]):
         sys.exit(f"{path} doesn't have the expected columns (saved by Excel with another separator?)")
+    for row in rows:
+        row.setdefault(UNSURE, "")                    # the 10 Dec sheet has no such column
     return rows
 
 
@@ -58,6 +61,8 @@ def screen(rows: list[dict], i: int, pages: dict) -> str:
            f"Unit {units.index(row['course']) + 1} of {len(units)}: {pages[row['course']]['title']}", "",
            wrap(f"SKILL: {row['skill']}   ({row['esco_type']})"), wrap(f"ESCO definition: {row['esco_definition'] or '(none)'}"), "",
            "Cited sentences:", *(wrap(f"- {e}") for e in row["evidence"].split(" | "))]
+    if row[UNSURE]:
+        out += ["", "Marked as not sure (u removes it)"]
     if row["verdict"]:
         out += ["", f"Your answer: {row['verdict']}" + (f" ({row['note']})" if row["note"] else "")]
     return "\n".join(out)
@@ -72,7 +77,7 @@ def run(path: Path, pages: dict, key=la.read_key, line=input, pager=pydoc.pager)
             seen = row["course"]
             pager(page_text(pages[seen]) + "\n\n(q closes the page; t opens it again)\n")
         print("\033[H\033[2J" + screen(rows, i, pages) + f"\n\n{KEYS}")
-        while (k := key()) not in tuple("rbwthnszq"):
+        while (k := key()) not in tuple("rbwuthnszq"):
             pass
         if k == "q":
             break
@@ -83,6 +88,9 @@ def run(path: Path, pages: dict, key=la.read_key, line=input, pager=pydoc.pager)
         elif k == "n":
             row["note"] = line("Note (Enter for none): ").strip()
             la.save(path, rows)
+        elif k == "u":
+            row[UNSURE] = "" if row[UNSURE] else "yes"
+            la.save(path, rows)
         elif k == "z":
             i = max(0, i - 1)
         elif k == "s":
@@ -92,7 +100,7 @@ def run(path: Path, pages: dict, key=la.read_key, line=input, pager=pydoc.pager)
             la.save(path, rows)
             i = next_open(rows, i + 1)
     left = [str(n) for n, r in enumerate(rows, 1) if not r["verdict"]]
-    print(f"\nSaved. {len(rows) - len(left)} of {len(rows)} answered." + (
+    print(f"\nSaved. {len(rows) - len(left)} of {len(rows)} answered, {sum(bool(r[UNSURE]) for r in rows)} marked not sure." + (
         f" Run it again for the rest: {', '.join(left[:20])}{'...' if len(left) > 20 else ''}" if left else " All done, thank you."))
 
 

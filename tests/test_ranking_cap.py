@@ -88,6 +88,15 @@ def test_the_tool_saves_every_answer_and_goes_on_where_it_stopped(tmp_path):
     assert "SKILL: skill 1   (knowledge)" in ls.screen(ls.read(path), 2, PAGE) and "- [Contents] b" in ls.screen(ls.read(path), 0, PAGE)
 
 
+def test_not_sure_is_a_mark_beside_the_verdict(tmp_path):
+    path = tmp_path / "s.csv"
+    sheet(path)                                             # without the column, as on 10 Dec
+    ls.run(path, PAGE, key=feed("u", "r", "u", "u", "b", "u", "q"), line=feed(), pager=lambda _: None)
+    rows = ls.read(path)
+    assert [(r["verdict"], r["not_sure"]) for r in rows] == [("right", "yes"), ("borderline", ""), ("", "yes")]
+    assert "Marked as not sure" in ls.screen(rows, 0, PAGE) and "Marked as not sure" not in ls.screen(rows, 1, PAGE)
+
+
 def test_outcomes_leave_out_labels_and_intro_lines():
     page = {"Learning outcomes": "Students should be able to:\nO1.\n- Prove theorems;\n- Use sets.", "Contents": "Sets"}
     assert rk.outcomes(page) == ["Prove theorems;", "Use sets."]
