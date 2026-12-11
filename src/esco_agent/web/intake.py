@@ -251,8 +251,8 @@ REVIEW_MESSAGES = {
         "hello": ("Olá! Vou ajudar a escolher as competências ESCO que descrevem a sua microcredencial. "
                   "Primeiro, como se chama a microcredencial?"),
         "hello_named": "Olá! Vamos escolher as competências ESCO de **{name}**.\n\n{ask}",
-        "ask_outcomes": ("Cole **só os resultados de aprendizagem em inglês**. Estão na ficha da microcredencial, perto do "
-                         "fim da proposta, em «Objetivos de Aprendizagem / Learning Outcomes», a seguir à versão "
+        "ask_outcomes": ("Cole **só os resultados de aprendizagem em inglês**. Estão no documento da sua proposta (PDF ou "
+                         "Word), na ficha da microcredencial perto do fim, em «Objetivos de Aprendizagem / Learning Outcomes», a seguir à versão "
                          "portuguesa. Os conteúdos vêm a seguir."),
         "ask_contents": ("Obrigado. Agora cole **só os conteúdos em inglês**. Estão logo depois, em «Conteúdos "
                          "programáticos / Training Unit Contents», a seguir à versão portuguesa. Se a proposta não "
@@ -260,7 +260,8 @@ REVIEW_MESSAGES = {
         "whole": ("Isto parece ser a proposta inteira, ou uma parte maior do que a pedida. Preciso só de duas partes, em "
                   "inglês e uma de cada vez. Agora, cole só **{part}** em inglês: {where}."),
         "mixed": ("Este texto tem partes em português. Cole só **{part}** em inglês: {where}, a seguir à versão "
-                  "portuguesa."),
+                  "portuguesa. O formulário no POF pode misturar as duas línguas: copie da parte em inglês do "
+                  "documento da proposta (PDF ou Word)."),
         "portuguese": ("Este texto está em português. Cole **{part}** em inglês: {where}, a seguir à versão "
                        "portuguesa."),
         "no_outcomes": ("Sem os resultados de aprendizagem em inglês não consigo procurar competências. Se a proposta só os "
@@ -276,8 +277,8 @@ REVIEW_MESSAGES = {
         "hello": ("Hello! I'll help you choose the ESCO skills that describe your microcredential. First, what is the "
                   "microcredential called?"),
         "hello_named": "Hello! Let's choose the ESCO skills for **{name}**.\n\n{ask}",
-        "ask_outcomes": ("Paste **only the learning outcomes in English**. They are in the microcredential form, near the "
-                         "end of the proposal, under “Objetivos de Aprendizagem / Learning Outcomes”, after the "
+        "ask_outcomes": ("Paste **only the learning outcomes in English**. They are in your proposal document (PDF or "
+                         "Word), in the microcredential form near its end, under “Objetivos de Aprendizagem / Learning Outcomes”, after the "
                          "Portuguese version. The contents come next."),
         "ask_contents": ("Thank you. Now paste **only the contents in English**. They come right after, under “Conteúdos "
                          "programáticos / Training Unit Contents”, after the Portuguese version. If the proposal has no "
@@ -285,7 +286,8 @@ REVIEW_MESSAGES = {
         "whole": ("This looks like the whole proposal, or a bigger part than the one I asked for. I need only two parts, "
                   "in English and one at a time. Now, paste only **{part}** in English: {where}."),
         "mixed": ("Some of this text is in Portuguese. Paste only **{part}** in English: {where}, after the "
-                  "Portuguese version."),
+                  "Portuguese version. The form in POF can mix the two languages: copy from the English part of your "
+                  "proposal document (PDF or Word)."),
         "portuguese": ("This text is in Portuguese. I need **{part}** in English: {where}, after the Portuguese "
                        "version."),
         "no_outcomes": ("I can't look for skills without the learning outcomes in English. If the proposal has them only "
