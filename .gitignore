@@ -22,3 +22,4 @@ results/2026-12-03_audit2_observations.json.gz
 results/2026-12-03_audit_observations.json.gz
 *.swp
 results/pre-study/
+results/pilot/
