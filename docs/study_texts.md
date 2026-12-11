@@ -7,13 +7,14 @@ deleted, the contact and the sender's signature.
 
 ## 1. How long a session takes (an estimate)
 
-**About 25 minutes** (20 to 30). This is an estimate: no teacher has done this version yet. Two scripted
+**About 25 minutes** (20 to 30) for someone who lists about 5 skills; **up to about 35** for someone who lists a
+dozen, as the teacher in pilot 1 did (13). This is an estimate: no teacher has done this version yet. Two scripted
 sessions on the laptop (11 Dec, one per language, short pages of about 200 words, reranker on) gave the machine's
 times; the people's times are assumptions. The pilot will measure them (every session now saves its time per phase).
 
 | Part | Minutes | Where it comes from |
 |---|---|---|
-| Start: course unit, up to 5 expected skills, paste the page | 3 to 5 | the start screen's "about 3 minutes" for the skills, plus the rest; not measured |
+| Start: course unit, about 5 expected skills, paste the page | 3 to 5 | the start screen's "about 3 minutes" for 5 skills, plus the rest; not measured. At the same pace, 13 skills take about 8 minutes, so 8 to 10 in all |
 | Wait for the suggestions | 0.5 | measured: 32 s (PT) and 36 s (EN); longer if another teacher is ahead |
 | Review, up to 17 cards | 8 to 11 | estimated: about 64 (PT) and 90 (EN) words to read on a card without the repeated question and options, so 1,080 and 1,520 for 17 cards, at 200 words a minute, plus 8 to 12 s to decide on each |
 | Conversation | 5 to 10 | assumed; each reply took 2 to 4 s; some teachers may skip it |
@@ -37,7 +38,7 @@ unidade curricular o pode dizer.
 **O que lhe peço:** uma sessão de cerca de 25 minutos (estimativa), no computador, sobre uma unidade curricular
 que ensine.
 
-1. Escreve, pelas suas palavras, até 5 competências que a unidade curricular desenvolve.
+1. Escreve, pelas suas palavras, as principais competências que a unidade curricular desenvolve: cerca de 5, mais se quiser.
 2. Revê até 17 competências sugeridas, uma de cada vez, respondendo a uma pergunta sobre cada uma.
 3. Conversa com o assistente: pode fazer perguntas, ajustar a lista e pedir texto para a página.
 4. Responde a umas perguntas finais sobre a experiência.
@@ -72,7 +73,7 @@ your help to find out whether its suggestions are right. Only the people who tea
 
 **What I am asking for:** one session of about 25 minutes (an estimate), on a computer, about a course unit you teach.
 
-1. You write, in your own words, up to 5 skills the course unit develops.
+1. You write, in your own words, the main skills the course unit develops: about 5, more if you want.
 2. You review up to 17 suggested skills, one at a time, answering one question about each.
 3. You talk to the assistant: you can ask questions, adjust the list and ask for text for the page.
 4. You answer a few closing questions about the experience.
@@ -108,10 +109,10 @@ help?".
 | 3 | **Conversar com o assistente.** Pergunte o que precisar e ajuste a lista. Quando acabar, carregue em Terminar. | **Talk to the assistant.** Ask what you need and adjust the list. When you are done, press Finish. |
 | 4 | **Terminar.** Responda às perguntas finais. | **Finish.** Answer the closing questions. |
 
-**Above the expected skills** (3 empty fields, at most 5).
+**Above the expected skills** (3 empty fields, and a button to add more).
 
-- PT: Até 5 competências, pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve apenas para comparar, depois, com a lista final.
-- EN: Up to 5 skills, in your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.
+- PT: Indique as principais competências, cerca de 5; mais, se quiser. Pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve só para comparar, depois, com a lista final.
+- EN: List the main skills, about 5; more if you want. In your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.
 
 **Time and language, on the start screen.**
 

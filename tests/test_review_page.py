@@ -258,15 +258,15 @@ def test_every_phase_is_timed_across_a_reload_and_hidden_time_is_not(browser, ap
     pg.close()
 
 
-def test_at_most_five_expected_skills(browser, app):
+def test_about_five_expected_skills_and_more_if_wanted(browser, app):
     url, _, _ = app()
     pg = browser.new_page()
     pg.goto(url)
     pg.wait_for_selector("#s1.on")
-    assert pg.locator("#expected-list input").count() == 3 and "Até 5 competências" in pg.text_content("#t-expected-hint")
-    pg.click("#expected-add")
-    pg.click("#expected-add")
-    assert pg.locator("#expected-list input").count() == 5 and pg.is_disabled("#expected-add")
+    assert pg.locator("#expected-list input").count() == 3 and "cerca de 5; mais, se quiser" in pg.text_content("#t-expected-hint")
+    for _ in range(10):
+        pg.click("#expected-add")
+    assert pg.locator("#expected-list input").count() == 13 and pg.is_enabled("#expected-add")     # pilot 1: 13
     pg.close()
 
 

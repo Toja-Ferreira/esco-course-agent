@@ -284,9 +284,9 @@ conversation at all.
 - **Grounding flags** (an automatic check on each reply) are classified by hand, real problem or false
   alarm, on a sheet. Only real problems are reported as such; the raw count is given too.
 
-**Context only:** how many skills teachers expected (2.8). Teachers write in their own words, starting
-from 3 empty fields and at most 5, and one outcome can match several ESCO skills, so this count confirms neither N nor
-the suggestions.
+**Context only:** how many skills teachers expected (2.8). Teachers are asked for the main ones,
+"about 5; more if you want", in their own words, starting from 3 empty fields. One outcome can match several
+ESCO skills, so this count confirms neither N nor the suggestions.
 
 **Questionnaire (2.7):** the evidence statement now says the sentence "helped me answer"; the evidence and
 conversation statements get "I didn't use it", counted as not applicable. The comparison statement says what POF
@@ -375,6 +375,7 @@ about the review or its time. It doesn't count in the study. The dry run was the
 |---|---|---|
 | 11 Dec | The start screen says the page's text must be in English and the conversation can be in Portuguese or English | pilot 1 |
 | 11 Dec | Expected skills: the assistant doesn't see the list; it is only used afterwards, for comparison | pilot 1 |
+| 11 Dec | Expected skills: "list the main skills, about 5; more if you want", instead of at most 5. Still 3 empty fields and a button to add more. The session takes about 25 minutes with about 5 skills, up to about 35 with a dozen (an estimate) | pilot 1: the teacher listed 13 |
 | 11 Dec | Closing questions: "I didn't use it" for the evidence statement, what POF is, all comments marked optional, gender-neutral Portuguese | dry run |
 | 11 Dec | Closing questions: the thank-you screen and missing answers are brought into view, ratings work with the keyboard, a reload keeps the answers | dry run |
 | 11 Dec | A page with no suggestions: "there is no other text" is accepted in a sentence; step 2 is not ticked; the empty list says what to do | dry run |

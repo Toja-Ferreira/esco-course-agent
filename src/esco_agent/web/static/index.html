@@ -717,7 +717,7 @@ const T = {
                 "Responda às perguntas finais."],
     phasePaste: "Cole o texto da página da unidade curricular, em inglês.",
     reviewSteps: [
-      "<b>Primeiro:</b> indique a unidade curricular, escreva pelas suas palavras até 5 competências que espera e cole o texto da página em inglês: a página inteira ou só os resultados de aprendizagem e os conteúdos.",
+      "<b>Primeiro:</b> indique a unidade curricular, escreva pelas suas palavras as principais competências que espera, cerca de 5 (mais, se quiser), e cole o texto da página em inglês: a página inteira ou só os resultados de aprendizagem e os conteúdos.",
       "<b>Depois:</b> reveja até 17 competências ESCO sugeridas, uma de cada vez. Para cada uma, leia a definição e as frases do seu texto, e diga se a unidade curricular a ensina.",
       "<b>Na conversa:</b> pergunte o que precisar: a que ocupações a UC dá acesso, se há uma competência sobre um tema, ou o que mudar no texto. Pode ainda acrescentar ou remover competências.",
       "<b>No fim:</b> carregue em <b>Terminar</b> e responda a umas perguntas curtas sobre a experiência.",
@@ -730,7 +730,7 @@ const T = {
     onList: "Fica na lista", offList: "Não fica na lista", putOn: "Pôr na lista", takeOff: "Tirar da lista",
     back: "← Anterior", next: "Seguinte →", reviewDone: "Concluir a revisão",
     more: n => `Mais sugestões (${n})`, moreHint: "Também sugeridas pelo assistente; não teve de as rever.",
-    expectedFew: "Até 5 competências, pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve apenas para comparar, depois, com a lista final.",
+    expectedFew: "Indique as principais competências, cerca de 5; mais, se quiser. Pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve só para comparar, depois, com a lista final.",
     reviewTime: "<b>Duração:</b> cerca de 25 minutos.",
     reviewLanguage: "<b>Língua:</b> o texto da página da unidade curricular tem de estar em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).",
     emptyBefore: "Ainda vazia. As competências aparecem depois de colar o texto da página.",
@@ -844,7 +844,7 @@ const T = {
                 "Answer the closing questions."],
     phasePaste: "Paste the text of the course unit's page, in English.",
     reviewSteps: [
-      "<b>First:</b> name the course unit, write in your own words up to 5 skills you expect, and paste the page's text in English: the whole page, or just the learning outcomes and contents.",
+      "<b>First:</b> name the course unit, write in your own words the main skills you expect, about 5 (more if you want), and paste the page's text in English: the whole page, or just the learning outcomes and contents.",
       "<b>Next:</b> review up to 17 suggested ESCO skills, one at a time. For each, read the definition and the sentences of your text, and say whether the course unit teaches it.",
       "<b>In the conversation:</b> ask what you need: which occupations the course unit leads to, whether there is a skill on a topic, or what to change in the text. You can still add or remove skills.",
       "<b>At the end:</b> press <b>Finish</b> and answer a few short questions about the experience.",
@@ -857,7 +857,7 @@ const T = {
     onList: "On the list", offList: "Not on the list", putOn: "Put on the list", takeOff: "Take off the list",
     back: "← Back", next: "Next →", reviewDone: "Complete the review",
     more: n => `More suggestions (${n})`, moreHint: "Also suggested by the assistant; you didn't have to review them.",
-    expectedFew: "Up to 5 skills, in your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.",
+    expectedFew: "List the main skills, about 5; more if you want. In your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.",
     reviewTime: "<b>Time:</b> about 25 minutes.",
     reviewLanguage: "<b>Language:</b> the text of the course unit's page must be in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).",
     emptyBefore: "Empty so far. The skills appear after you paste the page's text.",
@@ -1084,18 +1084,18 @@ async function setLanguage(l) {
 // --- 1. before you start ---
 // The skills the teacher expects, one per field (a free-text box gave run-together text).
 // Plain words, no ESCO search: the list must be theirs, before they see any suggestion.
-const maxExpected = () => phased() ? 5 : 25;
+const MAX_EXPECTED = 25;
 function expectedItems() {
   return [...document.querySelectorAll("#expected-list input")]
     .map(i => i.value.trim().replace(/\s+/g, " ")).filter(v => v.length >= 3);
 }
 function renumberExpected() {
   document.querySelectorAll("#expected-list .row").forEach((r, i) => r.querySelector(".num").textContent = `${i + 1}.`);
-  $("expected-add").disabled = document.querySelectorAll("#expected-list .row").length >= maxExpected();
+  $("expected-add").disabled = document.querySelectorAll("#expected-list .row").length >= MAX_EXPECTED;
 }
 function addExpected(focus = true) {
   const list = $("expected-list");
-  if (list.children.length >= maxExpected()) return;
+  if (list.children.length >= MAX_EXPECTED) return;
   const row = document.createElement("div"); row.className = "row";
   row.innerHTML = `<span class="num"></span><input type="text" maxlength="200" placeholder="${esc(t().expectedPh)}">
     <button type="button" title="${esc(t().expectedRemove)}" aria-label="${esc(t().expectedRemove)}">×</button>`;
