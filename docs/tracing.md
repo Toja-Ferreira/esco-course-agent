@@ -171,7 +171,7 @@ The image has the `tracing` extra, at its pins, and loads it only when tracing i
 
 **What Langfuse then holds:** the microcredential's text and name, the whole conversation, the prompts and replies of every
 model call, the skill list with the teacher's review answers, times and costs. It is study data: it is kept in a project of its
-own, open only to the research team, and deleted by the same date as the session files (runbook, 5.5). Don't set up
+own, open only to the research team, and deleted one month after the study ends, by 20 Jan 2027 (runbook, 5.5). Don't set up
 Langfuse's LLM evaluators on that project: they would send the text to another model.
 
 ## Never traced

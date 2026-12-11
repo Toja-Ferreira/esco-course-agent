@@ -61,7 +61,6 @@ find results/sessions -type f -exec mv -t $BASE/esco-backups/before-study {} +
 REVIEW_DESIGN=1
 LINKER_PROFILE=course_lines_rerank
 STUDY_CONTACT=...                       # as in the invitation
-STUDY_DATA_UNTIL=YYYY-MM-DD             # as in the invitation
 ESCO_DAILY_LIMIT=400                    # messages to the assistant per day, all teachers together
 ```
 
@@ -86,7 +85,7 @@ LANGFUSE_SECRET_KEY=...
 git fetch origin && git checkout --detach $RELEASE
 c up -d --build
 docker exec esco-assistant printenv ESCO_VERSION       # prints the release commit
-docker exec esco-assistant printenv REVIEW_DESIGN STUDY_CONTACT STUDY_DATA_UNTIL
+docker exec esco-assistant printenv REVIEW_DESIGN STUDY_CONTACT
 docker exec esco-assistant printenv LANGFUSE_TRACING LANGFUSE_HOST    # 1, and the address
 ```
 
@@ -267,12 +266,30 @@ cd ~/esco-course-agent
 Fill in the sheets in `data/study/sheets` and run it again. `--team` leaves out your own sessions (you are the only team
 member); the analysis also leaves out every typed login.
 
-**5.5 By the deletion date** (`STUDY_DATA_UNTIL`), everywhere the data is:
-- **Langfuse, at least a week before:** the study's project → Settings → General → Danger Zone → delete the project. It
-  deletes in the background, so check some days later that the project is gone. If the pilot used another project, delete
-  that one too. Delete any backup of Langfuse made since the pilot.
+**5.5 Deleting the data.**
+
+**By 20 Jan 2027 (one month after the study ends): the traces in Langfuse.** In the browser, in Langfuse, the study's
+project → Traces → environment `study` (the selector at the top), select all → Delete. Langfuse deletes in the
+background; the next day, check on the VM that none is left:
+```bash
+docker exec esco-assistant python -c "
+import logging; logging.getLogger('langfuse').setLevel(logging.CRITICAL)
+from datetime import datetime
+from esco_agent import tracing
+api, n, c = tracing.client().api, 0, None
+while True:
+    r = api.observations.get_many(environment='study', is_root_observation=True, fields='core', limit=100, cursor=c, from_start_time=datetime(2026, 12, 1))
+    n, c = n + len(r.data), r.meta.cursor
+    if not c: break
+print('study traces:', n)"                                          # study traces: 0
+```
+This needs the `LANGFUSE_...` lines still in `.env`: take them out only after it says 0. Delete any backup of Langfuse
+made since the pilot.
+
+**When the results are published: the session files,** everywhere they are:
 - **VM:** `results/sessions`, `results/invited_codes.txt`, `results/pilot_codes.txt`, and in `esco-backups` the
   `sessions-*`, `study-*` and `before-study*` files. Stop the nightly backup (`crontab -e`).
 - **Laptop:** `data/study`.
 
-Take the five `LANGFUSE_...` lines out of the VM's `.env` when the study ends, so that later use isn't traced.
+Until the traces are deleted, `LANGFUSE_TRACING=0` in the VM's `.env` (then `c up -d`) stops later use being traced;
+the other four `LANGFUSE_...` lines go after the check above says 0.

@@ -456,12 +456,11 @@ def test_without_the_review_design_the_assistant_sees_what_it_saw():
     assert "SUGGESTED, UNDECIDED" in text and "NOT ON THE LIST" not in text
 
 
-def test_the_start_screen_gets_the_contact_and_the_date_only_in_the_review_design(tmp_path, on, monkeypatch):
+def test_the_start_screen_gets_the_contact_only_in_the_review_design(tmp_path, on, monkeypatch):
     monkeypatch.setenv("STUDY_CONTACT", "study@example.org")
-    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
     c, _ = client(tmp_path)
     me = c.get("/api/me").json()
-    assert (me["contact"], me["data_until"]) == ("study@example.org", "2027-12-31")
+    assert me["contact"] == "study@example.org" and "data_until" not in me
     monkeypatch.delenv("REVIEW_DESIGN")
     assert "contact" not in c.get("/api/me").json()
 
@@ -678,7 +677,7 @@ WHOLE = ("I. INTRODUÇÃO\nEsta microcredencial é nova.\nI. INTRODUCTION\nThis 
     ("outcomes", "word " * 4000, "outcomes", "whole proposal"),
     ("outcomes", "I don't have them", "outcomes", "English translation"),
     ("contents", EN_CON, "ready", ""), ("contents", "não tenho", "ready", ""), ("contents", "none", "ready", ""),
-    ("contents", f"{PT_CON}\n\n{EN_CON}", "contents", 'in Portuguese. Paste only **the contents** in English'),
+    ("contents", f"{PT_CON}\n\n{EN_CON}", "contents", 'Copy only **the contents** from the English part'),
     ("contents", WHOLE, "contents", 'write "none"'), ("contents", f"Learning Outcomes\n{EN_OUT}", "contents", "only the contents")])
 def test_the_proposal_intake_takes_only_the_english_parts(stage, text, then, says):
     from esco_agent.web.intake import proposal_step

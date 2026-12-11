@@ -165,8 +165,8 @@ study session exists: no study data had been seen. The sessions saved so far are
 - The team's code (rule 3a): the author's, the only one. The author has one POF account, an administrator, with
   the code beginning `800536`; there is no separate test account. The full code goes to the analysis (`--team`).
 - TODO, on the VM, the code files of the invited and of the pilot participants (A6; `docs/study_runbook.md`).
-- TODO the contact and the date the data is deleted (A8), in the settings `STUDY_CONTACT` and
-  `STUDY_DATA_UNTIL`. Without them the start screen says "[por preencher]" / "[to fill in]".
+- TODO the contact (A8), in the setting `STUDY_CONTACT`. Without it the start screen says "[por preencher]" /
+  "[to fill in]". The data is kept until the results are published: no date to set.
 
 **Approval.** The supervisor approved the data note (A8) on or before 11 Dec 2026. There was no formal ethics review.
 
@@ -356,7 +356,9 @@ card's time again; reloaded sessions are listed.
 
 #### A8. Participants' data
 
-What the start screen and the invitation tell teachers (wording in `docs/study_texts.md`):
+What the start screen and the invitation tell teachers (wording in `docs/study_texts.md`). On the start screen, one short
+line is always shown (stored under a code, not the email); the full note is one click away under "Detalhes" / "Details",
+and is in the invitation.
 - **Who processes it.** The microcredential's name and text and the conversation are sent to DeepSeek, a third party outside the
   European Union, which runs the language model. The expected skills, the review's answers and the questionnaire
   are not sent as such; the assistant is told which skills are on the list, and which are not, as that is
@@ -364,22 +366,25 @@ What the start screen and the invitation tell teachers (wording in `docs/study_t
 - **What the study stores,** one file per session: the microcredential's name and text, the expected skills, the
   review's answers and times, the conversation, the list and its changes, what was opened on the screen, the
   questionnaire, the teacher's role in POF and whether they had used ESCO, and a code derived from the email. Not the email itself.
-- **For how long:** until TODO date. Then the session files are deleted; this plan's results stay.
+- **For how long:** until the results are published (a criterion, not a date). Then the session files are deleted;
+  this plan's results stay.
 - **Contact:** TODO.
 
 The supervisor approved this note; there was no formal ethics review. Still to write down: what DeepSeek keeps and for
 how long under its own terms, and how a participant asks for their data to be deleted. A whole proposal pasted by
 mistake is not stored: only its first 300 characters.
 
-- **A second copy, in Langfuse** (a tracing tool). The pilot and the study run with tracing on, to find errors in the
-  assistant. Langfuse runs on the same University server as the app, so nothing goes to another company. For each turn it
+- **A second copy, in Langfuse** (a tracing tool), not mentioned on screen. The pilot and the study run with tracing on,
+  to find errors in the assistant. Langfuse runs on the same University server as the app, so nothing goes to another
+  company. For each turn it
   holds the microcredential's text, the conversation, the prompts and replies of the model, the skill list with the review's
   answers, times and costs, with the session's id and the participant's code, **never the email**. Not the expected skills
-  or the questionnaire. Only the research team has access, and it is deleted **by the same date** as the session files.
+  or the questionnaire. Only the research team has access. This copy is deleted **one month after the study ends, by 20 January 2027**
+  (the traces with environment `study`; runbook, 5.5), long before the session files.
 - **No measure uses the traces:** the analysis reads the session files only. A failure of Langfuse can lose traces, never a
   session.
 - Tracing was decided after the supervisor approved the data note. The note's wording to teachers is still true, as it
-  says what is stored and until when. TODO: tell the supervisor about this copy.
+  says what is stored and until when, and this copy is kept for a shorter time. TODO: tell the supervisor about it.
 
 #### A9. Pilot
 

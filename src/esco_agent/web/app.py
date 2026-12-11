@@ -1375,9 +1375,8 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
 
     @app.get("/api/me")
     async def me(request: Request):
-        # the study's contact and the date its data is deleted, for the start screen's note
-        design = {"design": "review", "contact": os.environ.get("STUDY_CONTACT", "").strip(),
-                  "data_until": os.environ.get("STUDY_DATA_UNTIL", "").strip()} if review.enabled() else {}
+        # the study's contact, for the start screen's note
+        design = {"design": "review", "contact": os.environ.get("STUDY_CONTACT", "").strip()} if review.enabled() else {}
         if pof:
             out = {**design, "login_required": True, "mode": "pof", "logged_in": False, "allowed": False,
                    "first_name": "", "error": None,

@@ -259,9 +259,8 @@ REVIEW_MESSAGES = {
                          "tem conteúdos em inglês, escreva \"não tenho\"."),
         "whole": ("Isto parece ser a proposta inteira, ou uma parte maior do que a pedida. Preciso só de duas partes, em "
                   "inglês e uma de cada vez. Agora, cole só **{part}** em inglês: {where}."),
-        "mixed": ("Este texto tem partes em português. Cole só **{part}** em inglês: {where}, a seguir à versão "
-                  "portuguesa. O formulário no POF pode misturar as duas línguas: copie da parte em inglês do "
-                  "documento da proposta (PDF ou Word)."),
+        "mixed": ("Este texto tem partes em português (o formulário no POF pode misturar as duas línguas). Copie só "
+                  "**{part}** da parte em inglês do documento da proposta (PDF ou Word): {where}."),
         "portuguese": ("Este texto está em português. Cole **{part}** em inglês: {where}, a seguir à versão "
                        "portuguesa."),
         "no_outcomes": ("Sem os resultados de aprendizagem em inglês não consigo procurar competências. Se a proposta só os "
@@ -285,9 +284,8 @@ REVIEW_MESSAGES = {
                          "contents in English, write \"none\"."),
         "whole": ("This looks like the whole proposal, or a bigger part than the one I asked for. I need only two parts, "
                   "in English and one at a time. Now, paste only **{part}** in English: {where}."),
-        "mixed": ("Some of this text is in Portuguese. Paste only **{part}** in English: {where}, after the "
-                  "Portuguese version. The form in POF can mix the two languages: copy from the English part of your "
-                  "proposal document (PDF or Word)."),
+        "mixed": ("Some of this text is in Portuguese (POF's form can mix the two languages). Copy only **{part}** "
+                  "from the English part of your proposal document (PDF or Word): {where}."),
         "portuguese": ("This text is in Portuguese. I need **{part}** in English: {where}, after the Portuguese "
                        "version."),
         "no_outcomes": ("I can't look for skills without the learning outcomes in English. If the proposal has them only "

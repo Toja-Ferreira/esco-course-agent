@@ -4,7 +4,8 @@
 `docs/study_analysis_plan.md`). Nothing here has been sent. The study is about **microcredentials**: teachers work from
 their proposal, which is in Portuguese and English, and paste only its English learning outcomes and contents. It runs
 from **14 to 20 December 2026**. The supervisor approved the data note; there was no formal ethics review. To fill in
-before sending: the link, the date the data is deleted, the contact and the sender's signature.
+before sending: the link, the contact and the sender's signature. The data is kept until the results are published
+(no date).
 
 ## 1. How long a session takes (an estimate)
 
@@ -25,7 +26,7 @@ The PT page gave 13 cards; its 17 are scaled up. Pages with fewer than 21 sugges
 
 ## 2. Invitation email
 
-Sent by the project director. To fill in: [nome do projeto], [endereço do POF], [data de eliminação], [contacto],
+Sent by the project director. To fill in: [nome do projeto], [endereço do POF], [contacto],
 [Nome], [Cargo].
 
 ### PT
@@ -48,7 +49,7 @@ aprendizagem e os conteúdos da microcredencial em inglês, que constam da propo
 **Os seus dados.** O acesso é feito com a autenticação da Universidade de Aveiro: a sua palavra-passe nunca passa pelo
 POF nem pelo assistente. A conversa, as suas respostas e a utilização do assistente ficam registadas, associadas a um
 código e não ao seu email. O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa,
-fora da União Europeia. Os registos do estudo são eliminados em [data de eliminação]. Para qualquer questão sobre os seus
+fora da União Europeia. Os registos do estudo são guardados até à publicação dos resultados. Para qualquer questão sobre os seus
 dados: [contacto].
 
 A participação é voluntária e pode ser interrompida a qualquer momento. É o assistente que está a ser avaliado, não as
@@ -81,7 +82,7 @@ contents in English at hand; they are in the proposal. You don't need to know ES
 **Your data.** You sign in through the University of Aveiro's own authentication: your password never passes through POF
 or the assistant. The conversation, your answers and your use of the assistant are recorded, linked to a code and not to
 your email. The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the
-European Union. The study's records are deleted on [deletion date]. For any question about your data: [contact].
+European Union. The study's records are kept until the results are published. For any question about your data: [contact].
 
 Taking part is voluntary and you can stop at any time. The assistant is being evaluated, not the microcredentials or the
 people who teach them.
@@ -115,12 +116,12 @@ help?".
 - PT: Duração: cerca de 25 minutos. Língua: vai colar os resultados de aprendizagem e os conteúdos da proposta, só em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).
 - EN: Time: about 25 minutes. Language: you will paste the proposal's learning outcomes and contents, only in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).
 
-**The data note on the start screen.** The date and the contact come from `STUDY_DATA_UNTIL` and `STUDY_CONTACT`.
+**The data note on the start screen.** The contact comes from `STUDY_CONTACT`; the note gives no date.
 
 - PT, always shown: Os seus dados. Guardamos a conversa e as respostas com um código, não com o seu email.
-- PT, under "Detalhes": Os seus dados. O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até [DATA]. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: [CONTACTO].
+- PT, under "Detalhes": Os seus dados. O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até à publicação dos resultados. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: [CONTACTO].
 - EN, always shown: Your data. We keep the conversation and answers under a code, not your email.
-- EN, under "Details": Your data. The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until [DATE]. Your email is not stored: only a code derived from it, to link your sessions. Contact: [CONTACT].
+- EN, under "Details": Your data. The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until the results are published. Your email is not stored: only a code derived from it, to link your sessions. Contact: [CONTACT].
 
 **What the chat asks for,** one part at a time. "Where" points to the proposal's form, near its end.
 
@@ -129,7 +130,7 @@ help?".
 | First | Cole **só os resultados de aprendizagem em inglês**. Estão no documento da sua proposta (PDF ou Word), na ficha da microcredencial perto do fim, em «Objetivos de Aprendizagem / Learning Outcomes», a seguir à versão portuguesa. Os conteúdos vêm a seguir. | Paste **only the learning outcomes in English**. They are in your proposal document (PDF or Word), in the microcredential form near its end, under “Objetivos de Aprendizagem / Learning Outcomes”, after the Portuguese version. The contents come next. |
 | Then | Obrigado. Agora cole **só os conteúdos em inglês**. Estão logo depois, em «Conteúdos programáticos / Training Unit Contents», a seguir à versão portuguesa. Se a proposta não tem conteúdos em inglês, escreva "não tenho". | Thank you. Now paste **only the contents in English**. They come right after, under “Conteúdos programáticos / Training Unit Contents”, after the Portuguese version. If the proposal has no contents in English, write "none". |
 | The whole proposal was pasted | Isto parece ser a proposta inteira, ou uma parte maior do que a pedida. Preciso só de duas partes, em inglês e uma de cada vez. Agora, cole só **os resultados de aprendizagem** em inglês: estão em «Objetivos de Aprendizagem / Learning Outcomes». | This looks like the whole proposal, or a bigger part than the one I asked for. I need only two parts, in English and one at a time. Now, paste only **the learning outcomes** in English: they are under “Objetivos de Aprendizagem / Learning Outcomes”. |
-| Portuguese and English together | Este texto tem partes em português. Cole só **os conteúdos** em inglês: estão em «Conteúdos programáticos / Training Unit Contents», a seguir à versão portuguesa. O formulário no POF pode misturar as duas línguas: copie da parte em inglês do documento da proposta (PDF ou Word). Se a proposta não tem conteúdos em inglês, escreva "não tenho". | Some of this text is in Portuguese. Paste only **the contents** in English: they are under “Conteúdos programáticos / Training Unit Contents”, after the Portuguese version. The form in POF can mix the two languages: copy from the English part of your proposal document (PDF or Word). If the proposal has no contents in English, write "none". |
+| Portuguese and English together | Este texto tem partes em português (o formulário no POF pode misturar as duas línguas). Copie só **os conteúdos** da parte em inglês do documento da proposta (PDF ou Word): estão em «Conteúdos programáticos / Training Unit Contents». Se a proposta não tem conteúdos em inglês, escreva "não tenho". | Some of this text is in Portuguese (POF's form can mix the two languages). Copy only **the contents** from the English part of your proposal document (PDF or Word): they are under “Conteúdos programáticos / Training Unit Contents”. If the proposal has no contents in English, write "none". |
 | Only Portuguese | Este texto está em português. Cole **os resultados de aprendizagem** em inglês: estão em «Objetivos de Aprendizagem / Learning Outcomes», a seguir à versão portuguesa. | This text is in Portuguese. I need **the learning outcomes** in English: they are under “Objetivos de Aprendizagem / Learning Outcomes”, after the Portuguese version. |
 | No learning outcomes in English | Sem os resultados de aprendizagem em inglês não consigo procurar competências. Se a proposta só os tem em português, cole aqui uma tradução para inglês. | I can't look for skills without the learning outcomes in English. If the proposal has them only in Portuguese, paste an English translation here. |
 
@@ -172,6 +173,6 @@ At Finish, if some skills were answered "Não sei" / "Not sure" and are still un
 
 - **Settled on 11 Dec 2026:** the supervisor approved the data note. There was no formal ethics review.
 - **Still to answer if a teacher asks:** how to have their data deleted, and what DeepSeek keeps under its own terms.
-- **The deletion date and the contact,** here and in the settings.
+- **The contact,** here and in the setting `STUDY_CONTACT`.
 - **"Can stop whenever you like".** True of the tool, but what was done until then stays saved, and incomplete
   reviews are counted as such.

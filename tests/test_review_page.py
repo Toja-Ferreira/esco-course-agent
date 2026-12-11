@@ -374,7 +374,7 @@ def test_the_review_texts_follow_the_house_rules(browser, app):
     assert not [x for x in pt if re.search(NOT_PORTUGUESE, x, re.I)]
     # docs/study_texts.md quotes the page (the help dialog's long steps aside)
     doc = (PAGE_DOCS / "study_texts.md").read_text(encoding="utf-8")
-    notes = pg.evaluate("""() => [T.pt.reviewPrivacy('[DATA]', '[CONTACTO]'), T.en.reviewPrivacy('[DATE]', '[CONTACT]'),
+    notes = pg.evaluate("""() => [T.pt.reviewPrivacy('[CONTACTO]'), T.en.reviewPrivacy('[CONTACT]'),
                                     T.pt.reviewPrivacyShort, T.en.reviewPrivacyShort]
         .map(x => x.replace(/<[^>]+>/g, '')).concat([T.pt.notSureLead(3), T.en.notSureLead(3), T.pt.addToList, T.en.addToList,
                 T.pt.expectedFew, T.en.expectedFew])
@@ -400,7 +400,6 @@ def test_a_cut_first_request_is_asked_again(browser, app):
 @pytest.mark.parametrize("width, height, embed", [(1366, 700, True), (1366, 768, False), (1920, 1080, True)])
 def test_the_start_screen_shows_the_data_note_and_continue_without_scrolling(browser, app, monkeypatch, width, height, embed, lang):
     monkeypatch.setenv("STUDY_CONTACT", "a.long.contact.address@example.org")
-    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
     url, _, _ = app()
     pg = browser.new_page(viewport={"width": width, "height": height})
     pg.goto(url + ("?embed=1" if embed else ""))
@@ -413,11 +412,10 @@ def test_the_start_screen_shows_the_data_note_and_continue_without_scrolling(bro
     pg.close()
 
 
-@pytest.mark.parametrize("lang, until, says", [("pt", "31 de dezembro de 2027", "processados pela DeepSeek, uma empresa externa, fora da União Europeia"),
-                                               ("en", "31 December 2027", "processed by DeepSeek, an outside company, outside the European Union")])
+@pytest.mark.parametrize("lang, until, says", [("pt", "até à publicação dos resultados", "processados pela DeepSeek, uma empresa externa, fora da União Europeia"),
+                                               ("en", "until the results are published", "processed by DeepSeek, an outside company, outside the European Union")])
 def test_the_start_screen_says_who_processes_the_data_until_when_and_whom_to_ask(browser, app, monkeypatch, lang, until, says):
     monkeypatch.setenv("STUDY_CONTACT", "<b>study@example.org</b>")
-    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
     url, _, _ = app()
     pg = browser.new_page(viewport={"width": 1366, "height": 768})
     pg.goto(url)
@@ -426,11 +424,10 @@ def test_the_start_screen_says_who_processes_the_data_until_when_and_whom_to_ask
     note = pg.text_content("#t-privacy")
     assert says in note and until in note and "<b>study@example.org</b>" in note       # shown as text, not as HTML
     monkeypatch.delenv("STUDY_CONTACT")
-    monkeypatch.setenv("STUDY_DATA_UNTIL", "soon")
     pg.reload()
     pg.wait_for_selector("#s1.on")
     pg.evaluate(f"lang = '{lang}'; applyLang()")
-    assert pg.text_content("#t-privacy").count("[por preencher]" if lang == "pt" else "[to fill in]") == 2
+    assert pg.text_content("#t-privacy").count("[por preencher]" if lang == "pt" else "[to fill in]") == 1
     pg.close()
 
 
@@ -664,7 +661,6 @@ def test_an_answered_question_is_no_longer_red(browser, app):
 @pytest.mark.parametrize("lang, short, more", [("pt", "com um código, não com o seu email", "Detalhes"),
                                                ("en", "under a code, not your email", "Details")])
 def test_the_start_screen_opens_how_it_works_and_keeps_the_data_details_one_click_away(browser, app, monkeypatch, lang, short, more):
-    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
     url, _, _ = app()
     pg = browser.new_page(viewport={"width": 1366, "height": 768})
     pg.goto(url)

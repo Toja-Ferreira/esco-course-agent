@@ -759,7 +759,7 @@ const T = {
     toFillIn: "[por preencher]",
     reviewPrivacyShort: "<strong>Os seus dados.</strong> Guardamos a conversa e as respostas com um código, não com o seu email.",
     details: "Detalhes",
-    reviewPrivacy: (until, contact) => `<strong>Os seus dados.</strong> O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até ${until}. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: ${contact}.`,
+    reviewPrivacy: contact => `<strong>Os seus dados.</strong> O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até à publicação dos resultados. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: ${contact}.`,
     notSureLead: n => n === 1 ? "Na revisão, respondeu «Não sei» a esta competência. Se quiser, pode acrescentá-la à lista."
       : `Na revisão, respondeu «Não sei» a estas ${n} competências. Se quiser, pode acrescentá-las à lista.`,
     addToList: "Acrescentar à lista",
@@ -890,7 +890,7 @@ const T = {
     toFillIn: "[to fill in]",
     reviewPrivacyShort: "<strong>Your data.</strong> We keep the conversation and answers under a code, not your email.",
     details: "Details",
-    reviewPrivacy: (until, contact) => `<strong>Your data.</strong> The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until ${until}. Your email is not stored: only a code derived from it, to link your sessions. Contact: ${contact}.`,
+    reviewPrivacy: contact => `<strong>Your data.</strong> The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until the results are published. Your email is not stored: only a code derived from it, to link your sessions. Contact: ${contact}.`,
     notSureLead: n => n === 1 ? "In the review, you answered “Not sure” to this skill. You can add it to the list if you like."
       : `In the review, you answered “Not sure” to these ${n} skills. You can add them to the list if you like.`,
     addToList: "Add to the list",
@@ -1032,7 +1032,7 @@ function applyLang() {
     $("t-s1-steps").before($("t-s1-need"));
     const open = $("t-privacy").querySelector("details")?.open;
     $("t-privacy").innerHTML = `${s.reviewPrivacyShort} <details ${open ? "open" : ""}><summary>${s.details}</summary>${
-      s.reviewPrivacy(studyDate(), esc(me.contact || s.toFillIn)).replace(/^<strong>[^<]*<\/strong>\s*/, "")}</details>`;
+      s.reviewPrivacy(esc(me.contact || s.toFillIn)).replace(/^<strong>[^<]*<\/strong>\s*/, "")}</details>`;
   } else $("t-privacy").textContent = s.privacy;
   $("start").textContent = s.start; escoCredit(s.escoCredit);
   $("send").setAttribute("aria-label", s.send); $("send").title = s.send;
@@ -1084,12 +1084,6 @@ function sayMicrocredential() {
   }
 }
 function phase() { return stage === "finished" ? 3 : stage === "chat" ? 2 : stage === "review" ? 1 : 0; }
-// when the study's data is deleted (STUDY_DATA_UNTIL, YYYY-MM-DD), in the page's language
-function studyDate() {
-  const d = /^\d{4}-\d{2}-\d{2}$/.test(me.data_until || "") ? new Date(me.data_until + "T12:00:00") : null;
-  return d && !isNaN(d) ? d.toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB", { day: "numeric", month: "long", year: "numeric" })
-    : esc(t().toFillIn);
-}
 function renderPhases() {
   document.body.classList.toggle("phased", phased() && !$("s0").classList.contains("on"));
   if (!phased()) return;
