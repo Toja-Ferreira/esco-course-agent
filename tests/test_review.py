@@ -318,3 +318,30 @@ def test_text_can_be_drafted_for_a_skill_the_page_does_not_show(tmp_path, on):
     r = c.post("/api/message", json={"session": sid, "text": "The course unit already teaches “computer programming”, "
                                      "but the page doesn't show it. Suggest text."}).json()
     assert [(x["label"], x["status"]) for x in r["text_changes"]] == [("computer programming", "proposed")]
+
+
+# --- what is saved per reviewed skill --------------------------------------------------------------
+
+def test_the_session_file_has_every_answer_its_time_and_its_changes(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid, r = begin(c)
+    answer(c, sid, 1, "not_sure", seconds=12.34)
+    partial = saved(sessions, sid)["review"]                          # saved at once, before the end
+    assert len(partial["answers"]) == 1 and partial["finished"] is None and "list" not in partial
+    answer(c, sid, 1, "not_sure", seconds=15)                          # the same again: not a change
+    answer(c, sid, 1, "no", seconds=20)
+    answer(c, sid, 1, "no", page_error=True)
+    answer(c, sid, 2, "yes_shown", seconds=-3, on_list=False)
+    for n in range(3, 16):
+        answer(c, sid, n, "partly")
+    c.post("/api/review/done", json={"session": sid})
+    data = saved(sessions, sid)
+    rev, shown = data["review"], data["agent"]["events"][0]["skills"]
+    first, second = rev["answers"][shown[0]], rev["answers"][shown[1]]
+    assert (first["answer"], first["page_error"], first["on_list"], first["override"]) == ("no", True, False, False)
+    assert (first["seconds"], first["changed"], first["number"], first["sentences"]) == (12.3, 1, 1, [1])
+    assert (second["seconds"], second["on_list"], second["override"], second["changed"]) == (0, False, True, 0)
+    assert [(e["answer"], e["page_error"]) for e in rev["log"][:3]] == [("not_sure", False), ("no", False), ("no", True)]
+    assert rev["log"][0]["was"] is None and rev["log"][1]["was"]["answer"] == "not_sure"
+    assert rev["started"] <= rev["finished"] and rev["list"] == []
+    assert set(rev["answers"]) == set(shown)
