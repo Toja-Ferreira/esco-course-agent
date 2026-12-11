@@ -531,14 +531,14 @@ def weighted(sessions: list[dict], hit, among=lambda c: True, weight=lambda c: c
 
 
 def review_shares(sessions: list[dict]) -> dict:
-    """A5, primary and secondary shares: weighted over all suggestions, and beside it the first 12 and all cards
-    unweighted."""
+    """A5: each share over the first 12 (the headline: what the capped system shows), and beside it over the whole
+    list, weighted, and over all cards, unweighted."""
     def three(hit):
-        return {"weighted": weighted(sessions, hit),
-                "first 12, unweighted": weighted(sessions, hit, lambda c: c["rank"] <= TOP, lambda c: 1),
+        return {"first 12": weighted(sessions, hit, lambda c: c["rank"] <= TOP, lambda c: 1),
+                "whole list, weighted (secondary)": weighted(sessions, hit),
                 "all cards, unweighted": weighted(sessions, hit, weight=lambda c: 1)}
-    per = {d["_file"]: share(sum(c["w"] for c in cards(d) if c["answer"] == "yes_shown"), sum(c["w"] for c in cards(d)))
-           for d in sessions}
+    first = {d["_file"]: [c["answer"] for c in cards(d) if c["rank"] <= TOP] for d in sessions}
+    per = {f: share(a.count("yes_shown"), len(a)) for f, a in first.items()}
     return {"sessions": len(sessions), "PRIMARY yes_shown": three(lambda c: c["answer"] == "yes_shown"),
             "PRIMARY median per session": spread([x for x in per.values() if x is not None]), "per_session": per,
             "all yes": three(lambda c: c["answer"] in YES),
@@ -571,7 +571,8 @@ def review_position(sessions: list[dict]) -> dict:
                                  for k, f in in_third.items()},
             "yes_shown by rank": by_rank,
             "raise N": {"ranks 9-12 minus drawn": round(g, 3) if g is not None else None, "ci95": boot(sessions, gap),
-                        "limit": RAISE_N_GAP, "raise": g <= RAISE_N_GAP if g is not None else None}}
+                        "limit": RAISE_N_GAP, "within the limit": g <= RAISE_N_GAP if g is not None else None,
+                        "note": "descriptive: too few drawn cards in this sample to decide N"}}
 
 
 def answer_times(sessions: list[dict]) -> dict:
@@ -630,6 +631,12 @@ def conversation(sessions: list[dict], codes: Path | None) -> dict:
             "of which the teacher did not ask (left out)": len(unasked), "not coded yet (counted)": uncoded}
 
 
+def not_sure_at_finish(sessions: list[dict]) -> dict:
+    """A5: the skills answered "not sure" that the Finish dialog offered to add. The answers stay "not sure"."""
+    offered = [x for d in sessions for x in (d["review"].get("not_sure_at_finish") or {}).values()]
+    return {"offered": len(offered), "added": sum(x["added"] for x in offered)}
+
+
 def removals_after_review(sessions: list[dict]) -> dict:
     """2.2, in this design: the skills whose last change is a removal after the review."""
     c = Counter()
@@ -668,7 +675,8 @@ def analyse_review(sessions: list[dict], codes: Path | None, insiders=frozenset(
         "insiders": sum(d["participant"] in insiders for d in sessions),
         "A5 answers": review_shares(sessions), "A5 position and rank": review_position(sessions),
         "A5 answer times": answer_times(sessions), "A5 overrides": dict(overrides),
-        "A5 conversation": conversation(done, codes), "2.2 removed after the review": removals_after_review(done),
+        "A5 conversation": conversation(done, codes), "A5 not sure, offered again at Finish": not_sure_at_finish(done),
+        "2.2 removed after the review": removals_after_review(done),
         "2.4 text changes": text_changes(done), "2.5 skills from accepted changes": from_changes(done),
         "2.6 page length": page_length(done), "2.7 SUS and statements": sus(done),
         "2.8 expected vs final": {"expected_lines_per_session": spread([len(expected(d)) for d in sessions]), **sheets},

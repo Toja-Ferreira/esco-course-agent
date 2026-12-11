@@ -50,11 +50,12 @@ def test_the_primary_share_weighs_the_drawn_cards(tmp_path, on):  # noqa: F811
     for i, a in d["review"]["answers"].items():                # yes to the first 12 and to one drawn card
         a["answer"] = "no" if i in drawn[1:] else "yes_shown"
     got = sa.review_shares([d])["PRIMARY yes_shown"]
-    assert got["weighted"]["share"] == round((12 + 8 / 3) / 20, 3)
-    assert got["first 12, unweighted"]["share"] == 1 and got["all cards, unweighted"]["share"] == round(13 / 15, 3)
+    assert got["whole list, weighted (secondary)"]["share"] == round((12 + 8 / 3) / 20, 3)
+    assert got["first 12"]["share"] == 1 and got["all cards, unweighted"]["share"] == round(13 / 15, 3)
+    assert sa.review_shares([d])["PRIMARY median per session"]["median"] == 1             # of the first 12 too
     pos = sa.review_position([d])
     assert pos["yes_shown by rank"]["9-12"]["of"] == 4 and pos["yes_shown by rank"]["drawn"]["share"] == round(1 / 3, 3)
-    assert pos["raise N"]["ranks 9-12 minus drawn"] == round(2 / 3, 3) and pos["raise N"]["raise"] is False
+    assert pos["raise N"]["ranks 9-12 minus drawn"] == round(2 / 3, 3) and pos["raise N"]["within the limit"] is False
     assert sum(x["of"] for x in pos["yes_shown by place"].values()) == 15
 
 
@@ -63,7 +64,7 @@ def test_not_sure_stays_in_the_denominator(tmp_path, on):  # noqa: F811
     s = sa.review_shares([d])
     assert s["PRIMARY yes_shown"]["all cards, unweighted"] == {"n": 5, "of": 15, "share": 0.333, "ci95": None}
     assert s["all yes"]["all cards, unweighted"]["n"] == 7
-    assert sum(x["weighted"]["share"] for x in s["each answer"].values()) == pytest.approx(1, abs=0.003)
+    assert sum(x["whole list, weighted (secondary)"]["share"] for x in s["each answer"].values()) == pytest.approx(1, abs=0.003)
 
 
 def test_which_sessions_count(tmp_path, on):  # noqa: F811
@@ -143,8 +144,8 @@ def test_the_sensitivity_analyses_leave_out_the_right_sessions(tmp_path, on):  #
         "degraded sessions or v3 failed": ["degraded", "v3"], "insiders": ["good"],
         "teachers not sure on more than 30%": ["unsure"], "fast or identical answers": ["fast", "same"]}
     assert out["A5 answer times"]["by answer"]["no"]["median"] == 8
-    lo, hi = out["A5 answers"]["PRIMARY yes_shown"]["weighted"]["ci95"]
-    assert lo <= out["A5 answers"]["PRIMARY yes_shown"]["weighted"]["share"] <= hi
+    lo, hi = out["A5 answers"]["PRIMARY yes_shown"]["first 12"]["ci95"]
+    assert lo <= out["A5 answers"]["PRIMARY yes_shown"]["first 12"]["share"] <= hi
 
 
 def test_the_command_line_picks_the_design_from_the_files(tmp_path, on):  # noqa: F811
@@ -160,4 +161,14 @@ def test_the_command_line_picks_the_design_from_the_files(tmp_path, on):  # noqa
 
 
 def test_no_session_at_all_is_not_a_crash(on):  # noqa: F811
-    assert sa.analyse_review([], None)["A5 answers"]["PRIMARY yes_shown"]["weighted"]["share"] is None
+    assert sa.analyse_review([], None)["A5 answers"]["PRIMARY yes_shown"]["first 12"]["share"] is None
+
+
+def test_not_sure_skills_added_at_finish_are_counted_apart(tmp_path, on):  # noqa: F811
+    d = run(tmp_path, "a", ["not_sure"] * 2 + ["yes_shown"] * 13, finish=False, after=lambda c, sid: (
+        c.post("/api/skill", json={"session": sid, "number": 1, "action": "accept", "source": "finish"}),
+        c.post("/api/finish", json={"session": sid, "not_sure": [1, 2]})))
+    out = sa.analyse_review([d], None)
+    assert out["A5 not sure, offered again at Finish"] == {"offered": 2, "added": 1}
+    assert out["A5 answers"]["each answer"]["not_sure"]["all cards, unweighted"]["n"] == 2      # the answers stay
+    assert out["A5 conversation"]["per_session"]["a"] == {"after the review": 13, "final": 14, "added": 1, "removed": 0}
