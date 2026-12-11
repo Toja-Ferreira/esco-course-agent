@@ -64,7 +64,7 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from esco_agent import linker_use, llm_calls, names, tracing, usage
+from esco_agent import contrast, linker_use, llm_calls, names, tracing, usage
 from esco_core.occupations import min_matched_for
 from esco_agent.coverage import split_sentences
 from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
@@ -624,6 +624,10 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("checking", n=len(candidates))
         result = await suggest_skills(candidates, judge_llm, sections,
                                       course_name=state.get("course_name") or "")
+        contrasted = None
+        if contrast.enabled():
+            contrasted = await contrast.contrast(result["suggested"], judge_llm, state.get("course_name") or "")
+            result["suggested"] = contrasted["kept"]
         known = []
         # generic (transversal) skills after the course-specific ones, each group in the
         # page's order (its first evidence sentence); the order sets the numbers, so the
@@ -645,7 +649,9 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                         "skills": [s["id"] for s in known],
                         "order": "course-specific then transversal, each in page order",
                         "judge_rejected": [s["id"] for s in result["rejected"]],
-                        "first_attempt_valid": result["first_attempt_valid"]}],
+                        "first_attempt_valid": result["first_attempt_valid"],
+                        **({"contrast_dropped": [s["id"] for s in contrasted["dropped"]],
+                            "contrast_groups": contrasted["groups"]} if contrasted else {})}],
         }
 
     async def agent(state: AssistantState):

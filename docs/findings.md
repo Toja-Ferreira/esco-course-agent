@@ -1214,3 +1214,221 @@ arm's suggestions):
 - Both D units of 031 are sociology, and production engineering is in both D and E; this works
   against H1.
 - Claude's labels, not the author's. H ran on 3 Dec with an earlier version of the app.
+
+
+## 10 Dec 2026 — Why less fitting skills are suggested: they share the evidence of a closer one, and no simple rule removes them
+
+`python eval/closer_skill_diagnosis.py`; `results/2026-12-10_closer_skill_diagnosis.json` (every count,
+by arm, and 15 examples). Saved files of the subject-area test only, no LLM call. It covers the 352
+suggestions that were not right and had a closer candidate, by Claude's labels.
+- **In 317 of the 352, both skills were suggested together.** Of the other 35, the judge had the
+  closer skill and did not suggest it in 22, and the linker did not find it in that run in 13. Every
+  candidate goes to the judge, so none was kept from it.
+- **The pairs share evidence:** 94% of the 317 cite at least one sentence in common and 31% exactly
+  the same ones. Of all other pairs suggested together, 28% share a sentence.
+- **They are rarely related in ESCO:** 8 closer skills are broader (1 step), 8 narrower (1–2 steps),
+  9 share a parent skill, 57 only a skill group, and 235 (74%) none of these.
+- **They are not near-duplicates:** median cosine of name and definition 0.58 (other pairs 0.46);
+  only 6 of 317 reach 0.80.
+- **The closer skill is usually right:** 271 of 317; in the other 46 it is borderline.
+
+No simple rule works. Each drops a suggestion if, in every run that made it, another suggested skill
+fits the rule (973 suggestions, 354 of them right):
+
+| drop a suggestion if another one... | dropped | of the 317 | right ones lost (A / D / E / C / H) |
+|---|---|---|---|
+| is narrower, within 2 steps | 87 | 22 | 50 (14 / 14 / 10 / 8 / 4) |
+| has cosine ≥ 0.80 to it | 54 | 16 | 15 (6 / 5 / 1 / 2 / 1) |
+| has cosine ≥ 0.70 to it | 354 | 106 | 148 (38 / 47 / 40 / 17 / 6) |
+| cites exactly the same sentences | 414 | 147 | 125 (23 / 37 / 36 / 14 / 15) |
+| cites all its sentences, and has cosine ≥ 0.80 | 35 | 8 | 9 (2 / 3 / 1 / 2 / 1) |
+
+- **Reading:** the judge finds the right sentence and also accepts a second skill whose definition
+  asks for something else (group projects give "work in teams", right, and "facilitate teamwork
+  between students", wrong). Telling them apart takes reading the definitions, not a similarity rule.
+- **Limits:** the labeller named a closer skill only for suggestions that were not right, so these
+  pairs can't show how often the less fitting one is worth keeping; the table's last column does.
+  For A, C and H the candidate lists are rebuilt.
+
+
+## 10 Dec 2026 — How many suggestions to show, and in what order: up to 12, v3's kept skills first; one cap, not one per group
+
+`python eval/ranking.py score`; `results/2026-12-10_ranking.json` (every table, by arm). The 126 saved
+first turns of the subject-area test, with Claude's labels of that round; no LLM call. The linker's
+scores were not saved in those runs, so the saved phrases went through the linker again
+(`results/2026-12-10_ranking_linker_scores.json`).
+- **Status: development data.** N and the order have to be confirmed on fresh units
+  (`docs/ranking_cap_rule.md`). Nothing here is in the study system.
+- **v3** is the contrast step (`src/esco_agent/contrast.py`, off by default): a second call that looks
+  at skills citing the same sentences and marks each "shown" or only "related". v2 is an earlier
+  prompt of it. Here it only orders the list; nothing is deleted.
+
+**Learning outcomes per unit** (3,402 English units, latest year per code; the app's splitter, without
+intro lines and bare codes; within 1 of the marked items on 84% of the pages with a marked list):
+
+| | units | lower quartile | median | upper quartile | 90th percentile |
+|---|---|---|---|---|---|
+| all units | 3,402 | 3 | 5 | 7 | 9 |
+| A, dev | 6 | 8 | 8.5 | 9.8 | 10 |
+| H, held-out | 6 | 3 | 3 | 3.8 | 4.5 |
+| C, page-length units | 6 | 7.2 | 8 | 8 | 8.5 |
+| D, new inside the dev areas | 12 | 3.8 | 5.5 | 7 | 8.8 |
+| E, new outside them | 12 | 4.5 | 6 | 8 | 8.9 |
+
+95% of units list 10 or fewer. The dev courses list more than usual.
+
+**Suggestions per course per run,** median (quartiles), maximum:
+
+| arm | shown | right | borderline | wrong |
+|---|---|---|---|---|
+| A | 24 (20–30), 35 | 14.5 (9–18), 19 | 10.5 (6–13), 17 | 1 (0–1), 2 |
+| C | 15 (11–20), 27 | 6.5 (5–8.5), 14 | 7.5 (4–10), 13 | 1 (0–1), 3 |
+| D | 18 (14–24.5), 39 | 6.5 (5–9), 18 | 10 (6.5–15), 31 | 1 (0–2), 5 |
+| E | 19 (15–27), 42 | 7 (6–8.5), 16 | 11.5 (5–17), 33 | 0.5 (0–2), 5 |
+| H | 13.5 (8.5–18), 33 | 6 (3–7), 7 | 7 (2.5–11), 25 | 1 (0–1), 3 |
+
+**Rankings,** strict precision of the top N, all arms (ties broken at random, 20 times):
+
+| ranking | 5 | 8 | 10 | 12 | 15 | 20 |
+|---|---|---|---|---|---|---|
+| random | .44 | .44 | .44 | .43 | .43 | .42 |
+| best phrase score | .50 | .51 | .48 | .46 | .45 | .44 |
+| current order (specific, then transversal, in page order) | .61 | .52 | .49 | .47 | .46 | .44 |
+| whole-text hits first | .59 | .54 | .50 | .48 | .46 | .43 |
+| combined ranks: sum of 1 / (10 + rank) over the searches | .62 | .55 | .52 | .50 | .48 | .45 |
+| more cited sentences first | .62 | .55 | .53 | .50 | .48 | .45 |
+| v2, then best phrase score | .60 | .60 | .56 | .54 | .50 | .47 |
+| **v3, then combined ranks** | **.72** | **.65** | **.61** | **.58** | **.53** | **.47** |
+| right skills below the cut per run, current order | 5.0 (62%) | 4.0 (50%) | 3.4 (42%) | 2.8 (35%) | 2.0 (25%) | 1.1 (13%) |
+| right skills below the cut per run, v3 + ranks | 4.5 (56%) | 3.0 (37%) | 2.2 (28%) | 1.6 (20%) | 1.0 (12%) | 0.5 (6%) |
+
+- **A cap removes borderline skills, not wrong ones:** lenient precision is .93–.98 at every N.
+- **Without the contrast step no ranking clearly beats the current order on the new units** (D + E,
+  N = 10: +0.02 to +0.03, intervals include 0). With v2: +0.06 [0.00, 0.11]. With v3: +0.12 [0.07,
+  0.17]; two repeat runs of v3 give the same.
+- **v3 + ranks at N = 12, by arm,** strict / lenient, right skills below the cut per run: A .73 / .99,
+  4.8 (36%); C .63 / .96, 0.5 (7%); D .57 / .98, 1.1 (15%); E .53 / .97, 1.7 (21%); H .49 / .95,
+  0.1 (2%).
+- **By the author's labels, which exist for A only, the gain is much smaller:** at N = 12, .86 in the
+  current order and .90 with v3 + ranks. The author calls 18.6 skills per run right there, so a cap
+  of 12 puts 8 of them (43%) below the cut.
+
+**Caps per group: no.**
+
+| group | shown per run | strict / lenient | right below the cut per run, v3 + ranks |
+|---|---|---|---|
+| specific | 17.9 | .40 / .95 | N = 5: 3.7; 8: 2.4; 10: 1.6; 12: 1.1 |
+| transversal | 1.7 (none in 41 of 126 runs) | .49 / .94 | N = 2: 0.3; 3: 0.15; 4: 0.05; 5: 0.01 |
+| knowledge | 7.7 | .61 / .97 | N = 5: 1.1; 8: 0.3 |
+| skill/competence | 11.9 | .28 / .93 | N = 5: 1.6; 8: 1.0; 10: 0.7 |
+
+- **Specific + transversal:** 10 + 3 puts 1.8 right skills per run below the cut, one cap of 13 puts
+  1.4. Partly that is because group caps show fewer skills; at the same number shown they still lose
+  0.15 more [0.03, 0.29].
+- **Knowledge + skill:** 7 + 3 keeps 0.7 more right skills than one list with the linker-only order,
+  but not clearly more once v3 is used (0.19 [−0.02, 0.40]). This split was tried after seeing the
+  labels. By the author's labels the two types differ little (87% and 79% right), so the gap may come
+  from Claude's labelling.
+
+**Recommendation, to be confirmed:** up to 12, fixed, chosen by v3 and then combined ranks, and shown
+in today's page order so that rank and position are not confounded. Of the skills ranked 11–12, 40% are
+right; of 13–15, 27%; of 16–20, 19%. In the study's review, 3 more drawn at random from the rest, mixed
+in and unmarked, with the rank and the chance of being drawn logged. The others stay under "More
+suggestions".
+
+**Caveats:**
+- **N = 12 was chosen on these courses, and v3's prompt was chosen with these labels,** so its gain is
+  probably optimistic.
+- **Teachers' expected-skill counts can't confirm N on their own:** they write in their own words,
+  starting from 3 empty fields, and one outcome can match several ESCO skills. The answers on the
+  sampled skills should decide: raise N if teachers call them right nearly as often as ranks 9–12,
+  lower it if they rarely call ranks 9–12 right.
+- With 12 teachers there are at most 36 sampled answers: enough to see a large loss, not to choose
+  between 10 and 12.
+- The linker's scores are recomputed: 2 of the 126 runs found a slightly different number of
+  candidates; no suggested skill was missing.
+- Other values of the 10 in the combined ranks were not tried.
+
+
+## 11 Dec 2026 — Top-12 cap on fresh units: v3's kept skills first, then combined linker ranks, beats the app's order; passed on all seven marks
+
+The rule (`docs/ranking_cap_rule.md`), its amended marks (550afe5) and the 12 drawn units (ef03084) were
+committed before the first turn. Runs `results/2026-12-10_ranking_test_runs.json`, v3's verdicts
+`..._contrast.json`, labels `..._labels_claude.csv` and `..._labels_author.csv`, verdict
+`..._scores.json` (`python eval/ranking_cap.py score`), the other figures `..._report.json`
+(`python eval/ranking_cap_report.py`).
+- **Question:** the 10 Dec order and cap were chosen on development courses. Does the order hold on
+  units never used before?
+- **Units:** 12 unused units of 15–30 sentences, drawn at random; none skipped or swapped. 3 whole first
+  turns each with the study system, 36 in all. Both orders are cuts at 12 of the same suggestions.
+- **Labels:** all 294 suggestions by 12 blind Claude Opus subagents, one per page; the 139 of 6 units also
+  by the author, blind to ranks, v3's verdicts and Claude's labels. Same rule for both.
+
+**Verdict by the rule: passed, 7 of 7 marks.** The review shows the top 12 by v3, then combined ranks.
+
+| mark | needed | result | |
+|---|---|---|---|
+| Claude, strict gain | ≥ 0.06 | +0.114 | met |
+| Claude, its 95% interval | excludes 0 | [0.044, 0.191] | met |
+| Claude, right skills below the cut | ≤ 25% | 20.1% | met |
+| Claude, lenient change | ≥ −0.02 | +0.007 | met |
+| author, strict gain | > 0 | +0.107 | met |
+| author, right in the top 12, of the most it could hold | ≥ 80% | 88.6% | met |
+| author, lenient change | ≥ −0.02 | +0.019 | met |
+
+| top 12 | current order | v3 + ranks | difference |
+|---|---|---|---|
+| **Claude's labels, 12 units:** strict | 0.450 [0.35, 0.55] | 0.564 [0.48, 0.65] | +0.114 [0.044, 0.191] |
+| lenient | 0.943 [0.90, 0.98] | 0.950 [0.91, 0.98] | +0.007 [0.000, 0.019] |
+| right below the cut, per run | 3.0 of 8.3 (36%) | 1.7 of 8.3 (20%) | −16 points [−25, −7] |
+| **the author's labels, 6 units:** strict | 0.400 [0.27, 0.53] | 0.507 [0.36, 0.68] | +0.107 [0.014, 0.219] |
+| lenient | 0.981 [0.94, 1.00] | 1.000 | +0.019 [0.000, 0.056] |
+| right below the cut, per run | 3.4 of 8.2 (42%) | 2.2 of 8.2 (26%) | −16 points [−24, −3] |
+| right, of the most 12 could hold | 69.9% [50, 94] | 88.6% [80, 97] | +19 points [3, 31] |
+
+The author's 6 units, by the author's labels:
+
+| unit | shown / right per run | strict, current → new | right below the cut per run, new | filled, new |
+|---|---|---|---|---|
+| Aprendizagem Automática (60050) | 30.0 / 20.3 | 0.50 → 0.86 | 10.0 (49%) | 86% |
+| Gestão de Media Digitais (18225) | 39.7 / 6.0 | 0.14 → 0.33 | 2.0 (33%) | 67% |
+| Sistemas Electrónicos (41541) | 16.0 / 7.0 | 0.42 → 0.50 | 1.0 (14%) | 86% |
+| Modelação de Sistemas e Controlo Aeroespacial (42261) | 18.0 / 8.0 | 0.67 → 0.67 | 0 | 100% |
+| Literatura e Formação de Leitores (47891) | 12.7 / 3.0 | 0.25 → 0.25 | 0 | 100% |
+| Raciocínio e Tomada de Decisão (40559) | 11.7 / 5.0 | 0.43 → 0.43 | 0 | 100% |
+
+- **No unit got worse** with either label set. By the author's labels the gain comes from 3 of 6 units; by
+  Claude's, from 7 of 12. Where about 12 skills or fewer are suggested, the cut changes little or nothing.
+
+**The author and Claude on the same 139 suggestions:** raw agreement 0.647 [0.58, 0.76], κ 0.34 [0.20,
+0.56], AC1 0.52 [0.42, 0.68].
+
+| Claude ↓ / author → | right | borderline | wrong |
+|---|---|---|---|
+| right | 36 | 21 | 0 |
+| borderline | 14 | 54 | 7 |
+| wrong | 0 | 7 | 0 |
+
+- **All 49 differences are one step apart,** never right against wrong; 35 are right against borderline.
+- **The direction varies by unit.** In Aprendizagem Automática the author called 10 of Claude's borderline
+  skills right, and 2 of its right ones borderline; in Gestão de Media Digitais 10 of its right ones
+  borderline, and 1 the other way. Raw agreement runs from 0.50 (Literatura) to 0.92 (Raciocínio).
+- Overall the author was slightly stricter (50 right, Claude 57), the opposite of the dev courses.
+
+**To read with the verdict:**
+- **The author's labels would have failed the first version of the rule.** It asked the same marks of both
+  label sets, and 26.4% of the author's right skills are below the cut, against a limit of 25%. The
+  author's marks were changed before any unit was drawn. The reason: a simulation from the dev labels
+  gave the first version about a 2% chance of passing, because a list with more than 16 right skills
+  breaks the 25% limit at 12 even in a perfect order. That simulation expected the author to call more
+  skills right than Claude; on these units that did not happen.
+- **The order is confirmed; N = 12 is not.** In Aprendizagem Automática half of the skills the author
+  calls right (10 of 20 per run) are below the cut. "More suggestions" and the random sample from the
+  rest are still needed, and the study's answers on that sample are what can confirm or change N.
+- **The labelling tool had no "not sure" option,** so doubtful answers can't be told apart from
+  borderline ones, and the result can't be given without them. The author left no notes.
+- 6 units is few: the author's intervals are wide.
+- Nothing here is in the study system: the contrast step is off by default, and the app has no cap.
+
+**Cost:** US$ 0.075, 241 calls (first turns 0.060, 168 calls; v3 0.015, 73 calls). No failed turn, no
+fallback, no failed v3 call. Labelling: about 0.49M tokens of Claude Code usage.

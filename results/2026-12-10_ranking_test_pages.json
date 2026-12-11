@@ -1,0 +1,151 @@
+{
+ "seed": 20261212,
+ "pool": 1752,
+ "skipped_for_shared_text": [],
+ "pages": [
+  {
+   "arm": "F",
+   "course": "47235",
+   "title": "Semiótica Da Comunicação",
+   "language": "pt",
+   "author_labels": false,
+   "real_sentences": 28,
+   "sections": {
+    "Learning outcomes": "• Knowledge: Relate key concepts and authors in the field of semiotics of communication;\n• Comprehension: Select the appropriate semiotic model for the justification of created messages or in the analysis of messages to be interpreted;\n• Analysis: Compare and distinguish semiotic approaches through readings and research to be carried out in a broad and autonomous way;\n• Application: Implement conceptual tools in semiotic analysis and creation of specific communication objects;\n• Synthesis: Plan and conduct in an organized and cohesive way the application of different signs in a communication object.\n• Evaluation: Critically and synthetically systematize the knowledge acquired, demonstrating capacity for debate, diagnosis and judgment.",
+    "Contents": "• Semiotics: characterization of the discipline, its object, the main figures, schools and variants. The context of signs and anthroposemiotics. Sources, modes, structures, contexts, channels and types of meaning.\n• Reality. Perception as a link to reality. Context and concepts. Interpretation and knowledge. Representation.\n• Language, communication and sign. Semiology and the laws of Ferdinand de Saussure. The duality of signs.\n• Semiosis and Peirce's triadic philosophy. Firstness, secondness and thirdness. Modes and modalities of the sign: indices, icons and symbols.\n• Roland Barthes and the myth. Material representation and mental representation, substance and form. Denotation and Connotation. Analog codes and digital codes. Message types.\n• Theo Van Leuween and Gunther Kress. Social semiotics and multimodality. The three metafunctions."
+   }
+  },
+  {
+   "arm": "F",
+   "course": "46660",
+   "title": "Educação Para A Sustentabilidade",
+   "language": "en",
+   "author_labels": false,
+   "real_sentences": 19,
+   "sections": {
+    "Learning outcomes": "- To recognize the importance of linguistic, cultural, personal, social and ethic development to a responsible citizenship;\n- To attentive the situation of planetary emergency and its causes and consequences;\n- To develop conceptual frameworks that take into consideration a set of themes related to sciences, technology and intercultural dialog to a promotion of an education guided to the sustainable development;\n- To take part in development and evaluation of curricular educative projects;\n- To mobilize, intentionally and systematically, the critic, creative, problem-solution and decision making thinking, searching and proposing solutions to planetary unsustainable problems;\n- To develop multiple expressive modalities as ways to relationships, to aesthetic enjoyment, and to the comprehension of world and its diversity;\n- To perspective working in communities, in an enquiry attitude, privileging the shared reflection.",
+    "Contents": "1) Characterization of the current situation of planetary emergency\n2) Demographic increase ant its implications:\n2.1 Interpersonal relationships (inter and intra gerational);\n2.1 Person/environment relations: the meanings of expenditure; under and over exploration of natural resources; natural, social and economic impacts.\n3) Identities and intercultural dialogues: inequalities, conflicts, human rights, intercomprehension, linguistic and cultural diversity.\n4) Asymmetries among human groups:\n4.1 Asymmetries in distribution of population and its impacts;\n4.2 Asymmetries in access possibilities to essential goods and services;\n4.3 Generalization of environmental, social and economic impacts of asymmetries.\n5) Intervention educative measures."
+   }
+  },
+  {
+   "arm": "F",
+   "course": "42261",
+   "title": "Modelação De Sistemas E Controlo Aeroespacial",
+   "language": "pt",
+   "author_labels": true,
+   "real_sentences": 30,
+   "sections": {
+    "Learning outcomes": "It is intended that students acquire skills and competences in the following areas of knowledge of Systems and Control Theory:\na) Perception of the importance of modeling physical systems in engineering, and the related concepts;\nb) Design and manipulation of mathematical models of physical systems (transfer functions - classical control, and state space - modern control);\nc) Understanding and perceiving the importance of negative feedback; open-loop and closed-loop concepts;\nd) Analysis of time response and stability of linear systems;\ne) Understanding the techniques for calculating the three-dimensional position and the attitude of aerospace platforms;\nf) Design of system compensators/controllers to improve/modify system performance, meeting pre-established behaviors.\nh) To know how to design and apply control techniques based on state feedback, with application to position and attitude control of aerospace platforms.",
+    "Contents": "1. Signals and Systems - Introduction\n- Notion of signal and system\n- Signal representation in the discrete time domain (sampling and quantization)\n- Signal representation in the frequency-domain (Fourier transform)\n- The importance of modeling in engineering\n- The feedback concept\n2. Modeling Techniques for Linear Systems\n- Differential equation of dynamics and difference equation\n- Transfer function\n- State space representation\n3. Analysis of System Dynamic Behavior through Models\n- Relationship between model parameters and system response behavior\n- Analysis of transient and stationary regimes of systems’ response\n- Concept of stability\n4. Vehicle Position and Attitude Determination Techniques\n- Inertial systems\n- Satellite positioning techniques\n5. System Control Techniques\n- Controller design in feedback systems\n- State feedback control\n- Application to position and attitude control of aerospace vehicles"
+   }
+  },
+  {
+   "arm": "F",
+   "course": "60050",
+   "title": "Aprendizagem Automática",
+   "language": "en",
+   "author_labels": true,
+   "real_sentences": 20,
+   "sections": {
+    "Learning outcomes": "Enhance the following students’s competences and soft skills:\n- Learn basic concepts and techniques in machine learning.\n- Digital skills to implement machine learning algorithms in software programs.\n- Learn to make state of the art analysis.\n- Enhance the experience to work in a team.\n- Communication - writing and speaking skills.\n- Problem definition and resolution.",
+    "Contents": "- Fundamental ML concepts – data-based models, gradient based optimization.\n- Supervised ML – regression, classification.\n- Unsupervised ML – Clustering, k-means; Principal Component Analysis (PCA).\n- Anomaly detection.\n- Deep learning – introduction. Deep neural networks.\n- Convolutional Neural Networks (CNN). Object detection, YOLO (You Only\nLook Once) CNN.\n- Recurrent Neural Networks (GRU, LSTM) . Time séries processing with Long\nShort Term Memory (LSTM) RNN."
+   }
+  },
+  {
+   "arm": "F",
+   "course": "47891",
+   "title": "Literatura E Formação De Leitores",
+   "language": "pt",
+   "author_labels": true,
+   "real_sentences": 19,
+   "sections": {
+    "Learning outcomes": "• Gain a deeper knowledge in the Literature field, either from the point of view of textual analysis or from the point of view of the theoretical literary system studies.\n• Reflect upon reading issues in the scholar context and upon the role and function of the adult as reading mediator.\n• Develop practical competencies within the scope of development of reading skills and of the training of readers.",
+    "Contents": "Literature and Society\n• - Literature as institution\n• - Literature and canonization\n• - Non-canonical literature\n• - Legitimating factors of the literary phenomenon\n• - Literature and school\nLiterature and readers\n• - literature and reading skills\n• - reading mediation\n• - reading animation\n• - reading selection\n• - training of readers: literacy(ies)\nLiterature and textual interpretation\n• - aesthetical dimension of the literary phenomenon\n• - literary language and literary uses of language\n• - text and context"
+   }
+  },
+  {
+   "arm": "F",
+   "course": "48032",
+   "title": "Estudos Avançados Em Ciências Do Ambiente",
+   "language": "en",
+   "author_labels": false,
+   "real_sentences": 26,
+   "sections": {
+    "Learning outcomes": "It is expected that the student take contact with the ultimate state of knowledge in the different areas covered by the UC, becoming able to carry and apply some of that knowledge to the definition and implementation of their future research project.\nThe module lecturing model and the different teachers lets a personal contact that empower a greater interdisplinarity and commitment.",
+    "Contents": "Module A – Coastal, water quality, forest management & agriculture\n• Coastal management issues, challenges and opportunities\n• Nutrients runoff in recent burnt areas\n• Influence of forest fires in water quality\n• Forest management\n• Agriculture and environment\nModule B -Environmental pollutants\n• Removal of atmospheric pollutants by wet and dry deposition\n• Air pollution and health effects\n• Management Of Biomass Ash And Organic Waste In The Recovery Of Degraded Soils\n• Fate and effect of wastewater-borne manufactured nanomaterials in aquatic ecosystems\n• Chemical methodologies to assess the environmental quality\n• Drug’s photodegradation on the environment\nModule C - Environmental Modelling, Management & Tools\n• Water footprint\n• AIRSHIP project\n• Green and blue areas\n• PAYT - Tool to Reduce Waste in South Europe\n• Urban metabolism\nModule D - Climate change / Energy and environment\n• Biomass to energy & forest management\n• Mobility and transports: policies\n• Economy of the energy\n• Adaptation to climate change"
+   }
+  },
+  {
+   "arm": "F",
+   "course": "40934",
+   "title": "Biotecnologia Microbiana",
+   "language": "pt",
+   "author_labels": false,
+   "real_sentences": 24,
+   "sections": {
+    "Learning outcomes": "Providing knowledge concerning the characteristics of the microorganisms in liquid cultures and also in solid or submerged cultures. Presenting cultures major applications their potential and their kinetic behavior in the different types of bioprocesses.\nIn the end students should be able to: Know the potential of biocatalyst cultures in liquid, solid or submerged cultures, immobilized or not. Choose the best ways to optimize bioproduction. Perform different types of fermentation in order to the possibility of industrial application. Studying the kinetics and characterize microbial cultures calculating their characteristic parameters.\nManipulate existing systems and develop new applications with renewable raw materials or not. Acquire basic knowledge of experimental application of these technologies. Learning the methods for determinate the kinetic microbial operating bioreactors and fermentation technologies.",
+    "Contents": "Introduction to microbial technology.\nThe different types of microbial cultures.\nMicrobial growth and its monitoring. Microbial growth and its monitoring. Kinetics of microbial culture and characteristic phases of batch cultures. Kinetics of substrate consumption, product formation and biomass production in cell cultures. The Kinetics of inhibition by product and by substrate.\nCellular functions and regulation of these functions in microorganisms. Anabolism, catabolism and energies involved, primary metabolism and secondary metabolism.\nThermodynamic equilibrium of the metabolic activity of a cell or microorganism.\nBiotechnology and Environment. Application of inoculum in the soils.\nBioremediation of soils and wastewater and solid waste pollutants. Environmental control parameters. Different examples of biological treatments: WWTP and other bioreactors. Industrial bioprocesses already installed exemples."
+   }
+  },
+  {
+   "arm": "F",
+   "course": "41019",
+   "title": "Aplicações De Inteligência Artificial",
+   "language": "en",
+   "author_labels": false,
+   "real_sentences": 29,
+   "sections": {
+    "Learning outcomes": "The course is designed for students who have attended an introductory course on machine learning.\nThe students will learn advanced artificial intelligence with great focus on foundations of deep learning. Deep learning is transforming multiple industries. After finishing this course the students will understand the major technology trends\ndriving Deep learning, apply them, and build a career in data science.",
+    "Contents": "Introduction to AI with a focus on deep learning and applicability of its techniques.\n- Logistic regression. Softmax regression. ReLU activation function.\n- Fundamentals of algorithms based on neural networks. Numerical validation of the gradient calculation and clearance.\n- Optimization algorithms. Regularization. Adjustment of hyper-parameters. Standardization by matches.\n- T1 Neuronal Networks with several layers (deep networks). End-to-end deep learning. Transfer learning. Tensorflow.\n- T2 Deep Neural Networks with stacked autoencoders and supervised training layer with softmax regression.\n- T3 Fundamentals of convolution neural networks. Convolution, stride, padding, pooling filters. Deep models of RNC.\n- T4 Recurrent Neuronal Network. Sequential model.\n- T5 Neural networks for forecasting time series: LSTM.\n- T6 Emerging methods: neural ODEs\n- Future of AI: challenges in neuromorphic computing\nIn all topics, applications to various areas are discussed."
+   }
+  },
+  {
+   "arm": "F",
+   "course": "40559",
+   "title": "Raciocínio E Tomada De Decisão",
+   "language": "pt",
+   "author_labels": true,
+   "real_sentences": 28,
+   "sections": {
+    "Learning outcomes": "(a) To understand the normative principles of decision making, judgment and choice;\n(b) To understand how typical judgments and decisions often violate the normative principles, as shown by experimental demonstrations;\n(c) To understand the basic psychological processes involved in judgment and decision making;\n(d) To apply (a), (b) and (c) the real-life situations;\n(e) To understand the empirical findings in the field of judgment and decision-making and that different procedures seek to answer different questions and hypotheses;\n(f) To recognize the importance of judgment and decision making for everyday life and appreciate the importance of psychological science to answer fundamental questions;\n(g) To critically evaluate the claims made by psychological research in the area;\n(h) To instigate an appreciation for quantitative judgments and should they should influence human decisions.",
+    "Contents": "1. Introduction: Normative and Descriptive Models of Decision Making\n2. Normative Models\n- Axioms of rationality\n- Decision Matrices\n- Decisions under uncertainty\n- Decisions under risk\n- Utility and decision making\n- Probability and decision-making\n- Game theory\n3. Descriptive models\n- Violations of normative precepts\n- Introduction to descriptive models\n- The nature and analysis of judgment\n- Judgments of probability and frequency\n- Distortions of judgment\n- Correlation and causality\n- Decisions under risk and uncertainty\n- Preference and choice\n- Intertemporal Choice\n- Decision making in groups"
+   }
+  },
+  {
+   "arm": "F",
+   "course": "18225",
+   "title": "Gestão De Media Digitais",
+   "language": "en",
+   "author_labels": true,
+   "real_sentences": 20,
+   "sections": {
+    "Learning outcomes": "· Know and distinguish the different tools for publishing online content\n· Interpret and implement communication plans\n· Prepare content suitable for different digital media\n· Publish online and manage product information – information management in the context of social networks\n· Foster a critical view of the use and management of social networks from an organizational and marketing perspective\n· Use tools to support online content management",
+    "Contents": "1. Approach to the brand\n1.1. The importance of the brand in the business and personal context – different understandings, applications, appreciation\n1.2. How to communicate brand and image\n1.3. Interpret and implement communication plans\n1.4. Online communication strategies\n2. Publication of digital content\n2.1. Digital content publishing tools for web 2.0 and web 3.0.\n2.2. Social Media Bookmarking – Pinterest\n2.3. Link building\n2.4. Google's algorithm in relation to content sharing on social networks\n2.5. Contents and formats for different digital media: editing, publishing, management\n2.6. The most relevant social networks in the current context, their distinctive nature and vocation and suitability for different presences and audiences.\n3. Analytical content management\n3.1. SEO (Search Engine Optimization) for content and social networks – favor an SEO strategy integrated with social networks\n3.2. Data analysis tools from online publications – reports and audits."
+   }
+  },
+  {
+   "arm": "F",
+   "course": "41270",
+   "title": "Visão Por Computador",
+   "language": "pt",
+   "author_labels": false,
+   "real_sentences": 15,
+   "sections": {
+    "Learning outcomes": "The main purpose of computer vision systems is one day being able to process visual information in a similar way to the human visual system. Among other capabilities, the human visual system allows recognizing people and objects, navigating complex environments not known a priori and inferring features of objects such as dimension and distance.\nThe curricular unit of Computer Vision has as main objective to allow the student to understand the necessity of the use of computer vision techniques and to know the main algorithms necessary for the development of a computer vision system. The students should at the end of the course be able to suggest and implement solutions based on computer vision that can be applied in various domains of society.",
+    "Contents": "Objectives and applications of computer vision\nImage formation, digital cameras and digital images\nCamera calibration\nStereo imaging\n3D data processing\nLow level image processing\nEdges and contours\nSegmentation\nFeature detection and matching\nObject detection\nStructure from motion"
+   }
+  },
+  {
+   "arm": "F",
+   "course": "41541",
+   "title": "Sistemas Electrónicos",
+   "language": "en",
+   "author_labels": true,
+   "real_sentences": 15,
+   "sections": {
+    "Learning outcomes": "It is expected that the students obtain the following competences:\n• Understand the basics of information, signal and system processing.\n• Design simple electrical circuits.\n• Characterize, in a simple way, the response of a system in the time and frequency domains, using a circuit simulator.\n• Analyze, at a basic level, the electronic circuits that support computational systems.\n• Identify the limitations of the physical support of computational systems and computer networks.\n• Interpret the interfaces between analog and digital quantities.\n• Relate filtering notions to its impact on information transmission.",
+    "Contents": "• Basic notions of circuit analysis.\n• Basic notions about signals and systems.\n• Operational Amplifier applications.\n• Semiconductor device models (Diodes and MOSFET).\n• Combinatory and sequential logical circuits. Memory circuits.\n• Analog to Digital and Digital to Analog Converters."
+   }
+  }
+ ]
+}
