@@ -1509,10 +1509,11 @@ function skillCard(s, open) {
     ? `<p class="removed-why">${esc(t().removedBecause)} ${esc(t().reasons[s.reject_reason])}${
         s.reject_note ? `: “${esc(s.reject_note)}”` : ""}${
         s.reject_reason === "not_taught" && s.in_text ? `<br><span>${esc(t().updatePage)}</span>` : ""}</p>` : "";
+  const warn = s.in_text || c ? "" : `<span class="tag warn">${esc(notShown(s))}</span>`, under = warn && notShown(s) !== t().notInText;
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
     <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${
-        s.status === "rejected" ? `<span class="removed-line">${offLine}</span>` : ""}${changePills(s)}</span>
-      ${s.in_text || c ? "" : `<span class="tag warn">${esc(notShown(s))}</span>`}${
+        s.status === "rejected" ? `<span class="removed-line">${offLine}</span>` : ""}${changePills(s)}${under ? `<span class="pills">${warn}</span>` : ""}</span>
+      ${under ? "" : warn}${
       s.status === "accepted" ? `<span class="state">✓ ${esc(t().kept)}</span>` : ""}</summary>
     <div class="body">
       ${why}

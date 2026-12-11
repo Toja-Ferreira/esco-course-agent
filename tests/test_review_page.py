@@ -173,6 +173,7 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     assert pg.locator('[data-key="show_text"]').count() == 1
     card = pg.locator('#panel details.skill[data-n="1"]')                     # first on the list: now number 1
     assert "respondeu que a página não a mostra" in card.text_content() and "não está no texto" not in card.text_content()
+    assert card.locator(".label .tag.warn").count() == 1                      # under the name, not beside it
     card.locator("summary").click()
     assert "Students practise topic number 2 in" in card.text_content()
     pg.click('[data-key="show_text"]')
