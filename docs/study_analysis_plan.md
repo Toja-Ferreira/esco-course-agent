@@ -288,8 +288,9 @@ conversation at all.
 from 3 empty fields and at most 5, and one outcome can match several ESCO skills, so this count confirms neither N nor
 the suggestions.
 
-**Questionnaire (2.7):** the evidence statement now says the sentence "helped me answer"; the conversation
-statement gets "I didn't use it". SUS is unchanged.
+**Questionnaire (2.7):** the evidence statement now says the sentence "helped me answer"; the evidence and
+conversation statements get "I didn't use it", counted as not applicable. The comparison statement says what POF
+is. The three comments are marked optional, as they always were. SUS is unchanged.
 
 **Exploratory,** reported as such
 - Agreement between teachers' answers and labels of the same skills made blind to them, after the study,
@@ -367,6 +368,22 @@ needs the first 12.
 
 **Every change made after the pilot** is dated and listed here, before the first invitation:
 
+**Pilot 1, 11 Dec:** one teacher, inside POF, with the first design (before this amendment), so it says nothing
+about the review or its time. It doesn't count in the study. The dry run was the same day, with this design.
+
 | Date | Change | Why |
 |---|---|---|
-| | | |
+| 11 Dec | The start screen says the page's text must be in English and the conversation can be in Portuguese or English | pilot 1 |
+| 11 Dec | Expected skills: the assistant doesn't see the list; it is only used afterwards, for comparison | pilot 1 |
+| 11 Dec | Closing questions: "I didn't use it" for the evidence statement, what POF is, all comments marked optional, gender-neutral Portuguese | dry run |
+| 11 Dec | Closing questions: the thank-you screen and missing answers are brought into view, ratings work with the keyboard, a reload keeps the answers | dry run |
+| 11 Dec | A page with no suggestions: "there is no other text" is accepted in a sentence; step 2 is not ticked; the empty list says what to do | dry run |
+| 11 Dec | After the review the list is numbered 1, 2, 3..., and every skill keeps its number to the end | dry run |
+| 11 Dec | Labels: a skill answered "Yes, but the page doesn't show it" says so, instead of "not in the text"; a skill answered "Only partly" is "not on the list", not "removed"; text for something already taught is not called a change to the course unit | dry run |
+| 11 Dec | Text changes: a numbered text gets a free number and its place in the order; a new draft for the same skill replaces the undecided one | dry run |
+| 11 Dec | Occupations with none of their essential skills on the list go last | dry run |
+| 11 Dec | The warning on a reply names the quote that wasn't found; quotes keep their section numbers; searches are shown in English in English sessions | dry run |
+| 11 Dec | "Keep all" names the numbers, so it leaves out skills answered "Not sure" | dry run |
+| 11 Dec | "Before you finish" shows definitions and undecided text changes; "Next" is always in view; the start screen gives the total time; "course unit" throughout | dry run |
+
+None of these changes the review question, the cap, the order of the suggestions or the measures.

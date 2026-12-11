@@ -1432,3 +1432,20 @@ The author's 6 units, by the author's labels:
 
 **Cost:** US$ 0.075, 241 calls (first turns 0.060, 168 calls; v3 0.015, 73 calls). No failed turn, no
 fallback, no failed v3 call. Labelling: about 0.49M tokens of Claude Code usage.
+
+## 2026-12-11 · Teacher pilot 1 and the technical dry run of the review design
+
+**Pilot 1** (n = 1 teacher, inside POF, the first design; not in the study). 30 minutes from start to answers sent.
+First answer after 18 s. 4 skills suggested and all kept; 14 on the final list, 8 of them resting on accepted
+text changes not yet on the page. 3 text changes proposed, 3 accepted. SUS 60. No timeout, fallback or grounding flag;
+US$ 0.035. The teacher said the suggestions leaned towards a neighbouring field and missed the course unit's core topic.
+
+**Dry run** (6 Claude agents playing teachers, PT and EN, on the laptop; not data). 5 sessions were completed; the sixth
+stopped at the ratings, which the agents' browser tool did not list. What was fixed is in the amendment, A9.
+
+**Left for after the study,** because they touch the suggestions, the ranking or POF, or are new functions:
+- **Near-duplicates in the review:** skills such as two on search engine optimisation, one after the other.
+- **Loading the course unit's page from POF,** instead of pasting it.
+- **More links:** to ESCO, to the study and to the course unit's page.
+- **The missed core topic in the pilot's course unit:** whether ESCO has no skill for it, the search doesn't find it,
+  or the judge drops it has not been looked at.

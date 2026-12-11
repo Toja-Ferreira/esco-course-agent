@@ -110,8 +110,13 @@ help?".
 
 **Above the expected skills** (3 empty fields, at most 5).
 
-- PT: Até 5 competências, pelas suas palavras, uma por campo. Escreva antes de ver qualquer sugestão (cerca de 3 minutos). O assistente não vê esta lista.
-- EN: Up to 5 skills, in your own words, one per field. Write them before you see any suggestion (about 3 minutes). The assistant does not see this list.
+- PT: Até 5 competências, pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve apenas para comparar, depois, com a lista final.
+- EN: Up to 5 skills, in your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.
+
+**Time and language, on the start screen.**
+
+- PT: Duração: cerca de 25 minutos. Língua: o texto da página da unidade curricular tem de estar em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).
+- EN: Time: about 25 minutes. Language: the text of the course unit's page must be in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).
 
 **The data note on the start screen.** The date and the contact come from `STUDY_DATA_UNTIL` and `STUDY_CONTACT`.
 
@@ -141,8 +146,9 @@ After the review, beside the conversation:
 |---|---|---|
 | Under the list, collapsed | Mais sugestões (n): Também sugeridas pelo assistente; não teve de as rever. | More suggestions (n): Also suggested by the assistant; you didn't have to review them. |
 | Off the list | Fora da lista | Not on the list |
-| On a skill answered "Yes, but the page doesn't show it" | Sugerir texto para a página | Suggest text for the page |
-| What that button sends | A UC já ensina «X», mas a página não o mostra. Sugere texto. | The course unit already teaches “X”, but the page doesn't show it. Suggest text. |
+| Label on a skill answered "Yes, but the page doesn't show it" | respondeu que a página não a mostra | you answered that the page doesn't show it |
+| Its button | Sugerir texto para a página | Suggest text for the page |
+| What that button sends | A UC já ensina «X», mas a página não o mostra. Sugira texto. | The course unit already teaches “X”, but the page doesn't show it. Suggest text. |
 
 At Finish, if some skills were answered "Não sei" / "Not sure" and are still undecided, the dialog offers them once:
 
@@ -150,6 +156,7 @@ At Finish, if some skills were answered "Não sei" / "Not sure" and are still un
 |---|---|---|
 | Above them | Na revisão, respondeu «Não sei» a estas 3 competências. Se quiser, pode acrescentá-las à lista. | In the review, you answered “Not sure” to these 3 skills. You can add them to the list if you like. |
 | Box beside each | Acrescentar à lista | Add to the list |
+| If a text change is undecided | Há uma alteração de texto por decidir. Se terminar agora, não é aplicada. Para a aceitar ou rejeitar, carregue em Voltar. | One text change is still undecided. If you finish now, it is not applied. To accept or reject it, press Back. |
 
 ## 5. Open before sending
 
