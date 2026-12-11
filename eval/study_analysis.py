@@ -3,7 +3,7 @@ folder of session files.
 
     python eval/study_analysis.py <sessions dir> [--codes DIR] [--out result.json]
         [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--release COMMIT ...] [--team CODE ...]
-        [--invited CODE ...] [--insider CODE ...]
+        [--invited CODE ...] [--insider CODE ...] [--pilot CODE ...]
 
 Section numbers below are the plan's. The hand-coded parts (2.2 notes, 2.7 open answers,
 2.8 expected skills) are written as sheets to --codes the first time, and counted once filled.
@@ -484,7 +484,7 @@ def chat_decisions(d: dict) -> list[tuple[int, dict]]:
             if e["type"] in ("accepted", "rejected") and e.get("phase") == "chat" and not e.get("source")]
 
 
-def select_review(sessions: list[dict], since, until, releases, team, invited) -> tuple[list[dict], dict]:
+def select_review(sessions: list[dict], since, until, releases, team, invited, pilot=frozenset()) -> tuple[list[dict], dict]:
     """A6. Included: the sessions with a completed review, with or without Finish."""
     flow, left = {}, sessions
 
@@ -505,6 +505,7 @@ def select_review(sessions: list[dict], since, until, releases, team, invited) -
     rule("2 not a study release", lambda d: (d.get("app_version") or {}).get("commit") not in releases)
     rule("2 not the review design", lambda d: d.get("design") != "review")
     rule("3a typed login or team", lambda d: d.get("login") == "typed" or d.get("participant") in team)
+    rule("3a pilot", lambda d: d.get("participant") in pilot)
     rule("3b not invited", lambda d: bool(invited) and d.get("participant") not in invited)
     rule("4 nothing suggested (sentences in the page)", lambda d: not d.get("review") and "nothing suggested" in events(d),
          sentences)
@@ -592,6 +593,31 @@ def answer_times(sessions: list[dict]) -> dict:
             "reloaded (times may be short)": [d["_file"] for d in sessions if d.get("resumed")]}
 
 
+PHASES = ("start", "page", "review", "chat", "questions")
+LONG_REVIEW_MIN = 12                       # A9: over this in the pilot, fewer cards
+
+
+def phase_times(sessions: list[dict]) -> dict:
+    """A5: minutes per phase with the page in view, over the sessions with a completed review (the questionnaire:
+    those that answered it), and who skipped the conversation."""
+    minutes = lambda d, k: (d.get("phase_seconds") or {}).get(k, 0) / 60  # noqa: E731
+    done = [d for d in sessions if d.get("finished")]
+    wrote = {d["_file"]: any(m["role"] == "user" and not m.get("intake") for m in d["chat"]) for d in done}
+    touched = {d["_file"]: any(e.get("phase") == "chat" for e in d["agent"]["events"]) for d in done}
+    by_person = {}
+    for d in done:
+        by_person.setdefault(d["participant"], []).append(wrote[d["_file"]])
+    return {"minutes": {k: spread([minutes(d, k) for d in sessions if minutes(d, k) and (k != "questions" or d.get("answers"))])
+                        for k in PHASES},
+            "whole session": spread([sum(minutes(d, k) for k in PHASES) for d in done if d.get("answers")]),
+            f"reviews over {LONG_REVIEW_MIN} minutes": sum(minutes(d, "review") > LONG_REVIEW_MIN for d in sessions),
+            "no time saved": [d["_file"] for d in sessions if not d.get("phase_seconds")],
+            "teachers who finished": len(by_person),
+            "teachers who skipped the conversation (wrote nothing)": sum(not any(v) for v in by_person.values()),
+            "sessions that wrote nothing": sum(not v for v in wrote.values()),
+            "of which still changed the list with the buttons": sum(touched[f] and not v for f, v in wrote.items())}
+
+
 def conversation(sessions: list[dict], codes: Path | None) -> dict:
     """A5: what changed after the review. A decision of the assistant that the teacher did not ask for (coded "no")
     is left out and counted as the assistant's error."""
@@ -674,7 +700,8 @@ def analyse_review(sessions: list[dict], codes: Path | None, insiders=frozenset(
         "participants": len({d["participant"] for d in sessions}),
         "insiders": sum(d["participant"] in insiders for d in sessions),
         "A5 answers": review_shares(sessions), "A5 position and rank": review_position(sessions),
-        "A5 answer times": answer_times(sessions), "A5 overrides": dict(overrides),
+        "A5 answer times": answer_times(sessions), "A5 time per phase": phase_times(sessions),
+        "A5 overrides": dict(overrides),
         "A5 conversation": conversation(done, codes), "A5 not sure, offered again at Finish": not_sure_at_finish(done),
         "2.2 removed after the review": removals_after_review(done),
         "2.4 text changes": text_changes(done), "2.5 skills from accepted changes": from_changes(done),
@@ -723,6 +750,7 @@ def main() -> None:
     ap.add_argument("--team", action="append", default=list(TEAM), help="a research team participant code")
     ap.add_argument("--invited", action="append", default=[], help="an invited participant's code (review design)")
     ap.add_argument("--insider", action="append", default=[], help="an insider's code: included, flagged (review design)")
+    ap.add_argument("--pilot", action="append", default=[], help="a pilot participant's code: never counted (review design)")
     a = ap.parse_args()
     files = sorted(Path(a.sessions).glob("*.json"))
     sessions = []
@@ -735,14 +763,14 @@ def main() -> None:
     if any(d.get("design") == "review" for d in sessions):
         if not a.invited:
             print("note: no --invited codes: rule 3b not applied", file=sys.stderr)
-        included, flow = select_review(sessions, a.since, a.until, releases, set(a.team), set(a.invited))
+        included, flow = select_review(sessions, a.since, a.until, releases, set(a.team), set(a.invited), set(a.pilot))
         result = analyse_review(included, codes, set(a.insider))
     else:
         included, flow = select(sessions, a.since, a.until, releases, set(a.team))
         result = analyse(included, codes)
     out = {"plan": "docs/study_analysis_plan.md", "files": len(files),
            "settings": {"since": a.since, "until": a.until, "releases": list(releases), "team_codes": len(a.team),
-                        "invited_codes": len(a.invited), "insider_codes": len(a.insider)},
+                        "invited_codes": len(a.invited), "insider_codes": len(a.insider), "pilot_codes": len(a.pilot)},
            "1 exclusions": flow, **result}
     text = json.dumps(out, indent=1, ensure_ascii=False, default=str)
     if a.out:

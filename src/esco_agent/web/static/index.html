@@ -706,7 +706,7 @@ const T = {
                 "Responda às perguntas finais."],
     phasePaste: "Cole o texto da página da unidade curricular, em inglês.",
     reviewSteps: [
-      "<b>Primeiro:</b> indique a unidade curricular, escreva pelas suas palavras as competências que espera e cole o texto da página em inglês: a página inteira ou só os resultados de aprendizagem e os conteúdos.",
+      "<b>Primeiro:</b> indique a unidade curricular, escreva pelas suas palavras até 5 competências que espera e cole o texto da página em inglês: a página inteira ou só os resultados de aprendizagem e os conteúdos.",
       "<b>Depois:</b> reveja até 17 competências ESCO sugeridas, uma de cada vez. Para cada uma, leia a definição e as frases do seu texto, e diga se a unidade curricular a ensina.",
       "<b>Na conversa:</b> pergunte o que precisar: a que ocupações a UC dá acesso, se há uma competência sobre um tema, ou o que mudar no texto. Pode ainda acrescentar ou remover competências.",
       "<b>No fim:</b> carregue em <b>Terminar</b> e responda a umas perguntas curtas sobre a experiência.",
@@ -719,6 +719,7 @@ const T = {
     onList: "Fica na lista", offList: "Não fica na lista", putOn: "Pôr na lista", takeOff: "Tirar da lista",
     back: "← Anterior", next: "Seguinte →", reviewDone: "Concluir a revisão",
     more: n => `Mais sugestões (${n})`, moreHint: "Também sugeridas pelo assistente; não teve de as rever.",
+    expectedFew: "Até 5 competências, pelas suas palavras, uma por campo. Escreva antes de ver qualquer sugestão (cerca de 3 minutos). O assistente não vê esta lista.",
     toFillIn: "[por preencher]",
     reviewPrivacy: (until, contact) => `<strong>Os seus dados.</strong> O texto da unidade curricular e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até ${until}. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: ${contact}.`,
     notSureLead: n => n === 1 ? "Na revisão, respondeu «Não sei» a esta competência. Se quiser, pode acrescentá-la à lista."
@@ -820,7 +821,7 @@ const T = {
                 "Answer the closing questions."],
     phasePaste: "Paste the text of the course unit's page, in English.",
     reviewSteps: [
-      "<b>First:</b> name the course unit, write in your own words the skills you expect, and paste the page's text in English: the whole page, or just the learning outcomes and contents.",
+      "<b>First:</b> name the course unit, write in your own words up to 5 skills you expect, and paste the page's text in English: the whole page, or just the learning outcomes and contents.",
       "<b>Next:</b> review up to 17 suggested ESCO skills, one at a time. For each, read the definition and the sentences of your text, and say whether the course unit teaches it.",
       "<b>In the conversation:</b> ask what you need: which occupations the course unit leads to, whether there is a skill on a topic, or what to change in the text. You can still add or remove skills.",
       "<b>At the end:</b> press <b>Finish</b> and answer a few short questions about the experience.",
@@ -833,6 +834,7 @@ const T = {
     onList: "On the list", offList: "Not on the list", putOn: "Put on the list", takeOff: "Take off the list",
     back: "← Back", next: "Next →", reviewDone: "Complete the review",
     more: n => `More suggestions (${n})`, moreHint: "Also suggested by the assistant; you didn't have to review them.",
+    expectedFew: "Up to 5 skills, in your own words, one per field. Write them before you see any suggestion (about 3 minutes). The assistant does not see this list.",
     toFillIn: "[to fill in]",
     reviewPrivacy: (until, contact) => `<strong>Your data.</strong> The course unit's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until ${until}. Your email is not stored: only a code derived from it, to link your sessions. Contact: ${contact}.`,
     notSureLead: n => n === 1 ? "In the review, you answered “Not sure” to this skill. You can add it to the list if you like."
@@ -965,7 +967,7 @@ function applyLang() {
   $("t-how").textContent = s.how;
   $("t-s1-steps").innerHTML = howSteps(s, 0);
   $("t-email").textContent = s.email; $("t-uc-name").textContent = s.ucName;
-  for (const k of ["Used", "No", "Yes", "Level", "Low", "Medium", "High"]) $(`t-esco-${k.toLowerCase()}`).textContent = s[`esco${k}`]; $("uc-name").placeholder = s.ucNamePh; $("t-expected").textContent = s.expected; $("t-expected-hint").textContent = s.expectedHint;
+  for (const k of ["Used", "No", "Yes", "Level", "Low", "Medium", "High"]) $(`t-esco-${k.toLowerCase()}`).textContent = s[`esco${k}`]; $("uc-name").placeholder = s.ucNamePh; $("t-expected").textContent = s.expected; $("t-expected-hint").textContent = phased() ? s.expectedFew : s.expectedHint;
   $("expected-add").textContent = s.expectedAdd;
   document.querySelectorAll("#expected-list input").forEach(i => i.placeholder = s.expectedPh);
   document.querySelectorAll("#expected-list .row button").forEach(b => b.title = b.ariaLabel = s.expectedRemove);
@@ -1001,7 +1003,28 @@ function renderPhases() {
   $("phases").querySelector("ol").innerHTML = s.phases.map((x, i) =>
     `<li class="${i < now ? "done" : i === now ? "now" : ""}"${i === now ? ' aria-current="step"' : ""} title="${esc(x)}"><b>${i < now ? "✓" : i + 1}</b><span>${esc(x)}</span></li>`).join("");
   $("phases").querySelector("p").textContent = now === 0 && session ? s.phasePaste : s.phaseHint[now];
+  clockPhase();
 }
+// The time spent in each phase with the page in view, sent to the server in pieces (a phase ends, the page is
+// hidden or closed). "start" is kept here until there is a session; "page" is pasting the text and the wait.
+const phaseMs = {};
+let clockKey = null, clockSince = null;
+function clockPhase() {
+  const now = performance.now();
+  if (clockKey && clockSince !== null) phaseMs[clockKey] = (phaseMs[clockKey] || 0) + now - clockSince;
+  clockKey = !phased() || submitted || $("s0").classList.contains("on") ? null : stage === "finished" ? "questions"
+    : stage === "chat" || stage === "review" ? stage : session ? "page" : "start";
+  clockSince = clockKey && !document.hidden ? now : null;
+  if (!session) return;
+  for (const [key, ms] of Object.entries(phaseMs)) {
+    if (ms < 100) continue;
+    phaseMs[key] = 0;
+    authFetch("api/time", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify({ session, phase: key, seconds: ms / 1000 }) }).catch(() => { phaseMs[key] += ms; });
+  }
+}
+document.addEventListener("visibilitychange", clockPhase);
+window.addEventListener("pagehide", clockPhase);
 $("langs").addEventListener("click", e => { if (e.target.dataset.lang) setLanguage(e.target.dataset.lang); });
 // The page switches at once; a session's list and chips come back in the new language,
 // and the assistant answers in it from its next reply (logged by the server).
@@ -1018,18 +1041,18 @@ async function setLanguage(l) {
 // --- 1. before you start ---
 // The skills the teacher expects, one per field (a free-text box gave run-together text).
 // Plain words, no ESCO search: the list must be theirs, before they see any suggestion.
-const MAX_EXPECTED = 25;
+const maxExpected = () => phased() ? 5 : 25;
 function expectedItems() {
   return [...document.querySelectorAll("#expected-list input")]
     .map(i => i.value.trim().replace(/\s+/g, " ")).filter(v => v.length >= 3);
 }
 function renumberExpected() {
   document.querySelectorAll("#expected-list .row").forEach((r, i) => r.querySelector(".num").textContent = `${i + 1}.`);
-  $("expected-add").disabled = document.querySelectorAll("#expected-list .row").length >= MAX_EXPECTED;
+  $("expected-add").disabled = document.querySelectorAll("#expected-list .row").length >= maxExpected();
 }
 function addExpected(focus = true) {
   const list = $("expected-list");
-  if (list.children.length >= MAX_EXPECTED) return;
+  if (list.children.length >= maxExpected()) return;
   const row = document.createElement("div"); row.className = "row";
   row.innerHTML = `<span class="num"></span><input type="text" maxlength="200" placeholder="${esc(t().expectedPh)}">
     <button type="button" title="${esc(t().expectedRemove)}" aria-label="${esc(t().expectedRemove)}">×</button>`;
@@ -1844,7 +1867,7 @@ async function submitAnswers(q) {
     open: Object.fromEntries([...document.querySelectorAll("[data-open]")].map(el => [el.dataset.open, el.value])) };
   try {
     await api("api/answers", body);
-    submitted = true; remember(null);
+    submitted = true; clockPhase(); remember(null);
     $("form").innerHTML = `<div class="done"><h1>${t().thanks}</h1><p class="lead">${t().thanksLead}</p>
       <div class="pre result" id="result"></div>
       <button class="btn" id="copy">${t().copy}</button></div>`;

@@ -180,3 +180,23 @@ def test_not_sure_skills_added_at_finish_are_counted_apart(tmp_path, on):  # noq
     assert out["A5 not sure, offered again at Finish"] == {"offered": 2, "added": 1}
     assert out["A5 answers"]["each answer"]["not_sure"]["all cards, unweighted"]["n"] == 2      # the answers stay
     assert out["A5 conversation"]["per_session"]["a"] == {"after the review": 14, "final": 15, "added": 1, "removed": 0}
+
+
+def test_time_per_phase_and_who_skipped_the_conversation(tmp_path, on):  # noqa: F811
+    times = {"start": 180, "page": 60, "review": 600, "chat": 300, "questions": 120}
+    sent = {"statements": {}, "open": {}}
+    a = {**chatty(tmp_path), "_file": "a", "participant": "p1", "phase_seconds": times, "answers": sent}
+    b = run(tmp_path, "b", ["no"] * 16, "p2", phase_seconds={**times, "review": 840, "chat": 60}) | {"answers": sent}
+    c = run(tmp_path, "c", ["no"] * 16, "p3", after=lambda c, sid: c.post(
+        "/api/skill", json={"session": sid, "number": 17, "action": "accept", "source": "button"}))
+    got = sa.phase_times([a, b, c])
+    assert {k: v["median"] for k, v in got["minutes"].items()} == {"start": 3, "page": 1, "review": 12, "chat": 3, "questions": 2}
+    assert got["whole session"]["median"] == 21 and got["reviews over 12 minutes"] == 1 and got["no time saved"] == ["c"]
+    assert (got["teachers who finished"], got["teachers who skipped the conversation (wrote nothing)"]) == (3, 2)
+    assert got["of which still changed the list with the buttons"] == 1
+
+
+def test_pilot_sessions_never_count(tmp_path, on):  # noqa: F811
+    d = run(tmp_path, "pilot", ["no"] * 16, "antonio")
+    left, flow = sa.select_review([d], None, None, ("r1",), set(), {"antonio"}, {"antonio"})     # even if also invited
+    assert left == [] and flow["3a pilot"] == ["pilot"]

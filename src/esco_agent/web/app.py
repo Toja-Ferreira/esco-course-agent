@@ -428,6 +428,9 @@ REVIEW_TEXT = {
 # logged changes to the list or the page's text, saved with their phase in the review design
 CHANGES = ("accepted", "rejected", "text_change_proposed", "text_change_accepted", "text_change_rejected")
 
+# the review design's clock: start screen, pasting the page and the wait, review, conversation, questionnaire
+PHASES = ("start", "page", "review", "chat", "questions")
+
 LANGUAGE_NAMES = {"en": "English", "pt": "European Portuguese"}
 
 
@@ -641,6 +644,7 @@ class Sessions:
         }
         if s.get("design"):
             data["design"], data["review"] = s["design"], s.get("review")
+            data["phase_seconds"] = s.get("phase_seconds", {})     # with the page in view; PHASES
             for e in (data["agent"] or {}).get("events", []):      # when each change was made
                 if e["type"] in CHANGES:
                     e["phase"] = e.get("source") if e.get("source") in ("review", "finish") else "chat"
@@ -1059,6 +1063,16 @@ class Sessions:
         async with s["lock"]:              # after a running turn, which saves too
             self.save(s, await self._state(s))
 
+    async def add_time(self, sid: str, phase: str, seconds: float) -> None:
+        """Time the page was in view in one phase (the review design), in pieces that add up."""
+        s = self.get(sid)
+        if s.get("design") != "review" or phase not in PHASES or not 0 < seconds < 24 * 3600:
+            raise Problem("Unknown phase or time.")
+        async with s["lock"]:
+            times = s.setdefault("phase_seconds", {})
+            times[phase] = round(times.get(phase, 0) + seconds, 1)
+            self.save(s, await self._state(s))
+
     async def decide(self, sid: str, number: int, action: str, source: str = "button",
                      reason: str | None = None, note: str | None = None) -> dict:
         """Keep or remove a skill from the list panel, without the LLM.
@@ -1190,6 +1204,12 @@ class UiIn(BaseModel):
     event: str
     kind: str
     number: int | None = None
+
+
+class TimeIn(BaseModel):
+    session: str
+    phase: str
+    seconds: float
 
 
 class MessageIn(BaseModel):
@@ -1379,6 +1399,12 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
                               body.esco_familiarity, body.linker)
         return await sync(sessions.create, body.email, body.language, body.expected,
                           False, "ua", None, body.course_name, body.esco_familiarity, body.linker)
+
+    @app.post("/api/time", dependencies=[Depends(login)])
+    async def time_in_phase(body: TimeIn, user: dict | None = Depends(require_user)):
+        check(body.session, user)
+        await run(sessions.add_time(body.session, body.phase, body.seconds))
+        return {"ok": True}
 
     @app.post("/api/ui", dependencies=[Depends(login)])
     async def ui_event(body: UiIn, user: dict | None = Depends(require_user)):

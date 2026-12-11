@@ -217,6 +217,54 @@ def test_a_reload_and_a_language_switch_in_the_middle(browser, app):
     pg.close()
 
 
+def test_every_phase_is_timed_across_a_reload_and_hidden_time_is_not(browser, app):
+    url, sessions, judge = app(1)
+    works = BigJudge.ainvoke
+
+    async def takes_a_while(messages):
+        await asyncio.sleep(0.1)
+        return await works(judge, messages)
+    judge.ainvoke = takes_a_while
+    pg = open_page(browser, url, "en")
+    pg.wait_for_selector("#scards.on")
+    pg.wait_for_timeout(600)
+    pg.reload()
+    pg.wait_for_selector("#scards.on")
+    pg.wait_for_timeout(600)
+    # hidden: the clock stops
+    hide = "h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }"
+    pg.evaluate(hide, True)
+    pg.wait_for_timeout(1500)
+    pg.evaluate(hide, False)
+    answer(pg, "yes_shown")
+    pg.click("#card-next")
+    pg.wait_for_selector("#s2.on")
+    pg.wait_for_timeout(300)
+    pg.click("#finish")
+    pg.click("#d-go")
+    pg.wait_for_selector("#s3.on")
+    pg.evaluate("document.querySelectorAll('#form input[type=radio][value=\"4\"]').forEach(x => x.click())")
+    pg.wait_for_timeout(200)
+    with pg.expect_response(lambda r: r.url.endswith("/api/time") and r.request.post_data_json["phase"] == "questions"):
+        pg.click("#submit")
+    data = record(sessions)
+    assert data["answers"] and set(data["phase_seconds"]) == {"start", "page", "review", "chat", "questions"}
+    assert 1.1 <= data["phase_seconds"]["review"] < 2.6
+    pg.close()
+
+
+def test_at_most_five_expected_skills(browser, app):
+    url, _, _ = app()
+    pg = browser.new_page()
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    assert pg.locator("#expected-list input").count() == 3 and "Até 5 competências" in pg.text_content("#t-expected-hint")
+    pg.click("#expected-add")
+    pg.click("#expected-add")
+    assert pg.locator("#expected-list input").count() == 5 and pg.is_disabled("#expected-add")
+    pg.close()
+
+
 def test_a_refused_answer_shows_what_the_server_has(browser, app):
     url, _, _ = app()
     pg = open_page(browser, url, "en")
@@ -322,7 +370,8 @@ def test_the_review_texts_follow_the_house_rules(browser, app):
     # docs/study_texts.md quotes the page (the help dialog's long steps aside)
     doc = (PAGE_DOCS / "study_texts.md").read_text(encoding="utf-8")
     notes = pg.evaluate("""() => [T.pt.reviewPrivacy('[DATA]', '[CONTACTO]'), T.en.reviewPrivacy('[DATE]', '[CONTACT]')]
-        .map(x => x.replace(/<[^>]+>/g, '')).concat([T.pt.notSureLead(3), T.en.notSureLead(3), T.pt.addToList, T.en.addToList])""")
+        .map(x => x.replace(/<[^>]+>/g, '')).concat([T.pt.notSureLead(3), T.en.notSureLead(3), T.pt.addToList, T.en.addToList,
+                T.pt.expectedFew, T.en.expectedFew])""")
     assert not [x for x in notes if x not in doc]
     assert not [x for x in pt + en if "<b>" not in x and x not in doc]
     assert not re.search(NOT_PORTUGUESE, doc, re.I)

@@ -457,3 +457,18 @@ def test_the_start_screen_gets_the_contact_and_the_date_only_in_the_review_desig
     assert (me["contact"], me["data_until"]) == ("study@example.org", "2027-12-31")
     monkeypatch.delenv("REVIEW_DESIGN")
     assert "contact" not in c.get("/api/me").json()
+
+
+# --- the time in each phase ---------------------------------------------------------------------------
+
+def test_the_time_per_phase_adds_up_and_is_checked(tmp_path, on, monkeypatch):
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)
+    send = lambda phase, seconds: c.post("/api/time", json={"session": sid, "phase": phase, "seconds": seconds}).status_code  # noqa: E731
+    assert [send("start", 100), send("review", 30.04), send("review", 12)] == [200] * 3
+    assert [send("nap", 5), send("chat", -1), send("chat", 10**9)] == [400] * 3
+    assert saved(sessions, sid)["phase_seconds"] == {"start": 100, "review": 42.0}
+    monkeypatch.delenv("REVIEW_DESIGN")
+    old, _ = begin(c)
+    assert c.post("/api/time", json={"session": old, "phase": "chat", "seconds": 5}).status_code == 400
+    assert "phase_seconds" not in saved(sessions, old)
