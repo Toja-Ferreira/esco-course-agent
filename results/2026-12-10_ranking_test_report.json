@@ -1,0 +1,926 @@
+{
+ "label_sets": {
+  "claude": {
+   "current": {
+    "strict": 0.45,
+    "lenient": 0.943,
+    "right_below_share": 0.362,
+    "filled": 0.664,
+    "right_per_run": 8.28,
+    "right_below_per_run": 3.0,
+    "shown_per_run": 21.0,
+    "ci95": {
+     "strict": [
+      0.349,
+      0.551
+     ],
+     "lenient": [
+      0.9,
+      0.979
+     ],
+     "right_below_share": [
+      0.171,
+      0.516
+     ],
+     "filled": [
+      0.515,
+      0.838
+     ]
+    }
+   },
+   "v3_ranks": {
+    "strict": 0.564,
+    "lenient": 0.95,
+    "right_below_share": 0.201,
+    "filled": 0.832,
+    "right_per_run": 8.28,
+    "right_below_per_run": 1.67,
+    "shown_per_run": 21.0,
+    "ci95": {
+     "strict": [
+      0.482,
+      0.649
+     ],
+     "lenient": [
+      0.909,
+      0.983
+     ],
+     "right_below_share": [
+      0.081,
+      0.3
+     ],
+     "filled": [
+      0.737,
+      0.933
+     ]
+    }
+   },
+   "difference": {
+    "strict": {
+     "value": 0.114,
+     "ci95": [
+      0.044,
+      0.191
+     ]
+    },
+    "lenient": {
+     "value": 0.007,
+     "ci95": [
+      0.0,
+      0.019
+     ]
+    },
+    "right_below_share": {
+     "value": -0.161,
+     "ci95": [
+      -0.25,
+      -0.069
+     ]
+    },
+    "filled": {
+     "value": 0.168,
+     "ci95": [
+      0.07,
+      0.268
+     ]
+    }
+   }
+  },
+  "author": {
+   "current": {
+    "strict": 0.4,
+    "lenient": 0.981,
+    "right_below_share": 0.419,
+    "filled": 0.699,
+    "right_per_run": 8.22,
+    "right_below_per_run": 3.44,
+    "shown_per_run": 21.3,
+    "ci95": {
+     "strict": [
+      0.265,
+      0.533
+     ],
+     "lenient": [
+      0.944,
+      1.0
+     ],
+     "right_below_share": [
+      0.056,
+      0.634
+     ],
+     "filled": [
+      0.503,
+      0.944
+     ]
+    }
+   },
+   "v3_ranks": {
+    "strict": 0.507,
+    "lenient": 1.0,
+    "right_below_share": 0.264,
+    "filled": 0.886,
+    "right_per_run": 8.22,
+    "right_below_per_run": 2.17,
+    "shown_per_run": 21.3,
+    "ci95": {
+     "strict": [
+      0.361,
+      0.681
+     ],
+     "lenient": [
+      1.0,
+      1.0
+     ],
+     "right_below_share": [
+      0.028,
+      0.419
+     ],
+     "filled": [
+      0.798,
+      0.972
+     ]
+    }
+   },
+   "difference": {
+    "strict": {
+     "value": 0.107,
+     "ci95": [
+      0.014,
+      0.219
+     ]
+    },
+    "lenient": {
+     "value": 0.019,
+     "ci95": [
+      0.0,
+      0.056
+     ]
+    },
+    "right_below_share": {
+     "value": -0.155,
+     "ci95": [
+      -0.242,
+      -0.028
+     ]
+    },
+    "filled": {
+     "value": 0.187,
+     "ci95": [
+      0.028,
+      0.312
+     ]
+    }
+   }
+  },
+  "claude on the author's 6": {
+   "current": {
+    "strict": 0.512,
+    "lenient": 0.944,
+    "right_below_share": 0.353,
+    "filled": 0.692,
+    "right_per_run": 9.44,
+    "right_below_per_run": 3.33,
+    "shown_per_run": 21.3,
+    "ci95": {
+     "strict": [
+      0.421,
+      0.651
+     ],
+     "lenient": [
+      0.861,
+      1.0
+     ],
+     "right_below_share": [
+      0.051,
+      0.559
+     ],
+     "filled": [
+      0.505,
+      0.949
+     ]
+    }
+   },
+   "v3_ranks": {
+    "strict": 0.619,
+    "lenient": 0.944,
+    "right_below_share": 0.218,
+    "filled": 0.836,
+    "right_per_run": 9.44,
+    "right_below_per_run": 2.06,
+    "shown_per_run": 21.3,
+    "ci95": {
+     "strict": [
+      0.5,
+      0.736
+     ],
+     "lenient": [
+      0.861,
+      1.0
+     ],
+     "right_below_share": [
+      0.033,
+      0.351
+     ],
+     "filled": [
+      0.71,
+      0.967
+     ]
+    }
+   },
+   "difference": {
+    "strict": {
+     "value": 0.107,
+     "ci95": [
+      0.009,
+      0.237
+     ]
+    },
+    "lenient": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "right_below_share": {
+     "value": -0.135,
+     "ci95": [
+      -0.25,
+      -0.014
+     ]
+    },
+    "filled": {
+     "value": 0.145,
+     "ci95": [
+      0.014,
+      0.288
+     ]
+    }
+   }
+  }
+ },
+ "units": {
+  "F/47235": {
+   "title": "Semiótica Da Comunicação",
+   "claude": {
+    "current": {
+     "strict": 0.306,
+     "lenient": 0.917,
+     "right_below_share": 0.389,
+     "filled": 0.611,
+     "right_per_run": 6.0,
+     "right_below_per_run": 2.33,
+     "shown_per_run": 17.7
+    },
+    "v3_ranks": {
+     "strict": 0.5,
+     "lenient": 0.917,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 17.7
+    }
+   }
+  },
+  "F/46660": {
+   "title": "Educação Para A Sustentabilidade",
+   "claude": {
+    "current": {
+     "strict": 0.306,
+     "lenient": 0.889,
+     "right_below_share": 0.703,
+     "filled": 0.306,
+     "right_per_run": 12.33,
+     "right_below_per_run": 8.67,
+     "shown_per_run": 31.7
+    },
+    "v3_ranks": {
+     "strict": 0.583,
+     "lenient": 0.944,
+     "right_below_share": 0.432,
+     "filled": 0.583,
+     "right_per_run": 12.33,
+     "right_below_per_run": 5.33,
+     "shown_per_run": 31.7
+    }
+   }
+  },
+  "F/42261": {
+   "title": "Modelação De Sistemas E Controlo Aeroespacial",
+   "claude": {
+    "current": {
+     "strict": 0.833,
+     "lenient": 1.0,
+     "right_below_share": 0.091,
+     "filled": 0.909,
+     "right_per_run": 11.0,
+     "right_below_per_run": 1.0,
+     "shown_per_run": 18.0
+    },
+    "v3_ranks": {
+     "strict": 0.833,
+     "lenient": 1.0,
+     "right_below_share": 0.091,
+     "filled": 0.909,
+     "right_per_run": 11.0,
+     "right_below_per_run": 1.0,
+     "shown_per_run": 18.0
+    }
+   },
+   "author": {
+    "current": {
+     "strict": 0.667,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 8.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 18.0
+    },
+    "v3_ranks": {
+     "strict": 0.667,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 8.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 18.0
+    }
+   },
+   "claude on the author's 6": {
+    "current": {
+     "strict": 0.833,
+     "lenient": 1.0,
+     "right_below_share": 0.091,
+     "filled": 0.909,
+     "right_per_run": 11.0,
+     "right_below_per_run": 1.0,
+     "shown_per_run": 18.0
+    },
+    "v3_ranks": {
+     "strict": 0.833,
+     "lenient": 1.0,
+     "right_below_share": 0.091,
+     "filled": 0.909,
+     "right_per_run": 11.0,
+     "right_below_per_run": 1.0,
+     "shown_per_run": 18.0
+    }
+   }
+  },
+  "F/60050": {
+   "title": "Aprendizagem Automática",
+   "claude": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 0.917,
+     "right_below_share": 0.615,
+     "filled": 0.417,
+     "right_per_run": 13.0,
+     "right_below_per_run": 8.0,
+     "shown_per_run": 30.0
+    },
+    "v3_ranks": {
+     "strict": 0.583,
+     "lenient": 0.917,
+     "right_below_share": 0.462,
+     "filled": 0.583,
+     "right_per_run": 13.0,
+     "right_below_per_run": 6.0,
+     "shown_per_run": 30.0
+    }
+   },
+   "author": {
+    "current": {
+     "strict": 0.5,
+     "lenient": 1.0,
+     "right_below_share": 0.705,
+     "filled": 0.5,
+     "right_per_run": 20.33,
+     "right_below_per_run": 14.33,
+     "shown_per_run": 30.0
+    },
+    "v3_ranks": {
+     "strict": 0.861,
+     "lenient": 1.0,
+     "right_below_share": 0.492,
+     "filled": 0.861,
+     "right_per_run": 20.33,
+     "right_below_per_run": 10.0,
+     "shown_per_run": 30.0
+    }
+   },
+   "claude on the author's 6": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 0.917,
+     "right_below_share": 0.615,
+     "filled": 0.417,
+     "right_per_run": 13.0,
+     "right_below_per_run": 8.0,
+     "shown_per_run": 30.0
+    },
+    "v3_ranks": {
+     "strict": 0.583,
+     "lenient": 0.917,
+     "right_below_share": 0.462,
+     "filled": 0.583,
+     "right_per_run": 13.0,
+     "right_below_per_run": 6.0,
+     "shown_per_run": 30.0
+    }
+   }
+  },
+  "F/47891": {
+   "title": "Literatura E Formação De Leitores",
+   "claude": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 0.75,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 12.7
+    },
+    "v3_ranks": {
+     "strict": 0.417,
+     "lenient": 0.75,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 12.7
+    }
+   },
+   "author": {
+    "current": {
+     "strict": 0.25,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 3.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 12.7
+    },
+    "v3_ranks": {
+     "strict": 0.25,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 3.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 12.7
+    }
+   },
+   "claude on the author's 6": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 0.75,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 12.7
+    },
+    "v3_ranks": {
+     "strict": 0.417,
+     "lenient": 0.75,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 12.7
+    }
+   }
+  },
+  "F/48032": {
+   "title": "Estudos Avançados Em Ciências Do Ambiente",
+   "claude": {
+    "current": {
+     "strict": 0.083,
+     "lenient": 1.0,
+     "right_below_share": 0.75,
+     "filled": 0.25,
+     "right_per_run": 4.0,
+     "right_below_per_run": 3.0,
+     "shown_per_run": 28.3
+    },
+    "v3_ranks": {
+     "strict": 0.278,
+     "lenient": 1.0,
+     "right_below_share": 0.167,
+     "filled": 0.833,
+     "right_per_run": 4.0,
+     "right_below_per_run": 0.67,
+     "shown_per_run": 28.3
+    }
+   }
+  },
+  "F/40934": {
+   "title": "Biotecnologia Microbiana",
+   "claude": {
+    "current": {
+     "strict": 0.611,
+     "lenient": 0.972,
+     "right_below_share": 0.214,
+     "filled": 0.786,
+     "right_per_run": 9.33,
+     "right_below_per_run": 2.0,
+     "shown_per_run": 22.7
+    },
+    "v3_ranks": {
+     "strict": 0.639,
+     "lenient": 0.972,
+     "right_below_share": 0.179,
+     "filled": 0.821,
+     "right_per_run": 9.33,
+     "right_below_per_run": 1.67,
+     "shown_per_run": 22.7
+    }
+   }
+  },
+  "F/41019": {
+   "title": "Aplicações De Inteligência Artificial",
+   "claude": {
+    "current": {
+     "strict": 0.514,
+     "lenient": 0.943,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 14.3
+    },
+    "v3_ranks": {
+     "strict": 0.514,
+     "lenient": 0.971,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 14.3
+    }
+   }
+  },
+  "F/40559": {
+   "title": "Raciocínio E Tomada De Decisão",
+   "claude": {
+    "current": {
+     "strict": 0.514,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 11.7
+    },
+    "v3_ranks": {
+     "strict": 0.514,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 11.7
+    }
+   },
+   "author": {
+    "current": {
+     "strict": 0.429,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 11.7
+    },
+    "v3_ranks": {
+     "strict": 0.429,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 11.7
+    }
+   },
+   "claude on the author's 6": {
+    "current": {
+     "strict": 0.514,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 11.7
+    },
+    "v3_ranks": {
+     "strict": 0.514,
+     "lenient": 1.0,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 11.7
+    }
+   }
+  },
+  "F/18225": {
+   "title": "Gestão De Media Digitais",
+   "claude": {
+    "current": {
+     "strict": 0.389,
+     "lenient": 1.0,
+     "right_below_share": 0.682,
+     "filled": 0.389,
+     "right_per_run": 14.67,
+     "right_below_per_run": 10.0,
+     "shown_per_run": 39.7
+    },
+    "v3_ranks": {
+     "strict": 0.806,
+     "lenient": 1.0,
+     "right_below_share": 0.341,
+     "filled": 0.806,
+     "right_per_run": 14.67,
+     "right_below_per_run": 5.0,
+     "shown_per_run": 39.7
+    }
+   },
+   "author": {
+    "current": {
+     "strict": 0.139,
+     "lenient": 0.889,
+     "right_below_share": 0.722,
+     "filled": 0.278,
+     "right_per_run": 6.0,
+     "right_below_per_run": 4.33,
+     "shown_per_run": 39.7
+    },
+    "v3_ranks": {
+     "strict": 0.333,
+     "lenient": 1.0,
+     "right_below_share": 0.333,
+     "filled": 0.667,
+     "right_per_run": 6.0,
+     "right_below_per_run": 2.0,
+     "shown_per_run": 39.7
+    }
+   },
+   "claude on the author's 6": {
+    "current": {
+     "strict": 0.389,
+     "lenient": 1.0,
+     "right_below_share": 0.682,
+     "filled": 0.389,
+     "right_per_run": 14.67,
+     "right_below_per_run": 10.0,
+     "shown_per_run": 39.7
+    },
+    "v3_ranks": {
+     "strict": 0.806,
+     "lenient": 1.0,
+     "right_below_share": 0.341,
+     "filled": 0.806,
+     "right_per_run": 14.67,
+     "right_below_per_run": 5.0,
+     "shown_per_run": 39.7
+    }
+   }
+  },
+  "F/41270": {
+   "title": "Visão Por Computador",
+   "claude": {
+    "current": {
+     "strict": 0.536,
+     "lenient": 0.929,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 9.3
+    },
+    "v3_ranks": {
+     "strict": 0.536,
+     "lenient": 0.929,
+     "right_below_share": 0.0,
+     "filled": 1.0,
+     "right_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "shown_per_run": 9.3
+    }
+   }
+  },
+  "F/41541": {
+   "title": "Sistemas Electrónicos",
+   "claude": {
+    "current": {
+     "strict": 0.5,
+     "lenient": 1.0,
+     "right_below_share": 0.143,
+     "filled": 0.857,
+     "right_per_run": 7.0,
+     "right_below_per_run": 1.0,
+     "shown_per_run": 16.0
+    },
+    "v3_ranks": {
+     "strict": 0.556,
+     "lenient": 1.0,
+     "right_below_share": 0.048,
+     "filled": 0.952,
+     "right_per_run": 7.0,
+     "right_below_per_run": 0.33,
+     "shown_per_run": 16.0
+    }
+   },
+   "author": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 1.0,
+     "right_below_share": 0.286,
+     "filled": 0.714,
+     "right_per_run": 7.0,
+     "right_below_per_run": 2.0,
+     "shown_per_run": 16.0
+    },
+    "v3_ranks": {
+     "strict": 0.5,
+     "lenient": 1.0,
+     "right_below_share": 0.143,
+     "filled": 0.857,
+     "right_per_run": 7.0,
+     "right_below_per_run": 1.0,
+     "shown_per_run": 16.0
+    }
+   },
+   "claude on the author's 6": {
+    "current": {
+     "strict": 0.5,
+     "lenient": 1.0,
+     "right_below_share": 0.143,
+     "filled": 0.857,
+     "right_per_run": 7.0,
+     "right_below_per_run": 1.0,
+     "shown_per_run": 16.0
+    },
+    "v3_ranks": {
+     "strict": 0.556,
+     "lenient": 1.0,
+     "right_below_share": 0.048,
+     "filled": 0.952,
+     "right_per_run": 7.0,
+     "right_below_per_run": 0.33,
+     "shown_per_run": 16.0
+    }
+   }
+  }
+ },
+ "agreement": {
+  "all": {
+   "n": 139,
+   "agreement": 0.647,
+   "kappa": 0.337,
+   "ac1": 0.52,
+   "claude / author": {
+    "right / right": 36,
+    "right / borderline": 21,
+    "right / wrong": 0,
+    "borderline / right": 14,
+    "borderline / borderline": 54,
+    "borderline / wrong": 7,
+    "wrong / right": 0,
+    "wrong / borderline": 7,
+    "wrong / wrong": 0
+   },
+   "ci95": {
+    "agreement": [
+     0.579,
+     0.761
+    ],
+    "kappa": [
+     0.204,
+     0.557
+    ],
+    "ac1": [
+     0.425,
+     0.675
+    ]
+   }
+  },
+  "F/18225": {
+   "n": 44,
+   "agreement": 0.591,
+   "kappa": 0.164,
+   "ac1": 0.465,
+   "claude / author": {
+    "right / right": 5,
+    "right / borderline": 10,
+    "right / wrong": 0,
+    "borderline / right": 1,
+    "borderline / borderline": 21,
+    "borderline / wrong": 7,
+    "wrong / right": 0,
+    "wrong / borderline": 0,
+    "wrong / wrong": 0
+   }
+  },
+  "F/40559": {
+   "n": 12,
+   "agreement": 0.917,
+   "kappa": 0.833,
+   "ac1": 0.889,
+   "claude / author": {
+    "right / right": 5,
+    "right / borderline": 1,
+    "right / wrong": 0,
+    "borderline / right": 0,
+    "borderline / borderline": 6,
+    "borderline / wrong": 0,
+    "wrong / right": 0,
+    "wrong / borderline": 0,
+    "wrong / wrong": 0
+   }
+  },
+  "F/41541": {
+   "n": 16,
+   "agreement": 0.75,
+   "kappa": 0.492,
+   "ac1": 0.668,
+   "claude / author": {
+    "right / right": 5,
+    "right / borderline": 2,
+    "right / wrong": 0,
+    "borderline / right": 2,
+    "borderline / borderline": 7,
+    "borderline / wrong": 0,
+    "wrong / right": 0,
+    "wrong / borderline": 0,
+    "wrong / wrong": 0
+   }
+  },
+  "F/42261": {
+   "n": 21,
+   "agreement": 0.762,
+   "kappa": 0.578,
+   "ac1": 0.673,
+   "claude / author": {
+    "right / right": 8,
+    "right / borderline": 3,
+    "right / wrong": 0,
+    "borderline / right": 0,
+    "borderline / borderline": 8,
+    "borderline / wrong": 0,
+    "wrong / right": 0,
+    "wrong / borderline": 2,
+    "wrong / wrong": 0
+   }
+  },
+  "F/47891": {
+   "n": 14,
+   "agreement": 0.5,
+   "kappa": 0.148,
+   "ac1": 0.316,
+   "claude / author": {
+    "right / right": 2,
+    "right / borderline": 3,
+    "right / wrong": 0,
+    "borderline / right": 1,
+    "borderline / borderline": 5,
+    "borderline / wrong": 0,
+    "wrong / right": 0,
+    "wrong / borderline": 3,
+    "wrong / wrong": 0
+   }
+  },
+  "F/60050": {
+   "n": 32,
+   "agreement": 0.562,
+   "kappa": 0.206,
+   "ac1": 0.407,
+   "claude / author": {
+    "right / right": 11,
+    "right / borderline": 2,
+    "right / wrong": 0,
+    "borderline / right": 10,
+    "borderline / borderline": 7,
+    "borderline / wrong": 0,
+    "wrong / right": 0,
+    "wrong / borderline": 2,
+    "wrong / wrong": 0
+   }
+  }
+ },
+ "cost_usd": {
+  "first turns": 0.0601,
+  "v3": 0.0153,
+  "all": 0.0754
+ },
+ "llm_calls": {
+  "first turns": 168,
+  "v3": 73,
+  "all": 241
+ },
+ "failed_turns": 0
+}

@@ -1,0 +1,370 @@
+{
+ "marks": {
+  "claude: strict gain": true,
+  "claude: interval excludes 0": true,
+  "claude: right skills below the cut": true,
+  "claude: lenient": true,
+  "author: strict gain": true,
+  "author: top 12 filled": true,
+  "author: lenient": true
+ },
+ "passed": true,
+ "review": "top 12 by v3, then combined ranks",
+ "claude": {
+  "gain": 0.11374407582938395,
+  "gain_ci95": [
+   0.044,
+   0.191
+  ],
+  "below": 0.20134228187919467,
+  "lenient_change": 0.007109004739336511,
+  "v3_ranks": {
+   "strict": 0.564,
+   "lenient": 0.95,
+   "right_kept_per_run": 6.61,
+   "right_below_per_run": 1.67,
+   "right_below_share": 0.201
+  },
+  "current": {
+   "strict": 0.45,
+   "lenient": 0.943,
+   "right_kept_per_run": 5.28,
+   "right_below_per_run": 3.0,
+   "right_below_share": 0.362
+  },
+  "by_course": {
+   "F/47235": {
+    "current": {
+     "strict": 0.306,
+     "lenient": 0.917,
+     "right_kept_per_run": 3.67,
+     "right_below_per_run": 2.33,
+     "right_below_share": 0.389
+    },
+    "v3_ranks": {
+     "strict": 0.5,
+     "lenient": 0.917,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/46660": {
+    "current": {
+     "strict": 0.306,
+     "lenient": 0.889,
+     "right_kept_per_run": 3.67,
+     "right_below_per_run": 8.67,
+     "right_below_share": 0.703
+    },
+    "v3_ranks": {
+     "strict": 0.583,
+     "lenient": 0.944,
+     "right_kept_per_run": 7.0,
+     "right_below_per_run": 5.33,
+     "right_below_share": 0.432
+    }
+   },
+   "F/42261": {
+    "current": {
+     "strict": 0.833,
+     "lenient": 1.0,
+     "right_kept_per_run": 10.0,
+     "right_below_per_run": 1.0,
+     "right_below_share": 0.091
+    },
+    "v3_ranks": {
+     "strict": 0.833,
+     "lenient": 1.0,
+     "right_kept_per_run": 10.0,
+     "right_below_per_run": 1.0,
+     "right_below_share": 0.091
+    }
+   },
+   "F/60050": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 0.917,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 8.0,
+     "right_below_share": 0.615
+    },
+    "v3_ranks": {
+     "strict": 0.583,
+     "lenient": 0.917,
+     "right_kept_per_run": 7.0,
+     "right_below_per_run": 6.0,
+     "right_below_share": 0.462
+    }
+   },
+   "F/47891": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 0.75,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    },
+    "v3_ranks": {
+     "strict": 0.417,
+     "lenient": 0.75,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/48032": {
+    "current": {
+     "strict": 0.083,
+     "lenient": 1.0,
+     "right_kept_per_run": 1.0,
+     "right_below_per_run": 3.0,
+     "right_below_share": 0.75
+    },
+    "v3_ranks": {
+     "strict": 0.278,
+     "lenient": 1.0,
+     "right_kept_per_run": 3.33,
+     "right_below_per_run": 0.67,
+     "right_below_share": 0.167
+    }
+   },
+   "F/40934": {
+    "current": {
+     "strict": 0.611,
+     "lenient": 0.972,
+     "right_kept_per_run": 7.33,
+     "right_below_per_run": 2.0,
+     "right_below_share": 0.214
+    },
+    "v3_ranks": {
+     "strict": 0.639,
+     "lenient": 0.972,
+     "right_kept_per_run": 7.67,
+     "right_below_per_run": 1.67,
+     "right_below_share": 0.179
+    }
+   },
+   "F/41019": {
+    "current": {
+     "strict": 0.514,
+     "lenient": 0.943,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    },
+    "v3_ranks": {
+     "strict": 0.514,
+     "lenient": 0.971,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/40559": {
+    "current": {
+     "strict": 0.514,
+     "lenient": 1.0,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    },
+    "v3_ranks": {
+     "strict": 0.514,
+     "lenient": 1.0,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/18225": {
+    "current": {
+     "strict": 0.389,
+     "lenient": 1.0,
+     "right_kept_per_run": 4.67,
+     "right_below_per_run": 10.0,
+     "right_below_share": 0.682
+    },
+    "v3_ranks": {
+     "strict": 0.806,
+     "lenient": 1.0,
+     "right_kept_per_run": 9.67,
+     "right_below_per_run": 5.0,
+     "right_below_share": 0.341
+    }
+   },
+   "F/41270": {
+    "current": {
+     "strict": 0.536,
+     "lenient": 0.929,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    },
+    "v3_ranks": {
+     "strict": 0.536,
+     "lenient": 0.929,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/41541": {
+    "current": {
+     "strict": 0.5,
+     "lenient": 1.0,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 1.0,
+     "right_below_share": 0.143
+    },
+    "v3_ranks": {
+     "strict": 0.556,
+     "lenient": 1.0,
+     "right_kept_per_run": 6.67,
+     "right_below_per_run": 0.33,
+     "right_below_share": 0.048
+    }
+   }
+  },
+  "filled": {
+   "current": 0.6643356643356644,
+   "v3_ranks": 0.8321678321678322
+  }
+ },
+ "author": {
+  "gain": 0.10697674418604652,
+  "gain_ci95": [
+   0.014,
+   0.219
+  ],
+  "below": 0.2635135135135135,
+  "lenient_change": 0.018604651162790753,
+  "v3_ranks": {
+   "strict": 0.507,
+   "lenient": 1.0,
+   "right_kept_per_run": 6.06,
+   "right_below_per_run": 2.17,
+   "right_below_share": 0.264
+  },
+  "current": {
+   "strict": 0.4,
+   "lenient": 0.981,
+   "right_kept_per_run": 4.78,
+   "right_below_per_run": 3.44,
+   "right_below_share": 0.419
+  },
+  "by_course": {
+   "F/42261": {
+    "current": {
+     "strict": 0.667,
+     "lenient": 1.0,
+     "right_kept_per_run": 8.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    },
+    "v3_ranks": {
+     "strict": 0.667,
+     "lenient": 1.0,
+     "right_kept_per_run": 8.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/60050": {
+    "current": {
+     "strict": 0.5,
+     "lenient": 1.0,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 14.33,
+     "right_below_share": 0.705
+    },
+    "v3_ranks": {
+     "strict": 0.861,
+     "lenient": 1.0,
+     "right_kept_per_run": 10.33,
+     "right_below_per_run": 10.0,
+     "right_below_share": 0.492
+    }
+   },
+   "F/47891": {
+    "current": {
+     "strict": 0.25,
+     "lenient": 1.0,
+     "right_kept_per_run": 3.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    },
+    "v3_ranks": {
+     "strict": 0.25,
+     "lenient": 1.0,
+     "right_kept_per_run": 3.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/40559": {
+    "current": {
+     "strict": 0.429,
+     "lenient": 1.0,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    },
+    "v3_ranks": {
+     "strict": 0.429,
+     "lenient": 1.0,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 0.0,
+     "right_below_share": 0.0
+    }
+   },
+   "F/18225": {
+    "current": {
+     "strict": 0.139,
+     "lenient": 0.889,
+     "right_kept_per_run": 1.67,
+     "right_below_per_run": 4.33,
+     "right_below_share": 0.722
+    },
+    "v3_ranks": {
+     "strict": 0.333,
+     "lenient": 1.0,
+     "right_kept_per_run": 4.0,
+     "right_below_per_run": 2.0,
+     "right_below_share": 0.333
+    }
+   },
+   "F/41541": {
+    "current": {
+     "strict": 0.417,
+     "lenient": 1.0,
+     "right_kept_per_run": 5.0,
+     "right_below_per_run": 2.0,
+     "right_below_share": 0.286
+    },
+    "v3_ranks": {
+     "strict": 0.5,
+     "lenient": 1.0,
+     "right_kept_per_run": 6.0,
+     "right_below_per_run": 1.0,
+     "right_below_share": 0.143
+    }
+   }
+  },
+  "filled": {
+   "current": 0.6991869918699187,
+   "v3_ranks": 0.8861788617886179
+  }
+ },
+ "agreement": {
+  "same": 0.647,
+  "claude / author": {
+   "borderline / borderline": 54,
+   "borderline / right": 14,
+   "borderline / wrong": 7,
+   "right / borderline": 21,
+   "right / right": 36,
+   "wrong / borderline": 7
+  }
+ }
+}

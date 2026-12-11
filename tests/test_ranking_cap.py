@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
 import label_skills as ls  # noqa: E402
 import ranking as rk  # noqa: E402
 import ranking_cap as rt  # noqa: E402
+import ranking_cap_report as rr  # noqa: E402
 
 
 def test_v3_only_orders_and_ties_keep_the_shown_order():
@@ -90,3 +91,9 @@ def test_the_tool_saves_every_answer_and_goes_on_where_it_stopped(tmp_path):
 def test_outcomes_leave_out_labels_and_intro_lines():
     page = {"Learning outcomes": "Students should be able to:\nO1.\n- Prove theorems;\n- Use sets.", "Contents": "Sets"}
     assert rk.outcomes(page) == ["Prove theorems;", "Use sets."]
+
+
+def test_the_report_counts_claude_first_and_the_author_second():
+    r = rr.compared([("right", "right"), ("right", "borderline"), ("wrong", "wrong"), ("borderline", "borderline")])
+    assert (r["n"], r["agreement"]) == (4, 0.75)
+    assert r["claude / author"]["right / borderline"] == 1 and r["claude / author"]["borderline / right"] == 0

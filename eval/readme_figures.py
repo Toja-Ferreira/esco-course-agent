@@ -1,4 +1,4 @@
-"""The README's figures from the 3 Dec final round, the audits, the 5 Dec overfitting check, the 7 Dec injection test and the 10 Dec page-length and subject-area tests, computed from the results files, and a
+"""The README's figures from the 3 Dec final round, the audits, the 5 Dec overfitting check, the 7 Dec injection test and the 10 Dec page-length and subject-area tests and the 11 Dec top-12 cap test, computed from the results files, and a
 check that the README quotes each one as computed.
 
     python eval/readme_figures.py           # print them
@@ -76,6 +76,7 @@ def figures() -> dict[str, str]:
     out.update(injection_figures())
     out.update(page_length_figures())
     out.update(subject_area_figures())
+    out.update(ranking_cap_figures())
     out.update(more_figures(f, dev, dc, ho, ag))
     return out
 
@@ -332,6 +333,28 @@ def subject_area_figures() -> dict[str, str]:
         "area check": f"{marks.count('agree')} of {len(marks)} checked units agreed",
         "area cost": (f"{sum(len(x['courses']) * len(x['per_run']) for x in (i, o))} in all, {d['llm_calls']} LLM calls, "
                       f"US$ {d['cost_usd']:.2f}"),
+    }
+
+
+def ranking_cap_figures() -> dict[str, str]:
+    """The 11 Dec top-12 cap test: the first 12 in the app's order against v3, then combined ranks."""
+    s, r = load("2026-12-10_ranking_test_scores.json"), load("2026-12-10_ranking_test_report.json")
+    ag = r["agreement"]["all"]
+    assert all(v == 0 for k, v in ag["claude / author"].items() if k in ("right / wrong", "wrong / right"))     # "one step apart"
+
+    def strict(who):
+        x = r["label_sets"][who]
+        return (f"{x['current']['strict']:.3f} → {x['v3_ranks']['strict']:.3f}, {x['difference']['strict']['value']:+.3f} "
+                f"{ci3(x['difference']['strict']['ci95'])}; right skills left out {x['current']['right_below_share']:.0%} → "
+                f"{x['v3_ranks']['right_below_share']:.0%}")
+    return {
+        "cap verdict": f"**{'Passed' if s['passed'] else 'Failed'}, {sum(s['marks'].values())} of {len(s['marks'])} marks.**",
+        "cap claude": f"strict precision of the 12 shown {strict('claude')}",
+        "cap author": f"The author's labels, 6 of the units: {strict('author')}",
+        "cap first version": f"({s['author']['below']:.1%} left out, limit 25%)",
+        "cap agreement": f"on the same {ag['n']} suggestions: agreement {ag['agreement']:.2f} {ci(ag['ci95']['agreement'])}, "
+                         f"κ {ag['kappa']:.2f}, AC1 {ag['ac1']:.2f}",
+        "cap cost": f"{r['llm_calls']['all']} LLM calls, US$ {r['cost_usd']['all']:.2f}",
     }
 
 
