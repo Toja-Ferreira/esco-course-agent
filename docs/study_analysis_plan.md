@@ -152,4 +152,161 @@ page order, so a position effect and those two orderings are confounded. Explora
 
 ## Amendments
 
-None yet.
+### DRAFT, 11 Dec 2026: the review design
+
+**Draft, not in force.** It takes effect when the author fills in every TODO, confirms every point
+marked DECISION, removes this line and commits it, before the first invitation. Written before any
+study session exists: no study data had been seen. The sessions saved so far are tests by the team.
+
+**To fill in before the first invitation**
+- TODO study dates: first invitation and close (rule 1).
+- TODO release commit(s) the study runs on (rule 2; replaces 1608711, which has no review).
+- TODO the team's codes, the insiders' codes and the invited participants' codes (rules 3a-3c below).
+
+#### A1. Why the design changes
+
+In the first design "kept" mixed two things: the suggestion is correct, and the teacher wants it on
+the list. Keeping took one click, or one for all; removing needed a reason. What the conversation
+changed could not be separated from the first decision. Teachers now answer one question about each
+reviewed skill before the conversation starts.
+
+#### A2. Phases of a session, and what each measures
+
+| Phase | The teacher | Measures |
+|---|---|---|
+| 1. Course and expected skills | names the course unit, writes the skills they expect, pastes the page | context: expected skills, ESCO familiarity, page length |
+| 2. Review | answers one question per card, up to 15 cards, with no chat | **the primary measure**; answers by rank and position; answer times; the list after the review |
+| 3. Conversation | asks, adds or removes skills, asks for occupations or text | what the conversation changes; text changes; grounding of replies |
+| 4. Finish | confirms the list, answers the questionnaire | the final list; SUS and statements; open answers |
+
+The review can't be skipped when there are suggestions. It survives a page reload and a language switch.
+
+**What this design can't show:** how teachers would use the tool on their own. It is a guided review. Its
+second answer also draws attention to the page's text, so text changes are not reported as spontaneous.
+
+#### A3. The review question
+
+Shown with the skill's name, its ESCO definition and every cited sentence, in the session's language.
+
+- PT: "A unidade curricular ensina esta competência, tal como a ESCO a define?"
+- EN: "Does the course unit teach this skill, as ESCO defines it?"
+
+| Code | PT | EN | On the list |
+|---|---|---|---|
+| `yes_shown` | Sim, e a página mostra-o | Yes, and the page shows it | yes |
+| `yes_not_shown` | Sim, mas a página não o mostra | Yes, but the page doesn't show it | yes, marked as not in the text |
+| `partly` | Só em parte: ensina algo próximo | Only partly: it teaches something close | no |
+| `no` | Não | No | no |
+| `not_sure` (a smaller option) | Não sei | Not sure | no (left undecided) |
+
+- After `no`, an optional tick: "A página diz que sim, mas está errada ou desatualizada" / "The page says
+  so, but it is wrong or out of date".
+- Each card shows whether the skill goes on the list. That follows from the answer; the teacher can change
+  it, and the change is saved as an override. The list is therefore influenced by a default, so it is
+  not the primary measure.
+- Teachers can go back and change an answer until they end the review. The last answer counts; changes
+  are reported.
+
+#### A4. Which suggestions are reviewed: the cap
+
+- **Order:** the skills the contrast step v3 (prompt sha256 `d9dc92ef8f41`, commit bd08817) does not call
+  "related", then the ones it does; inside each part, by the linker's combined ranks, the sum of
+  1 / (10 + rank) over the searches that found the skill. Ties keep the app's order. v3 deletes nothing.
+  Confirmed on fresh units (`docs/ranking_cap_rule.md`, findings of 11 Dec 2026).
+- **If v3 fails:** a group whose call fails counts as kept, as in the test. If the whole step fails, the
+  order is the ranks alone. Both are logged and reported.
+- **Cards:** the first 12, plus 3 drawn at random from the rest (all of them if there are 3 or fewer).
+  They are mixed and shown in the page's order, unmarked, so rank and position are not confounded and
+  the teacher doesn't know which were drawn.
+- **Draw:** `random.Random(seed).sample(rest in rank order, 3)`, with a new seed per first turn, saved in
+  the session file. Every suggestion is saved with its rank, v3 verdict and probability of being shown:
+  1 for the first 12, min(3, R) / R for each of the R others.
+- **Weights:** a card counts 1 / its probability: 1 for the first 12, R / min(3, R) for a drawn one. A
+  session's weights add up to its number of suggestions.
+- The suggestions not reviewed appear after the review under "Mais sugestões (n)" / "More suggestions (n)".
+
+**Raising N.** The test confirmed the order, not the number 12. After the study, compare the share of
+`yes_shown` on the drawn cards (weighted) with the share on ranks 9-12. N is raised for later use if the
+drawn cards' share is at most **0.10** below that of ranks 9-12 (DECISION: the author confirms or changes
+0.10, which stands for "nearly as often"). Reported with both n and the interval of the difference:
+12 sessions give at most 36 drawn cards, enough to see a large loss, not to choose between 10 and 12.
+
+#### A5. Measures
+
+**Primary (replaces 2.1's acceptance):** the share of reviewed skills answered `yes_shown`, weighted as in
+A4. It estimates the share of *all* first-turn suggestions that the teacher would answer so. Every
+reviewed skill with an answer is in the denominator, `not_sure` included. Pooled over sessions, 95%
+bootstrap over participants (section 3), and the median per session. Next to it, always:
+- the first 12 only, unweighted: what the capped system shows;
+- all cards, unweighted.
+
+(DECISION: the author confirms that the weighted share, not the share in the first 12, is the headline.)
+
+**Secondary**
+- All "Yes" answers (`yes_shown` or `yes_not_shown`), weighted in the same way; the share of every answer.
+- The list after the review: its length, and the overrides in each direction.
+- The final list: its length, and the skills added and removed after the review.
+- Acceptance as defined in 2.1, on the reviewed skills' final status. It is no longer comparable with a
+  session of the first design, because the list now follows from the answers.
+- `no` answers with the page-error tick: errors of the page, not of the system. Counted separately and
+  kept in the denominators.
+- Position (2.3): `yes_shown` by third of the position among the cards, and by rank (1-4, 5-8, 9-12, drawn).
+- Answer time per card, by answer and by position; answers changed.
+
+**2.2 (why skills were removed)** applies to removals in the conversation only. The review's answers
+replace reasons for the first list.
+
+**The conversation, measured separately.** Every change to the list is saved with its phase: `review`,
+`chat` (the conversation and the list's buttons) or `finish` (the last check). Reported per phase: added,
+removed, put back; what the conversation changed between the list after the review and the final list;
+skills added from "More suggestions"; text changes (2.4, 2.5); and the share of sessions that used the
+conversation at all.
+- **A decision made by the assistant in the conversation counts only if the teacher asked for it.** The
+  author reads the teacher's message before each one and codes it yes or no, on a sheet the script writes.
+  Those coded no are left out of the conversation's changes and reported as errors of the assistant.
+  Buttons always count.
+- **Grounding flags** (an automatic check on each reply) are classified by hand, real problem or false
+  alarm, on a sheet. Only real problems are reported as such; the raw count is given too.
+
+**Context only:** how many skills teachers expected (2.8). Teachers write in their own words, starting
+from 3 empty fields, and one outcome can match several ESCO skills, so this count confirms neither N nor
+the suggestions.
+
+**Questionnaire (2.7):** the evidence statement now says the sentence "helped me answer"; the conversation
+statement gets "I didn't use it". SUS is unchanged.
+
+**Exploratory,** reported as such
+- Agreement between teachers' answers and labels of the same skills made blind to them, after the study,
+  by the author and by Claude. Mapping: `yes_shown` = right; `yes_not_shown` and `partly` = borderline;
+  `no` = wrong; `not_sure` left out. Raw agreement, kappa and AC1.
+- The contrast step's versions v2 and v3, run offline on the study's suggestions: the answers given to
+  the skills each would drop.
+
+#### A6. Which sessions count (changes to section 1)
+
+- **Rule 3, people.** In this order: (3a) login `typed` or a team code: left out. (3b) Not on the list of
+  invited participants: left out. (3c) Insider codes, people who knew the system or helped to design it:
+  **included and flagged**; every primary and secondary measure is also given without them.
+- **Rule 4 is split:**
+  - *The first turn failed* and no later attempt worked: a degraded session, reported, in no measure.
+  - *Nothing was suggested:* the review is skipped. Reported with the page's length, in no share; it
+    counts as a session in which the system had nothing to offer.
+  - *No page was given:* reported.
+- **Rule 5, how far the session went:**
+  - A completed review counts for the review's measures **even without Finish.**
+  - An incomplete review is reported (how many cards answered, of how many) and left out of the measures.
+  - The final list, the conversation's changes and the questionnaire need Finish, as before.
+- **Rule 6, repeats:** the first session of a participant and course *with a completed review* counts.
+
+#### A7. Sensitivity analyses
+
+The primary and the secondary shares are also given without:
+1. sessions with `linker.degraded`, and sessions in which v3 failed, wholly or for a group;
+2. insider codes;
+3. teachers who answered `not_sure` on **more than 30%** of their reviewed skills;
+4. fast or identical answers: sessions with a median answer time under **3 seconds** per card
+   (DECISION: the author confirms or changes 3), or with the same answer on every card when there are 5
+   or more. These sessions are not excluded from the main results.
+
+Answer time is the time the card was on a visible page before its first answer. A reload starts the
+card's time again; reloaded sessions are listed.
