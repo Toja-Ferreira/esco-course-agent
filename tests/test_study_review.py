@@ -42,33 +42,41 @@ def select(ds, **kw):
     return sa.select_review(ds, None, None, ("r1",), kw.get("team", set()), kw.get("invited", set()))
 
 
-def test_the_primary_share_weighs_the_drawn_cards(tmp_path, on):  # noqa: F811
-    """20 suggestions: 12 cards of weight 1 and 3 drawn of 8, weight 8/3 each."""
-    d = run(tmp_path, "a", ["no"] * 15)
+def test_the_shares_weigh_the_drawn_cards(tmp_path, on):  # noqa: F811
+    """20 suggestions: 12 cards of weight 1, and 4 drawn of the 8 in ranks 13-20, weight 2 each."""
+    d = run(tmp_path, "a", ["no"] * 16)
     drawn = [c["id"] for c in sa.cards(d) if c["rank"] > 12]
-    assert len(drawn) == 3 and sum(c["w"] for c in sa.cards(d)) == pytest.approx(20)
+    assert len(drawn) == 4 and sum(c["w"] for c in sa.cards(d)) == pytest.approx(20)
     for i, a in d["review"]["answers"].items():                # yes to the first 12 and to one drawn card
         a["answer"] = "no" if i in drawn[1:] else "yes_shown"
     got = sa.review_shares([d])["PRIMARY yes_shown"]
-    assert got["whole list, weighted (secondary)"]["share"] == round((12 + 8 / 3) / 20, 3)
-    assert got["first 12"]["share"] == 1 and got["all cards, unweighted"]["share"] == round(13 / 15, 3)
+    assert got["whole list, weighted (secondary)"]["share"] == round((12 + 2) / 20, 3)
+    assert got["first 12"]["share"] == 1 and got["all cards, unweighted"]["share"] == round(13 / 16, 3)
     assert sa.review_shares([d])["PRIMARY median per session"]["median"] == 1             # of the first 12 too
     pos = sa.review_position([d])
-    assert pos["yes_shown by rank"]["9-12"]["of"] == 4 and pos["yes_shown by rank"]["drawn"]["share"] == round(1 / 3, 3)
-    assert pos["raise N"]["ranks 9-12 minus drawn"] == round(2 / 3, 3) and pos["raise N"]["within the limit"] is False
-    assert sum(x["of"] for x in pos["yes_shown by place"].values()) == 15
+    assert pos["yes_shown by rank"]["9-12"]["of"] == 4 and pos["yes_shown by rank"]["13-20"]["share"] == 0.25
+    assert pos["raise N"]["ranks 9-12 minus 13-20"] == 0.75 and pos["raise N"]["within the limit"] is False
+    assert pos["raise N"]["N would become"] == 20 and pos["yes_shown by rank"]["21+"]["of"] == 0
+    assert sum(x["of"] for x in pos["yes_shown by place"].values()) == 16
+
+    # a card from rank 21 on counts in the whole list, not in the comparison that could raise N
+    far = next(s for k in ("skills", "rejected", "undecided") for s in d["agent"][k] if sa.uid(s) == drawn[0])
+    far["cap"].update(rank=25, p=1 / 11)
+    pos = sa.review_position([d])
+    assert pos["yes_shown by rank"]["21+"] == {"n": 11, "of": 11, "share": 1, "ci95": None}
+    assert pos["raise N"]["ranks 9-12 minus 13-20"] == 1
 
 
 def test_not_sure_stays_in_the_denominator(tmp_path, on):  # noqa: F811
-    d = run(tmp_path, "a", ["yes_shown"] * 5 + ["yes_not_shown"] * 2 + ["partly"] * 2 + ["no"] * 2 + ["not_sure"] * 4)
+    d = run(tmp_path, "a", ["yes_shown"] * 5 + ["yes_not_shown"] * 2 + ["partly"] * 2 + ["no"] * 3 + ["not_sure"] * 4)
     s = sa.review_shares([d])
-    assert s["PRIMARY yes_shown"]["all cards, unweighted"] == {"n": 5, "of": 15, "share": 0.333, "ci95": None}
+    assert s["PRIMARY yes_shown"]["all cards, unweighted"] == {"n": 5, "of": 16, "share": 0.312, "ci95": None}
     assert s["all yes"]["all cards, unweighted"]["n"] == 7
     assert sum(x["whole list, weighted (secondary)"]["share"] for x in s["each answer"].values()) == pytest.approx(1, abs=0.003)
 
 
 def test_which_sessions_count(tmp_path, on):  # noqa: F811
-    yes = ["yes_shown"] * 15
+    yes = ["yes_shown"] * 16
     unfinished = run(tmp_path, "unfinished", yes, "p2", finish=False)
     half = run(tmp_path, "half", yes[:6], "p3", started="2026-12-01")
     nothing = run(tmp_path, "nothing", [], "p4", judge=Nothing())
@@ -84,7 +92,7 @@ def test_which_sessions_count(tmp_path, on):  # noqa: F811
     assert flow["3a typed login or team"] == ["typed", "team"] and flow["3b not invited"] == ["stranger"]
     assert flow["4 nothing suggested (sentences in the page)"] == {"nothing": 21}
     assert flow["4 the first turn failed"] == ["failed"] and flow["4 no page given"] == ["no page"]
-    assert flow["5 review not completed (answered, of)"] == {"half": [6, 15], "before": [6, 15]}
+    assert flow["5 review not completed (answered, of)"] == {"half": [6, 16], "before": [6, 16]}
     assert flow["6 repeat"] == ["again"] and flow["2 not the review design"] == ["old"]
     assert flow["included, review completed but not finished"] == ["unfinished"]
 
@@ -94,11 +102,11 @@ def chatty(tmp_path):
     add one from "More suggestions"; 3 is taken off and put back at the end."""
     def after(c, sid):
         c.post("/api/message", json={"session": sid, "text": "please add number 4"})
-        for number, action, src in ((2, "reject", "button"), (16, "accept", "button"), (3, "reject", "finish"), (3, "accept", "finish")):
+        for number, action, src in ((2, "reject", "button"), (17, "accept", "button"), (3, "reject", "finish"), (3, "accept", "finish")):
             r = c.post("/api/skill", json={"session": sid, "number": number, "action": action, "source": src,
                                            **({"reason": "not_taught"} if action == "reject" else {})})
             assert r.status_code == 200, r.text
-    return run(tmp_path, "chatty", ["yes_shown"] * 3 + ["partly"] * 12, after=after, replies=[
+    return run(tmp_path, "chatty", ["yes_shown"] * 3 + ["partly"] * 13, after=after, replies=[
         call("update_skill_list", accept=[4], reject=[1], reject_reason="not_taught"), AIMessage("Done.")])
 
 
@@ -111,7 +119,7 @@ def test_the_conversation_is_measured_apart_and_unasked_decisions_are_left_out(t
     assert got["added from More suggestions"] == 1 and got["decisions by the assistant"] == 2
     assert got["sessions that used the conversation"]["share"] == 1
     assert len(d["agent"]["skills"]) == 3                                      # the same list as the app's
-    assert sa.removals_after_review([d]) == {"not_taught": 2}                  # not the review's 12
+    assert sa.removals_after_review([d]) == {"not_taught": 2}                  # not the review's 13
 
     codes = tmp_path / "codes"
     sa.analyse_review([d], codes)                                              # writes the sheets
@@ -129,11 +137,11 @@ def test_the_conversation_is_measured_apart_and_unasked_decisions_are_left_out(t
 
 
 def test_the_sensitivity_analyses_leave_out_the_right_sessions(tmp_path, on):  # noqa: F811
-    mixed = ["yes_shown"] * 8 + ["no"] * 7
-    unsure = run(tmp_path, "unsure", ["not_sure"] * 5 + ["no"] * 10, "p2")        # 33%
-    just = run(tmp_path, "just under", ["not_sure"] * 4 + ["no"] * 11, "p3")      # 27%
+    mixed = ["yes_shown"] * 8 + ["no"] * 8
+    unsure = run(tmp_path, "unsure", ["not_sure"] * 5 + ["no"] * 11, "p2")        # 31%
+    just = run(tmp_path, "just under", ["not_sure"] * 4 + ["no"] * 12, "p3")      # 25%
     fast = run(tmp_path, "fast", mixed, "p4", seconds=2)
-    same = run(tmp_path, "same", ["yes_shown"] * 15, "p5")
+    same = run(tmp_path, "same", ["yes_shown"] * 16, "p5")
     degraded = run(tmp_path, "degraded", mixed, "p6", linker={"degraded": True})
     v3 = run(tmp_path, "v3", mixed, "p7")
     sa.suggested_event(v3)["review"]["v3"] = "partly failed"
@@ -151,7 +159,7 @@ def test_the_sensitivity_analyses_leave_out_the_right_sessions(tmp_path, on):  #
 def test_the_command_line_picks_the_design_from_the_files(tmp_path, on):  # noqa: F811
     folder = tmp_path / "sessions"
     folder.mkdir()
-    (folder / "s.json").write_text(json.dumps(run(tmp_path, "s.json", ["yes_shown"] * 8 + ["no"] * 7)), encoding="utf-8")
+    (folder / "s.json").write_text(json.dumps(run(tmp_path, "s.json", ["yes_shown"] * 8 + ["no"] * 8)), encoding="utf-8")
     out = subprocess.run([sys.executable, "eval/study_analysis.py", str(folder), "--release", "r1", "--codes", str(tmp_path / "c")],
                          cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     assert out.returncode == 0, out.stderr
@@ -165,10 +173,10 @@ def test_no_session_at_all_is_not_a_crash(on):  # noqa: F811
 
 
 def test_not_sure_skills_added_at_finish_are_counted_apart(tmp_path, on):  # noqa: F811
-    d = run(tmp_path, "a", ["not_sure"] * 2 + ["yes_shown"] * 13, finish=False, after=lambda c, sid: (
+    d = run(tmp_path, "a", ["not_sure"] * 2 + ["yes_shown"] * 14, finish=False, after=lambda c, sid: (
         c.post("/api/skill", json={"session": sid, "number": 1, "action": "accept", "source": "finish"}),
         c.post("/api/finish", json={"session": sid, "not_sure": [1, 2]})))
     out = sa.analyse_review([d], None)
     assert out["A5 not sure, offered again at Finish"] == {"offered": 2, "added": 1}
     assert out["A5 answers"]["each answer"]["not_sure"]["all cards, unweighted"]["n"] == 2      # the answers stay
-    assert out["A5 conversation"]["per_session"]["a"] == {"after the review": 13, "final": 14, "added": 1, "removed": 0}
+    assert out["A5 conversation"]["per_session"]["a"] == {"after the review": 14, "final": 15, "added": 1, "removed": 0}

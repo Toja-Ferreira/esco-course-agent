@@ -460,7 +460,7 @@ def coded(codes: Path, sessions: list[dict], sheets: dict = SHEETS) -> dict:
 
 ANSWERS = ("yes_shown", "yes_not_shown", "partly", "no", "not_sure")
 YES = ANSWERS[:2]
-TOP = 12
+TOP, N_NEXT = 12, 20                # shown now; what N would be raised to (A4)
 NOT_SURE_SHARE, FAST_SECONDS, SAME_ANSWER_CARDS, RAISE_N_GAP = 0.30, 3.0, 5, 0.10     # A7 and A4
 
 
@@ -550,7 +550,7 @@ def review_shares(sessions: list[dict]) -> dict:
 def review_position(sessions: list[dict]) -> dict:
     """A5: yes_shown by place among the cards and by rank, every answer by place; A4: the rule to raise N."""
     thirds = {"first": (0, 1 / 3), "middle": (1 / 3, 2 / 3), "last": (2 / 3, 1.01)}
-    ranks = {"1-4": (1, 4), "5-8": (5, 8), "9-12": (9, TOP), "drawn": (TOP + 1, 10**6)}
+    ranks = {"1-4": (1, 4), "5-8": (5, 8), "9-12": (9, TOP), "13-20": (13, N_NEXT), "21+": (N_NEXT + 1, 10**6)}
     yes = lambda c: c["answer"] == "yes_shown"  # noqa: E731
     in_third = {k: (lambda c, lo=lo, hi=hi: lo <= c["place"] < hi) for k, (lo, hi) in thirds.items()}
     by_rank = {k: weighted(sessions, yes, lambda c, lo=lo, hi=hi: lo <= c["rank"] <= hi) for k, (lo, hi) in ranks.items()}
@@ -561,17 +561,17 @@ def review_position(sessions: list[dict]) -> dict:
             for c in parts[d["_file"]]:
                 tot[c[0], "all"] += c[1]
                 tot[c[0], "yes"] += c[1] * c[2]
-        return (tot["last", "yes"] / tot["last", "all"] - tot["drawn", "yes"] / tot["drawn", "all"]
-                if tot["last", "all"] and tot["drawn", "all"] else None)
-    parts = {d["_file"]: [("drawn" if c["rank"] > TOP else "last", c["w"], yes(c)) for c in cards(d) if c["rank"] > TOP - 4]
+        return (tot["last", "yes"] / tot["last", "all"] - tot["next", "yes"] / tot["next", "all"]
+                if tot["last", "all"] and tot["next", "all"] else None)
+    parts = {d["_file"]: [("next" if c["rank"] > TOP else "last", c["w"], yes(c)) for c in cards(d) if TOP - 4 < c["rank"] <= N_NEXT]
              for d in sessions}
     g = gap(sessions)
     return {"yes_shown by place": {k: weighted(sessions, yes, f, lambda c: 1) for k, f in in_third.items()},
             "answers by place": {k: dict(Counter(c["answer"] for d in sessions for c in cards(d) if f(c)))
                                  for k, f in in_third.items()},
             "yes_shown by rank": by_rank,
-            "raise N": {"ranks 9-12 minus drawn": round(g, 3) if g is not None else None, "ci95": boot(sessions, gap),
-                        "limit": RAISE_N_GAP, "within the limit": g <= RAISE_N_GAP if g is not None else None,
+            "raise N": {"ranks 9-12 minus 13-20": round(g, 3) if g is not None else None, "ci95": boot(sessions, gap),
+                        "limit": RAISE_N_GAP, "N would become": N_NEXT, "within the limit": g <= RAISE_N_GAP if g is not None else None,
                         "note": "descriptive: too few drawn cards in this sample to decide N"}}
 
 

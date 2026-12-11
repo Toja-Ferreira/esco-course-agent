@@ -122,7 +122,7 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     url, sessions, _ = app(20, AIMessage("Claro."))
     pg = open_page(browser, url)
     pg.wait_for_selector("#scards.on")
-    assert phase(pg) == 2 and count(pg) == "1 de 15"
+    assert phase(pg) == 2 and count(pg) == "1 de 16"
     card = pg.text_content("#cardwrap")
     assert "tema 1" in card and "About topic 1." in card and "Students practise topic number 1 in" in card
     assert "A unidade curricular ensina esta competência, tal como a ESCO a define?" in card
@@ -136,7 +136,7 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     with pg.expect_response("**/api/review"):
         pg.check("#page-error")
     pg.click("#card-next")
-    assert count(pg) == "2 de 15" and not pg.is_visible("#page-error") and pg.is_disabled("#card-next")
+    assert count(pg) == "2 de 16" and not pg.is_visible("#page-error") and pg.is_disabled("#card-next")
     answer(pg, "yes_not_shown")
     assert "Fica na lista" in pg.text_content(".onlist")
     pg.click("#card-next")
@@ -145,26 +145,26 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
         pg.click("#flip")
     assert pg.text_content(".onlist strong") == "Fica na lista"
     pg.click("#card-back")
-    assert count(pg) == "2 de 15" and pg.is_checked("#a-yes_not_shown")
+    assert count(pg) == "2 de 16" and pg.is_checked("#a-yes_not_shown")
     pg.click("#card-next")
     pg.click("#card-next")
-    for _ in range(4, 16):
+    for _ in range(4, 17):
         answer(pg, "not_sure")
         pg.wait_for_timeout(5)
         if pg.text_content("#card-next") == "Concluir a revisão":
             break
         pg.click("#card-next")
-    assert count(pg) == "15 de 15"
+    assert count(pg) == "16 de 16"
     pg.click("#card-next")
     pg.wait_for_selector("#s2.on")
     assert phase(pg) == 3 and pg.is_visible("#box") and pg.is_visible("#finish")
     assert "A sua lista, à direita, tem 2 competências" in pg.text_content("#chat")
     panel = pg.text_content("#panel")
-    assert "Mais sugestões (5)" in panel and "Fora da lista (1)" in panel and "A sua resposta: Não" in panel
+    assert "Mais sugestões (4)" in panel and "Fora da lista (1)" in panel and "A sua resposta: Não" in panel
     assert not pg.evaluate("document.querySelector('details.more-group').open")
     assert "Manter todas" not in pg.text_content("#chips")
     rec = record(sessions)["review"]["answers"]
-    assert [a["answer"] for a in rec.values()] == ["no", "yes_not_shown", "partly"] + ["not_sure"] * 12
+    assert [a["answer"] for a in rec.values()] == ["no", "yes_not_shown", "partly"] + ["not_sure"] * 13
     assert all(a["seconds"] is not None and 0 <= a["seconds"] < 60 for a in rec.values())
     assert list(rec.values())[0]["page_error"] and list(rec.values())[2]["override"]
 
@@ -177,18 +177,18 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     assert sent["content"] == "A UC já ensina «tema 2», mas a página não o mostra. Sugere texto."
     assert sent["from_button"] == "show_text"
 
-    # finishing offers the 12 "not sure" skills, to add or not, and nothing else from the review
+    # finishing offers the 13 "not sure" skills, to add or not, and nothing else from the review
     pg.click("#finish")
-    assert pg.locator("#dialog .item").count() == pg.locator("#dialog [data-unsure]").count() == 12
-    assert "respondeu «Não sei» a estas 12 competências" in pg.text_content("#dialog")
+    assert pg.locator("#dialog .item").count() == pg.locator("#dialog [data-unsure]").count() == 13
+    assert "respondeu «Não sei» a estas 13 competências" in pg.text_content("#dialog")
     assert pg.locator("#all-keep").count() == 0 and pg.locator("#dialog :checked").count() == 0
     pg.locator("#dialog [data-unsure]").first.check()
     pg.click("#d-go")
     pg.wait_for_selector("#s3.on")
     end = record(sessions)
-    assert [x["added"] for x in end["review"]["not_sure_at_finish"].values()] == [True] + [False] * 11
+    assert [x["added"] for x in end["review"]["not_sure_at_finish"].values()] == [True] + [False] * 12
     assert len(end["agent"]["skills"]) == 3
-    assert [x["answer"] for x in end["review"]["answers"].values()].count("not_sure") == 12
+    assert [x["answer"] for x in end["review"]["answers"].values()].count("not_sure") == 13
     assert phase(pg) == 4
     pg.close()
 
@@ -200,16 +200,16 @@ def test_a_reload_and_a_language_switch_in_the_middle(browser, app):
     for key in ("yes_shown", "partly"):
         answer(pg, key)
         pg.click("#card-next")
-    assert count(pg) == "3 of 15"
+    assert count(pg) == "3 of 16"
     pg.reload()
     pg.wait_for_selector("#scards.on")
-    assert count(pg) == "3 of 15" and phase(pg) == 2 and not pg.is_visible("#box")
+    assert count(pg) == "3 of 16" and phase(pg) == 2 and not pg.is_visible("#box")
     pg.click("#card-back")
     assert pg.is_checked("#a-partly")
     with pg.expect_response("**/api/language"):              # as POF's toggle does
         pg.evaluate("setLanguage('pt')")
     pg.wait_for_function("document.querySelector('#cardwrap h1').textContent === 'tema 2'")
-    assert count(pg) == "2 de 15" and pg.is_checked("#a-partly")
+    assert count(pg) == "2 de 16" and pg.is_checked("#a-partly")
     assert "Rever as sugestões" in pg.text_content("#phases") and "Only partly" not in pg.text_content("#cardwrap")
     data = record(sessions)
     assert data["language_switches"][0]["stage"] == "review" and len(data["resumed"]) == 1
@@ -231,22 +231,22 @@ def test_a_refused_answer_shows_what_the_server_has(browser, app):
     pg.close()
 
 
-def test_forty_suggestions_are_fifteen_cards(browser, app):
+def test_forty_suggestions_are_seventeen_cards(browser, app):
     url, _, _ = app(40)
     pg = open_page(browser, url, "en", n=40)
     pg.wait_for_selector("#scards.on")
-    assert count(pg) == "1 of 15"
-    for i in range(15):
+    assert count(pg) == "1 of 17"
+    for i in range(17):
         answer(pg, "yes_shown")
         pg.click("#card-next")
     pg.wait_for_selector("#s2.on")
-    assert "More suggestions (25)" in pg.text_content("#panel")
+    assert "More suggestions (23)" in pg.text_content("#panel")
     pg.click("details.more-group > summary")
     pg.locator("details.more-group details.skill summary").first.click()
     with pg.expect_response("**/api/skill"):
         pg.locator('details.more-group [data-act="accept"]').first.click()
-    pg.wait_for_function("document.querySelector('details.more-group > summary').textContent === 'More suggestions (24)'")
-    assert pg.text_content("#panel h2 .count") == "16"
+    pg.wait_for_function("document.querySelector('details.more-group > summary').textContent === 'More suggestions (22)'")
+    assert pg.text_content("#panel h2 .count") == "18"
     pg.close()
 
 

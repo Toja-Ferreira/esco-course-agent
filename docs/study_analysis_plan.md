@@ -181,7 +181,7 @@ reviewed skill before the conversation starts.
 | Phase | The teacher | Measures |
 |---|---|---|
 | 1. Course and expected skills | names the course unit, writes the skills they expect, pastes the page | context: expected skills, ESCO familiarity, page length |
-| 2. Review | answers one question per card, up to 15 cards, with no chat | **the primary measure**; answers by rank and position; answer times; the list after the review |
+| 2. Review | answers one question per card, up to 17 cards, with no chat | **the primary measure**; answers by rank and position; answer times; the list after the review |
 | 3. Conversation | asks, adds or removes skills, asks for occupations or text | what the conversation changes; text changes; grounding of replies |
 | 4. Finish | confirms the list, answers the questionnaire | the final list; SUS and statements; open answers |
 
@@ -221,21 +221,24 @@ Shown with the skill's name, its ESCO definition and every cited sentence, in th
   Confirmed on fresh units (`docs/ranking_cap_rule.md`, findings of 11 Dec 2026).
 - **If v3 fails:** a group whose call fails counts as kept, as in the test. If the whole step fails, the
   order is the ranks alone. Both are logged and reported.
-- **Cards:** the first 12, plus 3 drawn at random from the rest (all of them if there are 3 or fewer).
-  They are mixed and shown in the page's order, unmarked, so rank and position are not confounded and
-  the teacher doesn't know which were drawn.
-- **Draw:** `random.Random(seed).sample(rest in rank order, 3)`, with a new seed per first turn, saved in
-  the session file. Every suggestion is saved with its rank, v3 verdict and probability of being shown:
-  1 for the first 12, min(3, R) / R for each of the R others.
-- **Weights:** a card counts 1 / its probability: 1 for the first 12, R / min(3, R) for a drawn one. A
-  session's weights add up to its number of suggestions.
+- **Cards, up to 17:** the first 12, plus **4 drawn at random from ranks 13-20** and **1 from rank 21 on**;
+  fewer if a band holds fewer. They are mixed and shown in the page's order, unmarked, so rank and position are
+  not confounded and the teacher doesn't know which were drawn.
+- **Draw:** one `random.Random(seed)`, with a new seed per first turn, saved in the session file: first 4 from
+  ranks 13-20, then 1 from rank 21 on, each with `sample(the band in rank order, how many)`. Every suggestion is
+  saved with its rank, v3 verdict and probability of being shown: 1 for the first 12, min(4, R) / R for each of the
+  R suggestions in ranks 13-20 (4 / 8 when the band is full), and 1 / R for each of the R from rank 21 on.
+- **Weights:** a card counts 1 / its probability: 1 for the first 12, 2 for ranks 13-20 when the band is full,
+  and R for the one card from rank 21 on. A session's weights add up to its number of suggestions.
 - The suggestions not reviewed appear after the review under "Mais sugestões (n)" / "More suggestions (n)".
 
-**Raising N.** The test confirmed the order, not the number 12. After the study, compare the share of
-`yes_shown` on the drawn cards (weighted) with the share on ranks 9-12. A drawn cards' share at most **0.10** below that of ranks 9-12 counts as "nearly as often" and speaks for
-raising N. **With this sample that is descriptive, not a test:** 12 sessions give at most 36 drawn cards,
-enough to see a large loss, not to settle N. It is reported with both n and the interval of the
-difference, and N is not changed on this result alone.
+**Raising N, from 12 to 20.** The test confirmed the order, not the number 12. After the study, compare the share of
+`yes_shown` on **ranks 13-20** (weighted) with the share on **ranks 9-12**. If it is at most **0.10** lower,
+ranks 13-20 are right "nearly as often", which speaks for showing **20**: the whole band that was compared.
+**With this sample that is descriptive, not a test:** 12 sessions give at most 48 cards from each side, enough to
+see a large loss, not to settle N, and the cards of one session are not independent. It is reported with both n
+and the interval of the difference, and N is not changed on this result alone. The card from rank 21 on is not part
+of the comparison: at most 12 in all, they show only whether anything worth keeping is left that far down.
 
 #### A5. Measures
 
@@ -245,8 +248,8 @@ Pooled over sessions, 95% bootstrap over participants (section 3), and the media
 
 **Secondary**
 - The same share over the whole list, weighted as in A4: an estimate of the share of *all* first-turn
-  suggestions that the teacher would answer so. It is noisy on long lists: with 31 suggestions each drawn
-  card counts 6.3. The share of all cards, unweighted, is given beside it.
+  suggestions that the teacher would answer so. It is noisy on long lists, where the one
+  card from rank 21 on stands for all of them: with 31 suggestions it counts 11. The share of all cards, unweighted, is given beside it.
 - All "Yes" answers (`yes_shown` or `yes_not_shown`) and the share of every answer, in the same three ways.
 - "Not sure" at Finish: the skills answered `not_sure` and still undecided are offered once more in the Finish
   dialog, to add to the list or not. How many were offered and how many added is saved and reported apart from the
@@ -257,7 +260,7 @@ Pooled over sessions, 95% bootstrap over participants (section 3), and the media
   session of the first design, because the list now follows from the answers.
 - `no` answers with the page-error tick: errors of the page, not of the system. Counted separately and
   kept in the denominators.
-- Position (2.3): `yes_shown` by third of the position among the cards, and by rank (1-4, 5-8, 9-12, drawn).
+- Position (2.3): `yes_shown` by third of the position among the cards, and by rank (1-4, 5-8, 9-12, 13-20, 21 on).
 - Answer time per card, by answer and by position; answers changed.
 
 **2.2 (why skills were removed)** applies to removals in the conversation only. The review's answers
@@ -310,7 +313,7 @@ statement gets "I didn't use it". SUS is unchanged.
 The primary and the secondary shares are also given without:
 1. sessions with `linker.degraded`, and sessions in which v3 failed, wholly or for a group;
 2. insider codes;
-3. teachers who answered `not_sure` on **more than 30%** of their reviewed skills;
+3. teachers who answered `not_sure` on **more than 30%** of their reviewed skills (6 or more of 17 cards);
 4. fast or identical answers: sessions with a median answer time under **3 seconds** per card, or with the
    same answer on every card when there are 5 or more. This limit serves the sensitivity analysis only: no
    session is excluded from the main results for it.
