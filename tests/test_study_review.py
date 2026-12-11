@@ -1,0 +1,163 @@
+"""eval/study_analysis.py on sessions of the review design, saved by the app's own code (fake models), with the
+numbers worked out by hand."""
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from langchain_core.messages import AIMessage
+from test_assistant import call
+from test_review import Nothing, answer, begin, client, on, saved  # noqa: F401  (on: a fixture)
+
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "eval"))
+
+import study_analysis as sa  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def quick(monkeypatch):
+    monkeypatch.setattr(sa, "B", 50)
+
+
+def run(tmp_path, name, answers, person="p1", replies=(), after=lambda c, sid: None, finish=True, judge=None, seconds=8, **over):
+    """One session through the server; answers: one per card, in order ("yes_shown"...)."""
+    c, sessions = client(tmp_path / name, judge, None, *replies)
+    sid, r = begin(c)
+    for n, a in enumerate(answers, 1):
+        answer(c, sid, n, a, seconds=seconds)
+    if answers and len(answers) == len(r["review"]):
+        c.post("/api/review/done", json={"session": sid})
+        after(c, sid)
+        if finish:
+            c.post("/api/finish", json={"session": sid})
+    d = saved(sessions, sid)
+    return {**d, "_file": name, "participant": person, "login": "pof", "app_version": {"commit": "r1"}, **over}
+
+
+def select(ds, **kw):
+    return sa.select_review(ds, None, None, ("r1",), kw.get("team", set()), kw.get("invited", set()))
+
+
+def test_the_primary_share_weighs_the_drawn_cards(tmp_path, on):  # noqa: F811
+    """20 suggestions: 12 cards of weight 1 and 3 drawn of 8, weight 8/3 each."""
+    d = run(tmp_path, "a", ["no"] * 15)
+    drawn = [c["id"] for c in sa.cards(d) if c["rank"] > 12]
+    assert len(drawn) == 3 and sum(c["w"] for c in sa.cards(d)) == pytest.approx(20)
+    for i, a in d["review"]["answers"].items():                # yes to the first 12 and to one drawn card
+        a["answer"] = "no" if i in drawn[1:] else "yes_shown"
+    got = sa.review_shares([d])["PRIMARY yes_shown"]
+    assert got["weighted"]["share"] == round((12 + 8 / 3) / 20, 3)
+    assert got["first 12, unweighted"]["share"] == 1 and got["all cards, unweighted"]["share"] == round(13 / 15, 3)
+    pos = sa.review_position([d])
+    assert pos["yes_shown by rank"]["9-12"]["of"] == 4 and pos["yes_shown by rank"]["drawn"]["share"] == round(1 / 3, 3)
+    assert pos["raise N"]["ranks 9-12 minus drawn"] == round(2 / 3, 3) and pos["raise N"]["raise"] is False
+    assert sum(x["of"] for x in pos["yes_shown by place"].values()) == 15
+
+
+def test_not_sure_stays_in_the_denominator(tmp_path, on):  # noqa: F811
+    d = run(tmp_path, "a", ["yes_shown"] * 5 + ["yes_not_shown"] * 2 + ["partly"] * 2 + ["no"] * 2 + ["not_sure"] * 4)
+    s = sa.review_shares([d])
+    assert s["PRIMARY yes_shown"]["all cards, unweighted"] == {"n": 5, "of": 15, "share": 0.333, "ci95": None}
+    assert s["all yes"]["all cards, unweighted"]["n"] == 7
+    assert sum(x["weighted"]["share"] for x in s["each answer"].values()) == pytest.approx(1, abs=0.003)
+
+
+def test_which_sessions_count(tmp_path, on):  # noqa: F811
+    yes = ["yes_shown"] * 15
+    unfinished = run(tmp_path, "unfinished", yes, "p2", finish=False)
+    half = run(tmp_path, "half", yes[:6], "p3", started="2026-12-01")
+    nothing = run(tmp_path, "nothing", [], "p4", judge=Nothing())
+    failed = {**half, "_file": "failed", "review": None, "first_turn": [{"event": "gave up"}, {"event": "retry"}]}
+    no_page = {**failed, "_file": "no page", "first_turn": []}
+    ds = [run(tmp_path, "a", yes, started="2026-12-02T10"), run(tmp_path, "again", yes, started="2026-12-03T10"),
+          {**half, "_file": "before", "participant": "p1", "started": "2026-12-01T10"},
+          unfinished, half, nothing, failed, no_page,
+          {**unfinished, "_file": "typed", "login": "typed"}, {**unfinished, "_file": "team", "participant": "t"},
+          {**unfinished, "_file": "stranger", "participant": "x"}, {**unfinished, "_file": "old", "design": None}]
+    left, flow = select(ds, team={"t"}, invited={"p1", "p2", "p3", "p4"})
+    assert [d["_file"] for d in left] == ["a", "unfinished"]           # the half review does not use up p1's turn
+    assert flow["3a typed login or team"] == ["typed", "team"] and flow["3b not invited"] == ["stranger"]
+    assert flow["4 nothing suggested (sentences in the page)"] == {"nothing": 21}
+    assert flow["4 the first turn failed"] == ["failed"] and flow["4 no page given"] == ["no page"]
+    assert flow["5 review not completed (answered, of)"] == {"half": [6, 15], "before": [6, 15]}
+    assert flow["6 repeat"] == ["again"] and flow["2 not the review design"] == ["old"]
+    assert flow["included, review completed but not finished"] == ["unfinished"]
+
+
+def chatty(tmp_path):
+    """Cards 1-3 on the list; then the teacher asks for 4, the assistant also removes 1 unasked; buttons take 2 off and
+    add one from "More suggestions"; 3 is taken off and put back at the end."""
+    def after(c, sid):
+        c.post("/api/message", json={"session": sid, "text": "please add number 4"})
+        for number, action, src in ((2, "reject", "button"), (16, "accept", "button"), (3, "reject", "finish"), (3, "accept", "finish")):
+            r = c.post("/api/skill", json={"session": sid, "number": number, "action": action, "source": src,
+                                           **({"reason": "not_taught"} if action == "reject" else {})})
+            assert r.status_code == 200, r.text
+    return run(tmp_path, "chatty", ["yes_shown"] * 3 + ["partly"] * 12, after=after, replies=[
+        call("update_skill_list", accept=[4], reject=[1], reject_reason="not_taught"), AIMessage("Done.")])
+
+
+def test_the_conversation_is_measured_apart_and_unasked_decisions_are_left_out(tmp_path, on):  # noqa: F811
+    d = chatty(tmp_path)
+    got = sa.conversation([d], None)
+    assert got["by phase"]["chat"] == {"added": 1, "put back": 1, "removed": 2}
+    assert got["by phase"]["finish"] == {"removed": 1, "put back": 1}
+    assert got["per_session"]["chatty"] == {"after the review": 3, "final": 3, "added": 2, "removed": 2}
+    assert got["added from More suggestions"] == 1 and got["decisions by the assistant"] == 2
+    assert got["sessions that used the conversation"]["share"] == 1
+    assert len(d["agent"]["skills"]) == 3                                      # the same list as the app's
+    assert sa.removals_after_review([d]) == {"not_taught": 2}                  # not the review's 12
+
+    codes = tmp_path / "codes"
+    sa.analyse_review([d], codes)                                              # writes the sheets
+    with open(codes / "chat_decisions.csv", encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.reader(fh))
+    fourth = next(s["label"] for s in d["agent"]["skills"] if s["number"] == 4)       # which one depends on the draw
+    assert [(r[2], r[3], r[4]) for r in rows[1:]] == [("please add number 4", "accepted", fourth),
+                                                      ("please add number 4", "rejected", "topic 1")]
+    rows[1][-1], rows[2][-1] = "yes", "no"
+    with open(codes / "chat_decisions.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        csv.writer(fh).writerows(rows)
+    got = sa.analyse_review([d], codes)["A5 conversation"]
+    assert got["per_session"]["chatty"] == {"after the review": 3, "final": 4, "added": 2, "removed": 1}
+    assert got["of which the teacher did not ask (left out)"] == 1 and got["not coded yet (counted)"] == 0
+
+
+def test_the_sensitivity_analyses_leave_out_the_right_sessions(tmp_path, on):  # noqa: F811
+    mixed = ["yes_shown"] * 8 + ["no"] * 7
+    unsure = run(tmp_path, "unsure", ["not_sure"] * 5 + ["no"] * 10, "p2")        # 33%
+    just = run(tmp_path, "just under", ["not_sure"] * 4 + ["no"] * 11, "p3")      # 27%
+    fast = run(tmp_path, "fast", mixed, "p4", seconds=2)
+    same = run(tmp_path, "same", ["yes_shown"] * 15, "p5")
+    degraded = run(tmp_path, "degraded", mixed, "p6", linker={"degraded": True})
+    v3 = run(tmp_path, "v3", mixed, "p7")
+    sa.suggested_event(v3)["review"]["v3"] = "partly failed"
+    ds = [run(tmp_path, "good", mixed), unsure, just, fast, same, degraded, v3]
+    out = sa.analyse_review(ds, None, {"p1"})
+    assert out["insiders"] == 1 and out["2.10 degraded and failed"]["v3"] == {"ok": 6, "partly failed": 1}
+    assert {k: v["left out"] for k, v in out["A7 sensitivity, without"].items()} == {
+        "degraded sessions or v3 failed": ["degraded", "v3"], "insiders": ["good"],
+        "teachers not sure on more than 30%": ["unsure"], "fast or identical answers": ["fast", "same"]}
+    assert out["A5 answer times"]["by answer"]["no"]["median"] == 8
+    lo, hi = out["A5 answers"]["PRIMARY yes_shown"]["weighted"]["ci95"]
+    assert lo <= out["A5 answers"]["PRIMARY yes_shown"]["weighted"]["share"] <= hi
+
+
+def test_the_command_line_picks_the_design_from_the_files(tmp_path, on):  # noqa: F811
+    folder = tmp_path / "sessions"
+    folder.mkdir()
+    (folder / "s.json").write_text(json.dumps(run(tmp_path, "s.json", ["yes_shown"] * 8 + ["no"] * 7)), encoding="utf-8")
+    out = subprocess.run([sys.executable, "eval/study_analysis.py", str(folder), "--release", "r1", "--codes", str(tmp_path / "c")],
+                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    assert out.returncode == 0, out.stderr
+    got = json.loads(out.stdout)
+    assert got["reviews completed"] == 1 and "3b not applied" in out.stderr
+    assert (tmp_path / "c" / "grounding_flags.csv").exists()
+
+
+def test_no_session_at_all_is_not_a_crash(on):  # noqa: F811
+    assert sa.analyse_review([], None)["A5 answers"]["PRIMARY yes_shown"]["weighted"]["share"] is None
