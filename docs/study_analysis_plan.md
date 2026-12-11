@@ -162,8 +162,9 @@ study session exists: no study data had been seen. The sessions saved so far are
 **To fill in before the first invitation**
 - Study dates (rule 1): **14 to 20 December 2026**, both days included.
 - TODO release commit(s) the study runs on (rule 2; replaces 1608711, which has no review).
-- TODO the team's codes (rule 3a), and, on the VM, the code files of the invited and of the pilot participants
-  (A6; `docs/study_runbook.md`).
+- The team's code (rule 3a): the author's, the only one. The author has one POF account, an administrator, with
+  the code beginning `800536`; there is no separate test account. The full code goes to the analysis (`--team`).
+- TODO, on the VM, the code files of the invited and of the pilot participants (A6; `docs/study_runbook.md`).
 - TODO the contact and the date the data is deleted (A8), in the settings `STUDY_CONTACT` and
   `STUDY_DATA_UNTIL`. Without them the start screen says "[por preencher]" / "[to fill in]".
 

@@ -123,24 +123,28 @@ cd $BASE/esco-course-agent
 ```bash
 ls -l ~/pof-roles-backup-2026-12-07.txt                           # there, for the 11 teachers
 cp -n ~/pof-roles-backup-2026-12-07.txt $BASE/esco-backups/       # a second copy
-role_count                                                        # on 7 Dec: administrator 8, esco_test 11, staff 1
+role_count                                                        # administrator 8, esco_test 12, staff 1 (below)
 roles switch >> $BASE/esco-backups/pof_roles_later.txt            # other invited accounts; ">>", never ">"
 cat $BASE/esco-backups/pof_roles_later.txt                        # "id role" of those to restore too; often empty
 roles count                                                       # invited: only esco_test (and administrator)
 codes                                                             # "N added"
 ```
 
+`esco_test 12`: the 11 teachers of 7 Dec, and one account that isn't in that backup, most likely the 11 Dec pilot
+teacher's. Check who it is in POF → Gestão de utilizadores (the `Teste ESCO` account not in the backup).
+
 **1.9 VM. The pilot participants** (António and the teacher of the 11 Dec pilot), so that the analysis leaves them out.
-Type their emails, one per line, then Ctrl+D:
+The pilot teacher's address: the one POF shows for that 12th account. Type the emails, one per line, then Ctrl+D:
 ```bash
 docker exec -i esco-assistant python -c "$(cat eval/invite_codes.py)" --pilot
 ```
 
-**1.10 Browser, then VM. One whole session inside POF,** with a made-up or your own microcredential, to the thank-you
-screen. Then close the tab, and move the test away:
+**1.10 Browser, then VM. One whole session inside POF,** with your account (the only one: an administrator; there is
+no separate test account) and a made-up or your own microcredential, to the thank-you screen. Then close the tab, and
+move the test away:
 ```bash
-python3 -c "import json,glob; [print(d['app_version']['commit'], d['design'], d['login'], d['role'], d['linker']['degraded'], bool(d['finished'])) for d in map(json.load, map(open, glob.glob('results/sessions/*.json')))]"
-                                                      # release commit, review, pof, your role, False, True
+python3 -c "import json,glob; [print(d['app_version']['commit'], d['design'], d['login'], d['role'], d['linker']['degraded'], bool(d['finished']), d['participant']) for d in map(json.load, map(open, glob.glob('results/sessions/*.json')))]"
+                                  # release commit, review, pof, administrator, False, True, and your code (800536...)
 traces                                                # a minute after the last message: "0 missing"
 find results/sessions -type f -exec mv -t $BASE/esco-backups/before-study {} +
 ls results/sessions | wc -l                           # 0
@@ -245,22 +249,23 @@ No error, and the same number as on the VM.
 cat ~/pof-roles-backup-2026-12-07.txt | sudo docker exec -i pof-backend python manage.py shell -c "import sys; from api.models import User; pairs=[l.split() for l in sys.stdin if len(l.split())==2 and l.split()[0].isdigit()]; print('restored:', sum(User.objects.filter(id=int(i), role='esco_test').update(role=r) for i, r in pairs if r=='teacher'))"
                                                                     # "restored: 11"
 [ -s $BASE/esco-backups/pof_roles_later.txt ] && roles restore < $BASE/esco-backups/pof_roles_later.txt     # any others
-role_count                                                          # teacher 11 again (plus any others restored)
+role_count                                                          # teacher 11 again; esco_test: the pilot teacher's and new accounts
 nano $POF/.env                                                      # ESCO_INVITED_EMAILS=
 (cd $POF && sudo docker compose up -d --no-deps backend)
 docker exec "$BACKEND" printenv ESCO_INVITED_EMAILS | grep -c @     # 0
 ```
-The accounts created by the study stay as `esco_test`, with nothing but the assistant, until an administrator changes
-or deletes them.
+The accounts that weren't in a backup stay as `esco_test`, with nothing but the assistant, until an administrator changes
+or deletes them: the 11 Dec pilot teacher's, and those created by the study.
 
 **5.4 Laptop. The analysis:**
 ```bash
 cd ~/esco-course-agent
 .venv/bin/python eval/study_analysis.py data/study/sessions --since 2026-12-14 --until 2026-12-20 --release <release commit> \
-    --invited data/study/invited_codes.txt --pilot data/study/pilot_codes.txt \
+    --invited data/study/invited_codes.txt --pilot data/study/pilot_codes.txt --team <your code, 800536..., from 1.10> \
     --codes data/study/sheets --out data/study/result.json
 ```
-Fill in the sheets in `data/study/sheets` and run it again. `--team CODE` leaves out a team member's code.
+Fill in the sheets in `data/study/sheets` and run it again. `--team` leaves out your own sessions (you are the only team
+member); the analysis also leaves out every typed login.
 
 **5.5 By the deletion date** (`STUDY_DATA_UNTIL`), everywhere the data is:
 - **Langfuse, at least a week before:** the study's project → Settings → General → Danger Zone → delete the project. It
