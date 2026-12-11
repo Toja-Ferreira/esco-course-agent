@@ -231,11 +231,14 @@ def test_the_answers_become_the_list(tmp_path, on):
         answer(c, sid, n, "no")
     r = c.post("/api/review/done", json={"session": sid}).json()
     s = {x["number"]: x for x in r["skills"]}
+    # the list gets 1, 2, 3 (cards 1, 2 and 7); the rest follow in the cards' order
     assert [s[n]["status"] for n in range(1, 8)] == [
-        "accepted", "accepted", "rejected", "rejected", "pending", "rejected", "accepted"]
-    assert [s[n]["reject_reason"] for n in (3, 4, 6)] == ["partly", "no", "not_wanted"]
-    assert s[4]["page_error"] and not s[8]["page_error"]
+        "accepted", "accepted", "accepted", "rejected", "rejected", "pending", "rejected"]
+    assert [bool(s[n].get("listed")) for n in (1, 2, 3, 4)] == [True, True, True, False]
+    assert [s[n]["reject_reason"] for n in (4, 5, 7)] == ["partly", "no", "not_wanted"]
+    assert s[5]["page_error"] and not s[8]["page_error"]
     assert s[2]["answer"] == "yes_not_shown" and not s[2]["in_text"] and s[2]["evidence"] == []
+    assert s[2]["quoted"][0]["text"].startswith("Students practise") and "quoted" not in s[1]
     data = saved(sessions, sid)
     assert len(data["review"]["list"]) == 3
 
@@ -371,14 +374,17 @@ def test_the_closing_questions_fit_the_review(tmp_path, on):
     got = {lang: {s["key"]: s for s in q["statements"]} for lang, q in r["questions_by_language"].items()}
     assert got["en"]["evidence"]["text"].endswith("helped me answer.")
     assert got["pt"]["evidence"]["text"].endswith("ajudou-me a responder.")
-    assert (got["en"]["conversation"]["na"], got["pt"]["conversation"]["na"]) == ("I didn't use it", "Não a usei")
+    assert (got["en"]["conversation"]["na"], got["pt"]["conversation"]["na"]) == ("I didn't use it", "Não usei")
+    assert (got["en"]["evidence"]["na"], got["pt"]["evidence"]["na"]) == ("I didn't use it", "Não usei")
+    assert all("optional" in o["text"] for o in r["questions_by_language"]["en"]["open"])
+    assert "platform" in got["en"]["vs_pof"]["text"] and "course page" not in str(got["en"])
     off = questions("en")
     assert r["questions"]["sus"] == off["sus"]                                    # SUS as it was
     changed = [a["key"] for a, b in zip(off["statements"], r["questions"]["statements"]) if a != b]
-    assert changed == ["evidence", "conversation"]
+    assert changed == ["evidence", "conversation", "text_suggestions", "vs_pof"]
     assert off["statements"][1]["na"] is None                                     # and nothing with the setting off
     body = {"session": sid, "language": "en", "sus": [3] * 10, "open": {},
-            "statements": {**{k: 4 for k in STATEMENTS}, "conversation": "na"}}
+            "statements": {**{k: 4 for k in STATEMENTS}, "conversation": "na", "evidence": "na"}}
     assert c.post("/api/answers", json=body).json() == {"ok": True}
     assert saved(sessions, sid)["answers"]["statements"]["conversation"] == "na"
 
@@ -429,10 +435,10 @@ def test_the_assistant_is_told_which_skills_are_not_on_the_list(tmp_path, on):
     found = json.loads(next(m["content"] for m in saved(sessions, sid)["agent"]["transcript"] if m["role"] == "tool"))
     status = {x["number"]: x["status"] for x in found["already_known"]}
     assert status[1] == "on the list" and status[2] == "NOT on the list: suggested, not decided"
-    assert status[3].startswith("NOT on the list: removed") and status[CARDS + 1] == "NOT on the list: under More suggestions"
+    assert status[3].startswith("NOT on the list, by the teacher's answer") and status[CARDS + 1] == "NOT on the list: under More suggestions"
     assert "pending" not in status.values() and len(status) == N
     state = "\n".join(str(m.content) for m in agent.seen)
-    more = state[state.index('NOT ON THE LIST: UNDER "MORE SUGGESTIONS"'):state.index("NOT ON THE LIST: REMOVED")]
+    more = state[state.index('NOT ON THE LIST: UNDER "MORE SUGGESTIONS"'):state.index("NOT ON THE LIST, BY THE TEACHER'S ANSWER")]
     assert [f"  {n}. " in more for n in (1, 2, 3, CARDS + 1, 20)] == [False, False, False, True, True]
 
 
@@ -512,3 +518,141 @@ def test_keep_the_suggested_ones_names_only_what_the_conversation_added():
     keep = lambda known, lang: [x["text"] for x in suggestions({"known": known}, lang) if x["key"] == "keep_all"]  # noqa: E731
     assert keep(known, "en") == ["Keep numbers 4, 5"] and keep(known, "pt") == ["Manter as números 4, 5"]
     assert keep(known[3:], "en") == ["Keep all the suggested ones"]                # no review: as before
+
+
+# --- fixes after pilot 1 and the dry run (11 Dec) -----------------------------------------------------
+
+from esco_agent import assistant as assistant_module  # noqa: E402
+from esco_agent.assistant import (next_free_number, place_by_number, render_state, restore_numbers)  # noqa: E402
+
+CONTENTS = "1. Basics\n1.1. Terms\n2. Publishing\n2.5. Formats\n2.6. Social networks\n- the main ones\n3. Analysis\n3.1 Metrics"
+
+
+def test_a_numbered_text_gets_a_free_number_and_goes_after_the_one_before_it():
+    assert next_free_number("2.6. Content tools", CONTENTS, []) == "2.7. Content tools"
+    assert next_free_number("2.6. Content tools", CONTENTS, ["2.7. Another"]) == "2.8. Content tools"
+    assert next_free_number("2.7. Content tools", CONTENTS, []) == "2.7. Content tools"
+    assert next_free_number("3 hours of lab work", CONTENTS, []) == "3 hours of lab work"
+    assert place_by_number("2.7. Content tools", CONTENTS) == "- the main ones"          # after 2.6 and its line
+    assert place_by_number("3.2 Reports", CONTENTS) == "3.1 Metrics"
+    assert place_by_number("Content tools", CONTENTS) is None and place_by_number("2. X", "No numbers here.") is None
+
+
+def test_quotes_keep_the_number_they_have_on_the_page():
+    skill = {"evidence": [{"section": "Contents", "text": t} for t in ("1 Metrics", "6. Social networks", "Basics", "the main ones")]}
+    for _ in range(2):                                                                   # twice: nothing is added again
+        restore_numbers([skill], {"Contents": CONTENTS})
+    assert [e["text"] for e in skill["evidence"]] == ["3.1 Metrics", "2.6. Social networks", "1. Basics", "the main ones"]
+
+
+class Drafts(Nothing):
+    """Suggests nothing, finds topic 1 in no text, and writes the drafts given."""
+    def __init__(self, *texts, passes=True):
+        self.texts, self.passes = list(texts), passes
+
+    async def ainvoke(self, messages):
+        prompt = messages[0][1]
+        if '"after": "..."' in prompt:
+            text = self.texts.pop(0)
+            return AIMessage(json.dumps({"section": "Contents", "after": "2.5. Formats", "text": text,
+                                         "add_to_course": ["Something"]}))
+        return await super().ainvoke(messages)
+
+
+def drafting(tmp_path, monkeypatch, drafts, verdicts, *replies):
+    """A session past an empty first turn, whose checks of drafts give `verdicts`, in order."""
+    verdicts = list(verdicts)
+    real = assistant_module.suggest_skills
+
+    async def suggest(skills, llm, sections, **kw):
+        out = await real(skills, llm, sections, **kw)
+        if len(skills) == 1 and verdicts and any(t in sections.get("Contents", "") for t in drafts_seen):
+            if verdicts.pop(0):
+                new = next(ln for ln in sections["Contents"].splitlines() if any(t in ln for t in drafts_seen))
+                return {**out, "rejected": [], "unverified": [], "suggested": [
+                    {**skills[0], "evidence": [{"sentence": 1, "section": "Contents", "text": assistant_module.split_sentences(new)[0]}]}]}
+        return out
+    drafts_seen = ["Content tools", "Own words"]
+    monkeypatch.setattr(assistant_module, "suggest_skills", suggest)
+    c, sessions = client(tmp_path, Drafts(*drafts), None, *replies)
+    sid, _ = begin(c, "Learning outcomes\nStudents publish content on line every week of the term.\nContents\n" + CONTENTS)
+    c.post("/api/message", json={"session": sid, "text": "none"})
+    return c, sessions, sid
+
+
+def say(c, sid, text="go on"):
+    return c.post("/api/message", json={"session": sid, "text": text}).json()
+
+
+def test_a_second_draft_replaces_the_first_and_the_teachers_number_decides_the_place(tmp_path, on, monkeypatch):
+    draft = lambda: call("suggest_text_change", skill="topic 1", mode="show")  # noqa: E731
+    c, _, sid = drafting(tmp_path, monkeypatch, ["2.6. Content tools"] * 2, [True, True, True],
+                         call("find_skills", topic="topic"), AIMessage("Found."), draft(), AIMessage("Here."), draft(), AIMessage("Again."),
+                         call("decide_text_change", change=1, decision="accept", edited_text="2.7. Own words"), AIMessage("Done."))
+    for _ in range(3):
+        r = say(c, sid)
+    assert [(x["number"], x["text"], x["status"]) for x in r["text_changes"]] == [(1, "2.7. Content tools", "proposed")]
+    r = say(c, sid)
+    assert [(x["text"], x["status"]) for x in r["text_changes"]] == [("2.7. Own words", "accepted")]
+    after = c.post("/api/finish", json={"session": sid}).json()["sections_after"]["Contents"].splitlines()
+    assert after[after.index("2.7. Own words") - 1] == "- the main ones" and after[after.index("2.7. Own words") + 1] == "3. Analysis"
+
+
+def test_text_for_a_skill_already_taught_is_never_a_change_to_the_course_unit(tmp_path, on, monkeypatch):
+    """The first drafts fail, so the assistant drafts as for a new topic: still text for the page."""
+    c, sessions, sid = drafting(tmp_path, monkeypatch, ["Content tools a", "Content tools b", "Content tools c"], [False, False, True],
+                                call("find_skills", topic="topic"), AIMessage("Found."),
+                                call("suggest_text_change", skill="topic 1", mode="show"), AIMessage("Here."))
+    say(c, sid)
+    (change,) = say(c, sid)["text_changes"]
+    assert change["mode"] == "show" and change["add_to_course"] == [] and change["text"] == "Content tools c"
+    told = saved(sessions, sid)["agent"]["transcript"][-2]["content"]
+    assert "guess" in told and "start teaching" not in told
+
+
+def test_the_search_is_shown_in_english_in_an_english_session(tmp_path, on):
+    c, sessions = client(tmp_path, Nothing(), None, call("find_skills", topic="plan a project", shown_as="planear um projeto"),
+                         AIMessage("Nothing."))
+    sid, _ = begin(c)
+    say(c, sid, "none")
+    say(c, sid, "planning?")
+    found = json.loads(next(m["content"] for m in saved(sessions, sid)["agent"]["transcript"] if m["role"] == "tool"))
+    assert found["topic"] == "plan a project"
+
+
+def test_occupations_with_no_essential_skill_on_the_list_go_last(tmp_path, on):
+    async def occupations(ids, prefix, k, **kw):
+        return [{"id": i, "label": i, "isco_group": "1", "score": 0.5, "top_matching_skills": []} for i in ("zero", "two", "one")]
+
+    async def skills(i):
+        return {"id": i, "label": i, "description": "", "essential": [{"id": x, "label": x} for x in {
+            "zero": ["x"], "two": ["t1", "t2", "x"], "one": ["t1", "y"]}[i]]}
+    sessions = Sessions(graph=build_assistant(Esco(many, occupations, skills), Agent(call("find_occupations"), AIMessage("These.")),
+                                              BigJudge(), InMemorySaver()), model="fake", results_dir=str(tmp_path))
+    c = TestClient(create_app(sessions))
+    sid, _ = begin(c)
+    for n in range(1, CARDS + 1):
+        answer(c, sid, n, "yes_shown")
+    c.post("/api/review/done", json={"session": sid})
+    assert [o["label"] for o in say(c, sid)["occupations"]] == ["two", "one", "zero"]
+
+
+def test_the_assistant_sees_answered_and_removed_skills_apart(monkeypatch, on):
+    skill = lambda **kw: {"id": "t1", "label": "topic", "type": "skill", "description": "D", "evidence": [],  # noqa: E731
+                          "in_text": True, "origin": "x", **kw}
+    state = render_state([skill(status="rejected", answer="partly", reject_reason="partly"),
+                          skill(status="rejected", answer="yes_shown", reject_reason="not_taught")])
+    answered, removed = state.split("NOT ON THE LIST: REMOVED BY THE TEACHER")
+    assert "1. topic [skill] - answered: only partly" in answered and "2. topic" in removed
+
+
+def test_the_fixed_messages_say_course_unit(tmp_path, on):
+    c, _ = client(tmp_path)
+    r = c.post("/api/session", json={"email": "t@ua.pt", "language": "en", "expected": "some skills", "course_name": "Topics"}).json()
+    assert "course unit page's text" in r["chat"][0]["content"]
+
+
+def test_the_session_says_whether_there_was_a_review(tmp_path, on):
+    c, _ = client(tmp_path, Nothing())
+    sid, _ = begin(c)
+    assert c.post("/api/message", json={"session": sid, "text": "none"}).json()["reviewed"] is False

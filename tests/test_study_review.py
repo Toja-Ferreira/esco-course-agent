@@ -174,8 +174,8 @@ def test_no_session_at_all_is_not_a_crash(on):  # noqa: F811
 
 def test_not_sure_skills_added_at_finish_are_counted_apart(tmp_path, on):  # noqa: F811
     d = run(tmp_path, "a", ["not_sure"] * 2 + ["yes_shown"] * 14, finish=False, after=lambda c, sid: (
-        c.post("/api/skill", json={"session": sid, "number": 1, "action": "accept", "source": "finish"}),
-        c.post("/api/finish", json={"session": sid, "not_sure": [1, 2]})))
+        c.post("/api/skill", json={"session": sid, "number": 15, "action": "accept", "source": "finish"}),
+        c.post("/api/finish", json={"session": sid, "not_sure": [15, 16]})))         # after the 14 on the list
     out = sa.analyse_review([d], None)
     assert out["A5 not sure, offered again at Finish"] == {"offered": 2, "added": 1}
     assert out["A5 answers"]["each answer"]["not_sure"]["all cards, unweighted"]["n"] == 2      # the answers stay

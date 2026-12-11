@@ -200,6 +200,9 @@
   .dialog .items { overflow-y: auto; padding: 0 22px; }
   .dialog .item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .dialog .item .label { flex: 1; }
+  .dialog .scroll { overflow-y: auto; min-height: 0; }
+  .dialog .scroll .items { overflow: visible; }
+  .dialog .def { display: block; margin-top: 2px; color: var(--grey-2); font-size: 13px; font-weight: 400; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
   .seg button { border: 0; background: var(--surface); padding: 4px 10px; font-size: 13px; cursor: pointer; transition: background .12s; }
   .seg button:hover { background: var(--lime-soft); }
@@ -375,13 +378,16 @@
                      padding-top: 12px; border-top: 1px solid var(--line); min-height: 45px; }
   .onecard .onlist strong::before { content: "○ "; color: var(--grey-3); }
   .onecard .onlist.on strong::before { content: "✓ "; color: var(--text); }
-  .cardnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  /* always in view: on a laptop a card with several sentences is taller than the screen */
+  .cardnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 10px 0;
+             position: sticky; bottom: 0; background: var(--bg); }
+  #t-s1-need p { margin: 8px 0; }
   body.embed .cardwrap { padding: 10px 24px 14px; }
   body.embed .onecard { padding: 14px 24px; }
   body.embed .onecard .opt { padding: 7px 14px; margin-bottom: 6px; }
   body.embed .onecard .opt.small { padding: 4px 12px; font-size: 15px; }
   body.embed .onecard .tick { font-size: 15px; }
-  body.embed .cardnav { margin-top: 10px; }
+  body.embed .cardnav { margin-top: 0; }
   details.more-group > summary { cursor: pointer; font-weight: 600; margin: 16px 0 8px; }
   @media (max-width: 1100px) { #phases li span { display: none; } #phases li.now span { display: inline; } }
   @media (max-width: 900px) { .cardwrap { padding: 12px; } .onecard { padding: 16px; } body.phased.chatting .work { height: auto; } }
@@ -552,6 +558,7 @@
       </div>
     </div>
     <p class="lead" id="t-s1-lead"></p>
+    <div id="t-s1-need" hidden></div>
     <details class="how-steps"><summary id="t-how"></summary><ol class="how" id="t-s1-steps"></ol></details>
     </div>
     <div class="form-side">
@@ -723,14 +730,26 @@ const T = {
     onList: "Fica na lista", offList: "Não fica na lista", putOn: "Pôr na lista", takeOff: "Tirar da lista",
     back: "← Anterior", next: "Seguinte →", reviewDone: "Concluir a revisão",
     more: n => `Mais sugestões (${n})`, moreHint: "Também sugeridas pelo assistente; não teve de as rever.",
-    expectedFew: "Até 5 competências, pelas suas palavras, uma por campo. Escreva antes de ver qualquer sugestão (cerca de 3 minutos). O assistente não vê esta lista.",
+    expectedFew: "Até 5 competências, pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve apenas para comparar, depois, com a lista final.",
+    reviewTime: "<b>Duração:</b> cerca de 25 minutos.",
+    reviewLanguage: "<b>Língua:</b> o texto da página da unidade curricular tem de estar em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).",
+    emptyBefore: "Ainda vazia. As competências aparecem depois de colar o texto da página.",
+    emptyChat: "Ainda vazia. Indique na conversa um tema que a unidade curricular ensina.",
+    reviewOrder: "Cada competência mantém o seu número até ao fim da sessão. Primeiro as específicas, depois as transversais.",
+    addedLater: "Acrescentadas na conversa", notShownByYou: "respondeu que a página não a mostra",
+    quotedInReview: "Respondeu que a unidade curricular ensina esta competência, mas que a página não a mostra. Frases citadas na revisão:",
+    flaggedQuote: q => `⚠ Atenção: esta citação não foi encontrada no texto da unidade curricular nem nos resultados da ESCO: «${q}». Confirme antes de usar.`,
+    flaggedNumber: q => `⚠ Atenção: a resposta refere «${q}», que não existe na lista de competências.`,
+    nothingToReview: "não havia nada para rever",
+    undecidedChanges: n => n === 1 ? "Há uma alteração de texto por decidir. Se terminar agora, não é aplicada. Para a aceitar ou rejeitar, carregue em Voltar."
+      : `Há ${n} alterações de texto por decidir. Se terminar agora, não são aplicadas. Para as aceitar ou rejeitar, carregue em Voltar.`,
     toFillIn: "[por preencher]",
     reviewPrivacy: (until, contact) => `<strong>Os seus dados.</strong> O texto da unidade curricular e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até ${until}. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: ${contact}.`,
     notSureLead: n => n === 1 ? "Na revisão, respondeu «Não sei» a esta competência. Se quiser, pode acrescentá-la à lista."
       : `Na revisão, respondeu «Não sei» a estas ${n} competências. Se quiser, pode acrescentá-las à lista.`,
     addToList: "Acrescentar à lista",
     notOnList: "Fora da lista", yourAnswer: "A sua resposta:",
-    askText: "Sugerir texto para a página", askTextMsg: x => `A UC já ensina «${x}», mas a página não o mostra. Sugere texto.`,
+    askText: "Sugerir texto para a página", askTextMsg: x => `A UC já ensina «${x}», mas a página não o mostra. ${phased() ? "Sugira" : "Sugere"} texto.`,
   },
   en: {
     title: "Skill assistant", eyebrow: "Study · ESCO skills", s1Title: "Before you start", how: "How it works",
@@ -838,7 +857,19 @@ const T = {
     onList: "On the list", offList: "Not on the list", putOn: "Put on the list", takeOff: "Take off the list",
     back: "← Back", next: "Next →", reviewDone: "Complete the review",
     more: n => `More suggestions (${n})`, moreHint: "Also suggested by the assistant; you didn't have to review them.",
-    expectedFew: "Up to 5 skills, in your own words, one per field. Write them before you see any suggestion (about 3 minutes). The assistant does not see this list.",
+    expectedFew: "Up to 5 skills, in your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.",
+    reviewTime: "<b>Time:</b> about 25 minutes.",
+    reviewLanguage: "<b>Language:</b> the text of the course unit's page must be in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).",
+    emptyBefore: "Empty so far. The skills appear after you paste the page's text.",
+    emptyChat: "Empty so far. In the conversation, name a topic the course unit teaches.",
+    reviewOrder: "Each skill keeps its number until the end of the session. Specific skills first, then transversal ones.",
+    addedLater: "Added in the conversation", notShownByYou: "you answered that the page doesn't show it",
+    quotedInReview: "You answered that the course unit teaches this skill but the page doesn't show it. Sentences quoted in the review:",
+    flaggedQuote: q => `⚠ Note: this quote wasn't found in the course unit's text or the ESCO results: “${q}”. Check it before relying on it.`,
+    flaggedNumber: q => `⚠ Note: the reply mentions “${q}”, which is not on the skill list.`,
+    nothingToReview: "there was nothing to review",
+    undecidedChanges: n => n === 1 ? "One text change is still undecided. If you finish now, it is not applied. To accept or reject it, press Back."
+      : `${n} text changes are still undecided. If you finish now, they are not applied. To accept or reject them, press Back.`,
     toFillIn: "[to fill in]",
     reviewPrivacy: (until, contact) => `<strong>Your data.</strong> The course unit's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until ${until}. Your email is not stored: only a code derived from it, to link your sessions. Contact: ${contact}.`,
     notSureLead: n => n === 1 ? "In the review, you answered “Not sure” to this skill. You can add it to the list if you like."
@@ -969,6 +1000,7 @@ function applyLang() {
   const s = t();
   $("t-title").textContent = s.title; $("t-eyebrow").textContent = s.eyebrow; $("t-embed-title").textContent = s.title; $("t-s1-title").textContent = s.s1Title; $("t-s1-lead").textContent = s.s1Lead;
   $("t-how").textContent = s.how;
+  $("t-s1-need").hidden = !phased(); $("t-s1-need").innerHTML = `<p>${s.reviewTime}</p><p>${s.reviewLanguage}</p>`;
   $("t-s1-steps").innerHTML = howSteps(s, 0);
   $("t-email").textContent = s.email; $("t-uc-name").textContent = s.ucName;
   for (const k of ["Used", "No", "Yes", "Level", "Low", "Medium", "High"]) $(`t-esco-${k.toLowerCase()}`).textContent = s[`esco${k}`]; $("uc-name").placeholder = s.ucNamePh; $("t-expected").textContent = s.expected; $("t-expected-hint").textContent = phased() ? s.expectedFew : s.expectedHint;
@@ -993,6 +1025,12 @@ function applyLang() {
 }
 // The study's review design: where the teacher is (1-4) and what to do now
 const phased = () => me.design === "review";
+// the review design says "course unit" throughout
+function sayCourseUnit() {
+  const unit = x => typeof x === "string" ? x.replace(/\b([Cc])ourse\b(?! unit)/g, "$1ourse unit") : Array.isArray(x) ? x.map(unit)
+    : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, unit(v)])) : x;
+  T.en = unit(T.en); STEPS.en = unit(STEPS.en);
+}
 function phase() { return stage === "finished" ? 3 : stage === "chat" ? 2 : stage === "review" ? 1 : 0; }
 // when the study's data is deleted (STUDY_DATA_UNTIL, YYYY-MM-DD), in the page's language
 function studyDate() {
@@ -1005,6 +1043,7 @@ function renderPhases() {
   if (!phased()) return;
   const now = submitted ? 4 : phase(), s = t();               // sent: every step is done
   $("phases").querySelector("ol").innerHTML = s.phases.map((x, i) =>
+    i === 1 && now > 1 && panelState.reviewed === false ? `<li class="skipped" title="${esc(`${x}: ${s.nothingToReview}`)}"><b>–</b><span>${esc(x)}</span></li>` :
     `<li class="${i < now ? "done" : i === now ? "now" : ""}"${i === now ? ' aria-current="step"' : ""} title="${esc(x)}"><b>${i < now ? "✓" : i + 1}</b><span>${esc(x)}</span></li>`).join("");
   $("phases").querySelector("p").textContent = now === 0 && session ? s.phasePaste : s.phaseHint[now] || "";
   clockPhase();
@@ -1301,7 +1340,8 @@ function addMessage(m, animate = false) {
     $("chat").appendChild(div); typeInto(div.querySelector(".bubble"), m.content); return;
   } else if (m.role === "assistant" && shownIssues(m).length) {
     // one note per kind: not grounded (a quote or skill number), or "on the page" when it isn't
-    const notes = [...new Set(shownIssues(m).map(i => i.kind === "says_page_changed" ? t().flaggedPage : t().flagged))];
+    const notes = [...new Set(shownIssues(m).map(i => i.kind === "says_page_changed" ? t().flaggedPage
+      : !phased() ? t().flagged : i.kind === "quote_not_found" ? t().flaggedQuote(i.text) : t().flaggedNumber(i.text)))];
     div.innerHTML = `<div class="bubble">${md(m.content)}${notes.map(x => `<div class="flag">${esc(x)}</div>`).join("")}</div>`;
   } else if (m.role === "assistant" && m.interrupted) {
     // a reply the model stopped writing: what was shown is kept, marked
@@ -1441,11 +1481,14 @@ function changePills(s) {
              s.after_change ? `<span class="tag after-change">${esc(t().pillAfterChange(s.after_change))}</span>` : ""].join("");
   return p ? `<span class="pills">${p}</span>` : "";
 }
+// "not in the text", unless it is the teacher who said so: the review quoted sentences of the page
+const notShown = s => !phased() || s.answer !== "yes_not_shown" ? t().notInText : t().notShownByYou;
 function skillCard(s, open) {
   const c = !s.in_text && s.change_evidence;
   const ev = s.in_text
     ? s.evidence.map(e => `<div class="quote">“${esc(e.text)}” <small>(${esc(e.section)})</small></div>`).join("")
     : c ? `<div class="quote">“${esc(c.text)}” <small>(${esc(c.section)}, ${esc(t().fromChange(c.change))})</small></div>`
+    : phased() && s.quoted ? `<p>${esc(t().quotedInReview)}</p>` + s.quoted.map(e => `<div class="quote">“${esc(e.text)}” <small>(${esc(e.section)})</small></div>`).join("")
     : `<p>${esc(t().noEvidence)}</p>`;
   const act = s.status === "accepted"
     ? `<button class="btn small outline" data-act="reject-ask" data-n="${s.number}">${t().remove}</button>`
@@ -1469,7 +1512,7 @@ function skillCard(s, open) {
   return `<details class="skill ${s.status}" ${open ? "open" : ""} data-n="${s.number}">
     <summary><span class="num">${s.number}.</span><span class="label">${esc(s.label)}${
         s.status === "rejected" ? `<span class="removed-line">${offLine}</span>` : ""}${changePills(s)}</span>
-      ${s.in_text || c ? "" : `<span class="tag warn">${t().notInText}</span>`}${
+      ${s.in_text || c ? "" : `<span class="tag warn">${esc(notShown(s))}</span>`}${
       s.status === "accepted" ? `<span class="state">✓ ${esc(t().kept)}</span>` : ""}</summary>
     <div class="body">
       ${why}
@@ -1580,8 +1623,12 @@ function renderPanel() {
   };
   let h = `<h2>${t().list} <span class="count">${acc.length}</span></h2>`;
   if (panelState.skills.length) h += `<p class="hint">${esc(t().readDefinition)}</p>` +
-    `<p class="hint pageorder">${esc(t().pageOrder)}</p>`;
-  h += acc.length ? cards(acc) : `<p class="empty">${t().listEmpty}</p>`;
+    `<p class="hint pageorder">${esc(phased() ? t().reviewOrder : t().pageOrder)}</p>`;
+  // after a review the numbers run 1, 2, 3...: what is added later comes below, with its own number
+  const later = phased() && panelState.reviewed ? acc.filter(s => !s.listed) : [];
+  h += acc.length ? (acc.length > later.length ? cards(acc.filter(s => !later.includes(s))) : "") +
+      (later.length ? `<p class="subhead">${esc(t().addedLater)}</p><div class="cards">${later.map(s => skillCard(s, openSkills.has(String(s.number)))).join("")}</div>` : "")
+    : `<p class="empty">${!phased() ? t().listEmpty : stage === "chat" ? t().emptyChat : t().emptyBefore}</p>`;
   if (pen.length) h += `<h2>${t().pending}</h2>` + cards(pen);
   if (more.length) h += `<details class="more-group" ${moreOpen ? "open" : ""}><summary>${esc(t().more(more.length))}</summary>
     <p class="hint">${esc(t().moreHint)}</p>${cards(more)}</details>`;
@@ -1766,25 +1813,33 @@ $("finish").addEventListener("click", () => {
   // the review design: not the ones already answered there, nor the ones under "More suggestions"
   const pending = panelState.skills.filter(s => s.status === "pending" && !s.more && !s.answer);
   const unsure = panelState.skills.filter(s => s.status === "pending" && s.answer === "not_sure");
+  const changes = phased() ? (panelState.text_changes || []).filter(c => ["proposed", "failed"].includes(c.status)) : [];
+  const definition = k => phased() && k.definition ? `<small class="def">${esc(k.definition)}</small>` : "";
   const choice = Object.fromEntries([...pending, ...unsure].map(s => [s.number, null]));
   const s = t(), d = $("dialog");
   function draw() {
-    d.innerHTML = `<h2>${pending.length ? s.finishTitle : s.finish}</h2>
+    d.innerHTML = `<h2>${pending.length || changes.length ? s.finishTitle : s.finish}</h2>
+      ${phased() ? `<div class="scroll">` : ""}
       <p class="lead">${pending.length ? s.finishLead(pending.length) : esc(s.confirmFinish)}</p>
       <div class="items">${pending.map(k => `<div class="item"><span class="num">${k.number}.</span>
-        <span class="label">${esc(k.label)}</span><span class="seg" data-n="${k.number}">
+        <span class="label">${esc(k.label)}${definition(k)}</span><span class="seg" data-n="${k.number}">
         <button data-c="accept" class="keep ${choice[k.number] === "accept" ? "on" : ""}">${s.keep}</button>
         <button data-c="reject" class="${choice[k.number] === "reject" ? "on" : ""}">${s.remove}</button>
         <button data-c="" class="${choice[k.number] === null ? "on" : ""}">${s.undecided}</button></span></div>`).join("")}</div>
       ${unsure.length ? `<p class="lead">${esc(s.notSureLead(unsure.length))}</p><div class="items">${unsure.map(k =>
         `<label class="item"><input type="checkbox" data-unsure="${k.number}" ${choice[k.number] ? "checked" : ""} aria-label="${esc(`${s.addToList}: ${k.label}`)}">
-        <span class="label">${esc(k.label)}</span><span>${esc(s.addToList)}</span></label>`).join("")}</div>` : ""}
+        <span class="label">${esc(k.label)}${definition(k)}</span><span>${esc(s.addToList)}</span></label>`).join("")}</div>` : ""}
+      ${changes.length ? `<p class="lead">${esc(s.undecidedChanges(changes.length))}</p><div class="items" id="d-changes">${changes.map(c =>
+        `<div class="item"><span class="label">${esc(c.label)}<small class="def">${esc(c.text)}</small></span><span>${esc(s.chStatus[c.status])}</span></div>`).join("")}</div>` : ""}
+      ${phased() ? `</div>` : ""}
       <div class="foot">${pending.length ? `<button class="btn small outline" id="all-keep">${s.keepAll}</button>
         <button class="btn small outline" id="all-remove">${s.removeAll}</button>` : ""}
         <span style="flex:1"></span><button class="btn small outline" id="d-cancel">${s.cancel}</button>
         <button class="btn small" id="d-go">${s.goOn}</button></div>`;
     d.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
-      choice[b.parentElement.dataset.n] = b.dataset.c || null; draw(); });
+      const at = d.querySelector(".scroll")?.scrollTop;
+      choice[b.parentElement.dataset.n] = b.dataset.c || null; draw();
+      if (at) d.querySelector(".scroll").scrollTop = at; });
     d.querySelectorAll("[data-unsure]").forEach(x => x.onchange = () => choice[x.dataset.unsure] = x.checked ? "accept" : null);
     if (pending.length) {
       $("all-keep").onclick = () => { pending.forEach(k => choice[k.number] = "accept"); draw(); };
@@ -1831,7 +1886,7 @@ function renderReview(r) {
   $("recap").innerHTML = `
     <h2>${s.recapExpected}</h2><div class="pre">${esc(r.expected)}</div>
     <h2>${s.recapList} <span class="count">${r.skills.length}</span></h2>
-    <ol>${r.skills.map(k => `<li>${esc(k.label)}${k.in_text || k.change_evidence ? "" : ` <span class="tag warn">${s.notInText}</span>`}${changePills(k)}</li>`).join("")}</ol>
+    <ol>${r.skills.map(k => `<li${phased() ? ` value="${k.number}"` : ""}>${esc(k.label)}${k.in_text || k.change_evidence ? "" : ` <span class="tag warn">${esc(notShown(k))}</span>`}${changePills(k)}</li>`).join("")}</ol>
     ${(r.text_changes || []).length ? `<h2 id="recap-changes">${s.recapChanges} <span class="count">${r.text_changes.length}</span></h2>
       ${r.text_changes.map(c => `<div class="recap-change" data-c="${c.number}"><p class="h">${esc(s.recapChange(c.number, c.section))}</p>
         <div class="pre">${esc(c.text)}</div></div>`).join("")}` : ""}
@@ -1858,7 +1913,7 @@ function rerenderReview() {
 function resultText() {
   const s = t(), r = review;
   let out = `${r.course_name || ""}\n\n${s.resultList}\n` +
-    r.skills.map(k => `- ${k.label}${k.in_text ? "" : ` (${s.notInText})`}: ${k.url}`).join("\n");
+    r.skills.map(k => `- ${k.label}${k.in_text ? "" : ` (${notShown(k)})`}: ${k.url}`).join("\n");
   if ((r.text_changes || []).length)
     out += `\n\n${s.resultChanges}\n` + r.text_changes.map(c => `- ${c.label} (${c.section}): ${c.text}`).join("\n");
   const after = Object.entries(r.sections_after || {});
@@ -1927,6 +1982,7 @@ async function submitAnswers(q) {
   }
   // the step indicator shows the steps already; folded, the data note is in view
   if (phased()) $("t-how").parentElement.open = false;
+  if (phased()) sayCourseUnit();
   applyLang(); canStart();
 })();
 </script>

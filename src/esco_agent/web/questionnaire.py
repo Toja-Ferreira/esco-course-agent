@@ -64,10 +64,17 @@ STATEMENTS = {
 # to answer, not to decide; and the conversation may not have been used.
 REVIEW_STATEMENTS = STATEMENTS | {
     "evidence": {
-        "en": "The course sentence shown with each skill helped me answer.",
+        "en": "The course unit's sentence shown with each skill helped me answer.",
         "pt": "A frase da unidade curricular mostrada com cada competência ajudou-me a responder.",
-        "na": None},
-    "conversation": STATEMENTS["conversation"] | {"na": {"en": "I didn't use it", "pt": "Não a usei"}},
+        "na": {"en": "I didn't use it", "pt": "Não usei"}},                # no skill was shown
+    "conversation": STATEMENTS["conversation"] | {"na": {"en": "I didn't use it", "pt": "Não usei"}},
+    "text_suggestions": STATEMENTS["text_suggestions"] | {
+        "en": "The suggested text changes were useful for improving the course unit's page."},
+    "vs_pof": STATEMENTS["vs_pof"] | {
+        "en": "Compared with the current skill picker in POF (the University's platform for course unit pages), "
+              "I would rather use this assistant.",
+        "pt": "Comparando com o atual seletor de competências do POF (a plataforma da Universidade com as páginas "
+              "das unidades curriculares), prefiro usar este assistente."},
 }
 
 OPEN = {
@@ -77,6 +84,14 @@ OPEN = {
                  "pt": "Alguma sugestão estava errada de uma forma que o faria desconfiar da ferramenta?"},
     "comments": {"en": "Anything else you would like to tell us? (optional)",
                  "pt": "Mais alguma coisa que nos queira dizer? (opcional)"},
+}
+
+REVIEW_OPEN = {
+    "most_useful": {"en": "What was the most useful part, and what got in the way? (optional)",
+                    "pt": "O que foi mais útil, e o que atrapalhou? (opcional)"},
+    "distrust": {"en": "Was any suggestion wrong in a way that would make you distrust the tool? (optional)",
+                 "pt": "Alguma sugestão estava errada de uma forma que leve a desconfiar da ferramenta? (opcional)"},
+    "comments": OPEN["comments"],
 }
 
 SCALE = {"en": ["Strongly disagree", "Strongly agree"], "pt": ["Discordo totalmente", "Concordo totalmente"]}
@@ -91,7 +106,7 @@ def questions(language: str, review: bool = False) -> dict:
         "sus_language": "pt" if sus is SUS_PT else "en",
         "statements": [{"key": k, "text": v[lang], "na": v["na"][lang] if v["na"] else None}
                        for k, v in (REVIEW_STATEMENTS if review else STATEMENTS).items()],
-        "open": [{"key": k, "text": v[lang]} for k, v in OPEN.items()],
+        "open": [{"key": k, "text": v[lang]} for k, v in (REVIEW_OPEN if review else OPEN).items()],
     }
 
 

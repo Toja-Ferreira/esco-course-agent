@@ -82,7 +82,8 @@ def open_page(browser, url, lang="pt", n=20, **kw):
     pg = browser.new_page(**{"viewport": {"width": 1366, "height": 768}, **kw})
     pg.set_default_timeout(8000)
     pg.goto(url)
-    pg.locator(f'#langs button[data-lang="{lang}"]').click()
+    if "embed=1" not in url:                        # inside POF the site's own switch is used
+        pg.locator(f'#langs button[data-lang="{lang}"]').click()
     assert phase(pg) == 1
     pg.fill("#email", "t@ua.pt")
     pg.check('input[name="esco-used"][value="no"]')
@@ -170,11 +171,14 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
 
     # one click asks for text for the skill the page doesn't show, and only for that one
     assert pg.locator('[data-key="show_text"]').count() == 1
-    pg.click('#panel details.skill[data-n="2"] summary')
+    card = pg.locator('#panel details.skill[data-n="1"]')                     # first on the list: now number 1
+    assert "respondeu que a página não a mostra" in card.text_content() and "não está no texto" not in card.text_content()
+    card.locator("summary").click()
+    assert "Students practise topic number 2 in" in card.text_content()
     pg.click('[data-key="show_text"]')
     pg.wait_for_function("document.querySelector('#chat').textContent.includes('Claro.')")
     sent = [m for m in record(sessions)["chat"] if m["role"] == "user"][-1]
-    assert sent["content"] == "A UC já ensina «tema 2», mas a página não o mostra. Sugere texto."
+    assert sent["content"] == "A UC já ensina «tema 2», mas a página não o mostra. Sugira texto."
     assert sent["from_button"] == "show_text"
 
     # finishing offers the 13 "not sure" skills, to add or not, and nothing else from the review
@@ -371,7 +375,8 @@ def test_the_review_texts_follow_the_house_rules(browser, app):
     doc = (PAGE_DOCS / "study_texts.md").read_text(encoding="utf-8")
     notes = pg.evaluate("""() => [T.pt.reviewPrivacy('[DATA]', '[CONTACTO]'), T.en.reviewPrivacy('[DATE]', '[CONTACT]')]
         .map(x => x.replace(/<[^>]+>/g, '')).concat([T.pt.notSureLead(3), T.en.notSureLead(3), T.pt.addToList, T.en.addToList,
-                T.pt.expectedFew, T.en.expectedFew])""")
+                T.pt.expectedFew, T.en.expectedFew])
+                .concat(['reviewTime', 'reviewLanguage'].flatMap(k => [T.pt[k], T.en[k]]).map(x => x.replace(/<[^>]+>/g, '')))""")
     assert not [x for x in notes if x not in doc]
     assert not [x for x in pt + en if "<b>" not in x and x not in doc]
     assert not re.search(NOT_PORTUGUESE, doc, re.I)
@@ -495,4 +500,84 @@ def test_a_reload_keeps_the_closing_answers_until_they_are_sent(browser, app):
     pg.click("#submit")
     pg.wait_for_selector("#form .done")
     assert pg.evaluate("Object.keys(sessionStorage).length") == 0 and "A comment." in str(record(sessions)["answers"])
+    pg.close()
+
+
+# --- fixes after pilot 1 and the dry run (11 Dec) ------------------------------------------------------
+
+@pytest.mark.parametrize("w, h, embed", [(1104, 895, True), (1366, 700, True), (1366, 700, False)])
+def test_next_is_in_view_on_a_laptop_whatever_the_card(browser, app, w, h, embed):
+    url, _, _ = app(5)
+    pg = open_page(browser, url + ("?embed=1" if embed else ""), "pt", viewport={"width": w, "height": h})
+    pg.wait_for_selector("#scards.on")
+    pg.evaluate("cards()[0].evidence = Array(14).fill(cards()[0].evidence[0]); renderCard()")       # a very long card
+    assert pg.evaluate("document.documentElement.scrollHeight > innerHeight")
+    for where in ("0", "document.documentElement.scrollHeight"):
+        pg.evaluate(f"window.scrollTo(0, {where})")
+        assert in_view(pg, "#card-next") and in_view(pg, "#card-back")
+    pg.close()
+
+
+def test_the_start_screen_gives_the_time_and_the_language(browser, app):
+    url, _, _ = app()
+    pg = browser.new_page()
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    assert "cerca de 25 minutos" in pg.text_content("#t-s1-need") and "em inglês" in pg.text_content("#t-s1-need")
+    assert pg.is_visible("#t-s1-need")
+    left = pg.evaluate("""() => { const out = []; const walk = (x, k) => typeof x === 'string' ? (/\\bcourses?\\b(?! unit)/i.test(x) && out.push(k + ': ' + x))
+        : x && typeof x === 'object' && Object.entries(x).forEach(([i, v]) => walk(v, k + '.' + i)); walk(T.en, 'en'); walk(STEPS.en, 'steps'); return out; }""")
+    assert left == []
+    pg.close()
+
+
+def test_nothing_to_review_is_not_ticked_and_the_empty_list_names_no_buttons(browser, app):
+    url, _, _ = app(0)
+    pg = open_page(browser, url, "en")
+    pg.wait_for_function("document.querySelector('#chat').textContent.includes('nothing to review')")
+    assert "after you paste" in pg.text_content("#panel")
+    pg.fill("#box", "none")
+    pg.click("#send")
+    pg.wait_for_selector("#finish:visible")
+    second = pg.locator("#phases li >> nth=1")
+    assert second.get_attribute("class") == "skipped" and second.locator("b").text_content() == "–"
+    assert "name a topic" in pg.text_content("#panel") and "buttons" not in pg.text_content("#panel")
+    pg.close()
+
+
+def test_numbers_stay_to_the_end_and_the_finish_box_has_definitions_and_open_changes(browser, app):
+    url, _, _ = app(20)
+    pg = open_page(browser, url, "en")
+    pg.wait_for_selector("#scards.on")
+    for n in range(16):
+        answer(pg, "no" if n % 2 else "yes_shown")
+        pg.click("#card-next")
+    pg.wait_for_selector("#s2.on")
+    numbers = lambda: pg.evaluate("[...document.querySelectorAll('#panel > .cards details.accepted')].map(d => +d.dataset.n)")  # noqa: E731
+    assert numbers() == list(range(1, 9))                                        # 8 on the list: 1 to 8
+    pg.evaluate("document.querySelector('details.more-group').open = true")
+    pg.evaluate("document.querySelector('details.more-group [data-act=accept]').click()")
+    pg.wait_for_function("document.querySelector('#panel').textContent.includes('Added in the conversation')")
+    assert numbers() == [*range(1, 9), 17]
+    # an undecided skill and an undecided text change
+    pg.evaluate("""() => { const s = panelState.skills.find(x => x.status === 'rejected');
+        Object.assign(s, { status: 'pending', answer: undefined });
+        panelState.text_changes = [{ number: 1, label: 'topic 3', text: 'A new line.', status: 'proposed', section: 'Contents', add_to_course: [], around: ['', ''] }]; }""")
+    pg.click("#finish")
+    box = pg.text_content("#dialog")
+    assert "About topic" in box and "One text change is still undecided" in box and "A new line." in box and in_view(pg, "#d-go")
+    pg.click("#d-go")
+    pg.wait_for_selector("#s3.on")
+    assert pg.evaluate("[...document.querySelectorAll('#recap ol li')].map(x => x.value)") == [*range(1, 9), 17]
+    pg.close()
+
+
+def test_the_warning_says_which_quote(browser, app):
+    url, _, _ = app()
+    pg = browser.new_page()
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    pg.evaluate("addMessage({ role: 'assistant', content: 'x', grounding_issues: [{ kind: 'quote_not_found', text: 'a made up <b>quote</b>' }, { kind: 'unknown_skill_number', text: 'número 99' }] })")
+    flags = pg.locator("#chat .flag").all_text_contents()
+    assert "«a made up <b>quote</b>»" in flags[0] and "«número 99»" in flags[1]
     pg.close()

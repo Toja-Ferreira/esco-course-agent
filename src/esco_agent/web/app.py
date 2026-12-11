@@ -51,7 +51,7 @@ from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
 from esco_agent import linker_use, llm_calls, names, review, tracing, usage
-from esco_agent.assistant import MAX_NOTE, insert_text, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
+from esco_agent.assistant import MAX_NOTE, insert_text, place_by_number, split_at, REJECT_REASONS, SKILL_URI, _now, change_source, course_message, export
 from esco_agent.grounding import check_reply
 from esco_agent.suggest import course_text
 from esco_core import linker_settings
@@ -125,7 +125,8 @@ def sections_after(state: dict) -> dict:
     for c in state.get("text_changes") or []:
         if c["status"] == "accepted":
             base = out.get(c["section"], (state.get("sections") or {}).get(c["section"], ""))
-            out[c["section"]] = insert_text(base, c["text"], c.get("after"))
+            after = review.enabled() and place_by_number(c["text"], base)     # 2.8 after an accepted 2.7
+            out[c["section"]] = insert_text(base, c["text"], after or c.get("after"))
     return out
 
 
@@ -220,6 +221,9 @@ def panel(state: dict, language: str | None = None) -> dict:
             # the review design only: under "More suggestions"; the answer given in the review
             **({"more": True} if s.get("more") and s["status"] == "pending" else {}),
             **({"answer": s["answer"], "page_error": bool(s.get("page_error"))} if s.get("answer") else {}),
+            # on the list when the review ended; the sentences quoted in the review for "the page doesn't show it"
+            **({"listed": True} if s.get("listed") else {}),
+            **({"quoted": [{"section": e["section"], "text": e["text"]} for e in s["quoted"]]} if s.get("quoted") else {}),
         })
     skill_no = {s["id"]: n for n, s in enumerate(state.get("known") or [], 1)}
     changes = [{"number": n, "label": name(c.get("skill_id"), c["label"]),
@@ -332,6 +336,8 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
     asked: the teacher's earlier messages, lower-cased, so nothing is offered twice.
     "send": True sends on click; otherwise the text is put in the box to finish."""
     c = CHIPS[language if language in CHIPS else "en"]
+    if review.enabled():
+        c = {k: in_review_words(v) for k, v in c.items()}
     asked = asked or set()
     known = state.get("known") or []
     if not known and not state.get("queries"):
@@ -401,6 +407,11 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
             break
     add("anything", c["anything"], send=False)
     return out
+
+
+def in_review_words(text: str) -> str:
+    """The review design says "course unit" throughout, and speaks formally in Portuguese."""
+    return re.sub(r"\b([Cc])ourse\b(?! unit)", r"\1ourse unit", text).replace("Sugere ", "Sugira ")
 
 
 # the review design's fixed messages
@@ -579,9 +590,9 @@ class Sessions:
             return {**panel({}, s["language"]), "chips": []}
         if s["stage"] == "review":
             await self._topic_names(s, state)          # the conversation's chips, ready when it opens
-            return {**panel({}, s["language"]), "chips": [],
+            return {**panel({}, s["language"]), "chips": [], "reviewed": True,
                     "review": review_cards(state, s["review"]["answers"], s["language"])}
-        return {**panel(state, s["language"]),
+        return {**panel(state, s["language"]), **({"reviewed": bool(s.get("review"))} if s.get("design") else {}),
                 "chips": suggestions(state, s["language"], self._asked(s),
                                      await self._topic_names(s, state))}
 
@@ -699,6 +710,8 @@ class Sessions:
         self.sessions[sid] = s
         hello = (intake.MESSAGES[language]["hello_named"].format(name=course_name) if course_name
                  else intake.MESSAGES[language]["hello"])
+        if s.get("design"):
+            hello = in_review_words(hello)
         self._say(s, "assistant", hello)
         self.save(s)
         return {"session": sid, "language": language, "stage": stage, "chat": s["chat"],
@@ -819,6 +832,8 @@ class Sessions:
         # asked for the contents, some paste the whole page again: read it by its headings
         page = again and intake.split_page(text) is not None
         r = intake.step("outcomes" if page else s["stage"], text, s["language"])
+        if s.get("design"):
+            r["reply"] = in_review_words(r["reply"])
         if page and r["stage"] != "ready":
             r["stage"] = s["stage"]
         if "name" in r:
@@ -961,7 +976,10 @@ class Sessions:
                                    **({"reason": k["reject_reason"]} if k.get("reject_reason") else {})})
                 if a["answer"] == "yes_not_shown":
                     # the teacher says the page doesn't show it: so the assistant can draft text for it
-                    k["in_text"], k["evidence"] = False, []
+                    k["quoted"], k["in_text"], k["evidence"] = k["evidence"], False, []
+                k["listed"] = k["status"] == "accepted"
+            # the list gets 1, 2, 3...; from here on every skill keeps its number
+            known.sort(key=lambda k: k["status"] != "accepted")
             await graph.aupdate_state(self._config(s), {"known": known, "events": events},
                                       as_node="first_turn")
             start = len(s["chat"])
