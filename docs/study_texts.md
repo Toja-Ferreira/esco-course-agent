@@ -111,10 +111,11 @@ help?".
 - PT: Indique as principais competências, cerca de 5; mais, se quiser. Pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve só para comparar, depois, com a lista final.
 - EN: List the main skills, about 5; more if you want. In your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.
 
-**Time and language, on the start screen.**
+**The language of the conversation,** at the end of step 3 ("Na conversa" / "In the conversation") of "How it works".
+The time and the English-only pasting are in the invitation and the first step; the intake enforces English.
 
-- PT: Duração: cerca de 25 minutos. Língua: vai colar os resultados de aprendizagem e os conteúdos da proposta, só em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).
-- EN: Time: about 25 minutes. Language: you will paste the proposal's learning outcomes and contents, only in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).
+- PT: Escreva em português ou em inglês; o assistente responde na língua do site.
+- EN: Write in Portuguese or English; the assistant answers in the site's language.
 
 **The data note on the start screen.** The contact comes from `STUDY_CONTACT`; the note gives no date.
 

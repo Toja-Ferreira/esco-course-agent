@@ -378,7 +378,7 @@ def test_the_review_texts_follow_the_house_rules(browser, app):
                                     T.pt.reviewPrivacyShort, T.en.reviewPrivacyShort]
         .map(x => x.replace(/<[^>]+>/g, '')).concat([T.pt.notSureLead(3), T.en.notSureLead(3), T.pt.addToList, T.en.addToList,
                 T.pt.expectedFew, T.en.expectedFew])
-                .concat(['reviewTime', 'reviewLanguage'].flatMap(k => [T.pt[k], T.en[k]]).map(x => x.replace(/<[^>]+>/g, '')))""")
+                .concat([T.pt.reviewSteps[2], T.en.reviewSteps[2]].map(x => x.replace(/^.*?\\. (?=[EW]\\w+ (em|in) )/, '')))""")
     assert not [x for x in notes if x not in doc]
     assert not [x for x in pt + en if "<b>" not in x and x not in doc]
     assert not re.search(NOT_PORTUGUESE, doc, re.I)
@@ -397,7 +397,7 @@ def test_a_cut_first_request_is_asked_again(browser, app):
 
 
 @pytest.mark.parametrize("lang", ["pt", "en"])
-@pytest.mark.parametrize("width, height, embed", [(1366, 700, True), (1366, 768, False), (1920, 1080, True)])
+@pytest.mark.parametrize("width, height, embed", [(1366, 768, True), (1366, 768, False), (1920, 1080, True), (390, 844, True)])
 def test_the_start_screen_shows_the_data_note_and_continue_without_scrolling(browser, app, monkeypatch, width, height, embed, lang):
     monkeypatch.setenv("STUDY_CONTACT", "a.long.contact.address@example.org")
     url, _, _ = app()
@@ -407,8 +407,16 @@ def test_the_start_screen_shows_the_data_note_and_continue_without_scrolling(bro
     pg.evaluate(f"lang = '{lang}'; applyLang()")
     if embed:                                              # inside POF the login gives the email
         pg.evaluate("document.getElementById('email-block').style.display = 'none'")
+    box = lambda x: pg.evaluate(f"(({{top, bottom, left, right}}) => ({{top, bottom, left, right}}))(document.getElementById('{x}').getBoundingClientRect())")  # noqa: E731
+    start, note, field = box("start"), box("t-privacy"), box("uc-name")
+    assert start["top"] > note["bottom"]                                       # "Continue" on its own row, under the data line
+    assert abs(start["right"] - field["right"]) <= 1                           # flush with the fields' right edge
+    assert pg.evaluate("document.querySelector('#s1 .intro').contains(document.getElementById('t-esco-credit'))")
+    if width < 1000:                                                           # one column: full width, at the end
+        assert abs(start["left"] - field["left"]) <= 1
+        return pg.close()
     for x in ("t-privacy", "start"):
-        assert pg.evaluate(f"document.getElementById('{x}').getBoundingClientRect().bottom") <= height - 8, x      # CI's fonts are a little taller
+        assert box(x)["bottom"] <= height - 8, x                               # CI's fonts are a little taller
     pg.close()
 
 
@@ -517,13 +525,13 @@ def test_next_is_in_view_on_a_laptop_whatever_the_card(browser, app, w, h, embed
     pg.close()
 
 
-def test_the_start_screen_gives_the_time_and_the_language(browser, app):
+def test_the_start_screen_gives_no_time_and_says_the_conversation_takes_either_language(browser, app):
     url, _, _ = app()
     pg = browser.new_page()
-    pg.goto(url)
+    served = pg.goto(url).text()
+    assert "25 minutos" not in served and "25 minutes" not in served         # the time is in the invitation
     pg.wait_for_selector("#s1.on")
-    assert "cerca de 25 minutos" in pg.text_content("#t-s1-need") and "em inglês" in pg.text_content("#t-s1-need")
-    assert pg.is_visible("#t-s1-need")
+    assert "Escreva em português ou em inglês" in pg.text_content("#t-s1-steps")
     # the study is about microcredentials, which have no page (s1Steps and pageOrder are the first design's)
     left = pg.evaluate("""() => { const out = [], bad = /\\bcourses?\\b|\\bpages?\\b|unidades? curricular|\\bUCs?\\b|página/i;
         const walk = (x, k) => typeof x === 'string' || typeof x === 'function' ? bad.test(String(x)) && out.push(k + ': ' + x)
@@ -667,8 +675,6 @@ def test_the_start_screen_opens_how_it_works_and_keeps_the_data_details_one_clic
     pg.wait_for_selector("#s1.on")
     pg.evaluate(f"lang = '{lang}'; applyLang()")
     assert pg.evaluate("document.querySelector('.how-steps').open")
-    assert pg.evaluate("document.querySelector('.how-steps').contains(document.getElementById('t-s1-need'))")
-    assert pg.is_visible("#t-s1-need") and ("25" in pg.text_content("#t-s1-need"))
     assert short in pg.inner_text("#t-privacy") and "DeepSeek" not in pg.inner_text("#t-privacy")
     pg.click(f"#t-privacy summary:text('{more}')")
     assert "DeepSeek" in pg.inner_text("#t-privacy") and pg.inner_text("#t-privacy").count("Os seus dados" if lang == "pt" else "Your data") == 1

@@ -381,14 +381,22 @@
   /* always in view: on a laptop a card with several sentences is taller than the screen */
   .cardnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 10px 0;
              position: sticky; bottom: 0; background: var(--bg); }
-  #t-s1-need p { margin: 8px 0; }
-  .how-steps #t-s1-need { margin-top: 8px; }
+  /* the review design's start screen: ESCO's line closes the left column; on the right, the data line, then
+     "Continue" alone, flush with the fields' right edge (full width in one column) */
+  body.phased .card.start .intro #t-esco-credit { white-space: normal; margin-top: calc(14px + var(--grow)); }
+  body.phased .card.start .form-side > .row { flex-direction: column; align-items: stretch; gap: calc(12px + var(--grow) / 2); }
+  body.phased .card.start .form-side > .row #start { align-self: flex-end; }
+  @media (max-width: 999px) { body.phased .card.start .form-side > .row #start { align-self: stretch; } }
+  /* inside POF on a laptop the steps (larger text) are the longer column: a little more width to them, so the two
+     columns end together; wide screens keep halves */
+  @media (min-width: 1000px) and (max-width: 1599px) {
+    body.phased.embed .card.start { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
   .privacy details { display: inline; }
   .privacy details summary { display: inline; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .privacy details[open] { display: block; }
   .privacy details[open] summary { display: block; margin-bottom: 6px; }
   /* "Continue" stays in view on a low laptop window inside POF, whatever the fonts */
-  @media (max-height: 720px) { body.phased .card.start #expected-list .row input { padding-top: 6px; padding-bottom: 6px; } }
+  @media (max-height: 800px) { body.phased .card.start #expected-list .row input { padding-top: 6px; padding-bottom: 6px; } }
   body.embed .cardwrap { padding: 10px 24px 14px; }
   body.embed .onecard { padding: 14px 24px; }
   body.embed .onecard .opt { padding: 7px 14px; margin-bottom: 6px; }
@@ -569,7 +577,6 @@
       </div>
     </div>
     <p class="lead" id="t-s1-lead"></p>
-    <div id="t-s1-need" hidden></div>
     <details class="how-steps"><summary id="t-how"></summary><ol class="how" id="t-s1-steps"></ol></details>
     </div>
     <div class="form-side">
@@ -730,7 +737,7 @@ const T = {
     reviewSteps: [
       "<b>Primeiro:</b> indique a microcredencial, escreva pelas suas palavras as principais competências que espera, cerca de 5 (mais, se quiser), e cole duas partes da proposta, só em inglês: primeiro os resultados de aprendizagem, depois os conteúdos.",
       "<b>Depois:</b> reveja até 17 competências ESCO sugeridas, uma de cada vez. Para cada uma, leia a definição e as frases do seu texto, e diga se a microcredencial a ensina.",
-      "<b>Na conversa:</b> pergunte o que precisar: a que ocupações a microcredencial dá acesso, se há uma competência sobre um tema, ou o que mudar no texto. Pode ainda acrescentar ou remover competências.",
+      "<b>Na conversa:</b> pergunte o que precisar: a que ocupações a microcredencial dá acesso, se há uma competência sobre um tema, ou o que mudar no texto. Pode ainda acrescentar ou remover competências. Escreva em português ou em inglês; o assistente responde na língua do site.",
       "<b>No fim:</b> carregue em <b>Terminar</b> e responda a umas perguntas curtas sobre a experiência.",
     ],
     cardCount: (n, all) => `${n} de ${all}`, cardQuotes: "No texto da microcredencial",
@@ -742,8 +749,6 @@ const T = {
     back: "← Anterior", next: "Seguinte →", reviewDone: "Concluir a revisão",
     more: n => `Mais sugestões (${n})`, moreHint: "Também sugeridas pelo assistente; não teve de as rever.",
     expectedFew: "Indique as principais competências, cerca de 5; mais, se quiser. Pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve só para comparar, depois, com a lista final.",
-    reviewTime: "<b>Duração:</b> cerca de 25 minutos.",
-    reviewLanguage: "<b>Língua:</b> vai colar os resultados de aprendizagem e os conteúdos da proposta, só em inglês. Na conversa, escreva em português ou em inglês; o assistente responde na língua do site (PT ou EN).",
     emptyBefore: "Ainda vazia. As competências aparecem depois de colar o texto em inglês.",
     emptyChat: "Ainda vazia. Indique na conversa um tema que a microcredencial ensina.",
     reviewOrder: "Cada competência mantém o seu número até ao fim da sessão. Primeiro as específicas, depois as transversais.",
@@ -861,7 +866,7 @@ const T = {
     reviewSteps: [
       "<b>First:</b> name the microcredential, write in your own words the main skills you expect, about 5 (more if you want), and paste two parts of the proposal, only in English: first the learning outcomes, then the contents.",
       "<b>Next:</b> review up to 17 suggested ESCO skills, one at a time. For each, read the definition and the sentences of your text, and say whether the microcredential teaches it.",
-      "<b>In the conversation:</b> ask what you need: which occupations the microcredential leads to, whether there is a skill on a topic, or what to change in the text. You can still add or remove skills.",
+      "<b>In the conversation:</b> ask what you need: which occupations the microcredential leads to, whether there is a skill on a topic, or what to change in the text. You can still add or remove skills. Write in Portuguese or English; the assistant answers in the site's language.",
       "<b>At the end:</b> press <b>Finish</b> and answer a few short questions about the experience.",
     ],
     cardCount: (n, all) => `${n} of ${all}`, cardQuotes: "In the microcredential's text",
@@ -873,8 +878,6 @@ const T = {
     back: "← Back", next: "Next →", reviewDone: "Complete the review",
     more: n => `More suggestions (${n})`, moreHint: "Also suggested by the assistant; you didn't have to review them.",
     expectedFew: "List the main skills, about 5; more if you want. In your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.",
-    reviewTime: "<b>Time:</b> about 25 minutes.",
-    reviewLanguage: "<b>Language:</b> you will paste the proposal's learning outcomes and contents, only in English. In the conversation, write in Portuguese or English; the assistant answers in the site's language (PT or EN).",
     emptyBefore: "Empty so far. The skills appear after you paste the text in English.",
     emptyChat: "Empty so far. In the conversation, name a topic the microcredential teaches.",
     reviewOrder: "Each skill keeps its number until the end of the session. Specific skills first, then transversal ones.",
@@ -1019,17 +1022,16 @@ function applyLang() {
   const s = t();
   $("t-title").textContent = s.title; $("t-eyebrow").textContent = s.eyebrow; $("t-embed-title").textContent = s.title; $("t-s1-title").textContent = s.s1Title; $("t-s1-lead").textContent = s.s1Lead;
   $("t-how").textContent = s.how;
-  $("t-s1-need").hidden = !phased(); $("t-s1-need").innerHTML = `<p>${s.reviewTime}</p><p>${s.reviewLanguage}</p>`;
   $("t-s1-steps").innerHTML = howSteps(s, 0);
   $("t-email").textContent = s.email; $("t-uc-name").textContent = s.ucName;
   for (const k of ["Used", "No", "Yes", "Level", "Low", "Medium", "High"]) $(`t-esco-${k.toLowerCase()}`).textContent = s[`esco${k}`]; $("uc-name").placeholder = s.ucNamePh; $("t-expected").textContent = s.expected; $("t-expected-hint").textContent = phased() ? s.expectedFew : s.expectedHint;
   $("expected-add").textContent = s.expectedAdd;
   document.querySelectorAll("#expected-list input").forEach(i => i.placeholder = s.expectedPh);
   document.querySelectorAll("#expected-list .row button").forEach(b => b.title = b.ariaLabel = s.expectedRemove);
-  // the review design: time and language inside "How it works" (open); the data note in one line beside "Continue",
-  // the rest under "Details" (kept open across a language switch)
+  // the review design: ESCO's line under the steps; the data note in one line above "Continue", the rest under
+  // "Details" (kept open across a language switch)
   if (phased()) {
-    $("t-s1-steps").before($("t-s1-need"));
+    document.querySelector("#s1 .intro").append($("t-esco-credit"));
     const open = $("t-privacy").querySelector("details")?.open;
     $("t-privacy").innerHTML = `${s.reviewPrivacyShort} <details ${open ? "open" : ""}><summary>${s.details}</summary>${
       s.reviewPrivacy(esc(me.contact || s.toFillIn)).replace(/^<strong>[^<]*<\/strong>\s*/, "")}</details>`;
