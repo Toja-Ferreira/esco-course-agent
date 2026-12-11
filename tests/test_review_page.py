@@ -435,3 +435,40 @@ def test_off_the_page_has_no_step_indicator(browser, app, monkeypatch):
     pg.wait_for_selector("#s1.on")
     assert not pg.is_visible("#phases") and "Mantenha ou remova" in pg.text_content("#t-s1-steps")
     pg.close()
+
+
+# --- the closing questions (technical dry run, 11 Dec) -------------------------------------------------
+
+def closing(browser, app):
+    url, sessions, _ = app(1)
+    pg = open_page(browser, url, "en")
+    pg.wait_for_selector("#scards.on")
+    answer(pg, "yes_shown")
+    pg.click("#card-next")
+    pg.click("#finish")
+    pg.click("#d-go")
+    pg.wait_for_selector("#s3.on")
+    return pg, sessions
+
+
+def in_view(pg, selector) -> bool:
+    return pg.evaluate("""s => { const r = document.querySelector(s).getBoundingClientRect();
+                                 return r.top >= 0 && r.bottom <= innerHeight; }""", selector)
+
+
+RATE = "document.querySelectorAll('#form .likert input[value=\"4\"]').forEach(x => x.click())"
+
+
+def test_a_missing_answer_and_then_the_thanks_are_brought_into_view(browser, app):
+    pg, _ = closing(browser, app)
+    pg.evaluate(RATE)
+    pg.evaluate("document.querySelector('input[name=sus4]:checked').checked = false")
+    pg.click("#submit")
+    pg.wait_for_selector(".q.missing")
+    assert pg.locator(".q.missing").count() == 1 and in_view(pg, ".q.missing")
+    pg.evaluate(RATE)
+    pg.click("#submit")
+    pg.wait_for_selector("#form .done")
+    assert in_view(pg, "#form .done h1") and not pg.is_visible("#toast")
+    assert pg.locator("#phases li.done").count() == 4 and pg.text_content("#phases p") == ""
+    pg.close()

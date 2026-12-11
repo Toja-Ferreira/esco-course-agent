@@ -999,10 +999,10 @@ function studyDate() {
 function renderPhases() {
   document.body.classList.toggle("phased", phased() && !$("s0").classList.contains("on"));
   if (!phased()) return;
-  const now = phase(), s = t();
+  const now = submitted ? 4 : phase(), s = t();               // sent: every step is done
   $("phases").querySelector("ol").innerHTML = s.phases.map((x, i) =>
     `<li class="${i < now ? "done" : i === now ? "now" : ""}"${i === now ? ' aria-current="step"' : ""} title="${esc(x)}"><b>${i < now ? "✓" : i + 1}</b><span>${esc(x)}</span></li>`).join("");
-  $("phases").querySelector("p").textContent = now === 0 && session ? s.phasePaste : s.phaseHint[now];
+  $("phases").querySelector("p").textContent = now === 0 && session ? s.phasePaste : s.phaseHint[now] || "";
   clockPhase();
 }
 // The time spent in each phase with the page in view, sent to the server in pieces (a phase ends, the page is
@@ -1861,17 +1861,22 @@ async function submitAnswers(q) {
   const val = n => { const x = document.querySelector(`input[name="${n}"]:checked`); return x ? (x.value === "na" ? "na" : Number(x.value)) : null; };
   let missing = false;
   document.querySelectorAll(".q[data-q]").forEach(el => { const ok = val(el.dataset.q) !== null; el.classList.toggle("missing", !ok); missing ||= !ok; });
-  if (missing) { toast(t().missing); return; }
+  if (missing) {
+    toast(t().missing);
+    if (phased()) document.querySelector(".q.missing").scrollIntoView({ block: "center" });
+    return;
+  }
   const body = { session, language: lang, sus: q.sus.map((_, i) => val("sus" + i)),
     statements: Object.fromEntries(q.statements.map(st => [st.key, val("st_" + st.key)])),
     open: Object.fromEntries([...document.querySelectorAll("[data-open]")].map(el => [el.dataset.open, el.value])) };
   try {
     await api("api/answers", body);
-    submitted = true; clockPhase(); remember(null);
+    submitted = true; renderPhases(); remember(null);
     $("form").innerHTML = `<div class="done"><h1>${t().thanks}</h1><p class="lead">${t().thanksLead}</p>
       <div class="pre result" id="result"></div>
       <button class="btn" id="copy">${t().copy}</button></div>`;
     $("result").textContent = resultText();
+    if (phased()) { $("toast").style.display = "none"; $("phases").scrollIntoView(); }    // sent from the bottom of a long page
     $("copy").onclick = async () => {
       try { await navigator.clipboard.writeText(resultText()); toast(t().copied); }
       catch (e) { const range = document.createRange(); range.selectNodeContents($("result"));
