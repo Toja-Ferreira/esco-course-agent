@@ -1449,3 +1449,21 @@ stopped at the ratings, which the agents' browser tool did not list. What was fi
 - **More links:** to ESCO, to the study and to the course unit's page.
 - **The missed core topic in the pilot's course unit:** whether ESCO has no skill for it, the search doesn't find it,
   or the judge drops it has not been looked at.
+
+## 2026-12-11 · Microcredential proposals: bilingual, and the first intake did not fit them (184 files, 12 first turns)
+
+The study's population is microcredentials. Their proposals (184 PDFs, kept outside the repository; 175 single proposals,
+164 microcredentials) follow one template: 168 of 175 have their learning outcomes and contents in Portuguese and in
+English, usually one block after the other. In English: about 5 outcomes and 5 to 6 lines of contents, 150 words in all.
+
+- **The first design's intake:** no whole proposal accepted (173 of 175 over the length limit); both sections pasted
+  together refused in 154 of 169; the outcomes in both languages accepted in 43 of 169, Portuguese included.
+- **Portuguese changes the suggestions.** 6 proposals (seed 20261211), English only against both languages: 9 to 16
+  skills in common, of 15 to 26, and 103 of the 111 skills suggested from mixed text cited a Portuguese sentence. One run each,
+  so part of the difference is run-to-run noise.
+- **The new intake** (review design only) asks for the English parts. Offline on the same files: refuses all 166
+  mixed outcomes and all 157 mixed contents, and calls no English-only text Portuguese. The rule was adjusted on these
+  files, so this is not an independent test.
+- **Not tested here:** whether the order and the cap of 12, confirmed on course units, hold for microcredentials.
+
+**Cost:** US$ 0.034 for the 12 first turns, 0.038 for 4 sessions checking the wording.

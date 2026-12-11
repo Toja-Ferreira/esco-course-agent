@@ -154,20 +154,36 @@ page order, so a position effect and those two orderings are confounded. Explora
 
 ### DRAFT, 11 Dec 2026: the review design
 
-**Draft, not in force.** It takes effect when the author fills in every TODO, closes the open item below,
+**Draft, not in force.** It takes effect when the author fills in every TODO below,
 removes this line and commits it, before the first invitation. The author settled the headline measure, the
 limits in A4 and A7, and what happens to "not sure" at Finish on 11 Dec 2026. Written before any
 study session exists: no study data had been seen. The sessions saved so far are tests by the team.
 
 **To fill in before the first invitation**
-- TODO study dates: first invitation and close (rule 1).
+- Study dates (rule 1): **14 to 20 December 2026**, both days included.
 - TODO release commit(s) the study runs on (rule 2; replaces 1608711, which has no review).
 - TODO the team's, the pilot participants', the insiders' and the invited participants' codes (rules 3a-3c below).
 - TODO the contact and the date the data is deleted (A8), in the settings `STUDY_CONTACT` and
   `STUDY_DATA_UNTIL`. Without them the start screen says "[por preencher]" / "[to fill in]".
 
-**OPEN ITEM, blocks the invitations:** ethics and data-protection approval. Not requested or not yet recorded
-here; no invitation is sent before it is. TODO who approves, the reference and the date.
+**Approval.** The supervisor approved the data note (A8) on or before 11 Dec 2026. There was no formal ethics review.
+
+#### A0. The study is about microcredentials, not course units
+
+Decided on 11 Dec 2026, before the pilot of this design and before any study session.
+
+- **In this plan,** sections 1 to 3 included, "course", "course unit" and "UC" now mean the teacher's
+  **microcredential**, and "page" means **the text the teacher pasted** from its proposal. `course_name` holds the
+  microcredential's name. Page length (2.6) is the length of that text.
+- **What the teacher pastes.** The proposals have Portuguese and English. The teacher pastes only the English
+  learning outcomes, then the English contents, and the app refuses a whole proposal and text with Portuguese in
+  it, saying what to paste instead. A proposal with no English contents goes on with its outcomes alone. One with no
+  English outcomes needs a translation, made by the teacher.
+- **Limitation: the order of the suggestions and the cap of 12 were tested on course units, not on
+  microcredentials** (`docs/ranking_cap_rule.md`). Whether they hold for these texts is not known. The
+  comparison of ranks 13-20 with 9-12 (A4) is the only check the study gives, and it is descriptive.
+- **Limitation:** what is judged is the outcomes and contents alone, usually about 150 words. A skill that only
+  another part of the proposal shows can be answered "Yes, but the text doesn't show it".
 
 #### A1. Why the design changes
 
@@ -180,7 +196,7 @@ reviewed skill before the conversation starts.
 
 | Phase | The teacher | Measures |
 |---|---|---|
-| 1. Course and expected skills | names the course unit, writes the skills they expect, pastes the page | context: expected skills, ESCO familiarity, page length |
+| 1. Microcredential and expected skills | names the microcredential, writes the skills they expect, pastes the English learning outcomes and contents | context: expected skills, ESCO familiarity, text length |
 | 2. Review | answers one question per card, up to 17 cards, with no chat | **the primary measure**; answers by rank and position; answer times; the list after the review |
 | 3. Conversation | asks, adds or removes skills, asks for occupations or text | what the conversation changes; text changes; grounding of replies |
 | 4. Finish | confirms the list, answers the questionnaire | the final list; SUS and statements; open answers |
@@ -188,24 +204,24 @@ reviewed skill before the conversation starts.
 The review can't be skipped when there are suggestions. It survives a page reload and a language switch.
 
 **What this design can't show:** how teachers would use the tool on their own. It is a guided review. Its
-second answer also draws attention to the page's text, so text changes are not reported as spontaneous.
+second answer also draws attention to the text, so text changes are not reported as spontaneous.
 
 #### A3. The review question
 
 Shown with the skill's name, its ESCO definition and every cited sentence, in the session's language.
 
-- PT: "A unidade curricular ensina esta competência, tal como a ESCO a define?"
-- EN: "Does the course unit teach this skill, as ESCO defines it?"
+- PT: "A microcredencial ensina esta competência, tal como a ESCO a define?"
+- EN: "Does the microcredential teach this skill, as ESCO defines it?"
 
 | Code | PT | EN | On the list |
 |---|---|---|---|
-| `yes_shown` | Sim, e a página mostra-o | Yes, and the page shows it | yes |
-| `yes_not_shown` | Sim, mas a página não o mostra | Yes, but the page doesn't show it | yes, marked as not in the text |
+| `yes_shown` | Sim, e o texto mostra-o | Yes, and the text shows it | yes |
+| `yes_not_shown` | Sim, mas o texto não o mostra | Yes, but the text doesn't show it | yes, marked as not in the text |
 | `partly` | Só em parte: ensina algo próximo | Only partly: it teaches something close | no |
 | `no` | Não | No | no |
 | `not_sure` (a smaller option) | Não sei | Not sure | no (left undecided) |
 
-- After `no`, an optional tick: "A página diz que sim, mas está errada ou desatualizada" / "The page says
+- After `no`, an optional tick: "O texto diz que sim, mas está errado ou desatualizado" / "The text says
   so, but it is wrong or out of date".
 - Each card shows whether the skill goes on the list. That follows from the answer; the teacher can change
   it, and the change is saved as an override. The list is therefore influenced by a default, so it is
@@ -222,7 +238,7 @@ Shown with the skill's name, its ESCO definition and every cited sentence, in th
 - **If v3 fails:** a group whose call fails counts as kept, as in the test. If the whole step fails, the
   order is the ranks alone. Both are logged and reported.
 - **Cards, up to 17:** the first 12, plus **4 drawn at random from ranks 13-20** and **1 from rank 21 on**;
-  fewer if a band holds fewer. They are mixed and shown in the page's order, unmarked, so rank and position are
+  fewer if a band holds fewer. They are mixed and shown in the text's order, unmarked, so rank and position are
   not confounded and the teacher doesn't know which were drawn.
 - **Draw:** one `random.Random(seed)`, with a new seed per first turn, saved in the session file: first 4 from
   ranks 13-20, then 1 from rank 21 on, each with `sample(the band in rank order, how many)`. Every suggestion is
@@ -258,12 +274,12 @@ Pooled over sessions, 95% bootstrap over participants (section 3), and the media
 - The final list: its length, and the skills added and removed after the review.
 - Acceptance as defined in 2.1, on the reviewed skills' final status. It is no longer comparable with a
   session of the first design, because the list now follows from the answers.
-- `no` answers with the page-error tick: errors of the page, not of the system. Counted separately and
+- `no` answers with the tick "the text is wrong or out of date": errors of the text, not of the system. Counted separately and
   kept in the denominators.
 - Position (2.3): `yes_shown` by third of the position among the cards, and by rank (1-4, 5-8, 9-12, 13-20, 21 on).
 - Answer time per card, by answer and by position; answers changed.
 
-- **Time per phase:** the minutes the page was in view on the start screen, while pasting the page and waiting,
+- **Time per phase:** the minutes the page was in view on the start screen, while pasting the text and waiting,
   in the review, in the conversation and in the questionnaire. Medians, over the sessions with a completed review
   (the questionnaire: those that answered it). A hidden or closed page doesn't count; leaving it open does.
 - **Skipping the conversation:** how many teachers finished without writing a message, and how many of those
@@ -289,8 +305,10 @@ conversation at all.
 ESCO skills, so this count confirms neither N nor the suggestions.
 
 **Questionnaire (2.7):** the evidence statement now says the sentence "helped me answer"; the evidence and
-conversation statements get "I didn't use it", counted as not applicable. The comparison statement says what POF
-is. The three comments are marked optional, as they always were. SUS is unchanged.
+conversation statements get "I didn't use it", counted as not applicable. The comparison with POF's
+skill picker is kept, reworded: POF is "the University's platform for microcredential proposals". The three comments are marked optional, as they always were. SUS is unchanged.
+- **The comparison with POF (`vs_pof`)** is analysed only among the teachers who didn't answer "not applicable". How
+  many did is reported. It is descriptive only: few answers are expected.
 
 **Exploratory,** reported as such
 - Agreement between teachers' answers and labels of the same skills made blind to them, after the study,
@@ -307,9 +325,9 @@ is. The three comments are marked optional, as they always were. SUS is unchange
   **included and flagged**; every primary and secondary measure is also given without them.
 - **Rule 4 is split:**
   - *The first turn failed* and no later attempt worked: a degraded session, reported, in no measure.
-  - *Nothing was suggested:* the review is skipped. Reported with the page's length, in no share; it
+  - *Nothing was suggested:* the review is skipped. Reported with the text's length, in no share; it
     counts as a session in which the system had nothing to offer.
-  - *No page was given:* reported.
+  - *No text was given:* reported.
 - **Rule 5, how far the session went:**
   - A completed review counts for the review's measures **even without Finish.**
   - An incomplete review is reported (how many cards answered, of how many) and left out of the measures.
@@ -332,18 +350,19 @@ card's time again; reloaded sessions are listed.
 #### A8. Participants' data
 
 What the start screen and the invitation tell teachers (wording in `docs/study_texts.md`):
-- **Who processes it.** The course unit's name and text and the conversation are sent to DeepSeek, a third party outside the
+- **Who processes it.** The microcredential's name and text and the conversation are sent to DeepSeek, a third party outside the
   European Union, which runs the language model. The expected skills, the review's answers and the questionnaire
   are not sent as such; the assistant is told which skills are on the list, and which are not, as that is
   needed for the conversation.
-- **What the study stores,** one file per session: the course unit's name and text, the expected skills, the
-  review's answers and times, the conversation, the list and its changes, what was opened on the page, the
+- **What the study stores,** one file per session: the microcredential's name and text, the expected skills, the
+  review's answers and times, the conversation, the list and its changes, what was opened on the screen, the
   questionnaire, the teacher's role in POF and whether they had used ESCO, and a code derived from the email. Not the email itself.
 - **For how long:** until TODO date. Then the session files are deleted; this plan's results stay.
 - **Contact:** TODO.
 
-To settle with the approval: what DeepSeek keeps and for how long under its own terms, whether a consent box is
-needed, and how a participant asks for their data to be deleted. The study runs with tracing off.
+The supervisor approved this note; there was no formal ethics review. Still to write down: what DeepSeek keeps and for
+how long under its own terms, and how a participant asks for their data to be deleted. A whole proposal pasted by
+mistake is not stored: only its first 300 characters. The study runs with tracing off.
 
 #### A9. Pilot
 
@@ -387,4 +406,15 @@ about the review or its time. It doesn't count in the study. The dry run was the
 | 11 Dec | "Keep all" names the numbers, so it leaves out skills answered "Not sure" | dry run |
 | 11 Dec | "Before you finish" shows definitions and undecided text changes; "Next" is always in view; the start screen gives the total time; "course unit" throughout | dry run |
 
-None of these changes the review question, the cap, the order of the suggestions or the measures.
+None of the changes above touches the review question, the cap, the order of the suggestions or the measures.
+
+**Changes before the pilot of this design, for the study's population.** Decided by the author on 11 Dec 2026.
+
+| Date | Change | Why |
+|---|---|---|
+| 11 Dec | The start asks for the English learning outcomes, then the English contents, and says where they are in the proposal. The text is checked line by line for Portuguese. A whole proposal or mixed text gets a message saying what to paste. "Não tenho" / "none" for missing English contents | the study's population is microcredentials, whose proposals mix Portuguese and English; the teacher only pastes the English outcomes and contents |
+| 11 Dec | "Microcredential" instead of "course unit" in every text, **the review question included: only its noun changes** | the study's population is microcredentials |
+| 11 Dec | "The text" instead of "the page" in the answers to the review question and their labels; "the proposal" where the teacher applies a text change | a microcredential has a proposal, not a page; the teacher only pastes the English outcomes and contents |
+| 11 Dec | The comparison with POF is reworded for microcredentials, with "not applicable", and analysed only among those who didn't choose it | the study's population is microcredentials; few of these teachers are expected to have used POF's picker |
+
+The answers' codes, the cap, the order of the suggestions and the measures stay the same.
