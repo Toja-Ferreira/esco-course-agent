@@ -80,7 +80,6 @@ def open_page(browser, url, lang="pt", n=20, **kw):
     pg = browser.new_page(**{"viewport": {"width": 1366, "height": 768}, **kw})
     pg.set_default_timeout(8000)
     pg.goto(url)
-    pg.wait_for_selector("#phases", state="visible")         # the page knows the design once /api/me answers
     pg.locator(f'#langs button[data-lang="{lang}"]').click()
     assert phase(pg) == 1
     pg.fill("#email", "t@ua.pt")
@@ -97,7 +96,9 @@ def open_page(browser, url, lang="pt", n=20, **kw):
 
 def phase(pg) -> int:
     """The current step, from the indicator, which must be in view."""
-    assert pg.is_visible("#phases") and pg.text_content("#phases p").strip()
+    # failed once on 11 Dec, cause not found (not reproduced since): say what the page knew
+    state = "() => JSON.stringify({ me, stage, session, body: document.body.className, hint: document.querySelector('#phases p').textContent })"
+    assert pg.is_visible("#phases") and pg.text_content("#phases p").strip(), pg.evaluate(state)
     return [x == "step" for x in pg.eval_on_selector_all("#phases li", "e => e.map(x => x.getAttribute('aria-current'))")].index(True) + 1
 
 
