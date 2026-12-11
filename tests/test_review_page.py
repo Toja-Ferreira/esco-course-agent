@@ -98,7 +98,7 @@ def open_page(browser, url, lang="pt", n=20, **kw):
 
 def phase(pg) -> int:
     """The current step, from the indicator, which must be in view."""
-    # failed once on 11 Dec, cause not found (not reproduced since): say what the page knew
+    # failed twice on 11 Dec: Chromium cut /api/me (ERR_NETWORK_CHANGED), which the page now asks again
     state = "() => JSON.stringify({ me, stage, session, body: document.body.className, hint: document.querySelector('#phases p').textContent })"
     assert pg.is_visible("#phases") and pg.text_content("#phases p").strip(), pg.evaluate(state)
     return [x == "step" for x in pg.eval_on_selector_all("#phases li", "e => e.map(x => x.getAttribute('aria-current'))")].index(True) + 1
@@ -177,11 +177,18 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     assert sent["content"] == "A UC já ensina «tema 2», mas a página não o mostra. Sugere texto."
     assert sent["from_button"] == "show_text"
 
-    # finishing asks about nothing that was answered in the review, or left under "More suggestions"
+    # finishing offers the 12 "not sure" skills, to add or not, and nothing else from the review
     pg.click("#finish")
-    assert pg.locator("#dialog .item").count() == 0 and pg.locator("#all-keep").count() == 0
+    assert pg.locator("#dialog .item").count() == pg.locator("#dialog [data-unsure]").count() == 12
+    assert "respondeu «Não sei» a estas 12 competências" in pg.text_content("#dialog")
+    assert pg.locator("#all-keep").count() == 0 and pg.locator("#dialog :checked").count() == 0
+    pg.locator("#dialog [data-unsure]").first.check()
     pg.click("#d-go")
     pg.wait_for_selector("#s3.on")
+    end = record(sessions)
+    assert [x["added"] for x in end["review"]["not_sure_at_finish"].values()] == [True] + [False] * 11
+    assert len(end["agent"]["skills"]) == 3
+    assert [x["answer"] for x in end["review"]["answers"].values()].count("not_sure") == 12
     assert phase(pg) == 4
     pg.close()
 
@@ -314,8 +321,60 @@ def test_the_review_texts_follow_the_house_rules(browser, app):
     assert not [x for x in pt if re.search(NOT_PORTUGUESE, x, re.I)]
     # docs/study_texts.md quotes the page (the help dialog's long steps aside)
     doc = (PAGE_DOCS / "study_texts.md").read_text(encoding="utf-8")
+    notes = pg.evaluate("""() => [T.pt.reviewPrivacy('[DATA]', '[CONTACTO]'), T.en.reviewPrivacy('[DATE]', '[CONTACT]')]
+        .map(x => x.replace(/<[^>]+>/g, '')).concat([T.pt.notSureLead(3), T.en.notSureLead(3), T.pt.addToList, T.en.addToList])""")
+    assert not [x for x in notes if x not in doc]
     assert not [x for x in pt + en if "<b>" not in x and x not in doc]
     assert not re.search(NOT_PORTUGUESE, doc, re.I)
+    pg.close()
+
+
+def test_a_cut_first_request_is_asked_again(browser, app):
+    url, _, _ = app()
+    pg = browser.new_page()
+    cut = []
+    pg.route("**/api/me", lambda r: (cut.append(1), r.abort("internetdisconnected")) if len(cut) < 2 else r.continue_())
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    assert len(cut) == 2 and phase(pg) == 1 and "DeepSeek" in pg.text_content("#t-privacy")
+    pg.close()
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+@pytest.mark.parametrize("width, height, embed", [(1366, 700, True), (1366, 768, False), (1920, 1080, True)])
+def test_the_start_screen_shows_the_data_note_and_continue_without_scrolling(browser, app, monkeypatch, width, height, embed, lang):
+    monkeypatch.setenv("STUDY_CONTACT", "a.long.contact.address@example.org")
+    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
+    url, _, _ = app()
+    pg = browser.new_page(viewport={"width": width, "height": height})
+    pg.goto(url + ("?embed=1" if embed else ""))
+    pg.wait_for_selector("#s1.on")
+    pg.evaluate(f"lang = '{lang}'; applyLang()")
+    if embed:                                              # inside POF the login gives the email
+        pg.evaluate("document.getElementById('email-block').style.display = 'none'")
+    for x in ("t-privacy", "start"):
+        assert pg.evaluate(f"document.getElementById('{x}').getBoundingClientRect().bottom") <= height, x
+    pg.close()
+
+
+@pytest.mark.parametrize("lang, until, says", [("pt", "31 de dezembro de 2027", "processados pela DeepSeek, uma empresa externa, fora da União Europeia"),
+                                               ("en", "31 December 2027", "processed by DeepSeek, an outside company, outside the European Union")])
+def test_the_start_screen_says_who_processes_the_data_until_when_and_whom_to_ask(browser, app, monkeypatch, lang, until, says):
+    monkeypatch.setenv("STUDY_CONTACT", "<b>study@example.org</b>")
+    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
+    url, _, _ = app()
+    pg = browser.new_page(viewport={"width": 1366, "height": 768})
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    pg.evaluate(f"lang = '{lang}'; applyLang()")
+    note = pg.text_content("#t-privacy")
+    assert says in note and until in note and "<b>study@example.org</b>" in note       # shown as text, not as HTML
+    monkeypatch.delenv("STUDY_CONTACT")
+    monkeypatch.setenv("STUDY_DATA_UNTIL", "soon")
+    pg.reload()
+    pg.wait_for_selector("#s1.on")
+    pg.evaluate(f"lang = '{lang}'; applyLang()")
+    assert pg.text_content("#t-privacy").count("[por preencher]" if lang == "pt" else "[to fill in]") == 2
     pg.close()
 
 

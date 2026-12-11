@@ -482,6 +482,15 @@ def _found_by(origin: str) -> str:
     return "a search on one of the course's topics" if origin.startswith("search '") else origin
 
 
+def list_status(skill: dict) -> str:
+    """Where a skill is, for the assistant (review design). "pending" alone was told to the teacher as "on the
+    list" in 6 of 20 replays of one turn of 11 Dec."""
+    return ("on the list" if skill["status"] == "accepted"
+            else "NOT on the list: removed, or answered partly or no in the review" if skill["status"] == "rejected"
+            else "NOT on the list: under More suggestions" if skill.get("more")
+            else "NOT on the list: suggested, not decided")
+
+
 def render_state(known: list[dict], occupations: list[dict] | None = None,
                  text_changes: list[dict] | None = None, language: str | None = None) -> str:
     """The skills (and latest occupations) as the LLM sees them each turn, with ESCO
@@ -492,9 +501,15 @@ def render_state(known: list[dict], occupations: list[dict] | None = None,
         return "No skills yet."
     groups = {"accepted": "ON THE LIST", "pending": "SUGGESTED, UNDECIDED",
               "rejected": "REJECTED BY THE TEACHER"}
+    group = lambda s: s["status"]  # noqa: E731
+    if review.enabled():
+        groups = {"accepted": "ON THE LIST", "pending": "NOT ON THE LIST: SUGGESTED, NOT DECIDED",
+                  "more": 'NOT ON THE LIST: UNDER "MORE SUGGESTIONS" (the teacher did not have to review them)',
+                  "rejected": "NOT ON THE LIST: REMOVED, OR ANSWERED PARTLY OR NO IN THE REVIEW"}
+        group = lambda s: "more" if s["status"] == "pending" and s.get("more") else s["status"]  # noqa: E731
     lines = []
     for status, title in groups.items():
-        items = [(n, s) for n, s in enumerate(known, 1) if s["status"] == status]
+        items = [(n, s) for n, s in enumerate(known, 1) if group(s) == status]
         lines.append(f"{title}: {'none' if not items else ''}")
         for n, s in items:
             line = f"  {n}. {nm(s)} [{s['type']}]"
@@ -800,7 +815,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         hits = await esco.link(topic, FIND_K)
         number = _number(w)
         already = [{"number": number[h["id"]], "label": nm(w, h),
-                    "status": known[number[h["id"]] - 1]["status"]}
+                    "status": (list_status if review.enabled() else lambda s: s["status"])(known[number[h["id"]] - 1])}
                    for h in hits if h["id"] in number]
         new = [h for h in hits if h["id"] not in number and h["id"] not in offered]
         result = await suggest_skills(new, judge_llm, w["sections"], course_name=w["course_name"]) if new else {
@@ -809,6 +824,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         for s in result["suggested"]:
             known.append(_entry(s, f"search '{topic}'", True))
             supported.append({"number": len(known), "label": nm(w, s),
+                              **({"status": list_status(known[-1])} if review.enabled() else {}),
                               "definition": _shorten(df(w, s, s.get("description", "")), 160),
                               "evidence": [{"section": e["section"], "text": e["text"]}
                                            for e in s["evidence"][:2]]})

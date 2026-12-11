@@ -378,3 +378,71 @@ def test_without_the_review_design_the_conversation_item_needs_a_rating():
     with pytest.raises(ValueError, match="conversation"):
         check_answers(raw)
     assert check_answers(raw, review=True)["statements"]["conversation"] == "na"
+
+
+# --- "not sure" at Finish --------------------------------------------------------------------------
+
+def test_not_sure_at_finish_is_saved_apart_from_the_answers(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid, _ = begin(c)
+    for n in range(1, 16):
+        answer(c, sid, n, "not_sure" if n <= 3 else "no")
+    c.post("/api/review/done", json={"session": sid})
+    c.post("/api/skill", json={"session": sid, "number": 2, "action": "accept", "source": "finish"})
+    assert c.post("/api/finish", json={"session": sid, "not_sure": [1, 2, 4, 99]}).status_code == 200   # 4 was a "no"
+    rev, shown = saved(sessions, sid)["review"], saved(sessions, sid)["agent"]["events"][0]["skills"]
+    assert {i: x["added"] for i, x in rev["not_sure_at_finish"].items()} == {shown[0]: False, shown[1]: True}
+    assert [rev["answers"][i]["answer"] for i in shown[:3]] == ["not_sure"] * 3 and rev["list"] == []
+    c.post("/api/finish", json={"session": sid})                     # a reload of the questions: kept
+    assert len(saved(sessions, sid)["review"]["not_sure_at_finish"]) == 2
+
+
+# --- what the assistant is told about each skill ------------------------------------------------------
+
+def test_the_assistant_is_told_which_skills_are_not_on_the_list(tmp_path, on):
+    """The English laptop session of 11 Dec: asked about lab reports, the search found a skill that was only under
+    "More suggestions", with the status "pending", and the reply said it was "already on the list"."""
+    class Sees(Agent):
+        async def ainvoke(self, messages):
+            self.seen = messages
+            return await super().ainvoke(messages)
+    agent = Sees(call("find_skills", topic="topics", shown_as="topics"), AIMessage("Yes."))
+    sessions = Sessions(graph=build_assistant(Esco(many, FAKE_ESCO.search_occupations, FAKE_ESCO.get_occupation_skills),
+                                              agent, BigJudge(), InMemorySaver()), model="fake", results_dir=str(tmp_path))
+    c = TestClient(create_app(sessions))
+    sid, _ = begin(c)
+    for n in range(1, 16):
+        answer(c, sid, n, {1: "yes_shown", 2: "not_sure"}.get(n, "no"))
+    c.post("/api/review/done", json={"session": sid})
+    c.post("/api/message", json={"session": sid, "text": "Is there a skill about topics?"})
+    found = json.loads(next(m["content"] for m in saved(sessions, sid)["agent"]["transcript"] if m["role"] == "tool"))
+    status = {x["number"]: x["status"] for x in found["already_known"]}
+    assert status[1] == "on the list" and status[2] == "NOT on the list: suggested, not decided"
+    assert status[3].startswith("NOT on the list: removed") and status[16] == "NOT on the list: under More suggestions"
+    assert "pending" not in status.values() and len(status) == N
+    state = "\n".join(str(m.content) for m in agent.seen)
+    more = state[state.index('NOT ON THE LIST: UNDER "MORE SUGGESTIONS"'):state.index("NOT ON THE LIST: REMOVED")]
+    assert [f"  {n}. " in more for n in (1, 2, 3, 16, 20)] == [False, False, False, True, True]
+
+
+def test_a_skill_the_search_adds_says_it_is_not_on_the_list(tmp_path, on):
+    from esco_agent.assistant import list_status
+    assert list_status({"status": "pending"}) == "NOT on the list: suggested, not decided"
+    assert list_status({"status": "accepted", "more": True}) == "on the list"      # kept from "More suggestions"
+
+
+def test_without_the_review_design_the_assistant_sees_what_it_saw():
+    from esco_agent.assistant import render_state
+    text = render_state([{"id": "a", "label": "a", "type": "skill", "status": "pending", "description": "", "evidence": [],
+                          "in_text": False, "origin": "x", "more": True}])
+    assert "SUGGESTED, UNDECIDED" in text and "NOT ON THE LIST" not in text
+
+
+def test_the_start_screen_gets_the_contact_and_the_date_only_in_the_review_design(tmp_path, on, monkeypatch):
+    monkeypatch.setenv("STUDY_CONTACT", "study@example.org")
+    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
+    c, _ = client(tmp_path)
+    me = c.get("/api/me").json()
+    assert (me["contact"], me["data_until"]) == ("study@example.org", "2027-12-31")
+    monkeypatch.delenv("REVIEW_DESIGN")
+    assert "contact" not in c.get("/api/me").json()

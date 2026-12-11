@@ -1,9 +1,9 @@
 # Study texts: invitation, instructions and review screen (PT and EN)
 
 **Draft, 11 Dec 2026, for the review design** (`REVIEW_DESIGN=1`, amendment in
-`docs/study_analysis_plan.md`). Nothing here has been sent. To fill in before sending: the link, the closing
-date, the contact, the sender's signature, and whatever the ethics or data-protection rules require (the invitation
-says only what the start screen says; see the last section).
+`docs/study_analysis_plan.md`). Nothing here has been sent. **Open item: no invitation goes out before the ethics and
+data-protection approval** (section 5). To fill in before sending: the link, the closing date, the date the data is
+deleted, the contact and the sender's signature.
 
 ## 1. How long a session takes (an estimate)
 
@@ -48,8 +48,10 @@ aprendizagem e os conteúdos). Não precisa de conhecer a ESCO.
 **Não há respostas certas ou erradas.** É o assistente que está a ser avaliado, não a unidade curricular nem quem a
 ensina. Se uma sugestão estiver errada, é isso mesmo que preciso de saber.
 
-A conversa e a forma como usa a ferramenta são registadas, para o estudo. O seu email não é guardado: apenas um
-código derivado dele, para ligar as suas sessões.
+**Os seus dados.** O texto da unidade curricular e a conversa são processados pela DeepSeek, uma empresa externa, fora
+da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas
+e a forma como usa a ferramenta, até [DATA DE ELIMINAÇÃO]. O seu email não é guardado: apenas um código derivado dele,
+para ligar as suas sessões. Contacto para questões sobre os dados: [CONTACTO].
 
 **Para participar:** [LIGAÇÃO], até [DATA]. Entre com as credenciais da Universidade de Aveiro.
 
@@ -81,8 +83,10 @@ contents). You don't need to know ESCO.
 **There are no right or wrong answers.** The assistant is being evaluated, not the course unit or the person who
 teaches it. If a suggestion is wrong, that is exactly what I need to know.
 
-Your conversation and how you use the tool are recorded, for the study. Your email is not stored: only a code derived
-from it, to link your sessions.
+**Your data.** The course unit's text and the conversation are processed by DeepSeek, an outside company, outside the
+European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use
+the tool, until [DELETION DATE]. Your email is not stored: only a code derived from it, to link your sessions. Contact
+for questions about your data: [CONTACT].
 
 **To take part:** [LINK], until [DATE]. Sign in with your University of Aveiro credentials.
 
@@ -103,6 +107,11 @@ help?".
 | 2 | **Rever as sugestões.** Responda a uma pergunta sobre cada competência. A conversa abre quando acabar. | **Review the suggestions.** Answer one question about each skill. The conversation opens when you are done. |
 | 3 | **Conversar com o assistente.** Pergunte o que precisar e ajuste a lista. Quando acabar, carregue em Terminar. | **Talk to the assistant.** Ask what you need and adjust the list. When you are done, press Finish. |
 | 4 | **Terminar.** Responda às perguntas finais. | **Finish.** Answer the closing questions. |
+
+**The data note on the start screen.** The date and the contact come from `STUDY_DATA_UNTIL` and `STUDY_CONTACT`.
+
+- PT: Os seus dados. O texto da unidade curricular e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até [DATA]. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: [CONTACTO].
+- EN: Your data. The course unit's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until [DATE]. Your email is not stored: only a code derived from it, to link your sessions. Contact: [CONTACT].
 
 ## 4. The review screen
 
@@ -130,11 +139,17 @@ After the review, beside the conversation:
 | On a skill answered "Yes, but the page doesn't show it" | Sugerir texto para a página | Suggest text for the page |
 | What that button sends | A UC já ensina «X», mas a página não o mostra. Sugere texto. | The course unit already teaches “X”, but the page doesn't show it. Suggest text. |
 
-## 5. For the author to decide before sending
+At Finish, if some skills were answered "Não sei" / "Not sure" and are still undecided, the dialog offers them once:
 
-- **External model.** The course unit's text and the conversation are sent to DeepSeek, an outside provider.
-  Neither the start screen nor this invitation says so.
-- **Approval and data.** How long the data is kept, who can read it, whether an ethics approval or a consent box is
-  needed, and how someone asks for their data to be deleted.
+| Where | PT | EN |
+|---|---|---|
+| Above them | Na revisão, respondeu «Não sei» a estas 3 competências. Se quiser, pode acrescentá-las à lista. | In the review, you answered “Not sure” to these 3 skills. You can add them to the list if you like. |
+| Box beside each | Acrescentar à lista | Add to the list |
+
+## 5. Open before sending
+
+- **OPEN ITEM: ethics and data-protection approval,** before any invitation. With it: whether a consent box is needed,
+  how someone asks for their data to be deleted, and what DeepSeek keeps under its own terms.
+- **The deletion date and the contact,** here and in the settings.
 - **"Can stop whenever you like".** True of the tool, but what was done until then stays saved, and incomplete
   reviews are counted as such. Say so if the approval requires it.

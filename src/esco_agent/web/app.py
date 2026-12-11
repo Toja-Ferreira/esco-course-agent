@@ -1134,12 +1134,18 @@ class Sessions:
 
     # --- 3. finish ---
 
-    async def finish(self, sid: str) -> dict:
+    async def finish(self, sid: str, not_sure: list[int] | None = None) -> dict:
+        """not_sure: the numbers of the skills answered "not sure" that the Finish dialog offered to add (the
+        review design). What the teacher did with them is saved apart from the review's answers."""
         s = self.get(sid)
         async with s["lock"]:
             if s["stage"] == "review":
                 raise Problem("Please complete the review first. / Complete primeiro a revisão.")
             state = await self._state(s)
+            if s.get("review") and s["stage"] == "chat":
+                s["review"]["not_sure_at_finish"] = {
+                    k["id"]: {"added": k["status"] == "accepted", "t": _now()}
+                    for n, k in enumerate(state["known"], 1) if n in (not_sure or []) and k.get("answer") == "not_sure"}
             s["stage"] = "finished"
             s["finished"] = s.get("finished") or _now()
             self.save(s, state)
@@ -1209,6 +1215,10 @@ class SkillIn(BaseModel):
 
 class SessionIn(BaseModel):
     session: str
+
+
+class FinishIn(SessionIn):
+    not_sure: list[int] | None = None
 
 
 class ReviewIn(BaseModel):
@@ -1306,7 +1316,9 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
 
     @app.get("/api/me")
     async def me(request: Request):
-        design = {"design": "review"} if review.enabled() else {}
+        # the study's contact and the date its data is deleted, for the start screen's note
+        design = {"design": "review", "contact": os.environ.get("STUDY_CONTACT", "").strip(),
+                  "data_until": os.environ.get("STUDY_DATA_UNTIL", "").strip()} if review.enabled() else {}
         if pof:
             out = {**design, "login_required": True, "mode": "pof", "logged_in": False, "allowed": False,
                    "first_name": "", "error": None,
@@ -1441,9 +1453,9 @@ def create_app(sessions: Sessions | None = None, oauth_config=None, pof_config=N
         return await run(sessions.resume(body.session))
 
     @app.post("/api/finish", dependencies=[Depends(login)])
-    async def finish(body: SessionIn, user: dict | None = Depends(require_user)):
+    async def finish(body: FinishIn, user: dict | None = Depends(require_user)):
         check(body.session, user)
-        return await run(sessions.finish(body.session))
+        return await run(sessions.finish(body.session, body.not_sure))
 
     @app.post("/api/answers", dependencies=[Depends(login)])
     async def answers(body: AnswersIn, user: dict | None = Depends(require_user)):
