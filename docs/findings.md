@@ -1444,7 +1444,10 @@ US$ 0.035. The teacher said the suggestions leaned towards a neighbouring field 
 stopped at the ratings, which the agents' browser tool did not list. What was fixed is in the amendment, A9.
 
 **Left for after the study,** because they touch the suggestions, the ranking or POF, or are new functions:
-- **Near-duplicates in the review:** skills such as two on search engine optimisation, one after the other.
+- **Near-duplicates in the review:** skills such as two on search engine optimisation, one after the other. Seen again in
+  the 11 Dec test session on the VM: three near-duplicate visualisation skills in a row.
+- **Occupations that don't fit the course:** the same test session listed some that are far from it (a battery
+  simulation engineer, a call centre analyst).
 - **Loading the course unit's page from POF,** instead of pasting it.
 - **More links:** to ESCO, to the study and to the course unit's page.
 - **The missed core topic in the pilot's course unit:** whether ESCO has no skill for it, the search doesn't find it,

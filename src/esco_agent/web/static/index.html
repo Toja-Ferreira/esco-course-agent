@@ -382,6 +382,11 @@
   .cardnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 10px 0;
              position: sticky; bottom: 0; background: var(--bg); }
   #t-s1-need p { margin: 8px 0; }
+  .how-steps #t-s1-need { margin-top: 8px; }
+  .privacy details { display: inline; }
+  .privacy details summary { display: inline; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .privacy details[open] { display: block; }
+  .privacy details[open] summary { display: block; margin-bottom: 6px; }
   /* "Continue" stays in view on a low laptop window inside POF, whatever the fonts */
   @media (max-height: 720px) { body.phased .card.start #expected-list .row input { padding-top: 6px; padding-bottom: 6px; } }
   body.embed .cardwrap { padding: 10px 24px 14px; }
@@ -417,6 +422,10 @@
                  border: 1px solid var(--field-line); border-radius: 6px; cursor: pointer; }
   .likert span { transition: background .1s, border-color .1s, transform .06s; }
   .likert span:hover { border-color: var(--lime); background: var(--lime-soft); }
+  /* the review design: pointing at a rating must never look like choosing it (a test session, 11 Dec): only the border
+     changes, and only with a real pointer (a touch screen keeps :hover after a tap) */
+  body.phased .likert span:hover { background: transparent; }
+  @media (hover: none) { body.phased .likert span:hover { border-color: var(--field-line); } }
   .likert span:active { transform: scale(.94); }
   .likert input:checked + span { background: var(--inverse); color: var(--on-inverse); border-color: var(--text); }
   .likert .na span { min-width: auto; padding: 5px 10px; font-size: 13px; }
@@ -748,6 +757,8 @@ const T = {
     undecidedChanges: n => n === 1 ? "Há uma alteração de texto por decidir. Se terminar agora, não é aplicada. Para a aceitar ou rejeitar, carregue em Voltar."
       : `Há ${n} alterações de texto por decidir. Se terminar agora, não são aplicadas. Para as aceitar ou rejeitar, carregue em Voltar.`,
     toFillIn: "[por preencher]",
+    reviewPrivacyShort: "<strong>Os seus dados.</strong> Guardamos a conversa e as respostas com um código, não com o seu email.",
+    details: "Detalhes",
     reviewPrivacy: (until, contact) => `<strong>Os seus dados.</strong> O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até ${until}. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: ${contact}.`,
     notSureLead: n => n === 1 ? "Na revisão, respondeu «Não sei» a esta competência. Se quiser, pode acrescentá-la à lista."
       : `Na revisão, respondeu «Não sei» a estas ${n} competências. Se quiser, pode acrescentá-las à lista.`,
@@ -877,6 +888,8 @@ const T = {
     undecidedChanges: n => n === 1 ? "One text change is still undecided. If you finish now, it is not applied. To accept or reject it, press Back."
       : `${n} text changes are still undecided. If you finish now, they are not applied. To accept or reject them, press Back.`,
     toFillIn: "[to fill in]",
+    reviewPrivacyShort: "<strong>Your data.</strong> We keep the conversation and answers under a code, not your email.",
+    details: "Details",
     reviewPrivacy: (until, contact) => `<strong>Your data.</strong> The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until ${until}. Your email is not stored: only a code derived from it, to link your sessions. Contact: ${contact}.`,
     notSureLead: n => n === 1 ? "In the review, you answered “Not sure” to this skill. You can add it to the list if you like."
       : `In the review, you answered “Not sure” to these ${n} skills. You can add them to the list if you like.`,
@@ -1013,10 +1026,14 @@ function applyLang() {
   $("expected-add").textContent = s.expectedAdd;
   document.querySelectorAll("#expected-list input").forEach(i => i.placeholder = s.expectedPh);
   document.querySelectorAll("#expected-list .row button").forEach(b => b.title = b.ariaLabel = s.expectedRemove);
-  // the review design's longer note goes beside the form, so "Continue" stays in view
-  if (phased()) document.querySelector("#s1 .intro").append($("t-privacy"));
-  if (phased()) $("t-privacy").innerHTML = s.reviewPrivacy(studyDate(), esc(me.contact || s.toFillIn));
-  else $("t-privacy").textContent = s.privacy;
+  // the review design: time and language inside "How it works" (open); the data note in one line beside "Continue",
+  // the rest under "Details" (kept open across a language switch)
+  if (phased()) {
+    $("t-s1-steps").before($("t-s1-need"));
+    const open = $("t-privacy").querySelector("details")?.open;
+    $("t-privacy").innerHTML = `${s.reviewPrivacyShort} <details ${open ? "open" : ""}><summary>${s.details}</summary>${
+      s.reviewPrivacy(studyDate(), esc(me.contact || s.toFillIn)).replace(/^<strong>[^<]*<\/strong>\s*/, "")}</details>`;
+  } else $("t-privacy").textContent = s.privacy;
   $("start").textContent = s.start; escoCredit(s.escoCredit);
   $("send").setAttribute("aria-label", s.send); $("send").title = s.send;
   $("finish").textContent = s.finish; $("help").textContent = s.help; $("box").placeholder = s.placeholder;
@@ -2035,8 +2052,8 @@ async function submitAnswers(q) {
     if (me.logged_in) { $("email-block").style.display = "none"; $("logout").style.display = ""; }
     if (!(await tryResume())) $("s1").classList.add("on");
   }
-  // the step indicator shows the steps already; folded, the data note is in view
-  if (phased()) $("t-how").parentElement.open = false;
+  // the review design: "How it works" open, with the time and the language in it
+  if (phased()) $("t-how").parentElement.open = true;
   if (phased()) sayMicrocredential();
   applyLang(); canStart();
 })();

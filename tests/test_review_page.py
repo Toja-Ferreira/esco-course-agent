@@ -374,7 +374,8 @@ def test_the_review_texts_follow_the_house_rules(browser, app):
     assert not [x for x in pt if re.search(NOT_PORTUGUESE, x, re.I)]
     # docs/study_texts.md quotes the page (the help dialog's long steps aside)
     doc = (PAGE_DOCS / "study_texts.md").read_text(encoding="utf-8")
-    notes = pg.evaluate("""() => [T.pt.reviewPrivacy('[DATA]', '[CONTACTO]'), T.en.reviewPrivacy('[DATE]', '[CONTACT]')]
+    notes = pg.evaluate("""() => [T.pt.reviewPrivacy('[DATA]', '[CONTACTO]'), T.en.reviewPrivacy('[DATE]', '[CONTACT]'),
+                                    T.pt.reviewPrivacyShort, T.en.reviewPrivacyShort]
         .map(x => x.replace(/<[^>]+>/g, '')).concat([T.pt.notSureLead(3), T.en.notSureLead(3), T.pt.addToList, T.en.addToList,
                 T.pt.expectedFew, T.en.expectedFew])
                 .concat(['reviewTime', 'reviewLanguage'].flatMap(k => [T.pt[k], T.en[k]]).map(x => x.replace(/<[^>]+>/g, '')))""")
@@ -657,4 +658,42 @@ def test_an_answered_question_is_no_longer_red(browser, app):
     assert red > 10
     pg.locator('[data-q="sus0"] label').first.click()
     assert pg.locator(".q.missing").count() == red - 1 and pg.locator('[data-q="sus0"].missing').count() == 0
+    pg.close()
+
+
+@pytest.mark.parametrize("lang, short, more", [("pt", "com um código, não com o seu email", "Detalhes"),
+                                               ("en", "under a code, not your email", "Details")])
+def test_the_start_screen_opens_how_it_works_and_keeps_the_data_details_one_click_away(browser, app, monkeypatch, lang, short, more):
+    monkeypatch.setenv("STUDY_DATA_UNTIL", "2027-12-31")
+    url, _, _ = app()
+    pg = browser.new_page(viewport={"width": 1366, "height": 768})
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    pg.evaluate(f"lang = '{lang}'; applyLang()")
+    assert pg.evaluate("document.querySelector('.how-steps').open")
+    assert pg.evaluate("document.querySelector('.how-steps').contains(document.getElementById('t-s1-need'))")
+    assert pg.is_visible("#t-s1-need") and ("25" in pg.text_content("#t-s1-need"))
+    assert short in pg.inner_text("#t-privacy") and "DeepSeek" not in pg.inner_text("#t-privacy")
+    pg.click(f"#t-privacy summary:text('{more}')")
+    assert "DeepSeek" in pg.inner_text("#t-privacy") and pg.inner_text("#t-privacy").count("Os seus dados" if lang == "pt" else "Your data") == 1
+    pg.evaluate("applyLang()")                             # a language switch keeps it open
+    assert pg.evaluate("document.querySelector('#t-privacy details').open")
+    pg.close()
+
+
+def test_no_closing_answer_is_chosen_without_a_click_and_pointing_does_not_look_chosen(browser, app):
+    url, sessions, _ = app(0)
+    pg = to_the_conversation(browser, url)
+    pg.click("#finish")
+    pg.click("#d-go")
+    pg.wait_for_selector("#s3.on")
+    assert pg.locator("#form input:checked").count() == 0
+    item = pg.locator('[data-q="st_vs_pof"] .likert span').nth(1)
+    before = item.evaluate("e => getComputedStyle(e).backgroundColor")
+    item.hover()
+    assert item.evaluate("e => getComputedStyle(e).backgroundColor") == before
+    assert pg.locator("#form input:checked").count() == 0
+    pg.click("#submit")                                             # nothing answered: refused, nothing saved
+    assert pg.locator(".q.missing").count() > 0
+    assert record(sessions)["answers"] is None
     pg.close()

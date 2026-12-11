@@ -117,8 +117,10 @@ help?".
 
 **The data note on the start screen.** The date and the contact come from `STUDY_DATA_UNTIL` and `STUDY_CONTACT`.
 
-- PT: Os seus dados. O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até [DATA]. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: [CONTACTO].
-- EN: Your data. The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until [DATE]. Your email is not stored: only a code derived from it, to link your sessions. Contact: [CONTACT].
+- PT, always shown: Os seus dados. Guardamos a conversa e as respostas com um código, não com o seu email.
+- PT, under "Detalhes": Os seus dados. O texto da microcredencial e a conversa são processados pela DeepSeek, uma empresa externa, fora da União Europeia. Para o estudo, guardamos esse texto e essa conversa, as competências que escreve, as suas respostas e a forma como usa a ferramenta, até [DATA]. O email não é guardado: apenas um código derivado dele, para ligar as suas sessões. Contacto: [CONTACTO].
+- EN, always shown: Your data. We keep the conversation and answers under a code, not your email.
+- EN, under "Details": Your data. The microcredential's text and the conversation are processed by DeepSeek, an outside company, outside the European Union. For the study, we store that text and conversation, the skills you write, your answers and how you use the tool, until [DATE]. Your email is not stored: only a code derived from it, to link your sessions. Contact: [CONTACT].
 
 **What the chat asks for,** one part at a time. "Where" points to the proposal's form, near its end.
 
