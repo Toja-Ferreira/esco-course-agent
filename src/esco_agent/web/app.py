@@ -252,6 +252,7 @@ RETRY_FIRST_TURN = {"pt": "Tentar novamente", "en": "Try again"}
 
 CHIPS = {
     "pt": {"keep_all": "Manter todas as sugeridas",
+           "keep_these": "Manter as números {numbers}",
            "why": "Porquê a número {n}?",
            "topic": "Procurar na ESCO: «{topic}»",
            "anything": "Procurar outro tema na ESCO: ",
@@ -262,6 +263,7 @@ CHIPS = {
            "accept_change": "Aceito a alteração {n}",
            "reword_change": "Quero reescrever a alteração {n}: "},
     "en": {"keep_all": "Keep all the suggested ones",
+           "keep_these": "Keep numbers {numbers}",
            "why": "Why number {n}?",
            "topic": "Search ESCO for \"{topic}\"",
            "anything": "Search ESCO for another topic: ",
@@ -375,7 +377,9 @@ def suggestions(state: dict, language: str, asked: set[str] | None = None,
             add("why", c["why"].format(n=n))
             break
     if len(pending) > 1:
-        add("keep_all", c["keep_all"])
+        # by number after a review: "all" also took in the skills answered "not sure" there
+        add("keep_all", c["keep_these"].format(numbers=", ".join(map(str, pending)))
+            if any("cap" in k for k in known) else c["keep_all"])
     occupations = state.get("occupations") or []
     if accepted and not occupations:
         add("jobs", c["jobs"])

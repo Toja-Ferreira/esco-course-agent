@@ -502,3 +502,13 @@ def test_portuguese_contents_are_still_asked_for_in_english(tmp_path, on):
     sid, _ = begin(c, lang="pt")
     r = c.post("/api/message", json={"session": sid, "text": "Os estudantes aprendem a programar com uma linguagem de alto nível."}).json()
     assert r["stage"] == "contents" and "inglesa" in r["new"][-1]["content"]
+
+
+def test_keep_the_suggested_ones_names_only_what_the_conversation_added():
+    from esco_agent.web.app import suggestions
+    skill = lambda i, status, **kw: {"id": i, "label": i, "status": status, "in_text": True, "origin": "x", **kw}  # noqa: E731
+    known = [skill("a", "accepted", cap={"card": True}), skill("b", "pending", cap={"card": True}),       # b: "not sure"
+             skill("c", "pending", cap={"card": False}, more=True), skill("d", "pending"), skill("e", "pending")]
+    keep = lambda known, lang: [x["text"] for x in suggestions({"known": known}, lang) if x["key"] == "keep_all"]  # noqa: E731
+    assert keep(known, "en") == ["Keep numbers 4, 5"] and keep(known, "pt") == ["Manter as números 4, 5"]
+    assert keep(known[3:], "en") == ["Keep all the suggested ones"]                # no review: as before
