@@ -80,6 +80,7 @@ def open_page(browser, url, lang="pt", n=20, **kw):
     pg = browser.new_page(**{"viewport": {"width": 1366, "height": 768}, **kw})
     pg.set_default_timeout(8000)
     pg.goto(url)
+    pg.wait_for_selector("#phases", state="visible")         # the page knows the design once /api/me answers
     pg.locator(f'#langs button[data-lang="{lang}"]').click()
     assert phase(pg) == 1
     pg.fill("#email", "t@ua.pt")
