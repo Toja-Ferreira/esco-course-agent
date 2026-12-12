@@ -1123,14 +1123,18 @@ function renderPhases() {
 }
 // The time spent in each phase with the page in view, sent to the server in pieces (a phase ends, the page is
 // hidden or closed). "start" is kept here until there is a session; "page" is pasting the text and the wait.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phaseMs = {};
 let clockKey = null, clockSince = null;
 function clockPhase() {
   const now = performance.now();
-  if (clockKey && clockSince !== null) phaseMs[clockKey] = (phaseMs[clockKey] || 0) + now - clockSince;
+  if (clockKey && clockSince !== null) phaseMs[clockKey] = (phaseMs[clockKey] || 0) + Math.max(0, now - clockSince);
+  const was = clockKey;
   clockKey = !phased() || submitted || $("s0").classList.contains("on") ? null : stage === "finished" ? "questions"
     : stage === "chat" || stage === "review" ? stage : session ? "page" : "start";
-  clockSince = clockKey && !document.hidden ? now : null;
+  // a phase that comes in with a transition counts from its end (the review's fade, the list's slide)
+  const motion = clockKey !== was && !reduceMotion ? { review: 200, chat: 240 }[clockKey] || 0 : 0;
+  clockSince = clockKey && !document.hidden ? now + motion : null;
   if (!session) return;
   for (const [key, ms] of Object.entries(phaseMs)) {
     if (ms < 100) continue;
@@ -1401,7 +1405,6 @@ async function finishCards() {
 }
 
 // --- 2. the chat ---
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function typeInto(el, text) {
   // Reveal a message progressively, finishing any message within about 1.5 s.
   if (reduceMotion || !text) { el.innerHTML = md(text); return; }

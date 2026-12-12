@@ -851,3 +851,15 @@ def test_a_cards_clock_starts_when_its_motion_ends(browser, app, motion):
     pg.check("#a-no")                                     # nothing waits for the motion: an answer at once is taken
     pg.wait_for_function("document.querySelector('#card-next') && !document.querySelector('#card-next').disabled")
     pg.close()
+
+
+def test_a_phase_clock_starts_when_its_transition_ends(browser, app):
+    """The review's phase_seconds count from the end of its fade (200 ms), like a card's seconds."""
+    url, _, _ = app(20)
+    pg = open_page(browser, url, "pt")
+    pg.wait_for_selector("#scards.on")
+    assert pg.evaluate("clockKey") == "review"
+    assert pg.evaluate("clockSince - performance.now()") <= 200
+    pg.evaluate("clockKey = null; renderPhases(); window.lag = clockSince - performance.now()")
+    assert 150 < pg.evaluate("window.lag") <= 200
+    pg.close()
