@@ -38,7 +38,9 @@ ENV ESCO_VERSION=$GIT_COMMIT
 
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-deps .
+# With the "tracing" extra: langfuse and OpenTelemetry, at the pins in pyproject.toml. They are only loaded with
+# LANGFUSE_TRACING=1 and the keys set (docs/tracing.md). The package has no other dependencies of its own.
+RUN pip install ".[tracing]" && pip check
 
 EXPOSE 8090
 CMD ["python", "-m", "esco_agent.web"]

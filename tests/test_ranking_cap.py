@@ -106,3 +106,17 @@ def test_the_report_counts_claude_first_and_the_author_second():
     r = rr.compared([("right", "right"), ("right", "borderline"), ("wrong", "wrong"), ("borderline", "borderline")])
     assert (r["n"], r["agreement"]) == (4, 0.75)
     assert r["claude / author"]["right / borderline"] == 1 and r["claude / author"]["borderline / right"] == 0
+
+
+def test_the_app_picks_the_twelve_that_the_fresh_test_confirmed():
+    import json
+
+    from esco_agent import review
+    said = {(t["course"], t["run"]): t for t in json.loads(rt.CONTRAST.read_text(encoding="utf-8"))["turns"]}
+    turns = rt.turns()
+    assert len(turns) == 36
+    for t in turns:
+        groups = said[t["course"], t["run"]]
+        tested = rt.lists(t, set(groups["dropped"]))["v3_ranks"]
+        got = review.choose([s["id"] for s in t["suggested"]], groups, t["hits"])["skills"]
+        assert sorted(got, key=lambda i: got[i]["rank"]) == tested

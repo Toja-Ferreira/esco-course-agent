@@ -1,0 +1,13 @@
+# Tracing override, only for sending traces to the Langfuse on the same host (docs/tracing.md):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f docker-compose.tracing.yml up -d --build
+# The VM's firewall blocks containers -> host ports, so the app joins Langfuse's own Docker network and reaches
+# its web container by name: LANGFUSE_HOST=http://<langfuse web container>:3000, never localhost.
+# This file opens the route only; LANGFUSE_TRACING=1 and the keys in .env turn tracing on.
+services:
+  esco-assistant:
+    networks: [langfuse]                # added to the networks of docker-compose.yml
+
+networks:
+  langfuse:
+    external: true
+    name: ${LANGFUSE_NETWORK:?set LANGFUSE_NETWORK in .env}     # the network of Langfuse's web container

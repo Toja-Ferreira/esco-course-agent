@@ -201,6 +201,9 @@ Delete that test session before the study starts.
 > GPU. The reranker then fails to load, and the study's linker (course_lines_rerank) falls
 > back to default without stopping the app. Check `/api/health` after every restart.
 
+> **With tracing on** (`LANGFUSE_TRACING=1`, the study; `docs/study_runbook.md`), every command also needs
+> `-f docker-compose.tracing.yml`: without it the app loses its way to Langfuse (sessions still work).
+
 > **Start-up takes about 45 s (since 3 Dec 2026).** Before it accepts sessions, the app
 > starts the ESCO server and runs one warm-up search, so the first teacher does not wait
 > ~40 s for it. Until then the port does not answer (nginx gives 502): wait about a

@@ -2,8 +2,11 @@
 
 On only when LANGFUSE_TRACING=1 and LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and
 LANGFUSE_HOST are all set. Otherwise the langfuse package is never imported: no
-OpenTelemetry setup, no background threads, nothing sent. The study app on the VM runs
-with tracing off.
+OpenTelemetry setup, no background threads, nothing sent.
+
+A failure in here never reaches a session: every function the app calls is guarded (safe,
+safely), and sending happens in background threads, so a Langfuse that is slow or down only
+loses traces.
 
 The SDK (langfuse==5.3.0, the "tracing" extra in pyproject.toml; OpenTelemetry-based) reads
 LANGFUSE_BASE_URL for the server; this project's .env names it LANGFUSE_HOST, so the host
@@ -13,13 +16,18 @@ make through OpenTelemetry's global provider (FastAPI, LangSmith) never reach La
 
 from __future__ import annotations
 
+import functools
 import json
+import logging
 import os
+import threading
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timezone
 
+log = logging.getLogger("esco_agent.tracing")
 _client = None
+_broken = False         # the client could not be made (e.g. langfuse not installed): not tried again
 _step: ContextVar = ContextVar("esco_tracing_step", default=None)   # the open step(), if any
 
 
@@ -30,21 +38,89 @@ def enabled() -> bool:
                     for k in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_HOST")))
 
 
+def safe(default=None):
+    """A tracing call that fails logs a warning and returns `default`; the session goes on."""
+    def wrap(fn):
+        @functools.wraps(fn)
+        def guarded(*args, **kw):
+            try:
+                return fn(*args, **kw)
+            except Exception:
+                log.warning("tracing: %s failed", fn.__name__, exc_info=True)
+                return default() if callable(default) else default
+        return guarded
+    return wrap
+
+
+def safely(cm):
+    """The same for a context manager: its own failures are logged (it then yields None), the errors of the
+    work inside it pass through unchanged."""
+    @functools.wraps(cm)
+    @contextmanager
+    def guarded(*args, **kw):
+        span = value = None
+        try:
+            span = cm(*args, **kw)
+            value = span.__enter__()
+        except Exception:
+            log.warning("tracing: %s failed", cm.__name__, exc_info=True)
+            span = None
+
+        def close(*exc):
+            try:
+                if span is not None:
+                    span.__exit__(*exc)
+            except BaseException as e:
+                if e is not exc[1]:            # exc[1]: the work's own error, raised below
+                    log.warning("tracing: %s failed", cm.__name__, exc_info=True)
+        try:
+            yield value
+        except BaseException as exc:
+            close(type(exc), exc, exc.__traceback__)
+            raise
+        close(None, None, None)
+    return guarded
+
+
 def client():
-    """The Langfuse client, created on first use; None when tracing is off."""
-    global _client
-    if not enabled():
+    """The Langfuse client, created on first use (warm_up, at the app's start); None when tracing is off
+    or the client can't be made."""
+    global _client, _broken
+    if not enabled() or _broken:
         return None
     if _client is None:
-        from langfuse import Langfuse      # imported only when tracing is on
-        from opentelemetry.sdk.trace import TracerProvider
-        _client = Langfuse(public_key=os.environ["LANGFUSE_PUBLIC_KEY"],
-                           secret_key=os.environ["LANGFUSE_SECRET_KEY"],
-                           base_url=os.environ["LANGFUSE_HOST"],
-                           tracer_provider=TracerProvider())   # isolated, not the global one
+        try:
+            from langfuse import Langfuse      # imported only when tracing is on
+            from opentelemetry.sdk.trace import TracerProvider
+            _client = Langfuse(public_key=os.environ["LANGFUSE_PUBLIC_KEY"],
+                               secret_key=os.environ["LANGFUSE_SECRET_KEY"],
+                               base_url=os.environ["LANGFUSE_HOST"],
+                               # isolated, not the global one; shutdown() below ends it, with a time limit
+                               tracer_provider=TracerProvider(shutdown_on_exit=False))
+        except Exception:
+            _broken = True
+            log.error("tracing is asked for but could not start: sessions run untraced", exc_info=True)
     return _client
 
 
+def status() -> str:
+    """For /api/health. "on" says the client was made, not that Langfuse answers."""
+    return "off" if not enabled() else "failed to start: see the log" if client() is None else "on"
+
+
+def warm_up() -> None:
+    """Load the SDK at the app's start (0.5-1.5 s), not during the first teacher's turn."""
+    callbacks()
+
+
+@safe()
+def finish_turn(root, output: str | None) -> None:
+    """The trace's output: what the teacher saw."""
+    if root is not None:
+        root.update(output=output)
+
+
+@safely
 @contextmanager
 def turn(name: str, *, session_id: str, user_id: str, tags: list[str], metadata: dict,
          input=None):
@@ -62,6 +138,7 @@ def turn(name: str, *, session_id: str, user_id: str, tags: list[str], metadata:
         yield root
 
 
+@safe(list)
 def callbacks() -> list:
     """LangChain/LangGraph callbacks for a graph run: Langfuse's handler, which nests the
     run's nodes and model calls under the current span (create it inside turn())."""
@@ -187,6 +264,7 @@ def _graph_node():
     return None
 
 
+@safely
 @contextmanager
 def generation(name: str, llm, messages):
     """One LLM call as a generation, under the graph node that makes it (or else the
@@ -210,6 +288,7 @@ def generation(name: str, llm, messages):
         gen.end()
 
 
+@safely
 @contextmanager
 def step(name: str, as_type: str = "tool", input=None):
     """A span for one step of a graph node (a tool call, the first turn's candidate
@@ -262,6 +341,7 @@ def linker_summary(calls: list[dict]) -> dict:
             "fallbacks": sorted({c["fallback"] for c in calls if c.get("fallback")})}
 
 
+@safe()
 def step_done(span, result, linker_calls: list[dict], extra: dict | None = None) -> None:
     """A tool's outcome: its result's size (and error, if any), and the linker's work."""
     if span is None:
@@ -276,6 +356,7 @@ def step_done(span, result, linker_calls: list[dict], extra: dict | None = None)
                 **({"level": "WARNING", "status_message": out["error"]} if "error" in out else {}))
 
 
+@safe()
 def generation_done(gen, reply, started: datetime, retries: list,
                     first_chunk: datetime | None = None) -> None:
     """first_chunk: when a streamed reply's first piece reached the page (Langfuse's
@@ -293,12 +374,14 @@ def generation_done(gen, reply, started: datetime, retries: list,
                metadata={"price": "peak" if peak(started) else "off-peak", "retries": retries})
 
 
+@safe()
 def generation_failed(gen, exc: BaseException, retries: list) -> None:
     if gen is not None:
         gen.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}"[:300],
                    metadata={"retries": retries})
 
 
+@safely
 @contextmanager
 def within(trace_id: str | None, name: str, *, session_id: str, user_id: str, tags: list[str],
            metadata: dict, parent_id: str | None = None):
@@ -322,6 +405,7 @@ def within(trace_id: str | None, name: str, *, session_id: str, user_id: str, ta
 
 # --- scores on a turn's trace -------------------------------------------------------------
 
+@safe()
 def score(trace_id: str | None, name: str, value, data_type: str, comment: str | None = None,
           metadata: dict | None = None) -> None:
     """A score on a turn's trace; nothing when tracing is off or there is no trace."""
@@ -332,6 +416,7 @@ def score(trace_id: str | None, name: str, value, data_type: str, comment: str |
                    comment=comment, metadata=metadata)
 
 
+@safe()
 def score_grounding(trace_id: str | None, issues: list[dict]) -> None:
     """The reply's grounding check (grounding.check_reply): 1 if no issue, else 0, with the
     issue kinds (all of them, the log-only ones included) as the comment."""
@@ -340,6 +425,7 @@ def score_grounding(trace_id: str | None, issues: list[dict]) -> None:
           comment=", ".join(kinds) or "no issues", metadata={"issues": issues[:20]} if issues else None)
 
 
+@safe()
 def score_turn(trace_id: str | None, timeouts: list[dict], linker: dict) -> None:
     """A turn's LLM timeouts (llm_calls' log) and whether its linker ran degraded (the
     session log's definition: linker_use.summary on this turn's calls)."""
@@ -355,23 +441,32 @@ def score_turn(trace_id: str | None, timeouts: list[dict], linker: dict) -> None
 
 # --- sending: after each turn, and on exit -----------------------------------------------
 
-_flushing = None        # the flush running in a worker thread, if any
+_flushing = None        # the thread of the flush running now, if any
+EXIT_S = 5              # how long the app's exit waits for Langfuse
 
 
+def _in_background(work) -> threading.Thread:
+    """In a daemon thread of its own: with Langfuse down a flush takes about 33 s (measured 11 Dec 2026), which
+    must hold neither the app's worker threads nor its exit."""
+    thread = threading.Thread(target=safe()(work), name="langfuse-send", daemon=True)
+    thread.start()
+    return thread
+
+
+@safe()
 def flush_soon() -> None:
-    """Send what the turn queued, in a worker thread, without waiting: the reply is not
-    held up by Langfuse. One flush at a time (the SDK also sends on its own schedule).
-    Call from the event loop; nothing when tracing is off."""
+    """Send what the turn queued, without waiting: the reply is not held up by Langfuse. One
+    flush at a time (the SDK also sends on its own schedule). Nothing when tracing is off."""
     global _flushing
     c = client()
-    if c is None or (_flushing is not None and not _flushing.done()):
+    if c is None or (_flushing is not None and _flushing.is_alive()):
         return
-    import asyncio
-    _flushing = asyncio.get_running_loop().run_in_executor(None, c.flush)
+    _flushing = _in_background(lambda: c.flush())
 
 
+@safe()
 def shutdown() -> None:
-    """Send what is queued and stop the SDK's threads (on the app's exit). Blocking:
-    call it off the event loop. Nothing if no client was ever made."""
+    """Send what is queued and stop the SDK's threads (on the app's exit), for at most EXIT_S
+    seconds: blocking, so call it off the event loop. Nothing if no client was ever made."""
     if _client is not None:
-        _client.shutdown()
+        _in_background(lambda: _client.shutdown()).join(EXIT_S)
