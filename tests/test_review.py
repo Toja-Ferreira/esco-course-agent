@@ -714,7 +714,7 @@ UC_PAGE = ("Plant Production\nObjectives\nStudents will understand how vegetable
            "Learning outcomes\n" + "Students will be able to plan a vegetable garden and choose the plants for each season. " * 30
            + "\nContents\n1. Soils and watering\n2. Seasons and plants\n3. Pests and their control\n"
            "Teaching methods\nLectures and practical classes in the garden.\nAssessment\nA written exam (60%) and a project (40%).\n"
-           "Bibliography\n" + "Smith, J. (2020). Growing vegetables. Garden Press. " * 60)
+           "Bibliography\n" + "Smith, J. (2020). Growing vegetables. Garden Press. " * 80)
 
 
 def test_a_whole_english_uc_page_is_split_by_its_headings(tmp_path, on):
@@ -728,7 +728,7 @@ def test_a_whole_english_uc_page_is_split_by_its_headings(tmp_path, on):
     assert r["stage"] == "ready" and r["sections"] == kept
     c, sessions = client(tmp_path)
     sid, out = begin(c, UC_PAGE)                                   # never refused: not too long, not Portuguese
-    assert saved(sessions, sid)["sections"] == kept
+    assert sessions.sessions[sid]["sections"] == kept and sessions.sessions[sid]["stage"] != "outcomes"
     assert not any("too long" in m["content"] or "Portuguese" in m["content"] for m in out.get("new", []))
 
 
