@@ -53,7 +53,9 @@ Every session is saved under results/sessions/ after each turn.
 from __future__ import annotations
 
 import asyncio
+import copy
 import json
+import logging
 import re
 import operator
 from dataclasses import dataclass
@@ -64,11 +66,13 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from esco_agent import contrast, linker_use, llm_calls, names, tracing, usage
+from esco_agent import contrast, linker_use, llm_calls, names, review, tracing, usage
 from esco_core.occupations import min_matched_for
 from esco_agent.coverage import split_sentences
 from esco_agent.suggest import (Sections, _shorten, course_text, gather_candidates,
                                 propose_queries, suggest_skills)
+
+log = logging.getLogger(__name__)
 
 SKILL_URI = "http://data.europa.eu/esco/skill/"
 FIND_K = 8          # ESCO skills fetched per "anything on X?" search
@@ -261,6 +265,73 @@ say the text was added to the page or that the page now shows it.
 CURRENT STATE
 {state}"""
 
+# The review design's additions to the rules, and the review's answers in words
+REVIEW_WORDS = ("""In Portuguese, call the course "unidade curricular" (or "UC"), never "curso". In English, \
+call it the "course unit", never "UC".""", """Call it "microcredencial" in Portuguese and "microcredential" in English, \
+never "unidade curricular", "UC", "curso" or "course". Its text is part of a proposal ("proposta"), never of a page \
+("página"). Tool names and fields may still say "course": never repeat that word to the teacher.""")
+
+
+def in_study_words(text: str) -> str:
+    """The study is about microcredentials, which have a proposal and no page: the instructions and notes the
+    model repeats to the teacher say so too. Tool names, fields and the <course> markers stay as they are."""
+    text = re.sub(r"\b(?:course unit's |course )?page(?! text)\b", "proposal", text)
+    text = text.replace("page text", "text for the proposal").replace("TO THE COURSE", "TO THE MICROCREDENTIAL")
+    return re.sub(r"(?<![<_/])\bcourse( unit)?\b(?![>_])", "microcredential", text)
+
+
+def study_words(text: str) -> str:
+    return in_study_words(text) if review.enabled() else text
+
+
+def study_system() -> str:
+    before, after = SYSTEM.split(REVIEW_WORDS[0])
+    return in_study_words(before) + REVIEW_WORDS[1] + in_study_words(after)
+
+
+# the fields of a tool's result that the app writes for the model, not ESCO's or the teacher's words
+APP_NOTES = ("note", "page", "check", "redraft")
+REVIEW_RULES = """
+
+ALSO:
+- The teacher already teaches a skill if they said so in any message ("I teach...", "ensino...", \
+"we cover...") or answered in the review that it is taught but the text doesn't show it. \
+Then use mode "show", and never call the text a change to the microcredential or something new.
+- A skill the teacher answered "only partly" or "no" to was never on the list: say it is "not on the \
+list", never that it was removed.
+- The skill numbers are fixed: use the ones in CURRENT STATE.
+- A skill the teacher wants to leave undecided, from a 'not_in_course_text' result, must be recorded: call \
+update_skill_list with add_undecided in the same turn. Saying that it stays undecided records nothing."""
+
+
+def study_tools() -> list[dict]:
+    """The tools of the review design: an offered skill can also be kept as undecided, so that the teacher sees
+    it in the list and is asked about it at Finish (dry run of 11 Dec: the reply said so, the list didn't)."""
+    tools = copy.deepcopy(TOOLS)
+    tools[0]["function"]["parameters"]["properties"]["add_undecided"] = {
+        "type": "array", "items": {"type": "string"},
+        "description": "Exact names of skills from a 'not_in_course_text' result that the teacher has not decided "
+                       "on yet: they are shown as suggested, undecided, and not put on the list."}
+    return tools
+
+
+def settle_changes(changes: list[dict], skill: dict) -> list[dict]:
+    """Review design: a removed skill's undecided text changes are closed with it, and open again if the skill
+    comes back. Returns the events. An accepted change stays: the teacher decided it."""
+    events = []
+    for n, c in enumerate(changes, 1):
+        if c["skill_id"] != skill["id"]:
+            continue
+        if skill["status"] == "rejected" and c["status"] in ("proposed", "failed"):
+            c["closed_with_skill"], c["status"] = c["status"], "rejected"
+            events.append({"t": _now(), "type": "text_change_closed", "change": n, "skill": c["skill_id"]})
+        elif skill["status"] == "accepted" and c.get("closed_with_skill"):
+            c["status"] = c.pop("closed_with_skill")
+            events.append({"t": _now(), "type": "text_change_reopened", "change": n, "skill": c["skill_id"]})
+    return events
+REVIEW_ANSWERS = {"partly": "only partly", "no": "no", "not_sure": "not sure",
+                  "yes_shown": "yes, but not wanted on the list", "yes_not_shown": "yes, but not wanted on the list"}
+
 # The first answer: a summary, not the list (3 Dec audit, finding 9: up to 8.9k characters,
 # repeated in every later prompt). The list on the right has every skill, numbered.
 TEXT = {
@@ -276,6 +347,12 @@ TEXT = {
         "where_one": ("It is in the list on the right, as number 1, with its ESCO definition and the "
                       "course sentences that support it."),
         "none": "I read the course ({sections}) but found no ESCO skill that the text clearly supports.",
+        "review": ("I read the microcredential ({sections}). Before we talk, please review {n} ESCO {skills} that "
+                   "I suggest, one at a time."),
+        "review_none": ("I read the microcredential ({sections}) but found no ESCO skill that the text clearly "
+                        "supports, so there is nothing to review.\n\nIf the proposal has **contents** in English that "
+                        "you haven't pasted yet, paste them here and I will read everything again. If "
+                        "it doesn't, write \"none\" and we go on to the conversation."),
         "ask": ("To keep or remove skills, use the Keep / Remove buttons in the list, or write for "
                 "example \"keep 1, 2 and 4\" or \"remove 3\". Ask \"why number 3?\" to see why a "
                 "skill was suggested, or \"anything on …?\" for a topic you expected to see."),
@@ -294,6 +371,12 @@ TEXT = {
         "where_one": ("Está na lista à direita, com o número 1, com a definição ESCO e as frases da "
                       "unidade curricular que a sustentam."),
         "none": "Li a unidade curricular ({sections}), mas não encontrei nenhuma competência ESCO que o texto suporte claramente.",
+        "review": ("Li a microcredencial ({sections}). Antes de conversarmos, reveja {n} {skills} ESCO que "
+                   "sugiro, uma de cada vez."),
+        "review_none": ("Li a microcredencial ({sections}), mas não encontrei nenhuma competência ESCO que o "
+                        "texto suporte claramente, por isso não há nada para rever.\n\nSe a proposta tem "
+                        "**conteúdos** em inglês que ainda não colou, cole-os aqui e volto a ler tudo. Se não tem, "
+                        "escreva \"não tem\" e passamos à conversa."),
         "ask": ("Para manter ou remover competências, use os botões Manter / Remover na lista, ou "
                 "escreva por exemplo \"manter 1, 2 e 4\" ou \"remover 3\". Pergunte \"porquê a "
                 "número 3?\" para ver porque foi sugerida, ou \"há alguma coisa sobre …?\" para um "
@@ -335,6 +418,49 @@ def without_invented_numbering(text: str, section_text: str) -> str:
 def insert_text(section_text: str, text: str, after: str | None = None) -> str:
     head, tail = split_at(section_text, after)
     return "\n".join(x for x in (head, text, tail) if x)
+
+
+# "2.7." or "3)" at the start of a line (not "3 hours of ...")
+_DECIMAL = re.compile(r"^\s*(\d{1,2}(?:\.\d{1,2})+|\d{1,2}(?=[.)]))(?=[.)\s])")
+
+
+def _line_number(line: str) -> tuple[int, ...] | None:
+    m = _DECIMAL.match(line)
+    return tuple(map(int, m.group(1).split("."))) if m else None
+
+
+def next_free_number(text: str, section_text: str, others: list[str]) -> str:
+    """A drafted "2.6." becomes "2.7." if the section, or another suggested text, already has a 2.6."""
+    n = _line_number(text)
+    taken = {_line_number(ln) for ln in [*section_text.splitlines(), *others]} - {None}
+    if n is None or n not in taken:
+        return text
+    last = max(t[-1] for t in taken if len(t) == len(n) and t[:-1] == n[:-1])
+    return _DECIMAL.sub(".".join(map(str, (*n[:-1], last + 1))), text, count=1)
+
+
+def place_by_number(text: str, section_text: str) -> str | None:
+    """The line a numbered text goes after: "2.7" after 2.6 and what belongs to it. None: not numbered."""
+    n, lines = _line_number(text), [ln for ln in section_text.splitlines() if ln.strip()]
+    numbered = [(i, num) for i, ln in enumerate(lines) if (num := _line_number(ln))]
+    lower = [i for i, num in numbered if n and num <= n]
+    if not lower:
+        return None
+    following = next((i for i, num in numbered if i > lower[-1] and num > n), None)
+    return lines[lower[-1] if following is None else following - 1].strip()
+
+
+def restore_numbers(skills: list[dict], sections: Sections) -> None:
+    """The quoted sentences with the numbers they have on the page. The splitter takes "5." for a list
+    marker, so "5.1 Economic analysis" was quoted as "1 Economic analysis". Only for showing: the judge
+    and the ranking have already used the sentences as split."""
+    for e in (e for s in skills for e in s.get("evidence") or []):
+        section = sections.get(e["section"], "")
+        for m in re.finditer(re.escape(e["text"]), section):
+            number = re.search(r"(?:^|\n)[ \t]*(\d+[.)][ \t]*)$", section[:m.start()])
+            if number:
+                e["text"] = number.group(1) + e["text"]
+                break
 
 
 SHOW_PROMPT = """A teacher's course already develops a particular skill, but the \
@@ -467,6 +593,22 @@ def _found_by(origin: str) -> str:
     return "a search on one of the course's topics" if origin.startswith("search '") else origin
 
 
+def answered_off(skill: dict) -> bool:
+    """Off the list by its answer in the review: it was never on it, so nobody removed it."""
+    return skill["status"] == "rejected" and skill.get("reject_reason") in ("partly", "no", "not_wanted")
+
+
+def list_status(skill: dict) -> str:
+    """Where a skill is, for the assistant (review design). "pending" alone was told to the teacher as "on the
+    list" in 6 of 20 replays of one turn of 11 Dec."""
+    return ("on the list" if skill["status"] == "accepted"
+            else "NOT on the list, by the teacher's answer in the review (it was never on it: not \"removed\")"
+            if answered_off(skill)
+            else "NOT on the list: removed by the teacher" if skill["status"] == "rejected"
+            else "NOT on the list: under More suggestions" if skill.get("more")
+            else "NOT on the list: suggested, not decided")
+
+
 def render_state(known: list[dict], occupations: list[dict] | None = None,
                  text_changes: list[dict] | None = None, language: str | None = None) -> str:
     """The skills (and latest occupations) as the LLM sees them each turn, with ESCO
@@ -477,17 +619,30 @@ def render_state(known: list[dict], occupations: list[dict] | None = None,
         return "No skills yet."
     groups = {"accepted": "ON THE LIST", "pending": "SUGGESTED, UNDECIDED",
               "rejected": "REJECTED BY THE TEACHER"}
+    group = lambda s: s["status"]  # noqa: E731
+    if review.enabled():
+        groups = {"accepted": "ON THE LIST", "pending": "NOT ON THE LIST: SUGGESTED, NOT DECIDED",
+                  "more": 'NOT ON THE LIST: UNDER "MORE SUGGESTIONS" (the teacher did not have to review them)',
+                  "answered": ('NOT ON THE LIST, BY THE TEACHER\'S ANSWER IN THE REVIEW (never on it: say "not on '
+                               'the list", never "removed")'),
+                  "rejected": "NOT ON THE LIST: REMOVED BY THE TEACHER"}
+        group = lambda s: ("more" if s["status"] == "pending" and s.get("more")  # noqa: E731
+                           else "answered" if answered_off(s) else s["status"])
     lines = []
     for status, title in groups.items():
-        items = [(n, s) for n, s in enumerate(known, 1) if s["status"] == status]
+        items = [(n, s) for n, s in enumerate(known, 1) if group(s) == status]
         lines.append(f"{title}: {'none' if not items else ''}")
         for n, s in items:
             line = f"  {n}. {nm(s)} [{s['type']}]"
-            if status != "rejected":
+            if status == "answered":
+                line += f" - answered: {REVIEW_ANSWERS.get(s.get('answer'), s.get('answer'))}"
+            elif status != "rejected":
                 definition = names.described(s["id"], s["description"], language)
                 line += f" - definition: {definition or 'n/a'}"      # whole: "why number N?" quotes it
                 line += (f" - evidence: {_evidence_text(s)}" if s["in_text"]
-                         else " - NOT IN TEXT")
+                         else " - NOT IN TEXT" + (
+                             ": the teacher answered that it is taught but the text doesn't show it"
+                             if s.get("answer") == "yes_not_shown" else ""))
                 line += f" - found by: {_found_by(s['origin'])}"
             lines.append(line)
     if occupations:
@@ -497,7 +652,7 @@ def render_state(known: list[dict], occupations: list[dict] | None = None,
         lines.append("SUGGESTED TEXT CHANGES:")
         for n, c in enumerate(text_changes, 1):
             kind = "course change" if c.get("mode") == "teach" else "page text"
-            lines.append(f"  {n}. {kind} for '{nm(c)}', add to {c['section']}: "
+            lines.append(f"  {n}. {study_words(kind)} for '{nm(c)}', add to {c['section']}: "
                          f"\"{c['text']}\" [check {'passed' if c['verified'] else 'FAILED'}; "
                          f"{c['status']}]")
     return "\n".join(lines)
@@ -517,6 +672,13 @@ def format_first_answer(known: list[dict], sections: Sections, language: str) ->
     intro = t["intro"].format(sections=secs, n=len(known), groups=groups,
                               skills=t["skill"] if one else t["skills"])
     return "\n\n".join([intro, t["where_one" if one else "where"], t["ask"]])
+
+
+def format_review_intro(cards: list[dict], sections: Sections, language: str) -> str:
+    """The first answer in the review design: the cards come next, the conversation after them."""
+    t = TEXT[language]
+    return t["review" if cards else "review_none"].format(
+        sections=", ".join(sections), n=len(cards), skills=t["skill" if len(cards) == 1 else "skills"])
 
 
 def course_message(sections: Sections) -> str:
@@ -571,7 +733,9 @@ def export(state: dict) -> dict:
                 "found_by": s.get("found_by", []),
                 # its place in the list as first shown, and its first evidence sentence's in the page
                 "shown_position": s.get("shown_position"), "first_sentence": s.get("first_sentence"),
-                "reject_reason": s.get("reject_reason"), "reject_note": s.get("reject_note")}
+                "reject_reason": s.get("reject_reason"), "reject_note": s.get("reject_note"),
+                # the review design only: rank, probability of being a card, v3's verdict; not a card
+                **{k: s[k] for k in ("cap", "more") if k in s}}
     known = list(enumerate(state.get("known") or [], 1))
     return {"language": state.get("language"), "course": state.get("sections", {}),
             "skills": [out(n, s) for n, s in known if s["status"] == "accepted"],
@@ -586,7 +750,7 @@ def export(state: dict) -> dict:
 def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
     """llm: chat model for the conversation. judge_llm: chat model bound to JSON
     output, for the query and judge steps."""
-    llm_with_tools = llm.bind_tools(TOOLS)
+    llm_with_tools = llm.bind_tools(study_tools() if review.enabled() else TOOLS)
 
     async def first_turn(state: AssistantState):
         sections = state["sections"]
@@ -607,15 +771,22 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("searching", n=len(queries), **({"slow": True} if reranked else {}),
                  **({"queued": True} if reranked and plan and plan["queued_phrases"] else {}))
         linker_use.set_budget(linker_use.turn_budget_s())   # reranking time for all searches
+        hits: list[list[str]] = []                          # each search's ranking, for the review's cap
+
+        async def link(text, k):
+            found = await esco.link(text, k)
+            hits.append([h["id"] for h in found])
+            return found
         # with tracing on: one span for the searches, the GPU queue wait included
         with tracing.step("candidate search", "retriever",
                           {"phrases": len(queries), "profile": linker_use.profile()}) as span:
             try:
                 async with linker_use.gpu_turn():      # first come, first served by turn
-                    candidates = await gather_candidates(esco.link, sections, queries)
+                    candidates = await gather_candidates(link, sections, queries)
                 if linker_use.redo_on_default():
                     linker_use.set_budget(None)
-                    candidates = await gather_candidates(esco.link, sections, queries)
+                    hits.clear()
+                    candidates = await gather_candidates(link, sections, queries)
             finally:
                 linker_use.set_budget(None)
                 linker_use.end_turn()
@@ -624,8 +795,14 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         progress("checking", n=len(candidates))
         result = await suggest_skills(candidates, judge_llm, sections,
                                       course_name=state.get("course_name") or "")
-        contrasted = None
-        if contrast.enabled():
+        contrasted, reviewing = None, review.enabled() and bool(result["suggested"])
+        if reviewing:                    # v3 only orders the suggestions; none is dropped
+            progress("ordering")
+            try:
+                contrasted = await contrast.contrast(result["suggested"], judge_llm, state.get("course_name") or "")
+            except Exception:
+                log.warning("contrast step failed: the linker's ranks alone order the review", exc_info=True)
+        elif contrast.enabled() and not review.enabled():
             contrasted = await contrast.contrast(result["suggested"], judge_llm, state.get("course_name") or "")
             result["suggested"] = contrasted["kept"]
         known = []
@@ -634,31 +811,47 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         # list as first shown runs 1, 2, 3... (logged: shown_position, first_sentence)
         suggested = sorted(result["suggested"],
                            key=lambda s: (s.get("reuse") == "transversal", page_position(s)))
+        cap = review.choose([s["id"] for s in suggested], contrasted, hits) if reviewing else None
+        if cap:                          # the cards first, then the rest, each in the page's order
+            suggested.sort(key=lambda s: not cap["skills"][s["id"]]["card"])
         for n, s in enumerate(suggested, 1):
             via = [q for q in s.get("found_by", []) if q != "whole text"]
             known.append({**_entry(s, f"search '{via[0]}'" if via else "the whole course text", True),
                           "shown_position": n, "first_sentence": page_position(s)})
+            if cap:
+                known[-1]["cap"] = cap["skills"][s["id"]]
+                if not known[-1]["cap"]["card"]:
+                    known[-1].update(shown_position=None, more=True)
+        if review.enabled():
+            restore_numbers(known, sections)
+        cards = [k for k in known if not k.get("more")]
         language = state.get("language") or "en"
         return {
             "known": known, "offered": {}, "occupations": [], "text_changes": [],
             "queries": queries,
             "language": language,
-            "messages": [AIMessage(format_first_answer(known, sections, language))],
+            "messages": [AIMessage((format_review_intro if review.enabled() else format_first_answer)(
+                cards, sections, language))],
             "events": [{"t": _now(), "type": "suggested", "queries": queries,
                         "n_candidates": result["n_candidates"],
-                        "skills": [s["id"] for s in known],
+                        "skills": [s["id"] for s in cards],
                         "order": "course-specific then transversal, each in page order",
                         "judge_rejected": [s["id"] for s in result["rejected"]],
                         "first_attempt_valid": result["first_attempt_valid"],
-                        **({"contrast_dropped": [s["id"] for s in contrasted["dropped"]],
-                            "contrast_groups": contrasted["groups"]} if contrasted else {})}],
+                        **({"contrast_dropped": [s["id"] for s in contrasted["dropped"]]}
+                           if contrasted and not reviewing else {}),
+                        **({"contrast_groups": contrasted["groups"]} if contrasted else {}),
+                        **({"review": {k: v for k, v in cap.items() if k != "skills"},
+                            "more": [k["id"] for k in known if k.get("more")]} if cap else {})}],
         }
 
     async def agent(state: AssistantState):
         progress("thinking")
-        system = SYSTEM.format(language=LANGUAGES[state["language"]],
+        system = (study_system() if review.enabled() else SYSTEM).format(language=LANGUAGES[state["language"]],
                                state=render_state(state["known"], state.get("occupations"),
                                                   state.get("text_changes"), state["language"]))
+        if review.enabled():
+            system += REVIEW_RULES
         return {"messages": [await llm_calls.call(
             llm_with_tools, [SystemMessage(system), *state["messages"]], "conversation", streamed=True)]}
 
@@ -677,7 +870,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         return wanted in (x["label"].casefold(), nm(w, x).casefold())
 
     def update_skill_list(w, accept=None, reject=None, add_not_in_text=None,
-                          reject_reason=None, reject_note=None):
+                          reject_reason=None, reject_note=None, add_undecided=None):
         known, offered = w["known"], w["offered"]
         if reject and reject_reason not in REJECT_REASONS:
             raise ToolProblem("reject needs reject_reason (not_in_text, not_taught, "
@@ -687,6 +880,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             raise ToolProblem("reject_reason other needs reject_note, the teacher's reason in a "
                               "few words; if they haven't said it, ask them")
         accept, reject, add_names = list(accept or []), list(reject or []), list(add_not_in_text or [])
+        undecided = list(add_undecided or []) if review.enabled() else []
         bad = [n for n in accept + reject
                if not isinstance(n, int) or not 1 <= n <= len(known)]
         if bad:
@@ -696,7 +890,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             raise ToolProblem(f"numbers {both} are in both accept and reject")
         by_name = {**{s["label"].casefold(): i for i, s in offered.items()},
                    **{nm(w, s).casefold(): i for i, s in offered.items()}}
-        unknown = [x for x in add_names if not isinstance(x, str) or x.strip().casefold() not in by_name]
+        unknown = [x for x in add_names + undecided if not isinstance(x, str) or x.strip().casefold() not in by_name]
         if unknown:
             raise ToolProblem(
                 f"{unknown} did not match a skill from a not_in_course_text result; names "
@@ -720,15 +914,24 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 if reason == "not_taught" and skill["evidence"]:
                     update_page.append({"number": n, "label": nm(w, skill),
                                         "page_sentences": [e["text"] for e in skill["evidence"]]})
-        for name in add_names:
+        for name in add_names + undecided:
             skill = offered.pop(by_name[name.strip().casefold()], None)
             if skill is None:      # the same name twice in one call
                 continue
-            skill["status"] = "accepted"
+            skill["status"] = "accepted" if name in add_names else "pending"
             known.append(skill)
-            events.append({"t": _now(), "type": "accepted", "skill": skill["id"],
-                           "was": "offered", "in_text": False})
+            events.append({"t": _now(), "type": "accepted" if name in add_names else "left_undecided",
+                           "skill": skill["id"], "was": "offered", "in_text": False})
         out = {"list_now": _on_list(w)}
+        if undecided:
+            out["undecided_now"] = [{"number": n, "label": nm(w, s)} for n, s in enumerate(known, 1)
+                                    if s["status"] == "pending" and not s.get("more")]
+        if review.enabled():
+            settled = [e for n in accept + reject for e in settle_changes(w["text_changes"], known[n - 1])]
+            events += settled
+            if settled:
+                out["text_changes_now"] = [{"change": e["change"], "status": w["text_changes"][e["change"] - 1]["status"]}
+                                           for e in settled]
         if update_page:
             out["update_page"] = update_page
             out["note"] = ("the page claims these, but the course doesn't teach them: quote the "
@@ -747,19 +950,24 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         # the topic as the teacher sees it: never the English search phrase in Portuguese
         shown = ((shown_as.strip() if isinstance(shown_as, str) else "")
                  or w["topic_names"].get(topic) or (topic if w["language"] == "en" else ""))
+        if review.enabled() and w["language"] == "en":      # the model also sends the Portuguese in English sessions
+            shown = topic
         progress("find_skills", **({"topic": shown} if shown else {}))
         hits = await esco.link(topic, FIND_K)
         number = _number(w)
         already = [{"number": number[h["id"]], "label": nm(w, h),
-                    "status": known[number[h["id"]] - 1]["status"]}
+                    "status": (list_status if review.enabled() else lambda s: s["status"])(known[number[h["id"]] - 1])}
                    for h in hits if h["id"] in number]
         new = [h for h in hits if h["id"] not in number and h["id"] not in offered]
         result = await suggest_skills(new, judge_llm, w["sections"], course_name=w["course_name"]) if new else {
             "suggested": [], "rejected": [], "unverified": []}
+        if review.enabled():
+            restore_numbers(result["suggested"], w["sections"])
         supported = []
         for s in result["suggested"]:
             known.append(_entry(s, f"search '{topic}'", True))
             supported.append({"number": len(known), "label": nm(w, s),
+                              **({"status": list_status(known[-1])} if review.enabled() else {}),
                               "definition": _shorten(df(w, s, s.get("description", "")), 160),
                               "evidence": [{"section": e["section"], "text": e["text"]}
                                            for e in s["evidence"][:2]]})
@@ -797,6 +1005,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         occupations = [{**o, "description": d.get("description") or "",
                         "essential": [{"id": k["id"], "label": k["label"]} for k in d["essential"]]}
                        for o, d in zip(occupations, details)]
+        if review.enabled():        # those with no essential skill on the list go last, the order kept otherwise
+            occupations.sort(key=lambda o: not any(k["id"] in ids for k in o["essential"]))
         # keep a gap already checked for an occupation that is still in the ranking
         old_gaps = {o["id"]: o["gap"] for o in w["occupations"] if o.get("gap")}
         occupations = [{**o, "gap": old_gaps[o["id"]]} if o["id"] in old_gaps else o
@@ -850,6 +1060,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
             res = await suggest_skills(to_judge, judge_llm, w["sections"], course_name=w["course_name"])
             first_ok = res["first_attempt_valid"]
             origin = f"required by '{occ['label']}'"
+            if review.enabled():
+                restore_numbers(res["suggested"], w["sections"])
             for skill in res["suggested"]:
                 known.append(_entry(skill, origin, True))
                 in_text.append((len(known), known[-1]))
@@ -885,7 +1097,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         def where(s):
             by_change = change_source(s, accepted)
             if by_change:
-                return f" (from accepted change {by_change[1]}, not yet on the page)"
+                return study_words(f" (from accepted change {by_change[1]}, not yet on the page)")
             return "" if s["in_text"] else " (NOT IN TEXT)"
         return [f"{n}. {nm(w, s)}{where(s)}" for n, s in enumerate(w["known"], 1) if s["status"] == "accepted"]
 
@@ -942,6 +1154,8 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 "say so) or 'teach' (the teacher wants the course to start teaching it). "
                 "Choose it yourself, without asking: 'show' only if the teacher said the "
                 "course already teaches it; otherwise 'teach'.")
+        if review.enabled() and target.get("answer") == "yes_not_shown":
+            mode = "show"                       # the review's answer says the course unit teaches it
         wanted = None
         if section:
             wanted = _section(sections, section)
@@ -981,6 +1195,11 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                     feedback = "\nYour previous reply had no add_to_course items."
                     continue
                 section_name = wanted or sec
+                if review.enabled():
+                    text = next_free_number(text, sections[section_name], [
+                        c["text"] for c in w["text_changes"] if c["section"] == section_name
+                        and c["status"] != "rejected" and c["skill_id"] != target["id"]])
+                    after = place_by_number(text, sections[section_name]) or after
                 head, _ = split_at(sections[section_name], after)
                 placed = after if after and head != sections[section_name].rstrip() else ""
                 if draft == (section_name, text, placed):     # the first check's verdict stands
@@ -1014,6 +1233,10 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         mode, draft, add = result["mode"], result["draft"], result["add"]
         verified, reason = result["verified"], result["reason"]
         attempts = result["attempts"] + (described["attempts"] if described else 0)
+        # the teacher says it is already taught: the second draft is still text for the page, not a change
+        taught = review.enabled() and described is not None
+        if taught:
+            mode, add = "show", []
         if draft is None:
             raise ToolProblem("could not draft a text change; try again or ask the teacher "
                               "to write it")
@@ -1029,14 +1252,24 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                   "edited_by_teacher": False,
                   "definition": target.get("description", ""),   # what ESCO requires
                   "status": "proposed" if verified else "failed"}
-        w["text_changes"].append(change)
-        n = len(w["text_changes"])
+        # asked again for the same skill: the new draft takes the place of the undecided one
+        n = next((i for i, c in enumerate(w["text_changes"], 1) if review.enabled()
+                  and c["skill_id"] == target["id"] and c["status"] in ("proposed", "failed")), None)
+        if n:
+            w["text_changes"][n - 1] = change
+        else:
+            w["text_changes"].append(change)
+            n = len(w["text_changes"])
         event = {"t": _now(), "type": "text_change_proposed", "change": n, "mode": mode,
                  "skill": target["id"], "verified": verified, "attempts": attempts,
                  "tried_description": described is not None,
                  "redraft_same_text": result["same_text"]}
         out = {"change": n, "mode": mode, "target_skill": nm(w, target)}
-        if described is not None:
+        if taught:
+            out["note"] = ("The page doesn't say how the course unit teaches this, so the draft had to guess. "
+                           "Present it as text for the page about what is already taught, say in one sentence "
+                           "that the details are a guess, and ask the teacher to check or reword them.")
+        elif described is not None:
             out["note"] = ("A description of what the course already does could not show this "
                            "skill, because: " + (described["reason"] or "not given") + ". So this "
                            "is a change for the course to start teaching it. Tell the teacher "
@@ -1111,10 +1344,14 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 raise ToolProblem(f"the text is over {MAX_CHANGE_CHARS} characters")
             if text != c["text"]:
                 progress("verifying", skill=nm(w, c))
+                if review.enabled() and (after := place_by_number(text, w["sections"][c["section"]])):
+                    head, _ = split_at(w["sections"][c["section"]], after)
+                    c["after"] = after if head != w["sections"][c["section"]].rstrip() else ""
                 ok, why = await _verify(w["sections"], skill, c["section"], text, c.get("after"),
                                         course_name=w["course_name"])
                 c.update(text=text, edited_by_teacher=True, verified=ok, reason=why)
         c["status"] = "accepted" if decision == "accept" else "rejected"
+        c.pop("closed_with_skill", None)           # now the teacher's own decision
         events = [{"t": _now(), "type": f"text_change_{c['status']}", "change": change,
                    "skill": c["skill_id"], "verified": c["verified"],
                    "edited_by_teacher": c["edited_by_teacher"]}]
@@ -1189,6 +1426,9 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
                 except Exception as e:          # e.g. the ESCO server refused the call
                     result = {"error": f"{call['name']} failed: {e}"}
                 tracing.step_done(span, result, linker_use.calls()[linked:])
+            if review.enabled():
+                result = {"proposal" if k == "page" else k: study_words(v) if k in APP_NOTES and isinstance(v, str) else v
+                          for k, v in result.items()}
             messages.append(ToolMessage(json.dumps(result, ensure_ascii=False),
                                         tool_call_id=call["id"], name=call["name"]))
         return {"known": w["known"], "offered": w["offered"], "occupations": w["occupations"],

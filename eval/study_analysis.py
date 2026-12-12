@@ -3,9 +3,14 @@ folder of session files.
 
     python eval/study_analysis.py <sessions dir> [--codes DIR] [--out result.json]
         [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--release COMMIT ...] [--team CODE ...]
+        [--invited CODES_FILE] [--pilot CODES_FILE]     (written by eval/invite_codes.py)
 
 Section numbers below are the plan's. The hand-coded parts (2.2 notes, 2.7 open answers,
 2.8 expected skills) are written as sheets to --codes the first time, and counted once filled.
+
+Sessions of the review design (saved with design "review") are analysed by the plan's amendment, sections
+A4-A7: analyse_review(). It has two more sheets: decisions the assistant made in the conversation (did the
+teacher ask?) and grounding flags (real, or a false alarm).
 """
 
 from __future__ import annotations
@@ -118,9 +123,11 @@ def share(num: int, den: int):
 
 
 def pooled(sessions, num, den) -> dict:
-    n, m = sum(num(d) for d in sessions), sum(den(d) for d in sessions)
-    return {"n": n, "of": m, "share": share(n, m),
-            "ci95": boot(sessions, lambda ss: (sum(num(d) for d in ss) / s) if (s := sum(den(d) for d in ss)) else None)}
+    each = {d["_file"]: (num(d), den(d)) for d in sessions}             # once, not in every resample
+    n, m = (sum(v[i] for v in each.values()) for i in (0, 1))
+    return {"n": round(n, 2), "of": round(m, 2), "share": share(n, m),
+            "ci95": boot(sessions, lambda ss: (sum(each[d["_file"]][0] for d in ss) / s)
+                         if (s := sum(each[d["_file"]][1] for d in ss)) else None)}
 
 
 def spread(xs: list[float]) -> dict | None:
@@ -267,7 +274,8 @@ def text_changes(sessions: list[dict]) -> dict:
         for ch in d["agent"].get("text_changes") or []:
             c["drafted"] += 1
             c["passed_check" if ch.get("verified") else "failed_check"] += 1
-            c[ch["status"]] += 1
+            # closed because its skill was removed: not a decision on the text
+            c["closed_with_its_skill" if ch.get("closed_with_skill") else ch["status"]] += 1
             if ch["status"] == "accepted" and ch.get("edited_by_teacher"):
                 c["accepted_in_own_words"] += 1
             c[f"mode_{ch.get('mode')}"] += 1
@@ -389,8 +397,15 @@ SHEETS = {
 }
 
 
+REVIEW_SHEETS = SHEETS | {
+    "chat_decisions.csv": ["session", "event", "teacher's message before it", "decision", "skill",
+                           "did the teacher ask (yes/no)"],
+    "grounding_flags.csv": ["session", "reply", "flagged", "real problem (yes/no)"],
+}
+
+
 def sheet_rows(sessions: list[dict]) -> dict:
-    rows = {k: [] for k in SHEETS}
+    rows = {k: [] for k in REVIEW_SHEETS}
     for d in sessions:
         f, a = d["_file"], d["agent"]
         for s in a["rejected"]:
@@ -405,23 +420,31 @@ def sheet_rows(sessions: list[dict]) -> dict:
         exp = " | ".join(expected(d))
         for s in a["skills"]:
             rows["final_skills.csv"].append([f, s["label"], "yes" if s.get("shown_position") else "no", exp, ""])
+        label = {uid(s): s["label"] for k in ("skills", "rejected", "undecided") for s in a[k]}
+        for i, e in chat_decisions(d):
+            said = [m["content"] for m in d["chat"] if m["role"] == "user" and m.get("t") and when(m["t"]) <= when(e["t"])]
+            rows["chat_decisions.csv"].append([f, i, said[-1] if said else "", e["type"], label.get(e["skill"], e["skill"]), ""])
+        for m in d["chat"]:
+            if m.get("grounding_issues"):
+                rows["grounding_flags.csv"].append([f, m["content"], json.dumps(m["grounding_issues"], ensure_ascii=False), ""])
     return rows
 
 
-def coded(codes: Path, sessions: list[dict]) -> dict:
+def coded(codes: Path, sessions: list[dict], sheets: dict = SHEETS) -> dict:
     """Write each sheet if it isn't there; count its codes if it is (2.2, 2.7, 2.8)."""
     codes.mkdir(parents=True, exist_ok=True)
     out = {}
-    for name, rows in sheet_rows(sessions).items():
-        path = codes / name
+    every = sheet_rows(sessions)
+    for name, columns in sheets.items():
+        path, rows = codes / name, every[name]
         if not path.exists():
             with open(path, "w", newline="", encoding="utf-8-sig") as fh:
                 w = csv.writer(fh)
-                w.writerow(SHEETS[name])
+                w.writerow(columns)
                 w.writerows(rows)
         with open(path, newline="", encoding="utf-8-sig") as fh:
             got = list(csv.DictReader(fh))
-        col = SHEETS[name][-2] if name == "expected_lines.csv" else SHEETS[name][-1]
+        col = columns[-2] if name == "expected_lines.csv" else columns[-1]
         filled = [r for r in got if (r.get(col) or "").strip()]
         out[name] = {"rows": len(got), "coded": len(filled),
                      "codes": dict(Counter(r[col].strip().lower() for r in filled))}
@@ -432,6 +455,288 @@ def coded(codes: Path, sessions: list[dict]) -> dict:
     a = out["final_skills.csv"]["codes"]
     out["2.8 final skills not anticipated"] = share(a.get("no", 0), out["final_skills.csv"]["coded"])
     return out
+
+
+# --- the review design (the plan's amendment, A4-A7) ------------------------------------
+
+ANSWERS = ("yes_shown", "yes_not_shown", "partly", "no", "not_sure")
+YES = ANSWERS[:2]
+TOP, N_NEXT = 12, 20                # shown now; what N would be raised to (A4)
+NOT_SURE_SHARE, FAST_SECONDS, SAME_ANSWER_CARDS, RAISE_N_GAP = 0.30, 3.0, 5, 0.10     # A7 and A4
+
+
+def uid(s: dict) -> str:
+    return s["uri"].rsplit("/", 1)[-1]
+
+
+def cards(d: dict) -> list[dict]:
+    """The reviewed skills with an answer: the answer, the weight (1 / the probability of being a card), the
+    linker rank and the place among the cards (0 first, 1 last)."""
+    by_id = {uid(s): s for k in ("skills", "rejected", "undecided") for s in d["agent"][k]}
+    n = len(suggested_event(d)["skills"])
+    return [{**a, "id": i, "label": by_id[i]["label"], "w": 1 / by_id[i]["cap"]["p"], "rank": by_id[i]["cap"]["rank"],
+             "v3": by_id[i]["cap"]["v3"], "place": (a["number"] - 1) / max(n - 1, 1)}
+            for i, a in d["review"]["answers"].items()]
+
+
+def chat_decisions(d: dict) -> list[tuple[int, dict]]:
+    """(index, event) of each skill the assistant kept or removed in the conversation. Buttons have a source."""
+    return [(i, e) for i, e in enumerate(d["agent"].get("events", []))
+            if e["type"] in ("accepted", "rejected") and e.get("phase") == "chat" and not e.get("source")]
+
+
+def own_list(sessions: list[dict]) -> dict:
+    """A10. The teacher's own list in the conversation: clicks on "Ask ESCO", and the final-list skills added in the
+    conversation when one of the teacher's last two messages before it was such a click (reported apart in 2.8)."""
+    clicks = {d["_file"]: [u for u in d.get("ui") or [] if u.get("kind") == "ask_expected"] for d in sessions}
+    after = 0
+    for d in sessions:
+        said = [m for m in d.get("chat") or [] if m.get("role") == "user"]
+        final = {s["uri"].rsplit("/", 1)[-1] for s in d["agent"]["skills"]}
+        last = {}                                    # a skill's last decision in the conversation, if it was "keep"
+        for e in d["agent"].get("events", []):
+            if e["type"] in ("accepted", "rejected") and e.get("phase") == "chat":
+                last[e["skill"]] = e
+        for sk, e in last.items():
+            before = [m for m in said if m["t"] <= e["t"]][-2:]
+            after += (e["type"] == "accepted" and sk in final
+                      and any(m.get("from_button") == "ask_expected" for m in before))
+    return {"clicks": sum(map(len, clicks.values())), "sessions with a click": sum(bool(c) for c in clicks.values()),
+            "items asked (distinct)": sum(len({u["number"] for u in c}) for c in clicks.values()),
+            "final-list skills added just after a click": after}
+
+
+def select_review(sessions: list[dict], since, until, releases, team, invited, pilot=frozenset()) -> tuple[list[dict], dict]:
+    """A6. Included: the sessions with a completed review, with or without Finish."""
+    flow, left = {}, sessions
+
+    def rule(name, drop, detail=None):
+        nonlocal left
+        out = [d for d in left if drop(d)]
+        flow[name] = {d["_file"]: detail(d) for d in out} if detail else [d["_file"] for d in out]
+        left = [d for d in left if not drop(d)]
+
+    def sentences(d):
+        return len(numbered_sentences((d.get("agent") or {}).get("course") or {}))
+
+    def events(d):
+        return {e["event"] for e in d.get("first_turn") or []}
+
+    rule("1 outside the study window", lambda d: (since and d["started"][:10] < since)
+         or (until and d["started"][:10] > until))
+    rule("2 not a study release", lambda d: (d.get("app_version") or {}).get("commit") not in releases)
+    rule("2 not the review design", lambda d: d.get("design") != "review")
+    rule("3a typed login or team", lambda d: d.get("login") == "typed" or d.get("participant") in team)
+    rule("3a pilot", lambda d: d.get("participant") in pilot)
+    rule("3b not invited", lambda d: bool(invited) and d.get("participant") not in invited)
+    rule("4 nothing suggested (sentences in the page)", lambda d: not d.get("review") and "nothing suggested" in events(d),
+         sentences)
+    rule("4 the first turn failed", lambda d: not d.get("review") and "gave up" in events(d))
+    rule("4 no page given", lambda d: not d.get("review"))
+    rule("5 review not completed (answered, of)", lambda d: not d["review"].get("finished"),
+         lambda d: [len(d["review"]["answers"]), len(suggested_event(d)["skills"])])
+    seen, repeats = set(), set()
+    for d in sorted(left, key=lambda d: d["started"]):
+        key = (d["participant"], " ".join((d.get("course_name") or "").casefold().split()))
+        if key in seen:
+            repeats.add(d["_file"])
+        seen.add(key)
+    rule("6 repeat", lambda d: d["_file"] in repeats)
+    flow["included, review completed but not finished"] = [d["_file"] for d in left if not d.get("finished")]
+    return left, flow
+
+
+def weighted(sessions: list[dict], hit, among=lambda c: True, weight=lambda c: c["w"]) -> dict:
+    """The weighted share of the cards in `among` for which hit(card)."""
+    cs = {d["_file"]: [c for c in cards(d) if among(c)] for d in sessions}
+    return pooled(sessions, lambda d: sum(weight(c) for c in cs[d["_file"]] if hit(c)),
+                  lambda d: sum(weight(c) for c in cs[d["_file"]]))
+
+
+def review_shares(sessions: list[dict]) -> dict:
+    """A5: each share over the first 12 (the headline: what the capped system shows), and beside it over the whole
+    list, weighted, and over all cards, unweighted."""
+    def three(hit):
+        return {"first 12": weighted(sessions, hit, lambda c: c["rank"] <= TOP, lambda c: 1),
+                "whole list, weighted (secondary)": weighted(sessions, hit),
+                "all cards, unweighted": weighted(sessions, hit, weight=lambda c: 1)}
+    first = {d["_file"]: [c["answer"] for c in cards(d) if c["rank"] <= TOP] for d in sessions}
+    per = {f: share(a.count("yes_shown"), len(a)) for f, a in first.items()}
+    return {"sessions": len(sessions), "PRIMARY yes_shown": three(lambda c: c["answer"] == "yes_shown"),
+            "PRIMARY median per session": spread([x for x in per.values() if x is not None]), "per_session": per,
+            "all yes": three(lambda c: c["answer"] in YES),
+            "each answer": {a: three(lambda c, a=a: c["answer"] == a) for a in ANSWERS},
+            "answered no, the page is wrong": sum(c["page_error"] for d in sessions for c in cards(d)),
+            "acceptance (2.1) of the reviewed skills": acceptance([d for d in sessions if d.get("finished")])["acceptance"]}
+
+
+def review_position(sessions: list[dict]) -> dict:
+    """A5: yes_shown by place among the cards and by rank, every answer by place; A4: the rule to raise N."""
+    thirds = {"first": (0, 1 / 3), "middle": (1 / 3, 2 / 3), "last": (2 / 3, 1.01)}
+    ranks = {"1-4": (1, 4), "5-8": (5, 8), "9-12": (9, TOP), "13-20": (13, N_NEXT), "21+": (N_NEXT + 1, 10**6)}
+    yes = lambda c: c["answer"] == "yes_shown"  # noqa: E731
+    in_third = {k: (lambda c, lo=lo, hi=hi: lo <= c["place"] < hi) for k, (lo, hi) in thirds.items()}
+    by_rank = {k: weighted(sessions, yes, lambda c, lo=lo, hi=hi: lo <= c["rank"] <= hi) for k, (lo, hi) in ranks.items()}
+
+    def gap(ss):
+        tot = Counter()
+        for d in ss:
+            for c in parts[d["_file"]]:
+                tot[c[0], "all"] += c[1]
+                tot[c[0], "yes"] += c[1] * c[2]
+        return (tot["last", "yes"] / tot["last", "all"] - tot["next", "yes"] / tot["next", "all"]
+                if tot["last", "all"] and tot["next", "all"] else None)
+    parts = {d["_file"]: [("next" if c["rank"] > TOP else "last", c["w"], yes(c)) for c in cards(d) if TOP - 4 < c["rank"] <= N_NEXT]
+             for d in sessions}
+    g = gap(sessions)
+    return {"yes_shown by place": {k: weighted(sessions, yes, f, lambda c: 1) for k, f in in_third.items()},
+            "answers by place": {k: dict(Counter(c["answer"] for d in sessions for c in cards(d) if f(c)))
+                                 for k, f in in_third.items()},
+            "yes_shown by rank": by_rank,
+            "raise N": {"ranks 9-12 minus 13-20": round(g, 3) if g is not None else None, "ci95": boot(sessions, gap),
+                        "limit": RAISE_N_GAP, "N would become": N_NEXT, "within the limit": g <= RAISE_N_GAP if g is not None else None,
+                        "note": "descriptive: too few drawn cards in this sample to decide N"}}
+
+
+def answer_times(sessions: list[dict]) -> dict:
+    def by(key):
+        out = {}
+        for d in sessions:
+            for c in cards(d):
+                if c.get("seconds") is not None:
+                    out.setdefault(key(c), []).append(c["seconds"])
+        return {k: spread(v) for k, v in sorted(out.items())}
+    return {"seconds": by(lambda c: "all").get("all"), "by answer": by(lambda c: c["answer"]),
+            "by place": by(lambda c: "1 first" if c["place"] < 1 / 3 else "2 middle" if c["place"] < 2 / 3 else "3 last"),
+            "review_minutes": spread([(when(d["review"]["finished"]) - when(d["review"]["started"])).total_seconds() / 60
+                                      for d in sessions]),
+            "cards with a changed answer": sum(bool(c["changed"]) for d in sessions for c in cards(d)),
+            "cards": sum(len(cards(d)) for d in sessions),
+            "reloaded (times may be short)": [d["_file"] for d in sessions if d.get("resumed")]}
+
+
+PHASES = ("start", "page", "review", "chat", "questions")
+LONG_REVIEW_MIN = 12                       # A9: over this in the pilot, fewer cards
+
+
+def phase_times(sessions: list[dict]) -> dict:
+    """A5: minutes per phase with the page in view, over the sessions with a completed review (the questionnaire:
+    those that answered it), and who skipped the conversation."""
+    minutes = lambda d, k: (d.get("phase_seconds") or {}).get(k, 0) / 60  # noqa: E731
+    done = [d for d in sessions if d.get("finished")]
+    wrote = {d["_file"]: any(m["role"] == "user" and not m.get("intake") for m in d["chat"]) for d in done}
+    touched = {d["_file"]: any(e.get("phase") == "chat" for e in d["agent"]["events"]) for d in done}
+    by_person = {}
+    for d in done:
+        by_person.setdefault(d["participant"], []).append(wrote[d["_file"]])
+    return {"minutes": {k: spread([minutes(d, k) for d in sessions if minutes(d, k) and (k != "questions" or d.get("answers"))])
+                        for k in PHASES},
+            "whole session": spread([sum(minutes(d, k) for k in PHASES) for d in done if d.get("answers")]),
+            f"reviews over {LONG_REVIEW_MIN} minutes": sum(minutes(d, "review") > LONG_REVIEW_MIN for d in sessions),
+            "no time saved": [d["_file"] for d in sessions if not d.get("phase_seconds")],
+            "teachers who finished": len(by_person),
+            "teachers who skipped the conversation (wrote nothing)": sum(not any(v) for v in by_person.values()),
+            "sessions that wrote nothing": sum(not v for v in wrote.values()),
+            "of which still changed the list with the buttons": sum(touched[f] and not v for f, v in wrote.items())}
+
+
+def conversation(sessions: list[dict], codes: Path | None) -> dict:
+    """A5: what changed after the review. A decision of the assistant that the teacher did not ask for (coded "no")
+    is left out and counted as the assistant's error."""
+    path, unasked, uncoded = (codes / "chat_decisions.csv") if codes else None, set(), None
+    if path and path.exists():
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            got = list(csv.DictReader(fh))
+        col = REVIEW_SHEETS["chat_decisions.csv"][-1]
+        unasked = {(r["session"], int(r["event"])) for r in got if (r[col] or "").strip().lower() == "no"}
+        uncoded = sum(not (r[col] or "").strip() for r in got)
+    phases, per, more = {}, {}, 0
+    for d in sessions:
+        before, now = set(d["review"]["list"]), set(d["review"]["list"])
+        extra = {uid(s) for k in ("skills", "rejected", "undecided") for s in d["agent"][k] if s.get("more")}
+        for i, e in enumerate(d["agent"]["events"]):
+            if e["type"] not in ("accepted", "rejected") or (d["_file"], i) in unasked or e.get("was") == e["type"]:
+                continue                     # was == type: only the reason changed
+            c = phases.setdefault(e["phase"], Counter())
+            if e["type"] == "accepted":
+                c["put back" if e.get("was") == "rejected" else "added"] += 1
+            else:
+                c["removed" if e.get("was") == "accepted" else "ruled out"] += 1
+            if e["phase"] != "review":
+                (now.add if e["type"] == "accepted" else now.discard)(e["skill"])
+        more += len(now & extra)
+        per[d["_file"]] = {"after the review": len(before), "final": len(now),
+                           "added": len(now - before), "removed": len(before - now)}
+    used = lambda d: any(m["role"] == "user" and not m.get("intake") for m in d["chat"])  # noqa: E731
+    return {"by phase": {k: dict(v) for k, v in phases.items()}, "per_session": per,
+            "list after the review": spread([v["after the review"] for v in per.values()]),
+            "final list": spread([v["final"] for v in per.values()]),
+            "added after the review": sum(v["added"] for v in per.values()),
+            "removed after the review": sum(v["removed"] for v in per.values()),
+            "added from More suggestions": more,
+            "sessions that used the conversation": pooled(sessions, used, lambda d: 1),
+            "decisions by the assistant": sum(len(chat_decisions(d)) for d in sessions),
+            "of which the teacher did not ask (left out)": len(unasked), "not coded yet (counted)": uncoded}
+
+
+def not_sure_at_finish(sessions: list[dict]) -> dict:
+    """A5: the skills answered "not sure" that the Finish dialog offered to add. The answers stay "not sure"."""
+    offered = [x for d in sessions for x in (d["review"].get("not_sure_at_finish") or {}).values()]
+    return {"offered": len(offered), "added": sum(x["added"] for x in offered)}
+
+
+def removals_after_review(sessions: list[dict]) -> dict:
+    """2.2, in this design: the skills whose last change is a removal after the review."""
+    c = Counter()
+    for d in sessions:
+        last = {e["skill"]: e["phase"] for e in d["agent"]["events"] if e["type"] in ("accepted", "rejected")}
+        c.update(str(s.get("reject_reason")) for s in d["agent"]["rejected"] if last.get(uid(s)) in ("chat", "finish"))
+    return dict(c)
+
+
+def sensitivity_sets(sessions: list[dict]) -> dict:
+    """A7: the sessions left in each sensitivity analysis."""
+    by_person = {}
+    for d in sessions:
+        by_person.setdefault(d["participant"], []).extend(c["answer"] for c in cards(d))
+    unsure = {p for p, a in by_person.items() if a and a.count("not_sure") / len(a) > NOT_SURE_SHARE}
+
+    def careless(d):
+        cs = cards(d)
+        times = [c["seconds"] for c in cs if c.get("seconds") is not None]
+        return bool(times and statistics.median(times) < FAST_SECONDS) or (
+            len(cs) >= SAME_ANSWER_CARDS and len({c["answer"] for c in cs}) == 1)
+    return {"degraded sessions or v3 failed": [d for d in sessions if not (d.get("linker") or {}).get("degraded")
+                                               and suggested_event(d)["review"]["v3"] == "ok"],
+            "teachers not sure on more than 30%": [d for d in sessions if d["participant"] not in unsure],
+            "fast or identical answers": [d for d in sessions if not careless(d)]}
+
+
+def analyse_review(sessions: list[dict], codes: Path | None) -> dict:
+    done = [d for d in sessions if d.get("finished")]
+    sheets = coded(codes, done, REVIEW_SHEETS) if codes else {}        # first: conversation() reads its codes
+    overrides = Counter("put on the list" if c["on_list"] else "taken off" for d in sessions for c in cards(d) if c["override"])
+    return {
+        "reviews completed": len(sessions), "of which finished": len(done),
+        "participants": len({d["participant"] for d in sessions}),
+        "A5 answers": review_shares(sessions), "A5 position and rank": review_position(sessions),
+        "A5 answer times": answer_times(sessions), "A5 time per phase": phase_times(sessions),
+        "A5 overrides": dict(overrides),
+        "A5 conversation": conversation(done, codes), "A5 not sure, offered again at Finish": not_sure_at_finish(done),
+        "2.2 removed after the review": removals_after_review(done),
+        "2.4 text changes": text_changes(done), "2.5 skills from accepted changes": from_changes(done),
+        "2.6 page length": page_length(done), "2.7 SUS and statements": sus(done),
+        "2.8 expected vs final": {"expected_lines_per_session": spread([len(expected(d)) for d in sessions]), **sheets},
+        "A10 own list in the conversation": own_list(done),
+        "2.9 cost and time": cost_time(done),
+        "2.10 degraded and failed": {**degraded(sessions),
+                                     "v3": dict(Counter(suggested_event(d)["review"]["v3"] for d in sessions)),
+                                     "replies flagged by the grounding check": sum(
+                                         bool(m.get("grounding_issues")) for d in sessions for m in d["chat"])},
+        "A7 sensitivity, without": {k: {"left out": [d["_file"] for d in sessions if d not in ss],
+                                        **(review_shares(ss) if ss else {})}
+                                    for k, ss in sensitivity_sets(sessions).items()},
+    }
 
 
 # --- run ------------------------------------------------------------------------------
@@ -464,6 +769,10 @@ def main() -> None:
     ap.add_argument("--until", default=STUDY_END)
     ap.add_argument("--release", action="append", help=f"study release commit (default {RELEASES})")
     ap.add_argument("--team", action="append", default=list(TEAM), help="a research team participant code")
+    # files, not codes: the codes are private and stay out of the repo, the output and the shell's history
+    codes_of = lambda path: Path(path).read_text(encoding="utf-8").split()  # noqa: E731
+    ap.add_argument("--invited", type=codes_of, default=[], help="file of the invited participants' codes (review design)")
+    ap.add_argument("--pilot", type=codes_of, default=[], help="file of the pilot participants' codes: never counted (review design)")
     a = ap.parse_args()
     files = sorted(Path(a.sessions).glob("*.json"))
     sessions = []
@@ -472,11 +781,19 @@ def main() -> None:
         sessions.append({**d, "_file": p.name})
     if not (a.since and a.until):
         print("note: study window not set (plan amendment pending): rule 1 not applied", file=sys.stderr)
-    included, flow = select(sessions, a.since, a.until, tuple(a.release or RELEASES), set(a.team))
+    codes, releases = Path(a.codes) if a.codes else None, tuple(a.release or RELEASES)
+    if any(d.get("design") == "review" for d in sessions):
+        if not a.invited:
+            print("note: no --invited file: rule 3b not applied", file=sys.stderr)
+        included, flow = select_review(sessions, a.since, a.until, releases, set(a.team), set(a.invited), set(a.pilot))
+        result = analyse_review(included, codes)
+    else:
+        included, flow = select(sessions, a.since, a.until, releases, set(a.team))
+        result = analyse(included, codes)
     out = {"plan": "docs/study_analysis_plan.md", "files": len(files),
-           "settings": {"since": a.since, "until": a.until, "releases": a.release or list(RELEASES),
-                        "team_codes": len(a.team)},
-           "1 exclusions": flow, **analyse(included, Path(a.codes) if a.codes else None)}
+           "settings": {"since": a.since, "until": a.until, "releases": list(releases), "team_codes": len(a.team),
+                        "invited_codes": len(a.invited), "pilot_codes": len(a.pilot)},
+           "1 exclusions": flow, **result}
     text = json.dumps(out, indent=1, ensure_ascii=False, default=str)
     if a.out:
         Path(a.out).write_text(text + "\n", encoding="utf-8")

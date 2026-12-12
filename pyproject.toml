@@ -8,9 +8,8 @@ version = "0.1.0"
 requires-python = ">=3.10"
 
 [project.optional-dependencies]
-# Optional Langfuse tracing for local development (docs/tracing.md): pip install ".[tracing]".
-# Never in the study image (the Dockerfile installs requirements.txt and this package with
-# --no-deps). The OpenTelemetry packages are pinned to the versions langfuse 5.3.0 resolved
+# Optional Langfuse tracing (docs/tracing.md): pip install ".[tracing]". In the image too, where it
+# is only loaded with LANGFUSE_TRACING=1 and the keys set. The OpenTelemetry packages are pinned to the versions langfuse 5.3.0 resolved
 # to on 2 Dec 2026. langfuse 5.x needs Python >= 3.11.
 tracing = [
     "langfuse==5.3.0",

@@ -1432,3 +1432,41 @@ The author's 6 units, by the author's labels:
 
 **Cost:** US$ 0.075, 241 calls (first turns 0.060, 168 calls; v3 0.015, 73 calls). No failed turn, no
 fallback, no failed v3 call. Labelling: about 0.49M tokens of Claude Code usage.
+
+## 2026-12-11 · Teacher pilot 1 and the technical dry run of the review design
+
+**Pilot 1** (n = 1 teacher, inside POF, the first design; not in the study). 30 minutes from start to answers sent.
+First answer after 18 s. 4 skills suggested and all kept; 14 on the final list, 8 of them resting on accepted
+text changes not yet on the page. 3 text changes proposed, 3 accepted. SUS 60. No timeout, fallback or grounding flag;
+US$ 0.035. The teacher said the suggestions leaned towards a neighbouring field and missed the course unit's core topic.
+
+**Dry run** (6 Claude agents playing teachers, PT and EN, on the laptop; not data). 5 sessions were completed; the sixth
+stopped at the ratings, which the agents' browser tool did not list. What was fixed is in the amendment, A9.
+
+**Left for after the study,** because they touch the suggestions, the ranking or POF, or are new functions:
+- **Near-duplicates in the review:** skills such as two on search engine optimisation, one after the other. Seen again in
+  the 11 Dec test session on the VM: three near-duplicate visualisation skills in a row.
+- **Occupations that don't fit the course:** the same test session listed some that are far from it (a battery
+  simulation engineer, a call centre analyst).
+- **Loading the course unit's page from POF,** instead of pasting it.
+- **More links:** to ESCO, to the study and to the course unit's page.
+- **The missed core topic in the pilot's course unit:** whether ESCO has no skill for it, the search doesn't find it,
+  or the judge drops it has not been looked at.
+
+## 2026-12-11 · Microcredential proposals: bilingual, and the first intake did not fit them (184 files, 12 first turns)
+
+The study's population is microcredentials. Their proposals (184 PDFs, kept outside the repository; 175 single proposals,
+164 microcredentials) follow one template: 168 of 175 have their learning outcomes and contents in Portuguese and in
+English, usually one block after the other. In English: about 5 outcomes and 5 to 6 lines of contents, 150 words in all.
+
+- **The first design's intake:** no whole proposal accepted (173 of 175 over the length limit); both sections pasted
+  together refused in 154 of 169; the outcomes in both languages accepted in 43 of 169, Portuguese included.
+- **Portuguese changes the suggestions.** 6 proposals (seed 20261211), English only against both languages: 9 to 16
+  skills in common, of 15 to 26, and 103 of the 111 skills suggested from mixed text cited a Portuguese sentence. One run each,
+  so part of the difference is run-to-run noise.
+- **The new intake** (review design only) asks for the English parts. Offline on the same files: refuses all 166
+  mixed outcomes and all 157 mixed contents, and calls no English-only text Portuguese. The rule was adjusted on these
+  files, so this is not an independent test.
+- **Not tested here:** whether the order and the cap of 12, confirmed on course units, hold for microcredentials.
+
+**Cost:** US$ 0.034 for the 12 first turns, 0.038 for 4 sessions checking the wording.

@@ -73,7 +73,7 @@ Earlier systems, each row with its system and date. **S0** = default linker, jud
 
 ## Observability
 
-Optional Langfuse tracing for local runs (`docs/tracing.md`; never on the study's VM): one trace per turn, every LLM call as a generation with tokens and cost, a span per tool call with the linker's timing, and scores for grounding, timeouts and a degraded linker. What it has shown so far (`docs/findings.md`, 2 Dec):
+Optional Langfuse tracing (`docs/tracing.md`; off by default, on for the study): one trace per turn, every LLM call as a generation with tokens and cost, a span per tool call with the linker's timing, and scores for grounding, timeouts and a degraded linker. What it has shown so far (`docs/findings.md`, 2 Dec):
 
 - **The first turn is not fully repeatable.** On Compiladores, 10 runs suggested 4 to 8 skills (overlap of the suggested-skill lists 0.740). The search phrases vary even at temperature 0, and the judge's verdicts on borderline skills move with the other candidates in its batch, and once even on identical input (counts in [`docs/findings.md`](docs/findings.md), 2 Dec). The study runs on this frozen system and reports the spread; majority voting and phrase caching come after it, measured the same way.
 - **The topic translation translated every search phrase** though a reply offers one missed-topic chip; since 3 Dec only the phrases that can become a chip are translated ([`docs/findings.md`](docs/findings.md), 2 Dec).

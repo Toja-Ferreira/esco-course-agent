@@ -37,7 +37,12 @@ jobs:
           python -m pip install --no-deps -e .
       # data/model: the data-tests job; local: files not in git; gpu: no GPU on GitHub's runners;
       # test_page.py runs in the ui job.
-      - run: python -m pytest -rs -m "not data and not model and not gpu and not local" --ignore=tests/test_page.py
+      - run: python -m pytest -rs -m "not data and not model and not gpu and not local" --ignore=tests/test_page.py --ignore=tests/test_review_page.py
+      # the review design's page against the real server: Chromium and the app
+      - run: |
+          python -m pip install -c .github/ci-constraints.txt playwright==1.65.2
+          python -m playwright install --with-deps chromium
+      - run: python -m pytest -rs tests/test_review_page.py
 
   data-tests:
     runs-on: ubuntu-latest
@@ -181,14 +186,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Builds the image as a deploy would (CPU variant) but only on the runner: nothing is pushed.
       - run: docker build -t esco-assistant:ci .
-      # Denied: langfuse and the OpenTelemetry SDK and exporters, which record and send traces.
-      # Allowed, because a dependency needs them and they send nothing on their own:
-      #   opentelemetry-api (required by fastapi): without an SDK every call is a no-op;
-      #   langsmith (required by langchain-core): traces only if LANGSMITH_TRACING and an API key are set.
+      # Tracing packages: exactly the pins of pyproject's "tracing" extra, and no other exporter or
+      # instrumentation, so traces can only go to Langfuse. langsmith comes with langchain-core and
+      # traces only if LANGSMITH_TRACING and an API key are set.
       - run: |
-          docker run --rm esco-assistant:ci pip list --format=freeze > image-packages.txt
-          grep -iE '^(opentelemetry[-_]api|langsmith)==' image-packages.txt || true
-          if grep -iE '^(langfuse|opentelemetry[-_]sdk|opentelemetry[-_]exporter[-_][^=]*)==' image-packages.txt; then
-            echo "::error::the image installs a tracing package (above); see docs/tracing.md"
-            exit 1
-          fi
+          docker run --rm esco-assistant:ci pip list --format=freeze | tr '_' '-' \
+            | grep -iE '^(langfuse|opentelemetry-.*)==' | sort > in-image.txt
+          python3 -c "import tomllib; print(*sorted(tomllib.load(open('pyproject.toml','rb'))['project']['optional-dependencies']['tracing']), sep='\n')" | sort > pinned.txt
+          diff in-image.txt pinned.txt || { echo "::error::the image's tracing packages are not the pinned ones; see docs/tracing.md"; exit 1; }
+      # In the image itself: off by default (nothing loaded), on it records, and a failure never reaches a session.
+      - run: |
+          docker run --rm -v "$PWD:/repo:ro" -w /repo -e PYTHONDONTWRITEBYTECODE=1 esco-assistant:ci \
+            python -m pytest -q -p no:cacheprovider tests/test_tracing.py

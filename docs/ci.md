@@ -15,7 +15,7 @@ is updated by hand (`deploy/DEPLOY.md`).
 | `ui` | `tests/test_page.py` in Chromium (Playwright 1.65.2) | |
 | `gitleaks` | secrets anywhere in the git history | |
 | `readme-check` | `eval/readme_figures.py --check`: the README quotes each figure as computed | |
-| `image-deps` | builds the image (CPU variant, not pushed) and fails if it installs `langfuse`, `opentelemetry-sdk` or `opentelemetry-exporter-*` | Docker |
+| `image-deps` | builds the image (CPU variant, not pushed), fails if its tracing packages are not exactly the pinned `tracing` extra, and runs `tests/test_tracing.py` inside it | Docker |
 
 The install is the Dockerfile's: CPU torch 2.14.0, then `requirements.txt` pinned with
 `.github/ci-constraints.txt` (the production container's versions), then the package.
@@ -45,8 +45,8 @@ pip install -e ".[tracing]" && pytest tests/test_tracing.py  # tracing
 pip install playwright==1.65.2 && playwright install chromium && pytest tests/test_page.py   # ui
 gitleaks git --redact -v .                                   # gitleaks
 python eval/readme_figures.py --check                        # readme-check
-docker build -t esco-assistant:ci . && docker run --rm esco-assistant:ci pip list --format=freeze \
-  | grep -iE '^(langfuse|opentelemetry[-_]sdk|opentelemetry[-_]exporter[-_][^=]*)=='   # image-deps: no output = pass
+docker build -t esco-assistant:ci . && docker run --rm -v "$PWD:/repo:ro" -w /repo -e PYTHONDONTWRITEBYTECODE=1 \
+  esco-assistant:ci python -m pytest -q -p no:cacheprovider tests/test_tracing.py   # image-deps (its pins: see ci.yml)
 python eval/judge_ci.py                                      # eval.yml: DEEPSEEK_API_KEY from .env
 pytest                                                       # everything, the GPU test included
 ```

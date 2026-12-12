@@ -63,9 +63,9 @@ def test_the_default_app_never_imports_langfuse_and_sets_up_no_exporter():
     assert loaded == "[]" and provider in ("ProxyTracerProvider", "NoOpTracerProvider", "none")
 
 
-def test_the_study_image_never_installs_the_tracing_packages():
-    """The pins live in pyproject's optional "tracing" extra; the Dockerfile installs
-    requirements.txt and the package itself with --no-deps, never the extra."""
+def test_the_image_installs_the_pinned_tracing_extra_and_nothing_else_of_it():
+    """The pins live in pyproject's optional "tracing" extra, which the Dockerfile installs with the package;
+    requirements.txt has none of them, and the image sets no tracing variable: off unless the .env says so."""
     import re
     import tomllib
     from pathlib import Path
@@ -78,9 +78,9 @@ def test_the_study_image_never_installs_the_tracing_packages():
     requirements = (root / "requirements.txt").read_text()
     assert not [p for p in tracing if re.search(rf"^{p}\b", requirements, re.M)]
     docker = (root / "Dockerfile").read_text()
-    assert "[tracing]" not in docker and "langfuse" not in docker
-    installs = re.findall(r"pip install[^\n]*?(?<![\w-])\.(?:\[\w+\])?(?=\s|$)", docker)
-    assert installs and all("--no-deps" in i for i in installs)
+    assert 'pip install ".[tracing]"' in docker and "LANGFUSE" not in re.sub(r"^#.*", "", docker, flags=re.M)
+    compose = "".join((root / f).read_text() for f in ("docker-compose.yml", "docker-compose.gpu.yml"))
+    assert "LANGFUSE" not in compose
 
 
 def test_on_creates_one_client_without_sending(clean_env):
@@ -555,7 +555,7 @@ def test_flush_after_a_turn_runs_in_a_thread_and_does_not_hold_up_the_caller(rec
         await asyncio.to_thread(started.wait, 5)
         first = tracing._flushing
         release.set()
-        await first
+        await asyncio.to_thread(first.join, 5)
         return waited
     assert asyncio.run(go()) < 0.05            # returned at once, though the flush took longer
     clean_env.setattr(tracing, "_flushing", None)
@@ -626,3 +626,106 @@ def test_a_streamed_generation_records_when_its_first_piece_reached_the_page(rec
     span = gens["conversation"]
     assert span.start_time + 0.04e9 < at < span.end_time - 0.04e9
     assert "langfuse.observation.completion_start_time" not in gens["judge"].attributes
+
+
+# --- part 7: a tracing failure never reaches a session -----------------------------------
+
+def talk(tmp_path):
+    """A first turn and a chat turn; the session file they leave."""
+    import json
+
+    from langchain_core.messages import AIMessage
+    from test_web import begin, client
+    c, sessions = client(tmp_path, AIMessage("Mantive."))
+    sid, _ = begin(c)
+    r = c.post("/api/message", json={"session": sid, "text": "ok"})
+    assert r.status_code == 200 and r.json()["new"][-1]["content"] == "Mantive."
+    return json.loads(sessions.sessions[sid]["path"].read_text(encoding="utf-8")), c
+
+
+def test_the_session_file_lists_its_traces_and_only_with_tracing_on(recorded, clean_env, tmp_path):
+    d, _ = talk(tmp_path / "on")
+    roots = {format(sp.context.trace_id, "032x"): sp.attributes for sp in recorded() if sp.parent is None}
+    assert set(d["traces"]) == set(roots) and len(d["traces"]) == 2
+    assert {(a["session.id"], a["user.id"]) for a in roots.values()} == {(d["session"], d["participant"])}
+    everything = str([dict(sp.attributes) for sp in recorded()]).lower()
+    assert "teacher@ua.pt" not in everything
+    clean_env.delenv("LANGFUSE_TRACING")
+    assert "traces" not in talk(tmp_path / "off")[0]
+
+
+@pytest.mark.parametrize("broken", ["the client", "opening a span", "closing a span", "writing a span", "scores", "the handler"])
+def test_a_failure_in_tracing_never_reaches_the_session(recorded, clean_env, tmp_path, broken):
+    def fail(*a, **k):
+        raise RuntimeError("tracing is broken")
+    from langfuse._client import span as spans
+    if broken == "the client":
+        import langfuse
+        clean_env.setattr(tracing, "_client", None)
+        clean_env.setattr(tracing, "_broken", False)
+        clean_env.setattr(langfuse, "Langfuse", fail)
+    elif broken == "opening a span":
+        clean_env.setattr(tracing._client, "start_as_current_observation", fail)
+        clean_env.setattr(tracing._client, "start_observation", fail)
+    elif broken == "closing a span":
+        clean_env.setattr(spans.LangfuseObservationWrapper, "end", fail)
+    elif broken == "writing a span":
+        for name in ("LangfuseSpan", "LangfuseGeneration", "LangfuseTool", "LangfuseRetriever", "LangfuseObservationWrapper"):
+            clean_env.setattr(getattr(spans, name), "update", fail, raising=False)
+    elif broken == "scores":
+        clean_env.setattr(tracing._client, "create_score", fail)
+    else:
+        import langfuse.langchain
+        clean_env.setattr(langfuse.langchain.CallbackHandler, "__init__", fail)
+    d, c = talk(tmp_path)
+    assert d["agent"]["skills"] is not None and d["first_turn"] == [] or d["first_turn"][-1]["event"] == "ok"
+    if broken == "the client":
+        assert "failed" in tracing.status()
+
+
+def test_the_work_inside_a_broken_trace_keeps_its_own_error(recorded, clean_env):
+    def fail(*a, **k):
+        raise RuntimeError("tracing is broken")
+    for open_fails in (False, True):
+        if open_fails:
+            clean_env.setattr(tracing._client, "start_as_current_observation", fail)
+        with pytest.raises(ValueError, match="the work's"):
+            with tracing.turn("t", session_id="s", user_id="u", tags=[], metadata={}) as root:
+                assert (root is None) == open_fails
+                raise ValueError("the work's")
+
+
+def test_langfuse_out_of_reach_holds_up_neither_the_turn_nor_the_exit(clean_env, tmp_path):
+    """A server that accepts the connection and never answers, the slowest way to be down. In a process of its
+    own, with the real exporter: the turns take no longer, and the process ends within the exit's limit."""
+    import socket
+    import time
+    from pathlib import Path
+    pytest.importorskip("langfuse")
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        s.listen(50)
+        code = ("import sys, time, pathlib; sys.path.insert(0, 'tests')\n"
+                "from fastapi.testclient import TestClient\n"
+                "from langchain_core.messages import AIMessage\n"
+                "from test_web import begin, client\n"
+                "from esco_agent import tracing\n"
+                "from esco_agent.web.app import create_app\n"
+                "_, sessions = client(pathlib.Path(sys.argv[1]), *[AIMessage('Mantive.') for _ in range(3)])\n"
+                "with TestClient(create_app(sessions)) as c:\n"
+                "    assert tracing.status() == 'on'\n"
+                "    t = time.monotonic()\n"
+                "    sid, _ = begin(c)\n"
+                "    for _ in range(3):\n"
+                "        assert c.post('/api/message', json={'session': sid, 'text': 'ok'}).json()['new'][-1]['content'] == 'Mantive.'\n"
+                "    print(time.monotonic() - t)\n")
+        import os
+        env = {**os.environ, "LANGFUSE_TRACING": "1", "LANGFUSE_PUBLIC_KEY": "pk-test", "LANGFUSE_SECRET_KEY": "sk-test",
+               "LANGFUSE_HOST": f"http://127.0.0.1:{s.getsockname()[1]}"}
+        t0 = time.monotonic()
+        out = subprocess.run([sys.executable, "-c", code, str(tmp_path)], cwd=Path(__file__).parent.parent, env=env,
+                             capture_output=True, text=True, timeout=60)
+        total = time.monotonic() - t0
+    assert out.returncode == 0, out.stderr[-3000:]
+    assert float(out.stdout.split()[-1]) < 3
+    assert tracing.EXIT_S <= total < 25

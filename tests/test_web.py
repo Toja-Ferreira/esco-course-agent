@@ -835,3 +835,17 @@ def test_only_phrases_that_can_become_a_topic_chip_are_candidates():
                          "understand the history of programming languages", "understand parsing"]}
     # found a skill; searched since; covered by a listed skill's name; over 4 words: none can be a chip
     assert chip_topics(state) == ["manipulate DNA", "understand parsing"]
+
+
+def test_a_single_plain_word_is_never_a_topic_chip_but_phrases_and_names_are():
+    from esco_agent.web.app import chip_topics, suggestions
+    # live on 7f47718: "Descriptive statistics: mean, median, variance, correlation" gave the chip Search ESCO for "mean"
+    state = {"known": [], "events": [], "queries": ["mean", "variance", "descriptive statistics", "Matplotlib",
+                                                    "clean messy datasets", "SQL"]}
+    assert chip_topics(state) == ["Matplotlib", "SQL", "descriptive statistics", "clean messy datasets"]
+    chips = [c["text"] for c in suggestions(state, "en") if c["key"] == "topic"]
+    assert len(chips) == 1 and '"mean"' not in chips[0] and "Matplotlib" in chips[0]
+    only_words = {**state, "queries": ["mean", "median"]}
+    assert chip_topics(only_words) == []
+    assert not [c for c in suggestions(only_words, "en") if c["key"] == "topic"]
+    assert [c for c in suggestions(only_words, "en") if c["key"] == "anything"]   # "Search ESCO for another topic…" stays
