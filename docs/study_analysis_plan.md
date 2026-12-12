@@ -170,22 +170,20 @@ study session exists: no study data had been seen. The sessions saved so far are
 
 **Approval.** The supervisor approved the data note (A8) on or before 11 Dec 2026. There was no formal ethics review.
 
-#### A0. The study is about microcredentials, not course units
+#### A0. The study is on course units (UC)
 
-Decided on 11 Dec 2026, before the pilot of this design and before any study session.
+**12 Dec 2026, a pre-data change requested by the project after the pilot,** before any study session. On 11 Dec the
+study had moved to microcredentials (the rows marked "reverted" in A9); it is back on course units ("unidades
+curriculares", UC), as this plan was written for. "Course", "course unit", "UC" and "page" mean what they say:
+`course_name` holds the course unit's name, and page length (2.6) is the length of the text the teacher pasted.
 
-- **In this plan,** sections 1 to 3 included, "course", "course unit" and "UC" now mean the teacher's
-  **microcredential**, and "page" means **the text the teacher pasted** from its proposal. `course_name` holds the
-  microcredential's name. Page length (2.6) is the length of that text.
-- **What the teacher pastes.** The proposals have Portuguese and English. The teacher pastes only the English
-  learning outcomes, then the English contents, and the app refuses a whole proposal and text with Portuguese in
-  it, saying what to paste instead. A proposal with no English contents goes on with its outcomes alone. One with no
-  English outcomes needs a translation, made by the teacher.
-- **Limitation: the order of the suggestions and the cap of 12 were tested on course units, not on
-  microcredentials** (`docs/ranking_cap_rule.md`). Whether they hold for these texts is not known. The
-  comparison of ranks 13-20 with 9-12 (A4) is the only check the study gives, and it is descriptive.
-- **Limitation:** what is judged is the outcomes and contents alone, usually about 150 words. A skill that only
-  another part of the proposal shows can be answered "Yes, but the text doesn't show it".
+- **What the teacher pastes:** the course unit's page in English, the whole page or only its learning outcomes,
+  then its contents. A whole page is split by its headings: only the objectives, learning outcomes and contents
+  are kept. Each part is checked for Portuguese, as in the first design. A page with no contents goes on without them.
+- The review design itself (A1 to A10) is unchanged: cards, cap, order, question options and measures. Only the
+  noun and the intake change back.
+- The limitation that the order and the cap were tested on course units, not on microcredentials, no longer
+  applies: the study is on course units again (`docs/ranking_cap_rule.md`).
 
 #### A1. Why the design changes
 
@@ -198,7 +196,7 @@ reviewed skill before the conversation starts.
 
 | Phase | The teacher | Measures |
 |---|---|---|
-| 1. Microcredential and expected skills | names the microcredential, writes the skills they expect, pastes the English learning outcomes and contents | context: expected skills, ESCO familiarity, text length |
+| 1. Course unit and expected skills | names the course unit, writes the skills they expect, pastes the English page (whole, or the learning outcomes and contents) | context: expected skills, ESCO familiarity, text length |
 | 2. Review | answers one question per card, up to 17 cards, with no chat | **the primary measure**; answers by rank and position; answer times; the list after the review |
 | 3. Conversation | asks, adds or removes skills, asks for occupations or text | what the conversation changes; text changes; grounding of replies |
 | 4. Finish | confirms the list, answers the questionnaire | the final list; SUS and statements; open answers |
@@ -212,18 +210,18 @@ second answer also draws attention to the text, so text changes are not reported
 
 Shown with the skill's name, its ESCO definition and every cited sentence, in the session's language.
 
-- PT: "A microcredencial ensina esta competência, tal como a ESCO a define?"
-- EN: "Does the microcredential teach this skill, as ESCO defines it?"
+- PT: "A UC ensina esta competência, tal como a ESCO a define?"
+- EN: "Does the course unit teach this skill, as ESCO defines it?"
 
 | Code | PT | EN | On the list |
 |---|---|---|---|
-| `yes_shown` | Sim, e o texto mostra-o | Yes, and the text shows it | yes |
-| `yes_not_shown` | Sim, mas o texto não o mostra | Yes, but the text doesn't show it | yes, marked as not in the text |
+| `yes_shown` | Sim, e a página mostra-o | Yes, and the page shows it | yes |
+| `yes_not_shown` | Sim, mas a página não o mostra | Yes, but the page doesn't show it | yes, marked as not in the text |
 | `partly` | Só em parte: ensina algo próximo | Only partly: it teaches something close | no |
 | `no` | Não | No | no |
 | `not_sure` (a smaller option) | Não sei | Not sure | no (left undecided) |
 
-- After `no`, an optional tick: "O texto diz que sim, mas está errado ou desatualizado" / "The text says
+- After `no`, an optional tick: "A página diz que sim, mas está errada ou desatualizada" / "The page says
   so, but it is wrong or out of date".
 - Each card shows whether the skill goes on the list. That follows from the answer; the teacher can change
   it, and the change is saved as an override. The list is therefore influenced by a default, so it is
@@ -308,7 +306,7 @@ ESCO skills, so this count confirms neither N nor the suggestions.
 
 **Questionnaire (2.7):** the evidence statement now says the sentence "helped me answer"; the evidence and
 conversation statements get "I didn't use it", counted as not applicable. The comparison with POF's
-skill picker is kept, reworded: POF is "the University's platform for microcredential proposals". The three comments are marked optional, as they always were. SUS is unchanged.
+skill picker is kept, reworded: POF is "the University's platform for course unit pages". The three comments are marked optional, as they always were. SUS is unchanged.
 - **The comparison with POF (`vs_pof`)** is analysed only among the teachers who didn't answer "not applicable". How
   many did is reported. It is descriptive only: few answers are expected.
 
@@ -359,11 +357,11 @@ card's time again; reloaded sessions are listed.
 What the start screen and the invitation tell teachers (wording in `docs/study_texts.md`). On the start screen, one short
 line is always shown (stored under a code, not the email); the full note is one click away under "Detalhes" / "Details",
 and is in the invitation.
-- **Who processes it.** The microcredential's name and text and the conversation are sent to DeepSeek, a third party outside the
+- **Who processes it.** The course unit's name and text and the conversation are sent to DeepSeek, a third party outside the
   European Union, which runs the language model. The expected skills, the review's answers and the questionnaire
   are not sent as such (an expected skill is sent only if the teacher clicks "Ask ESCO" on it, as a chat message; A10); the assistant is told which skills are on the list, and which are not, as that is
   needed for the conversation.
-- **What the study stores,** one file per session: the microcredential's name and text, the expected skills, the
+- **What the study stores,** one file per session: the course unit's name and text, the expected skills, the
   review's answers and times, the conversation, the list and its changes, what was opened on the screen, the
   questionnaire, the teacher's role in POF and whether they had used ESCO, and a code derived from the email. Not the email itself.
 - **For how long:** until the results are published (a criterion, not a date). Then the session files are deleted;
@@ -371,13 +369,12 @@ and is in the invitation.
 - **Contact:** TODO.
 
 The supervisor approved this note; there was no formal ethics review. Still to write down: what DeepSeek keeps and for
-how long under its own terms, and how a participant asks for their data to be deleted. A whole proposal pasted by
-mistake is not stored: only its first 300 characters.
+how long under its own terms, and how a participant asks for their data to be deleted.
 
 - **A second copy, in Langfuse** (a tracing tool), not mentioned on screen. The pilot and the study run with tracing on,
   to find errors in the assistant. Langfuse runs on the same University server as the app, so nothing goes to another
   company. For each turn it
-  holds the microcredential's text, the conversation, the prompts and replies of the model, the skill list with the review's
+  holds the course unit's text, the conversation, the prompts and replies of the model, the skill list with the review's
   answers, times and costs, with the session's id and the participant's code, **never the email**. Not the expected skills
   or the questionnaire. Only the research team has access. This copy is deleted **one month after the study ends, by 20 January 2027**
   (the traces with environment `study`; runbook, 5.5), long before the session files.
@@ -435,10 +432,10 @@ None of the changes above touches the review question, the cap, the order of the
 
 | Date | Change | Why |
 |---|---|---|
-| 11 Dec | The start asks for the English learning outcomes, then the English contents, and says where they are in the proposal. The text is checked line by line for Portuguese. A whole proposal or mixed text gets a message saying what to paste. "Não tenho" / "none" for missing English contents | the study's population is microcredentials, whose proposals mix Portuguese and English; the teacher only pastes the English outcomes and contents |
-| 11 Dec | "Microcredential" instead of "course unit" in every text, **the review question included: only its noun changes** | the study's population is microcredentials |
-| 11 Dec | "The text" instead of "the page" in the answers to the review question and their labels; "the proposal" where the teacher applies a text change | a microcredential has a proposal, not a page; the teacher only pastes the English outcomes and contents |
-| 11 Dec | The comparison with POF is reworded for microcredentials, with "not applicable", and analysed only among those who didn't choose it | the study's population is microcredentials; few of these teachers are expected to have used POF's picker |
+| 11 Dec (reverted 12 Dec) | The start asks for the English learning outcomes, then the English contents, and says where they are in the proposal. The text is checked line by line for Portuguese. A whole proposal or mixed text gets a message saying what to paste. "Não tenho" / "none" for missing English contents | the study's population is microcredentials, whose proposals mix Portuguese and English; the teacher only pastes the English outcomes and contents |
+| 11 Dec (reverted 12 Dec) | "Microcredential" instead of "course unit" in every text, **the review question included: only its noun changes** | the study's population is microcredentials |
+| 11 Dec (reverted 12 Dec) | "The text" instead of "the page" in the answers to the review question and their labels; "the proposal" where the teacher applies a text change | a microcredential has a proposal, not a page; the teacher only pastes the English outcomes and contents |
+| 11 Dec (reverted 12 Dec) | The comparison with POF is reworded for microcredentials, with "not applicable", and analysed only among those who didn't choose it | the study's population is microcredentials; few of these teachers are expected to have used POF's picker |
 | 11 Dec | Pilot participants are left out, and the category "insider, flagged" is dropped, with its sensitivity analysis | decided by the author: no one else qualifies |
 | 11 Dec | Removing a skill closes its undecided text changes; they open again if the skill is put back. They are counted apart, not as rejected by the teacher, so the share of accepted changes (2.4) keeps its definition | dry run: they stayed "to decide" |
 | 11 Dec | A skill the teacher leaves undecided in the conversation is shown in the list as suggested, undecided, and asked about at Finish | dry run: the assistant said so, but the list didn't show it |
@@ -446,6 +443,17 @@ None of the changes above touches the review question, the cap, the order of the
 | 11 Dec | "Finish" pressed during a reply says so and opens when the reply ends; a button's message no longer wipes what the teacher was writing; an answered question is no longer red | dry run |
 
 The answers' codes, the cap, the order of the suggestions and the measures stay the same.
+
+**Back to course units: 12 Dec 2026, before any study session, requested by the project after the pilot** (A0).
+
+| Date | Change | Why |
+|---|---|---|
+| 12 Dec | The study is on course units again: "unidade curricular" / "UC" and "course unit" in every text, the review question included ("A UC ensina esta competência, tal como a ESCO a define?"), with the same options; "the page" again in the answers and their labels | requested by the project after the pilot |
+| 12 Dec | The intake of the first design comes back: the whole English page or only the learning outcomes, then the contents; a whole page is split by its headings, keeping the objectives, learning outcomes and contents; each part is checked for Portuguese. A whole page is no longer refused for length (up to 20,000 characters) | course unit pages are in English in POF and have these headings |
+| 12 Dec | The comparison with POF says "the University's platform for course unit pages"; its "not applicable" answer stays, and so does its analysis among those who didn't choose it | a teacher may still not have used POF's picker |
+
+Everything else of the review design stays: cards, cap, order, question options, phases, the own list (A10), the data
+note (A8) and the questionnaire's structure. The answers' codes and the session file's fields are unchanged.
 
 #### A10. The teacher's own list in the conversation
 

@@ -169,7 +169,7 @@ The image has the `tracing` extra, at its pins, and loads it only when tracing i
 **Matching a session and its traces.** In Langfuse, `session_id` is the file's `session` and `user_id` its `participant`
 (the code, never the email). The file lists its trace ids under `traces`, one per turn of the assistant.
 
-**What Langfuse then holds:** the microcredential's text and name, the whole conversation, the prompts and replies of every
+**What Langfuse then holds:** the course unit's text and name, the whole conversation, the prompts and replies of every
 model call, the skill list with the teacher's review answers, times and costs. It is study data: it is kept in a project of its
 own, open only to the research team, and deleted one month after the study ends, by 20 Jan 2027 (runbook, 5.5). Don't set up
 Langfuse's LLM evaluators on that project: they would send the text to another model.
@@ -179,6 +179,6 @@ Langfuse's LLM evaluators on that project: they would send the text to another m
 - **The email.** No part of a session has it; only the code is sent. An email that a teacher types in a message is part
   of the text, as in the session file.
 - **The expected skills and the questionnaire:** they never reach the assistant.
-- **What is pasted before the assistant runs:** a refused proposal, for example.
+- **What is pasted before the assistant runs:** a page refused as Portuguese, for example.
 - **Anything, unless `LANGFUSE_TRACING=1` and the three settings are there.** Without them nothing is imported or sent;
   CI checks it inside the image.

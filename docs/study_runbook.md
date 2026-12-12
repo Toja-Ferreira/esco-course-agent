@@ -139,7 +139,7 @@ docker exec -i esco-assistant python -c "$(cat eval/invite_codes.py)" --pilot
 ```
 
 **1.10 Browser, then VM. One whole session inside POF,** with your account (the only one: an administrator; there is
-no separate test account) and a made-up or your own microcredential, to the thank-you screen. Then close the tab, and
+no separate test account) and a made-up or your own course unit, to the thank-you screen. Then close the tab, and
 move the test away:
 ```bash
 python3 -c "import json,glob; [print(d['app_version']['commit'], d['design'], d['login'], d['role'], d['linker']['degraded'], bool(d['finished']), d['participant']) for d in map(json.load, map(open, glob.glob('results/sessions/*.json')))]"
