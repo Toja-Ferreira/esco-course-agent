@@ -1067,6 +1067,7 @@ function sayCourseUnit() {
   const unit = x => typeof x === "string" ? x.replace(/\b([Cc])ourse\b(?! unit)/g, "$1ourse unit") : Array.isArray(x) ? x.map(unit)
     : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, unit(v)])) : x;
   T.en = unit(T.en); STEPS.en = unit(STEPS.en);
+  T.pt = { ...T.pt, expected: "Que competências desenvolve esta UC?" };     // one line on the start screen, as before
 }
 function phase() { return stage === "finished" ? 3 : stage === "chat" ? 2 : stage === "review" ? 1 : 0; }
 function renderPhases() {

@@ -126,7 +126,7 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     assert phase(pg) == 2 and count(pg) == "1 de 16"
     card = pg.text_content("#cardwrap")
     assert "tema 1" in card and "About topic 1." in card and "Students practise topic number 1 in" in card
-    assert "A unidade curricular ensina esta competência, tal como a ESCO a define?" in card
+    assert "A UC ensina esta competência, tal como a ESCO a define?" in card
     assert "topic 1 " not in card.replace("About topic 1", "")                   # no second name
     # the chat, the list and Finish are out of reach, and the next card waits for an answer
     assert not any(pg.is_visible(x) for x in ("#box", "#panel", "#finish", "#page-error", "#flip"))
