@@ -263,6 +263,7 @@ def test_about_five_expected_skills_and_more_if_wanted(browser, app):
     pg = browser.new_page()
     pg.goto(url)
     pg.wait_for_selector("#s1.on")
+    pg.click('#langs button[data-lang="pt"]')            # English is the default (pilot, 12 Dec)
     assert pg.locator("#expected-list input").count() == 3 and "cerca de 5; mais, se quiser" in pg.text_content("#t-expected-hint")
     for _ in range(10):
         pg.click("#expected-add")
@@ -531,6 +532,7 @@ def test_the_start_screen_gives_no_time_and_says_the_conversation_takes_either_l
     served = pg.goto(url).text()
     assert "25 minutos" not in served and "25 minutes" not in served         # the time is in the invitation
     pg.wait_for_selector("#s1.on")
+    pg.click('#langs button[data-lang="pt"]')            # English is the default (pilot, 12 Dec)
     assert "Escreva em português ou em inglês" in pg.text_content("#t-s1-steps")
     left = pg.evaluate("""() => { const out = []; const walk = (x, k) => typeof x === 'string' ? (/\\bcourses?\\b(?! unit)/i.test(x) && out.push(k + ': ' + x))
         : x && typeof x === 'object' && Object.entries(x).forEach(([i, v]) => walk(v, k + '.' + i)); walk(T.en, 'en'); walk(STEPS.en, 'steps'); return out; }""")
@@ -584,6 +586,7 @@ def test_the_warning_says_which_quote(browser, app):
     pg = browser.new_page()
     pg.goto(url)
     pg.wait_for_selector("#s1.on")
+    pg.click('#langs button[data-lang="pt"]')            # English is the default (pilot, 12 Dec)
     pg.evaluate("addMessage({ role: 'assistant', content: 'x', grounding_issues: [{ kind: 'quote_not_found', text: 'a made up <b>quote</b>' }, { kind: 'unknown_skill_number', text: 'número 99' }] })")
     flags = pg.locator("#chat .flag").all_text_contents()
     assert "«a made up <b>quote</b>»" in flags[0] and "«número 99»" in flags[1]
