@@ -147,8 +147,8 @@
   .msg.user.course .more:hover { text-decoration: underline; }
   /* new messages rise into place: yours from the box, the assistant's a little softer */
   .msg.enter { animation: rise .24s cubic-bezier(.2, .8, .2, 1); }
-  .msg.user.enter { animation-duration: .28s; transform-origin: bottom right; }
-  .msg.user.enter .bubble { animation: pop .28s cubic-bezier(.2, .8, .2, 1); }
+  .msg.user.enter { animation-duration: .24s; transform-origin: bottom right; }
+  .msg.user.enter .bubble { animation: pop .24s cubic-bezier(.2, .8, .2, 1); }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes pop { from { transform: scale(.96); } to { transform: none; } }
   @media (prefers-reduced-motion: reduce) { .msg.enter, .msg.user.enter .bubble { animation: none; } }
@@ -355,6 +355,24 @@
   #phases li.now b { background: var(--lime); border-color: var(--lime); color: #000; }
   #phases p { margin: 0; font-size: 13.5px; color: var(--grey-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.phased.chatting .work { height: calc(100vh - 60px - var(--phases)); }
+  /* pasting the text (review design): no list yet, so no empty panel; the chat and its box, centred, at a reading
+     width. The list comes in with the conversation (release check, 12 Dec 2026) */
+  body.phased.intake .work { grid-template-columns: minmax(0, 780px); justify-content: center; column-gap: 0; }
+  body.phased.intake #panel { display: none; }
+  /* motion (display only; none under reduced motion, see below): the review fades in; a new card comes from the side
+     it is travelling from; the list slides in with the conversation; a new skill on the list rises into place.
+     The card's clock starts when its motion ends (CARD_MOTION_MS in the script) */
+  #scards.on .cardwrap { animation: fadein .2s ease-out; }
+  .onecard.enter { animation: cardin .2s cubic-bezier(.16, 1, .3, 1); }
+  .onecard.enter.back { --from: -12px; }
+  body.phased.chatting:not(.intake) #s2.on #panel { animation: panelin .24s cubic-bezier(.16, 1, .3, 1); }
+  .arrive { animation: rise .2s cubic-bezier(.16, 1, .3, 1), flash 1.6s ease-out; }
+  @keyframes fadein { from { opacity: 0; } }
+  @keyframes cardin { from { opacity: 0; transform: translateX(var(--from, 12px)); } }
+  @keyframes panelin { from { opacity: 0; transform: translateX(16px); } }
+  @media (prefers-reduced-motion: reduce) {
+    #scards.on .cardwrap, .onecard.enter, body.phased.chatting:not(.intake) #s2.on #panel { animation: none; }
+    .arrive { animation: flash 1.6s ease-out; } }
   body.embed.phased.chatting .work { height: calc(100vh - var(--bar) - var(--phases)); }
   body.embed.phased #s1.on { min-height: calc(100vh - var(--bar) - var(--phases)); }
   .cardwrap { max-width: 1160px; margin: 0 auto; padding: 18px 24px 28px; }
@@ -1094,6 +1112,7 @@ function sayCourseUnit() {
 function phase() { return stage === "finished" ? 3 : stage === "chat" ? 2 : stage === "review" ? 1 : 0; }
 function renderPhases() {
   document.body.classList.toggle("phased", phased() && !$("s0").classList.contains("on"));
+  document.body.classList.toggle("intake", phased() && phase() === 0 && !submitted);
   if (!phased()) return;
   const now = submitted ? 4 : phase(), s = t();               // sent: every step is done
   $("phases").querySelector("ol").innerHTML = s.phases.map((x, i) =>
@@ -1313,10 +1332,18 @@ function showCards() {
   const open = cards().findIndex(c => !c.answer);
   goCard(open < 0 ? cards().length - 1 : open);
 }
+const CARD_MOTION_MS = 200;      // .onecard.enter's animation; the card's clock starts after it
+let cardShown = 0;
 function goCard(i) {
-  clockCard(false); cardAt = i; clockCard(true);
+  const back = i < cardAt, shown = ++cardShown;
+  clockCard(false); cardAt = i;
   renderCard(); window.scrollTo(0, 0);
+  $("cardwrap").querySelector(".onecard")?.classList.add("enter", ...(back ? ["back"] : []));
   $("cardwrap").querySelector("h1")?.focus({ preventScroll: true });
+  // the card counts as shown once its motion has ended (at once under reduced motion); an answer before then waits
+  // for nothing: it is saved with the time so far (0)
+  const start = () => { if (shown === cardShown && stage === "review") clockCard(true); };
+  reduceMotion ? start() : setTimeout(start, CARD_MOTION_MS);
 }
 function renderCard() {
   const s = t(), all = cards(), c = all[cardAt];
@@ -1748,7 +1775,7 @@ function renderPanel() {
     ...(gapNew.length ? gapNew.map(n => p.querySelector(`details.occ[data-o="${n}"]`))
                       : occChanged ? [p.querySelector("details.occ")] : []),
   ].filter(Boolean);
-  fresh.forEach(el => el.classList.add("flash"));
+  fresh.forEach(el => el.classList.add(Object.keys(lastStatus).length && el.dataset.n && !(el.dataset.n in lastStatus) ? "arrive" : "flash"));
   if (fresh.length) {
     const target = fresh.find(el => !el.closest("details.removed-group:not([open]), details.more-group:not([open])")) || fresh[0];
     setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }), 60);

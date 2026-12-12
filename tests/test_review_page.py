@@ -829,3 +829,25 @@ def test_inside_pof_only_the_assistants_language_switch_is_shown(browser, app):
     pg.evaluate("document.querySelector('iframe').remove()")          # POF's next page: its toggle is back
     assert pg.is_visible("nav button")
     pg.close()
+
+
+@pytest.mark.parametrize("motion", ["no-preference", "reduce"])
+def test_a_cards_clock_starts_when_its_motion_ends(browser, app, motion):
+    """Release check, 12 Dec 2026: a new card slides in (200 ms). Its "seconds" count from when it is fully shown,
+    after the motion (at once under reduced motion, which has none); the answers can be given during it."""
+    url, sessions, _ = app(20)
+    pg = open_page(browser, url, "pt", reduced_motion=motion)
+    pg.wait_for_selector("#scards.on")
+    moving = motion == "no-preference"
+    assert pg.evaluate("getComputedStyle(document.querySelector('.onecard')).animationName") == ("cardin" if moving else "none")
+    answer(pg, "no")
+    pg.evaluate("document.getElementById('card-next').click(); window.started = cardSince")    # card 2, just shown
+    assert (pg.evaluate("window.started") is None) == moving
+    pg.wait_for_timeout(300)
+    assert pg.evaluate("cardSince") is not None
+    pg.evaluate("document.getElementById('card-back').click()")                              # back: from the left
+    assert pg.evaluate("document.querySelector('.onecard').className") == ("onecard enter back")
+    pg.evaluate("document.getElementById('card-next').click()")
+    pg.check("#a-no")                                     # nothing waits for the motion: an answer at once is taken
+    pg.wait_for_function("document.querySelector('#card-next') && !document.querySelector('#card-next').disabled")
+    pg.close()
