@@ -9,6 +9,16 @@ ESCO has no Portuguese name, the English one is used.
 from __future__ import annotations
 
 import functools
+import html
+import re
+
+_TAG = re.compile(r"</?[A-Za-z][^>]*>")
+
+
+def plain(text: str) -> str:
+    """ESCO's text as plain text: Portuguese ESCO italicises foreign words with <i>...</i> (12 definitions and 2
+    names), and 3 English definitions have &amp;. Pages escape what they show, so tags would appear literally."""
+    return html.unescape(_TAG.sub("", text or "")).strip()
 
 
 @functools.cache
@@ -32,8 +42,8 @@ def name(i: str | None, label: str, language: str | None) -> str:
     if language == "pt" and i:
         pt = pt_names().get(i)
         if pt:
-            return pt[0]
-    return label
+            return plain(pt[0])
+    return plain(label)
 
 
 def described(i: str | None, text: str, language: str | None) -> str:
@@ -41,8 +51,8 @@ def described(i: str | None, text: str, language: str | None) -> str:
     if language == "pt" and i:
         pt = pt_names().get(i)
         if pt and pt[1]:
-            return pt[1]
-    return text
+            return plain(pt[1])
+    return plain(text)
 
 
 def other_names(i: str | None, label: str, language: str | None) -> set[str]:

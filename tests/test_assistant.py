@@ -839,3 +839,15 @@ def test_first_turn_numbers_follow_the_page_within_each_group(monkeypatch):
         ESCO["test"].pop("reuse")
     assert [k["label"] for k in s["known"]] == ["computer programming",
                                                 "perform software unit testing"]
+
+
+def test_esco_tags_and_entities_are_plain_text_where_shown(monkeypatch):
+    """Portuguese ESCO italicises foreign words (<i>software</i>); 3 English definitions have &amp;. Shown as plain
+    text; nothing else is unescaped into markup (the pages escape what they show)."""
+    from esco_agent import names
+    monkeypatch.setattr(names, "pt_names", lambda: {"n": ("<i>software</i> de gestão imobiliária",
+                                                          "dispositivos, <i>software</i>, equipamento.\n  ")})
+    assert names.name("n", "x", "pt") == "software de gestão imobiliária"
+    assert names.described("n", "x", "pt") == "dispositivos, software, equipamento."
+    assert names.described("e", "include providing B &amp; B service", "en") == "include providing B & B service"
+    assert names.described("e", "a < b and 2<3 &lt;script&gt;", "en") == "a < b and 2<3 <script>"

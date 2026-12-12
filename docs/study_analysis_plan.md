@@ -465,6 +465,14 @@ The answers' codes, the cap, the order of the suggestions and the measures stay 
 | 12 Dec | **Descriptive count, added before any study data:** skills the first turn's judge rejected that a search in the conversation then returned as supported by the text, and how many of them the teacher kept on the final list; per session and in total (`refound_in_chat`). No test, no effect on any other measure | pilot: the judge's verdict depends on the candidates judged with it |
 | 12 Dec | Text the intake refuses (for example a page in Portuguese) is stored whole, like every message; the 300-character cut of a refused proposal is gone with the microcredential intake (A8) | there is no whole proposal to refuse |
 
+**From the release check: 12 Dec 2026, before any study session** (the release, 7ebf8a3, checked in POF). Display fixes,
+not design changes: what is suggested, asked, logged and counted is unchanged.
+
+| Date | Change | Reason |
+|---|---|---|
+| 12 Dec | ESCO's names and definitions are shown as plain text: Portuguese ESCO marks foreign words in italics with HTML tags (12 definitions and 2 names, for example `<i>software</i>`), and 3 English definitions have `&amp;`; these were shown literally. Everywhere they are shown or given to the assistant: the review cards, the list, the search results, the Finish dialog and the result. Search, the judge and the session files keep ESCO's text as it is | a Portuguese card showed `<i>software</i>` |
+| 12 Dec | Inside POF, the assistant's PT/EN switch is the only language control on its page: POF's own sidebar toggle is hidden there (it comes back on POF's other pages, and POF's language is not changed). English stays the default | POF's toggle said PT while the assistant was in English |
+
 Everything else of the review design stays: cards, cap, order, question options, phases, the own list (A10), the data
 note (A8) and the questionnaire's structure. The answers' codes are unchanged; the session file gains `language_at_start`.
 

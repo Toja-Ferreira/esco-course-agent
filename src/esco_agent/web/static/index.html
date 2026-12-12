@@ -1000,6 +1000,14 @@ function followPof() {
     if ((l === "pt" || l === "en") && l !== lang) setLanguage(l);
   };
   sync();
+  if (phased() && !root.ownerDocument.getElementById("esco-one-language")) {
+    // One language control (release check, 12 Dec 2026): POF's own PT/EN toggle (aria-label "Idioma"/"Language") is
+    // hidden while this frame is on POF's page; :has() lets it come back on POF's other pages.
+    const st = root.ownerDocument.createElement("style");
+    st.id = "esco-one-language";
+    st.textContent = 'body:has(iframe[src*="embed=1"]) button:is([aria-label="Idioma"], [aria-label="Language"]) { display: none !important; }';
+    root.ownerDocument.head.append(st);
+  }
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class", "lang", "data-theme"] });
   window.addEventListener("storage", e => { if (e.key === "pof-language") sync(); });
 }
