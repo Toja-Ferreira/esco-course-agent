@@ -324,8 +324,10 @@ def chip_topics(state: dict, accepted: list[dict] | None = None) -> list[str]:
         accepted = [k for k in known if k["status"] == "accepted"]
     found_by = {k["origin"] for k in known}
     searched = {e["topic"].lower() for e in state.get("events") or [] if e.get("type") == "search"}
+    # one plain word ("mean", from "mean, median, variance") is no topic; a name ("Matplotlib", "SQL") can be
     topics = [q for q in state.get("queries") or []
               if f"search '{q}'" not in found_by and q.lower() not in searched
+              and (len(q.split()) > 1 or q != q.lower() or any(ch.isdigit() for ch in q))
               and len(q.split()) <= MAX_TOPIC_WORDS and not covered_by_list(q, accepted)]
     return sorted(topics, key=lambda q: (q.lower().startswith(GENERIC_START), len(q.split())))
 
