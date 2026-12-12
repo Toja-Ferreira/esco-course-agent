@@ -17,6 +17,7 @@ from test_assistant import FAKE_ESCO, Agent, call
 from test_review import BigJudge
 
 from esco_agent import names
+from esco_agent.names import name as esco_name
 from esco_agent.assistant import Esco, build_assistant
 from esco_agent.web.app import Sessions, create_app
 from pt_spelling import NOT_PORTUGUESE
@@ -779,4 +780,86 @@ def test_a_language_switch_while_the_finish_dialog_is_open(browser, app):
     pg.wait_for_selector("#s3.on")
     data = record(sessions)
     assert [(x["from"], x["to"], x["stage"]) for x in data["language_switches"]] == [("pt", "en", "chat")]
+    pg.close()
+
+
+# ESCO v1.2.1's Portuguese text for "network standards" and "property management software", as written there
+NETWORK_PT = ("Normas regulamentadas que fornecem as orientações técnicas, as especificações e os requisitos para garantir "
+              "uma interoperabilidade segura e eficiente entre dispositivos, <i>software</i>, equipamento e organizações. "
+              "As normas de ligação em rede regem o <i>software</i> e o equipamento informático que as utilizam.\n  ")
+
+
+def test_esco_italics_are_not_shown_as_tags(browser, app, monkeypatch):
+    """Release check of 12 Dec 2026: the card showed "<i>software</i>" in a Portuguese definition."""
+    url, sessions, _ = app(20)
+    monkeypatch.setattr(names, "name", esco_name)
+    monkeypatch.setattr(names, "pt_names", lambda: {"t1": ("normas sobre redes", NETWORK_PT),
+                                                    "t2": ("<i>software</i> de gestão imobiliária", "")})
+    pg = open_page(browser, url, "pt")
+    pg.wait_for_selector("#scards.on")
+    card = pg.text_content("#cardwrap")
+    assert "normas sobre redes" in card and "entre dispositivos, software, equipamento e organizações" in card
+    for n in range(1, 17):
+        answer(pg, "not_sure")
+        pg.click("#card-next")
+    pg.wait_for_selector("#s2.on")
+    pg.click("#finish")
+    shown = {x: pg.inner_html(x) for x in ("#cardwrap", "#panel", "#dialog", "#chat")}
+    assert "software de gestão imobiliária" in pg.text_content("#dialog")
+    assert "dispositivos, software, equipamento" in pg.text_content("#dialog")
+    assert not any("<i>" in h or "&lt;i&gt;" in h for h in shown.values())
+    pg.close()
+
+
+def test_inside_pof_only_the_assistants_language_switch_is_shown(browser, app):
+    """Release check of 12 Dec 2026: POF's sidebar toggle said PT while the assistant was in English. On the
+    assistant's page POF's toggle is hidden; on POF's other pages it is back. POF's page here is a stand-in."""
+    url, _, _ = app(20)
+    pof = url + "pof"
+    page = f"""<html lang="pt-PT"><head></head><body><nav><button aria-label="Idioma"><span>PT</span></button></nav>
+      <main><iframe src="{url}?embed=1" style="width:1200px;height:700px"></iframe></main></body></html>"""
+    pg = browser.new_page()
+    pg.route(pof, lambda r: r.fulfill(status=200, content_type="text/html", body=page))
+    pg.add_init_script("try { localStorage.setItem('pof-language', 'pt'); } catch (e) {}")
+    pg.goto(pof)
+    frame = pg.frame_locator("iframe")
+    frame.locator("#embedbar #langs").wait_for()
+    frame.locator('#langs button.on[data-lang="en"]').wait_for()                   # English, though POF says PT
+    pg.wait_for_function("getComputedStyle(document.querySelector('nav button')).display === 'none'")
+    pg.evaluate("document.querySelector('iframe').remove()")          # POF's next page: its toggle is back
+    assert pg.is_visible("nav button")
+    pg.close()
+
+
+@pytest.mark.parametrize("motion", ["no-preference", "reduce"])
+def test_a_cards_clock_starts_when_its_motion_ends(browser, app, motion):
+    """Release check, 12 Dec 2026: a new card slides in (200 ms). Its "seconds" count from when it is fully shown,
+    after the motion (at once under reduced motion, which has none); the answers can be given during it."""
+    url, sessions, _ = app(20)
+    pg = open_page(browser, url, "pt", reduced_motion=motion)
+    pg.wait_for_selector("#scards.on")
+    moving = motion == "no-preference"
+    assert pg.evaluate("getComputedStyle(document.querySelector('.onecard')).animationName") == ("cardin" if moving else "none")
+    answer(pg, "no")
+    pg.evaluate("document.getElementById('card-next').click(); window.started = cardSince")    # card 2, just shown
+    assert (pg.evaluate("window.started") is None) == moving
+    pg.wait_for_timeout(300)
+    assert pg.evaluate("cardSince") is not None
+    pg.evaluate("document.getElementById('card-back').click()")                              # back: from the left
+    assert pg.evaluate("document.querySelector('.onecard').className") == ("onecard enter back")
+    pg.evaluate("document.getElementById('card-next').click()")
+    pg.check("#a-no")                                     # nothing waits for the motion: an answer at once is taken
+    pg.wait_for_function("document.querySelector('#card-next') && !document.querySelector('#card-next').disabled")
+    pg.close()
+
+
+def test_a_phase_clock_starts_when_its_transition_ends(browser, app):
+    """The review's phase_seconds count from the end of its fade (200 ms), like a card's seconds."""
+    url, _, _ = app(20)
+    pg = open_page(browser, url, "pt")
+    pg.wait_for_selector("#scards.on")
+    assert pg.evaluate("clockKey") == "review"
+    assert pg.evaluate("clockSince - performance.now()") <= 200
+    pg.evaluate("clockKey = null; renderPhases(); window.lag = clockSince - performance.now()")
+    assert 150 < pg.evaluate("window.lag") <= 200
     pg.close()

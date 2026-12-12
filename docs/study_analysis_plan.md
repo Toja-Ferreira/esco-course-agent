@@ -465,6 +465,16 @@ The answers' codes, the cap, the order of the suggestions and the measures stay 
 | 12 Dec | **Descriptive count, added before any study data:** skills the first turn's judge rejected that a search in the conversation then returned as supported by the text, and how many of them the teacher kept on the final list; per session and in total (`refound_in_chat`). No test, no effect on any other measure | pilot: the judge's verdict depends on the candidates judged with it |
 | 12 Dec | Text the intake refuses (for example a page in Portuguese) is stored whole, like every message; the 300-character cut of a refused proposal is gone with the microcredential intake (A8) | there is no whole proposal to refuse |
 
+**From the release check: 12 Dec 2026, before any study session** (the release, 7ebf8a3, checked in POF). Display fixes,
+not design changes: what is suggested, asked, logged and counted is unchanged.
+
+| Date | Change | Reason |
+|---|---|---|
+| 12 Dec | ESCO's names and definitions are shown as plain text: Portuguese ESCO marks foreign words in italics with HTML tags (12 definitions and 2 names, for example `<i>software</i>`), and 3 English definitions have `&amp;`; these were shown literally. Everywhere they are shown or given to the assistant: the review cards, the list, the search results, the Finish dialog and the result. Search, the judge and the session files keep ESCO's text as it is | a Portuguese card showed `<i>software</i>` |
+| 12 Dec | Inside POF, the assistant's PT/EN switch is the only language control on its page: POF's own sidebar toggle is hidden there (it comes back on POF's other pages, and POF's language is not changed). English stays the default | POF's toggle said PT while the assistant was in English |
+| 12 Dec | While the teacher pastes the text, the list panel (still empty) is not shown: the chat and its box are centred at a reading width (780 px). The panel appears when the conversation starts; the review and the conversation look as before | the empty panel took half the screen |
+| 12 Dec | Short transitions (150–250 ms, CSS only, none under reduced motion): the review fades in, a new card slides in from the side it comes from, the list slides in with the conversation, new messages and new skills on the list rise into place. Nothing waits for them. A card's "seconds" count from the end of its transition (200 ms; at once under reduced motion); an answer given during it is kept, with the time so far. `phase_seconds` of the review and of the conversation count likewise from the end of their transition (200 and 240 ms) | the screen jumped between phases and cards; a change of card was easy to miss |
+
 Everything else of the review design stays: cards, cap, order, question options, phases, the own list (A10), the data
 note (A8) and the questionnaire's structure. The answers' codes are unchanged; the session file gains `language_at_start`.
 
