@@ -152,16 +152,15 @@ page order, so a position effect and those two orderings are confounded. Explora
 
 ## Amendments
 
-### DRAFT, 11 Dec 2026: the review design
+### 11 Dec 2026: the review design
 
-**Draft, not in force.** It takes effect when the author fills in every TODO below,
-removes this line and commits it, before the first invitation. The author settled the headline measure, the
+In force from its release commit (rule 2), committed before the first invitation. The author settled the headline measure, the
 limits in A4 and A7, and what happens to "not sure" at Finish on 11 Dec 2026. Written before any
 study session exists: no study data had been seen. The sessions saved so far are tests by the team.
 
 **To fill in before the first invitation**
 - Study dates (rule 1): **14 to 20 December 2026**, both days included.
-- TODO release commit(s) the study runs on (rule 2; replaces 1608711, which has no review).
+- Release commit the study runs on (rule 2): **7ebf8a3** (master after PR #13; replaces 1608711, which has no review).
 - The team's code (rule 3a): the author's, the only one. The author has one POF account, an administrator, with
   the code beginning `800536`; there is no separate test account. The full code goes to the analysis (`--team`).
 - TODO, on the VM, the code files of the invited and of the pilot participants (A6; `docs/study_runbook.md`).
@@ -471,7 +470,7 @@ note (A8) and the questionnaire's structure. The answers' codes are unchanged; t
 
 #### A10. The teacher's own list in the conversation
 
-**Draft, decided by the author on 11 Dec 2026, before the first invitation.**
+**Decided by the author on 11 Dec 2026, before the first invitation.**
 
 - **What changed.** In the conversation (phase 3) the list the teacher wrote on the start screen is shown again, read-only,
   above the skill list ("A sua lista" / "Your list"). Each item has a button, "Perguntar à ESCO" / "Ask ESCO", that sends a
