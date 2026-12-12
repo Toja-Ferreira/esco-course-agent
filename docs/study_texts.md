@@ -18,11 +18,11 @@ times; the people's times are assumptions. The pilot will measure them (every se
 |---|---|---|
 | Start: course unit, about 5 expected skills, paste the page | 3 to 5 | the start screen's "about 3 minutes" for 5 skills, plus the rest; not measured. At the same pace, 13 skills take about 8 minutes, so 8 to 10 in all |
 | Wait for the suggestions | 0.5 | measured: 32 s (PT) and 36 s (EN); longer if another teacher is ahead |
-| Review, up to 17 cards | 8 to 11 | estimated: about 64 (PT) and 90 (EN) words to read on a card without the repeated question and options, so 1,080 and 1,520 for 17 cards, at 200 words a minute, plus 8 to 12 s to decide on each |
+| Review, up to 17 cards (top 12, up to 4 from ranks 13–20, up to 1 from 21+) | 8 to 11 | estimated: about 64 (PT) and 90 (EN) words to read on a card without the repeated question and options, so 1,080 and 1,520 for 17 cards (the most), at 200 words a minute, plus 8 to 12 s to decide on each |
 | Conversation | 5 to 10 | assumed; each reply took 2 to 4 s; some teachers may skip it |
 | Closing questions | 3 | the page's own "about 3 minutes"; not measured |
 
-The PT page gave 13 cards; its 17 are scaled up. Pages with fewer than 21 suggestions have at most 16 cards.
+The PT page gave 13 cards; its 17 are scaled up. The review shows up to 17 cards (top 12, up to 4 from ranks 13–20, up to 1 from 21+): pages with fewer than 21 suggestions have at most 16 cards, and with 16 suggestions or fewer every suggestion is a card (pilot of 12 Dec: 16 cards, ranks 1–16).
 
 ## 2. Invitation email
 

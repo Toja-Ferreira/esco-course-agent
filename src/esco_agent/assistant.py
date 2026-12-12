@@ -573,6 +573,11 @@ def answered_off(skill: dict) -> bool:
     return skill["status"] == "rejected" and skill.get("reject_reason") in ("partly", "no", "not_wanted")
 
 
+# a skill this search has just found: never shown to the teacher before (pilot of 12 Dec 2026: "suggested, not decided"
+# was read as "already suggested to you")
+FOUND_NOW = "NOT on the list: found just now by this search, new to the teacher, not decided"
+
+
 def list_status(skill: dict) -> str:
     """Where a skill is, for the assistant (review design). "pending" alone was told to the teacher as "on the
     list" in 6 of 20 replays of one turn of 11 Dec."""
@@ -942,7 +947,7 @@ def build_assistant(esco: Esco, llm, judge_llm, checkpointer=None):
         for s in result["suggested"]:
             known.append(_entry(s, f"search '{topic}'", True))
             supported.append({"number": len(known), "label": nm(w, s),
-                              **({"status": list_status(known[-1])} if review.enabled() else {}),
+                              **({"status": FOUND_NOW} if review.enabled() else {}),
                               "definition": _shorten(df(w, s, s.get("description", "")), 160),
                               "evidence": [{"section": e["section"], "text": e["text"]}
                                            for e in s["evidence"][:2]]})

@@ -197,7 +197,7 @@ reviewed skill before the conversation starts.
 | Phase | The teacher | Measures |
 |---|---|---|
 | 1. Course unit and expected skills | names the course unit, writes the skills they expect, pastes the English page (whole, or the learning outcomes and contents) | context: expected skills, ESCO familiarity, text length |
-| 2. Review | answers one question per card, up to 17 cards, with no chat | **the primary measure**; answers by rank and position; answer times; the list after the review |
+| 2. Review | answers one question per card, up to 17 cards (top 12, up to 4 from ranks 13–20, up to 1 from 21+), with no chat | **the primary measure**; answers by rank and position; answer times; the list after the review |
 | 3. Conversation | asks, adds or removes skills, asks for occupations or text | what the conversation changes; text changes; grounding of replies |
 | 4. Finish | confirms the list, answers the questionnaire | the final list; SUS and statements; open answers |
 
@@ -237,7 +237,7 @@ Shown with the skill's name, its ESCO definition and every cited sentence, in th
   Confirmed on fresh units (`docs/ranking_cap_rule.md`, findings of 11 Dec 2026).
 - **If v3 fails:** a group whose call fails counts as kept, as in the test. If the whole step fails, the
   order is the ranks alone. Both are logged and reported.
-- **Cards, up to 17:** the first 12, plus **4 drawn at random from ranks 13-20** and **1 from rank 21 on**;
+- **Cards, up to 17 cards (top 12, up to 4 from ranks 13–20, up to 1 from 21+):** the first 12, plus **4 drawn at random from ranks 13-20** and **1 from rank 21 on**;
   fewer if a band holds fewer. They are mixed and shown in the text's order, unmarked, so rank and position are
   not confounded and the teacher doesn't know which were drawn.
 - **Draw:** one `random.Random(seed)`, with a new seed per first turn, saved in the session file: first 4 from
@@ -344,7 +344,7 @@ skill picker is kept, reworded: POF is "the University's platform for course uni
 
 The primary and the secondary shares are also given without:
 1. sessions with `linker.degraded`, and sessions in which v3 failed, wholly or for a group;
-2. teachers who answered `not_sure` on **more than 30%** of their reviewed skills (6 or more of 17 cards);
+2. teachers who answered `not_sure` on **more than 30%** of their reviewed skills (6 or more of up to 17 cards (top 12, up to 4 from ranks 13–20, up to 1 from 21+); with fewer cards, the same 30%);
 3. fast or identical answers: sessions with a median answer time under **3 seconds** per card, or with the
    same answer on every card when there are 5 or more. This limit serves the sensitivity analysis only: no
    session is excluded from the main results for it.
@@ -462,6 +462,7 @@ The answers' codes, the cap, the order of the suggestions and the measures stay 
 | 12 Dec | The intake's length cap goes from 6,500 to 20,500 characters, so a whole English page is split instead of refused | a long page was refused before its headings were read |
 | 12 Dec | On the start screen, in this design only, the label above the expected skills says "Que competências desenvolve esta UC?" (EN unchanged: "Which skills does this course unit develop?") | in one line, "Continuar" stays in view at 1366×768 |
 | 12 Dec | "Não se aplica (nunca o usei)" / "Not applicable (I have never used it)" stays on the comparison with POF | a teacher may not have used POF's picker |
+| 12 Dec | In the conversation, a skill a search has just found is described to the assistant as "found just now by this search, new to the teacher, not decided", no longer "suggested, not decided". Wording only: what is found, offered, logged and counted is unchanged | pilot: the reply called two newly found skills "already suggested" |
 | 12 Dec | Text the intake refuses (for example a page in Portuguese) is stored whole, like every message; the 300-character cut of a refused proposal is gone with the microcredential intake (A8) | there is no whole proposal to refuse |
 
 Everything else of the review design stays: cards, cap, order, question options, phases, the own list (A10), the data

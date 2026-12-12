@@ -753,3 +753,25 @@ def test_a_new_session_defaults_to_english_and_logs_a_switch(tmp_path, on):
     log = saved(sessions, sid)
     assert log["language_at_start"] == "en" and log["language"] == "pt"
     assert [(x["from"], x["to"], x["stage"]) for x in log["language_switches"]] == [("en", "pt", "outcomes")]
+
+
+def test_a_skill_the_search_has_just_found_is_new_to_the_teacher(tmp_path, on):
+    """Pilot of 12 Dec 2026: two skills the first turn's judge had left out were found by a search, given the status
+    "suggested, not decided", and the reply said they were "already suggested". Wording only: same skills, same list."""
+    judge = BigJudge()
+    judge.n = N - 2
+    c, sessions = client(tmp_path, judge, None, call("find_skills", topic="topics", shown_as="topics"), AIMessage("Found."))
+    sid, r = begin(c)
+    for n in range(1, len(r["review"]) + 1):
+        answer(c, sid, n, "no")
+    c.post("/api/review/done", json={"session": sid})
+    judge.n = N                                                       # the search's judge now accepts them
+    c.post("/api/message", json={"session": sid, "text": "Anything on topics?"})
+    log = saved(sessions, sid)
+    found = json.loads(next(m["content"] for m in log["agent"]["transcript"] if m["role"] == "tool"))
+    assert {x["label"] for x in found["supported_by_course_text"]} == {f"topic {N - 1}", f"topic {N}"}
+    assert {x["status"] for x in found["supported_by_course_text"]} == {
+        "NOT on the list: found just now by this search, new to the teacher, not decided"}
+    assert {f"t{N - 1}", f"t{N}"} <= set(next(e for e in log["agent"]["events"] if e["type"] == "suggested")["judge_rejected"])
+    assert all("suggested, not decided" in x["status"] or x["status"].startswith(("on the", "NOT on the list"))
+               for x in found["already_known"])

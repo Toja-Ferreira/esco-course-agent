@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from langchain_core.messages import AIMessage
 from test_assistant import call
-from test_review import Nothing, answer, begin, client, on, saved  # noqa: F401  (on: a fixture)
+from test_review import BigJudge, Nothing, answer, begin, client, on, saved  # noqa: F401  (on: a fixture)
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "eval"))
@@ -250,3 +250,17 @@ def test_clicks_on_the_teachers_own_list_are_counted_apart():
              "agent": {"skills": [{"uri": "e/s1"}], "events": [{"type": "accepted", "skill": "s1", "phase": "chat", "t": T(4)}]}}
     assert sa.own_list([clicked, typed]) == {"clicks": 2, "sessions with a click": 1, "items asked (distinct)": 1,
                                              "final-list skills added just after a click": 1}
+
+
+def test_fewer_than_17_cards_all_certain(tmp_path, on):  # noqa: F811
+    """Pilot of 12 Dec: 16 suggestions give 16 cards (12 + all 4 of ranks 13-16, none from 21 on), every p = 1."""
+    judge = BigJudge()
+    judge.n = 16
+    d = run(tmp_path, "a", ["yes_shown"] * 8 + ["no"] * 8, judge=judge)
+    assert sa.suggested_event(d)["review"]["drawn"] == {"13-20": 4, "21+": 0}           # logged with the first turn
+    cs = sa.cards(d)
+    assert len(cs) == 16 and {c["w"] for c in cs} == {1}
+    got = sa.review_shares([d])["PRIMARY yes_shown"]
+    assert got["whole list, weighted (secondary)"]["share"] == got["all cards, unweighted"]["share"] == 0.5
+    pos = sa.review_position([d])
+    assert pos["yes_shown by rank"]["21+"]["of"] == 0 and pos["yes_shown by rank"]["13-20"]["of"] == 4
