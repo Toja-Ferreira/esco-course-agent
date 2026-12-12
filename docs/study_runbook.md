@@ -5,7 +5,7 @@ repository, in a commit or in a file on the laptop.
 
 **To fill in**
 - TODO the folder POF is in on the VM (`POF=` below).
-- TODO the release commit (`RELEASE=` below); the same one goes in the plan's amendment, rule 2.
+- The release commit: **7ebf8a3** (`RELEASE=` below; master after PR #13); the same one is in the plan's amendment, rule 2.
 - TODO the pilot participants' emails are typed once, in step 1.9. They are not written here.
 
 **VM**, first thing in every new terminal (`<...>` as in `deploy/DEPLOY.md`). The VM's shell is zsh, so the blocks are
@@ -15,7 +15,7 @@ setopt interactive_comments             # so that "# ..." after a command is a c
 BASE=<base-dir>
 POF=TODO                                # the folder POF is in
 BACKEND=pof-backend
-RELEASE=TODO                            # the release commit, 7 characters
+RELEASE=7ebf8a3                         # the release commit, 7 characters
 # docker compose with the three files: without the second the app loses the GPU, without the third the way to
 # Langfuse. GIT_COMMIT is set inside sudo (which drops the environment): a build without it saves "unknown" as the
 # commit, and the analysis then leaves the session out (rule 2). Run c from this folder.
