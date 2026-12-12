@@ -463,6 +463,7 @@
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 16px; }
   body.embed header, body.embed .langs { display: none; }
+  body.embed .embedbar .langs { display: inline-flex; margin-bottom: 2px; }      /* the review design's switch */
   /* POF's sidebar widens over the page on hover, so, like POF's pages, the content sits in a
      centred column with POF's side padding (24 / 48 / 64 px) */
   body.embed { --gutter: 48px; --gl: var(--gutter); --gr: var(--gutter); }
@@ -750,9 +751,9 @@ const T = {
     ],
     cardCount: (n, all) => `${n} de ${all}`, cardQuotes: "No texto da unidade curricular",
     question: "A UC ensina esta competência, tal como a ESCO a define?",
-    answers: { yes_shown: "Sim, e a página mostra-o", yes_not_shown: "Sim, mas a página não o mostra",
+    answers: { yes_shown: "Sim, e o texto mostra-o", yes_not_shown: "Sim, mas o texto não o mostra",
                partly: "Só em parte: ensina algo próximo", no: "Não", not_sure: "Não sei" },
-    pageError: "A página diz que sim, mas está errada ou desatualizada",
+    pageError: "O texto diz que sim, mas está errado ou desatualizado",
     onList: "Fica na lista", offList: "Não fica na lista", putOn: "Pôr na lista", takeOff: "Tirar da lista",
     back: "← Anterior", next: "Seguinte →", reviewDone: "Concluir a revisão",
     more: n => `Mais sugestões (${n})`, moreHint: "Também sugeridas pelo assistente; não teve de as rever.",
@@ -762,8 +763,8 @@ const T = {
     reviewOrder: "Cada competência mantém o seu número até ao fim da sessão. Primeiro as específicas, depois as transversais.",
     mine: "A sua lista", mineHint: "As competências que escreveu no início. O assistente só vê as que perguntar.",
     askEsco: "Perguntar à ESCO", asked: "Perguntado", askMine: x => `A ESCO tem uma competência para "${x}"?`,
-    addedLater: "Acrescentadas na conversa", notShownByYou: "respondeu que a página não a mostra",
-    quotedInReview: "Respondeu que a unidade curricular ensina esta competência, mas que a página não a mostra. Frases citadas na revisão:",
+    addedLater: "Acrescentadas na conversa", notShownByYou: "respondeu que o texto não a mostra",
+    quotedInReview: "Respondeu que a unidade curricular ensina esta competência, mas que o texto não a mostra. Frases citadas na revisão:",
     flaggedQuote: q => `⚠ Atenção: esta citação não foi encontrada no texto da unidade curricular nem nos resultados da ESCO: «${q}». Confirme antes de usar.`,
     flaggedNumber: q => `⚠ Atenção: a resposta refere «${q}», que não existe na lista de competências.`,
     nothingToReview: "não havia nada para rever",
@@ -881,9 +882,9 @@ const T = {
     ],
     cardCount: (n, all) => `${n} of ${all}`, cardQuotes: "In the course unit's text",
     question: "Does the course unit teach this skill, as ESCO defines it?",
-    answers: { yes_shown: "Yes, and the page shows it", yes_not_shown: "Yes, but the page doesn't show it",
+    answers: { yes_shown: "Yes, and the text shows it", yes_not_shown: "Yes, but the text doesn't show it",
                partly: "Only partly: it teaches something close", no: "No", not_sure: "Not sure" },
-    pageError: "The page says so, but it is wrong or out of date",
+    pageError: "The text says so, but it is wrong or out of date",
     onList: "On the list", offList: "Not on the list", putOn: "Put on the list", takeOff: "Take off the list",
     back: "← Back", next: "Next →", reviewDone: "Complete the review",
     more: n => `More suggestions (${n})`, moreHint: "Also suggested by the assistant; you didn't have to review them.",
@@ -893,8 +894,8 @@ const T = {
     reviewOrder: "Each skill keeps its number until the end of the session. Specific skills first, then transversal ones.",
     mine: "Your list", mineHint: "The skills you wrote at the start. The assistant only sees those you ask about.",
     askEsco: "Ask ESCO", asked: "Asked", askMine: x => `Does ESCO have a skill for "${x}"?`,
-    addedLater: "Added in the conversation", notShownByYou: "you answered that the page doesn't show it",
-    quotedInReview: "You answered that the course unit teaches this skill but the page doesn't show it. Sentences quoted in the review:",
+    addedLater: "Added in the conversation", notShownByYou: "you answered that the text doesn't show it",
+    quotedInReview: "You answered that the course unit teaches this skill but the text doesn't show it. Sentences quoted in the review:",
     flaggedQuote: q => `⚠ Note: this quote wasn't found in the course unit's text or the ESCO results: “${q}”. Check it before relying on it.`,
     flaggedNumber: q => `⚠ Note: the reply mentions “${q}”, which is not on the skill list.`,
     nothingToReview: "there was nothing to review",
@@ -981,6 +982,7 @@ if (EMBED) {
 }
 // Follow POF's light/dark theme and PT/EN choice, now and whenever the teacher changes them.
 // One language per session: a switch during a session switches it too (setLanguage).
+let pofLang = null;
 function followPof() {
   let root = null;
   try { root = window.top.document.documentElement; } catch (e) { return; }   // not on POF's address
@@ -989,6 +991,11 @@ function followPof() {
     let l = null;
     try { l = localStorage.getItem("pof-language"); } catch (e) { /* storage blocked */ }
     l = l || (root.lang || "").slice(0, 2);
+    if (phased()) {                     // the review design: only a change of POF's toggle is the teacher's choice
+      if (pofLang !== null && l !== pofLang && (l === "pt" || l === "en")) { chooseLanguage(l); }
+      pofLang = l;
+      return;
+    }
     if ((l === "pt" || l === "en") && l !== lang) setLanguage(l);
   };
   sync();
@@ -1068,6 +1075,11 @@ function sayCourseUnit() {
     : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, unit(v)])) : x;
   T.en = unit(T.en); STEPS.en = unit(STEPS.en);
   T.pt = { ...T.pt, expected: "Que competências desenvolve esta UC?" };     // one line on the start screen, as before
+  // what the pasted text shows (it may be only the outcomes and contents, not the whole page): "the text" (12 Dec 2026)
+  T.pt = { ...T.pt, askTextMsg: x => `A UC já ensina «${x}», mas o texto não o mostra. Sugira texto.`,
+           updatePage: "O texto diz isto (frase abaixo), mas a UC não o ensina: vale a pena atualizar a página." };
+  T.en = { ...T.en, askTextMsg: x => `The course unit already teaches “${x}”, but the text doesn't show it. Suggest text.`,
+           updatePage: "The text says this (sentence below), but the course unit doesn't teach it: worth updating the page." };
 }
 function phase() { return stage === "finished" ? 3 : stage === "chat" ? 2 : stage === "review" ? 1 : 0; }
 function renderPhases() {
@@ -1100,15 +1112,23 @@ function clockPhase() {
 }
 document.addEventListener("visibilitychange", clockPhase);
 window.addEventListener("pagehide", clockPhase);
-$("langs").addEventListener("click", e => { if (e.target.dataset.lang) setLanguage(e.target.dataset.lang); });
+$("langs").addEventListener("click", e => { if (e.target.dataset.lang) chooseLanguage(e.target.dataset.lang); });
+// The review design opens in English unless the teacher chose Portuguese (pilot, 12 Dec 2026): the choice is kept
+// in this browser, apart from POF's own setting (which is "pt" until changed).
+const LANG_KEY = "esco-language";
+function chosenLanguage() { try { const l = localStorage.getItem(LANG_KEY); return l === "pt" || l === "en" ? l : null; } catch (e) { return null; } }
+function chooseLanguage(l) {
+  if (phased()) try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* storage blocked: this page only */ }
+  if (l !== lang) setLanguage(l);
+}
 // The page switches at once; a session's list and chips come back in the new language,
 // and the assistant answers in it from its next reply (logged by the server).
 async function setLanguage(l) {
   lang = l; applyLang();
-  if (!session || stage === "finished") return;
+  if (!session || (stage === "finished" && !phased())) return;
   try {
     const r = await api("api/language", { session, language: l });
-    if (r.language !== lang) return;               // switched again meanwhile
+    if (r.language !== lang || stage === "finished") return;    // switched again meanwhile; or only logged
     panelState = { ...panelState, ...r }; renderPanel(); renderChips(); renderCard();
   } catch (e) { /* the page text has switched; the session follows on its next turn */ }
 }
@@ -2039,6 +2059,11 @@ async function submitAnswers(q) {
     }
   } catch (e) { /* no login info: assume off */ }
   $("logout").href = me.logout_url || "auth/logout";
+  // the review design: English unless the teacher chose Portuguese; its PT/EN switch in POF's top bar too
+  if (phased()) {
+    lang = chosenLanguage() || "en";
+    if (EMBED) $("embedbar").append($("langs"));
+  }
   // POF's language first: a resumed session follows the toggle, not the page's default
   if (EMBED) followPof();
   if (me.login_required && (!me.logged_in || !me.allowed)) {

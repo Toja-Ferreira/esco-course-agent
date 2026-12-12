@@ -270,7 +270,7 @@ REVIEW_RULES = """
 
 ALSO:
 - The teacher already teaches a skill if they said so in any message ("I teach...", "ensino...", \
-"we cover...") or answered in the review that the course unit teaches it but the page doesn't show it. \
+"we cover...") or answered in the review that the course unit teaches it but the text doesn't show it. \
 Then use mode "show", and never call the text a change to the course unit or something new.
 - A skill the teacher answered "only partly" or "no" to was never on the list: say it is "not on the \
 list", never that it was removed.
@@ -616,7 +616,7 @@ def render_state(known: list[dict], occupations: list[dict] | None = None,
                 line += f" - definition: {definition or 'n/a'}"      # whole: "why number N?" quotes it
                 line += (f" - evidence: {_evidence_text(s)}" if s["in_text"]
                          else " - NOT IN TEXT" + (
-                             ": the teacher answered that the course unit teaches it but the page doesn't show it"
+                             ": the teacher answered that the course unit teaches it but the text doesn't show it"
                              if s.get("answer") == "yes_not_shown" else ""))
                 line += f" - found by: {_found_by(s['origin'])}"
             lines.append(line)

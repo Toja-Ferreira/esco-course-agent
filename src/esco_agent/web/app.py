@@ -617,7 +617,9 @@ class Sessions:
                      "turns": s["turns"]})
                 s["language"] = language
             state = await self._state(s)
-            self.save(s, state or None)
+            self.save(s, state or None)                # with the state: the file keeps the agent's part
+            if s["stage"] == "finished":            # the closing questions: logged, nothing to redraw
+                return {"session": sid, "language": s["language"], "stage": s["stage"]}
             return {"session": sid, "language": s["language"], "stage": s["stage"],
                     **await self._view(s, state)}
 
@@ -640,7 +642,8 @@ class Sessions:
             "saved": _now(), "session": s["id"], "participant": s["participant"],
             "login": s.get("login"), "role": s.get("role"),
             "language": s["language"], "course_name": s["course_name"],
-            # POF's PT/EN toggle during the session: when, from, to (the session follows it)
+            "language_at_start": s.get("language_at_start", s["language"]),
+            # a PT/EN switch during the session (POF's toggle or the page's): when, from, to, stage (the session follows it)
             "language_switches": s.get("language_switches", []),
             # the missed-topic chips' translation calls: phrases, time and tokens
             "topic_translations": s.get("topic_translations", []),
@@ -699,7 +702,8 @@ class Sessions:
             raise Problem("Please say whether you have used ESCO before. / "
                           "Indique se já utilizou a ESCO.")
         course_name = " ".join((course_name or "").split())
-        language = language if language in intake.MESSAGES else "pt"
+        # the review design opens in English unless the teacher chose Portuguese (pilot, 12 Dec 2026)
+        language = language if language in intake.MESSAGES else "en" if review.enabled() else "pt"
         stage = "outcomes" if course_name else "name"
         sid = uuid.uuid4().hex
         participant = hash_email(email, self.salt)
@@ -710,7 +714,7 @@ class Sessions:
                         choice["override_refused"])
         s = {"id": sid, "participant": participant, "login": login_kind if verified else "typed",
              "role": role, "esco_familiarity": esco_familiarity or None,
-             "language": language,
+             "language": language, "language_at_start": language,
              "expected": expected[:5000], "stage": stage, "course_name": course_name or None,
              "sections": {}, "started": False, "turns": 0, "chat": [],
              "created": _now(), "lock": asyncio.Lock(),
@@ -1236,7 +1240,7 @@ class Sessions:
 
 class StartIn(BaseModel):
     email: str = ""
-    language: str = "pt"
+    language: str = ""           # none given: the session's default (create)
     expected: str
     course_name: str = ""
     esco_familiarity: str | None = None

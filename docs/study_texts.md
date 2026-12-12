@@ -106,7 +106,11 @@ help?".
 | 3 | **Conversar com o assistente.** Pergunte o que precisar e ajuste a lista. Quando acabar, carregue em Terminar. | **Talk to the assistant.** Ask what you need and adjust the list. When you are done, press Finish. |
 | 4 | **Terminar.** Responda às perguntas finais. | **Finish.** Answer the closing questions. |
 
-**Above the expected skills** (3 empty fields, and a button to add more).
+**The language.** The assistant opens in **English** unless the teacher chose Portuguese (12 Dec 2026, from the pilot). The
+PT/EN switch is in POF's top bar inside POF, and on the start screen outside it; the choice is remembered in the browser.
+
+**Above the expected skills** (3 empty fields, and a button to add more). Label: "Que competências desenvolve esta UC?" /
+"Which skills does this course unit develop?".
 
 - PT: Indique as principais competências, cerca de 5; mais, se quiser. Pelas suas palavras, uma por campo (cerca de 3 minutos). O assistente não vê esta lista: serve só para comparar, depois, com a lista final.
 - EN: List the main skills, about 5; more if you want. In your own words, one per field (about 3 minutes). The assistant does not see this list: it is only used afterwards, for comparison with the final list.
@@ -153,12 +157,12 @@ The time and the English-only pasting are in the invitation and the first step; 
 | Counter | 7 de 17 | 7 of 17 |
 | Under the skill's name | Definição ESCO / No texto da unidade curricular | ESCO definition / In the course unit's text |
 | Question | A UC ensina esta competência, tal como a ESCO a define? | Does the course unit teach this skill, as ESCO defines it? |
-| Option 1 | Sim, e a página mostra-o | Yes, and the page shows it |
-| Option 2 | Sim, mas a página não o mostra | Yes, but the page doesn't show it |
+| Option 1 | Sim, e o texto mostra-o | Yes, and the text shows it |
+| Option 2 | Sim, mas o texto não o mostra | Yes, but the text doesn't show it |
 | Option 3 | Só em parte: ensina algo próximo | Only partly: it teaches something close |
 | Option 4 | Não | No |
 | Smaller option | Não sei | Not sure |
-| Tick, only after "Não" / "No" | A página diz que sim, mas está errada ou desatualizada | The page says so, but it is wrong or out of date |
+| Tick, only after "Não" / "No" | O texto diz que sim, mas está errado ou desatualizado | The text says so, but it is wrong or out of date |
 | Status, after an answer | Fica na lista / Não fica na lista | On the list / Not on the list |
 | Its button | Tirar da lista / Pôr na lista | Take off the list / Put on the list |
 | Buttons | ← Anterior / Seguinte → / Concluir a revisão | ← Back / Next → / Complete the review |
@@ -169,9 +173,9 @@ After the review, beside the conversation:
 |---|---|---|
 | Under the list, collapsed | Mais sugestões (n): Também sugeridas pelo assistente; não teve de as rever. | More suggestions (n): Also suggested by the assistant; you didn't have to review them. |
 | Off the list | Fora da lista | Not on the list |
-| Label on a skill answered "Yes, but the page doesn't show it" | respondeu que a página não a mostra | you answered that the page doesn't show it |
+| Label on a skill answered "Yes, but the text doesn't show it" | respondeu que o texto não a mostra | you answered that the text doesn't show it |
 | Its button | Sugerir texto para a página | Suggest text for the page |
-| What that button sends | A UC já ensina «X», mas a página não o mostra. Sugira texto. | The course unit already teaches “X”, but the page doesn't show it. Suggest text. |
+| What that button sends | A UC já ensina «X», mas o texto não o mostra. Sugira texto. | The course unit already teaches “X”, but the text doesn't show it. Suggest text. |
 
 At Finish, if some skills were answered "Não sei" / "Not sure" and are still undecided, the dialog offers them once:
 

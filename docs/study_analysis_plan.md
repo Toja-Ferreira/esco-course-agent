@@ -215,13 +215,13 @@ Shown with the skill's name, its ESCO definition and every cited sentence, in th
 
 | Code | PT | EN | On the list |
 |---|---|---|---|
-| `yes_shown` | Sim, e a página mostra-o | Yes, and the page shows it | yes |
-| `yes_not_shown` | Sim, mas a página não o mostra | Yes, but the page doesn't show it | yes, marked as not in the text |
+| `yes_shown` | Sim, e o texto mostra-o | Yes, and the text shows it | yes |
+| `yes_not_shown` | Sim, mas o texto não o mostra | Yes, but the text doesn't show it | yes, marked as not in the text |
 | `partly` | Só em parte: ensina algo próximo | Only partly: it teaches something close | no |
 | `no` | Não | No | no |
 | `not_sure` (a smaller option) | Não sei | Not sure | no (left undecided) |
 
-- After `no`, an optional tick: "A página diz que sim, mas está errada ou desatualizada" / "The page says
+- After `no`, an optional tick: "O texto diz que sim, mas está errado ou desatualizado" / "The text says
   so, but it is wrong or out of date".
 - Each card shows whether the skill goes on the list. That follows from the answer; the teacher can change
   it, and the change is saved as an override. The list is therefore influenced by a default, so it is
@@ -274,7 +274,7 @@ Pooled over sessions, 95% bootstrap over participants (section 3), and the media
 - The final list: its length, and the skills added and removed after the review.
 - Acceptance as defined in 2.1, on the reviewed skills' final status. It is no longer comparable with a
   session of the first design, because the list now follows from the answers.
-- `no` answers with the tick "the text is wrong or out of date": errors of the text, not of the system. Counted separately and
+- `no` answers with the tick "The text says so, but it is wrong or out of date": errors of the text, not of the system. Counted separately and
   kept in the denominators.
 - Position (2.3): `yes_shown` by third of the position among the cards, and by rank (1-4, 5-8, 9-12, 13-20, 21 on).
 - Answer time per card, by answer and by position; answers changed.
@@ -363,7 +363,8 @@ and is in the invitation.
   needed for the conversation.
 - **What the study stores,** one file per session: the course unit's name and text, the expected skills, the
   review's answers and times, the conversation, the list and its changes, what was opened on the screen, the
-  questionnaire, the teacher's role in POF and whether they had used ESCO, and a code derived from the email. Not the email itself.
+  questionnaire, the teacher's role in POF and whether they had used ESCO, the language used, and a code derived from the
+  email. Not the email itself. Everything the teacher pastes is stored as written, text the intake refuses included.
 - **For how long:** until the results are published (a criterion, not a date). Then the session files are deleted;
   this plan's results stay.
 - **Contact:** TODO.
@@ -413,7 +414,7 @@ about the review or its time. It doesn't count in the study. The dry run was the
 |---|---|---|
 | 11 Dec | The start screen says the page's text must be in English and the conversation can be in Portuguese or English | pilot 1 |
 | 11 Dec | Expected skills: the assistant doesn't see the list; it is only used afterwards, for comparison | pilot 1 |
-| 11 Dec | Expected skills: "list the main skills, about 5; more if you want", instead of at most 5. Still 3 empty fields and a button to add more. The session takes about 25 minutes with about 5 skills, up to about 35 with a dozen (an estimate) | pilot 1: the teacher listed 13 |
+| 11 Dec | Expected skills: "List the main skills, about 5; more if you want", instead of at most 5. Still 3 empty fields and a button to add more. The session takes about 25 minutes with about 5 skills, up to about 35 with a dozen (an estimate) | pilot 1: the teacher listed 13 |
 | 11 Dec | In the conversation, the teacher's own list comes back, with "Ask ESCO" on each item (A10) | pilot 1: the teacher wrote the list and never saw it again |
 | 11 Dec | Closing questions: "I didn't use it" for the evidence statement, what POF is, all comments marked optional, gender-neutral Portuguese | dry run |
 | 11 Dec | Closing questions: the thank-you screen and missing answers are brought into view, ratings work with the keyboard, a reload keeps the answers | dry run |
@@ -448,12 +449,23 @@ The answers' codes, the cap, the order of the suggestions and the measures stay 
 
 | Date | Change | Why |
 |---|---|---|
-| 12 Dec | The study is on course units again: "unidade curricular" / "UC" and "course unit" in every text, the review question included ("A UC ensina esta competência, tal como a ESCO a define?"), with the same options; "the page" again in the answers and their labels | requested by the project after the pilot |
-| 12 Dec | The intake of the first design comes back: the whole English page or only the learning outcomes, then the contents; a whole page is split by its headings, keeping the objectives, learning outcomes and contents; each part is checked for Portuguese. A whole page is no longer refused for length (up to 20,000 characters) | course unit pages are in English in POF and have these headings |
+| 12 Dec | The study is on course units again: "unidade curricular" / "UC" and "course unit" in every text, the review question included ("A UC ensina esta competência, tal como a ESCO a define?"), with the same options | requested by the project after the pilot |
+| 12 Dec | The intake of the first design comes back: the whole English page or only the learning outcomes, then the contents; a whole page is split by its headings, keeping the objectives, learning outcomes and contents; each part is checked for Portuguese | course unit pages are in English in POF and have these headings |
 | 12 Dec | The comparison with POF says "the University's platform for course unit pages"; its "not applicable" answer stays, and so does its analysis among those who didn't choose it | a teacher may still not have used POF's picker |
 
+**From the pilot: 12 Dec 2026, before any study session** (pilot of 12 Dec and the revert's follow-ups).
+
+| Date | Change | Why |
+|---|---|---|
+| 12 Dec | The assistant opens in English unless the teacher chose Portuguese (the PT/EN switch, in POF's top bar inside POF and on the start screen outside it; the choice is remembered in the browser). A change of POF's own toggle during a session still switches it. The session file records the language at the start (`language_at_start`), every switch with its phase (`language_switches`: time, from, to, `stage`, turns), the language at the end (`language`) and the SUS version (`answers.sus_language`) | pilot: a Portuguese screen with English input was confusing |
+| 12 Dec | The answers and their labels say "the text", not "the page": "Sim, e o texto mostra-o" / "Yes, and the text shows it", "Sim, mas o texto não o mostra" / "Yes, but the text doesn't show it", the tick "O texto diz que sim, mas está errado ou desatualizado" / "The text says so, but it is wrong or out of date", and the labels that repeat them. Where a text change is applied, it is still "the page" | the teacher may paste only the learning outcomes and contents, not the whole page |
+| 12 Dec | The intake's length cap goes from 6,500 to 20,500 characters, so a whole English page is split instead of refused | a long page was refused before its headings were read |
+| 12 Dec | On the start screen, in this design only, the label above the expected skills says "Que competências desenvolve esta UC?" (EN unchanged: "Which skills does this course unit develop?") | in one line, "Continuar" stays in view at 1366×768 |
+| 12 Dec | "Não se aplica (nunca o usei)" / "Not applicable (I have never used it)" stays on the comparison with POF | a teacher may not have used POF's picker |
+| 12 Dec | Text the intake refuses (for example a page in Portuguese) is stored whole, like every message; the 300-character cut of a refused proposal is gone with the microcredential intake (A8) | there is no whole proposal to refuse |
+
 Everything else of the review design stays: cards, cap, order, question options, phases, the own list (A10), the data
-note (A8) and the questionnaire's structure. The answers' codes and the session file's fields are unchanged.
+note (A8) and the questionnaire's structure. The answers' codes are unchanged; the session file gains `language_at_start`.
 
 #### A10. The teacher's own list in the conversation
 

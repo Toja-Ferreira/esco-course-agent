@@ -172,14 +172,14 @@ def test_a_whole_review_then_text_for_a_skill_the_page_does_not_show(browser, ap
     # one click asks for text for the skill the page doesn't show, and only for that one
     assert pg.locator('[data-key="show_text"]').count() == 1
     card = pg.locator('#panel details.skill[data-n="1"]')                     # first on the list: now number 1
-    assert "respondeu que a página não a mostra" in card.text_content() and "não está no texto" not in card.text_content()
+    assert "respondeu que o texto não a mostra" in card.text_content() and "não está no texto" not in card.text_content()
     assert card.locator(".label .tag.warn").count() == 1                      # under the name, not beside it
     card.locator("summary").click()
     assert "Students practise topic number 2 in" in card.text_content()
     pg.click('[data-key="show_text"]')
     pg.wait_for_function("document.querySelector('#chat').textContent.includes('Claro.')")
     sent = [m for m in record(sessions)["chat"] if m["role"] == "user"][-1]
-    assert sent["content"] == "A UC já ensina «tema 2», mas a página não o mostra. Sugira texto."
+    assert sent["content"] == "A UC já ensina «tema 2», mas o texto não o mostra. Sugira texto."
     assert sent["from_button"] == "show_text"
 
     # finishing offers the 13 "not sure" skills, to add or not, and nothing else from the review
@@ -709,4 +709,46 @@ def test_the_teachers_own_list_comes_back_in_the_conversation_and_asks_one_item_
     pg.reload()
     pg.wait_for_selector("#panel details.mine")
     assert pg.is_disabled('#panel button[data-ask="1"]') and pg.text_content('#panel button[data-ask="1"]') == "Perguntado"
+    pg.close()
+
+
+def test_the_review_design_opens_in_english_and_logs_a_switch(browser, app):
+    """Pilot, 12 Dec 2026: English unless the teacher chose Portuguese; the switch is in view inside POF."""
+    url, sessions, _ = app()
+    pg = browser.new_page(viewport={"width": 1366, "height": 768})
+    pg.goto(url + "?embed=1")
+    pg.wait_for_selector("#s1.on")
+    assert pg.evaluate("lang") == "en" and "Course unit and expected skills" in pg.text_content("#phases")
+    assert pg.is_visible("#embedbar #langs")
+    assert pg.evaluate("document.getElementById('langs').getBoundingClientRect().bottom") <= 768
+    pg.click('#langs button[data-lang="pt"]')                       # the teacher's choice, kept in the browser
+    assert pg.evaluate("lang") == "pt" and pg.evaluate("localStorage.getItem('esco-language')") == "pt"
+    pg.fill("#email", "t@ua.pt")
+    pg.check('input[name="esco-used"][value="no"]')
+    pg.fill("#uc-name", "Topics")
+    pg.fill("#expected-list input >> nth=0", "practise topics")
+    pg.click("#start")
+    pg.wait_for_selector("#s2.on")
+    with pg.expect_response("**/api/language"):
+        pg.click('#langs button[data-lang="en"]')
+    data = record(sessions)
+    assert data["language_at_start"] == "pt" and data["language"] == "en"
+    assert [(x["from"], x["to"], x["stage"]) for x in data["language_switches"]] == [("pt", "en", "outcomes")]
+    pg.reload()
+    pg.wait_for_selector("#s2.on")
+    assert pg.evaluate("lang") == "en"                                # the choice stays
+    pg.close()
+
+
+def test_the_review_question_is_the_one_the_analysis_plan_quotes(browser, app):
+    import re
+    from pathlib import Path
+    plan = (Path(__file__).parent.parent / "docs" / "study_analysis_plan.md").read_text(encoding="utf-8")
+    a3 = plan.split("#### A3. The review question", 1)[1].split("####", 1)[0]
+    quoted = dict(re.findall(r'^- (PT|EN): "([^"]+)"', a3, re.M))
+    url, _, _ = app()
+    pg = browser.new_page()
+    pg.goto(url)
+    pg.wait_for_selector("#s1.on")
+    assert quoted == {"PT": pg.evaluate("T.pt.question"), "EN": pg.evaluate("T.en.question")}
     pg.close()

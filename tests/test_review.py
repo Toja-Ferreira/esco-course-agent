@@ -743,3 +743,13 @@ def test_nothing_the_teacher_or_the_model_reads_mentions_microcredentials():
     hits = [f"{p.relative_to(root)}:{n}" for p in sorted(root.rglob("*")) if p.suffix in (".py", ".html", ".js", ".json", ".md")
             for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1) if MICROCREDENTIAL.search(line)]
     assert hits == []
+
+
+def test_a_new_session_defaults_to_english_and_logs_a_switch(tmp_path, on):
+    c, sessions = client(tmp_path)
+    sid = c.post("/api/session", json={"email": "t@ua.pt", "expected": "some skills", "course_name": "Topics"}).json()["session"]
+    assert saved(sessions, sid)["language"] == "en" and saved(sessions, sid)["language_at_start"] == "en"
+    c.post("/api/language", json={"session": sid, "language": "pt"})
+    log = saved(sessions, sid)
+    assert log["language_at_start"] == "en" and log["language"] == "pt"
+    assert [(x["from"], x["to"], x["stage"]) for x in log["language_switches"]] == [("en", "pt", "outcomes")]
