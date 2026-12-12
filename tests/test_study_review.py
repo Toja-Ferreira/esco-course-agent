@@ -264,3 +264,20 @@ def test_fewer_than_17_cards_all_certain(tmp_path, on):  # noqa: F811
     assert got["whole list, weighted (secondary)"]["share"] == got["all cards, unweighted"]["share"] == 0.5
     pos = sa.review_position([d])
     assert pos["yes_shown by rank"]["21+"]["of"] == 0 and pos["yes_shown by rank"]["13-20"]["of"] == 4
+
+
+def test_first_turn_rejections_found_again_in_the_chat_are_counted(tmp_path, on):  # noqa: F811
+    """Pilot of 12 Dec: the search's judge accepted skills the first turn's judge had rejected. Descriptive count."""
+    from test_review import N
+    judge = BigJudge()
+    judge.n = N - 2
+
+    def chat(c, sid):
+        judge.n = N                                         # the search's judge now accepts topics N-1 and N
+        c.post("/api/message", json={"session": sid, "text": "Anything on topics?"})
+        c.post("/api/skill", json={"session": sid, "number": N - 1, "action": "accept"})
+    d = run(tmp_path, "a", ["no"] * 16, judge=judge, after=chat,
+            replies=(call("find_skills", topic="topics", shown_as="topics"), AIMessage("Found.")))
+    got = sa.refound_in_chat([d])
+    assert got == {"per_session": {"a": {"found again": 2, "kept": 1}}, "found again": 2, "kept": 1}
+    assert sa.refound_in_chat([run(tmp_path, "b", ["no"] * 16)])["found again"] == 0

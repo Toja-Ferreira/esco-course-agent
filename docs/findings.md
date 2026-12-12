@@ -1470,3 +1470,21 @@ English, usually one block after the other. In English: about 5 outcomes and 5 t
 - **Not tested here:** whether the order and the cap of 12, confirmed on course units, hold for microcredentials.
 
 **Cost:** US$ 0.034 for the 12 first turns, 0.038 for 4 sessions checking the wording.
+
+## 2026-12-12 · Pilot 2: the judge's verdict depends on the batch
+
+In the pilot session of 12 Dec (pilot data, not study data; nothing quoted here), a search in the conversation returned
+two skills as supported by the text that the first turn's judge had rejected on the same text. Same judge prompt, course
+name and temperature; what differed was the batch: up to 30 candidates per call from the whole text's searches in the
+first turn, against the 8 hits of one search phrase in the chat. The first turn's rejections are not remembered, so a
+later search judges those skills again.
+
+- **Reading the evidence by hand:** for one skill the only evidence was about something close but different, so the
+  first turn's rejection looks right; for the other, two sentences on using development tools critically, so the
+  search's acceptance is defensible. One verdict each way: the batch, not one judge being stricter, decides.
+- **Done before the study (wording only):** the assistant is told that a skill a search has just found is new to the
+  teacher (the reply had called both "already suggested"). The analysis counts such skills, and how many are kept, as
+  a descriptive figure (amendment, 12 Dec; `refound_in_chat`).
+
+**Left for after the study:** keeping the first turn's rejections out of later searches (option 4), or judging a
+skill once per session. Either changes what a search can offer, so not two days before the study.

@@ -952,6 +952,7 @@ function stepText(p) {
 }
 
 let me = { login_required: false, logged_in: false, first_name: "" };
+let redrawFinish = null;            // the open Finish dialog's draw, for a language switch
 let lang = "pt", session = null, stage = null, chip = null, busy = false, panelState = { skills: [], text_changes: [], occupations: [] };
 const $ = id => document.getElementById(id);
 const t = () => T[lang];
@@ -1066,6 +1067,7 @@ function applyLang() {
                                         : "Enter to send · Shift+Enter for a new line";
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   renderChips(); renderPanel(); rerenderReview(); renderPhases(); renderCard();
+  if (redrawFinish) redrawFinish();
 }
 // The study's review design: where the teacher is (1-4) and what to do now
 const phased = () => me.design === "review";
@@ -1130,6 +1132,7 @@ async function setLanguage(l) {
     const r = await api("api/language", { session, language: l });
     if (r.language !== lang || stage === "finished") return;    // switched again meanwhile; or only logged
     panelState = { ...panelState, ...r }; renderPanel(); renderChips(); renderCard();
+    if (redrawFinish) redrawFinish();
   } catch (e) { /* the page text has switched; the session follows on its next turn */ }
 }
 
@@ -1870,7 +1873,7 @@ $("panel").addEventListener("click", async e => {
 });
 
 // --- 3. closing questions ---
-function closeDialog() { $("overlay").classList.remove("on"); $("dialog").innerHTML = ""; }
+function closeDialog() { $("overlay").classList.remove("on"); $("dialog").innerHTML = ""; redrawFinish = null; }
 $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeDialog(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDialog(); });
 // the steps, the current one marked (fixed text, not user input)
@@ -1905,21 +1908,25 @@ function openFinish() {
   const changes = phased() ? (panelState.text_changes || []).filter(c => ["proposed", "failed"].includes(c.status)) : [];
   const definition = k => phased() && k.definition ? `<small class="def">${esc(k.definition)}</small>` : "";
   const choice = Object.fromEntries([...pending, ...unsure].map(s => [s.number, null]));
-  const s = t(), d = $("dialog");
+  const d = $("dialog");
+  // a language switch while it is open redraws it (12 Dec 2026): the texts, and the names from the list as it now is
+  const now = k => panelState.skills.find(x => x.number === k.number) || k;
+  const changeNow = (c, i) => (panelState.text_changes || []).filter(x => ["proposed", "failed"].includes(x.status))[i] || c;
   function draw() {
+    const s = t();
     d.innerHTML = `<h2>${pending.length || changes.length ? s.finishTitle : s.finish}</h2>
       ${phased() ? `<div class="scroll">` : ""}
       <p class="lead">${pending.length ? s.finishLead(pending.length) : esc(s.confirmFinish)}</p>
       <div class="items">${pending.map(k => `<div class="item"><span class="num">${k.number}.</span>
-        <span class="label">${esc(k.label)}${definition(k)}</span><span class="seg" data-n="${k.number}">
+        <span class="label">${esc(now(k).label)}${definition(now(k))}</span><span class="seg" data-n="${k.number}">
         <button data-c="accept" class="keep ${choice[k.number] === "accept" ? "on" : ""}">${s.keep}</button>
         <button data-c="reject" class="${choice[k.number] === "reject" ? "on" : ""}">${s.remove}</button>
         <button data-c="" class="${choice[k.number] === null ? "on" : ""}">${s.undecided}</button></span></div>`).join("")}</div>
       ${unsure.length ? `<p class="lead">${esc(s.notSureLead(unsure.length))}</p><div class="items">${unsure.map(k =>
-        `<label class="item"><input type="checkbox" data-unsure="${k.number}" ${choice[k.number] ? "checked" : ""} aria-label="${esc(`${s.addToList}: ${k.label}`)}">
-        <span class="label">${esc(k.label)}${definition(k)}</span><span>${esc(s.addToList)}</span></label>`).join("")}</div>` : ""}
-      ${changes.length ? `<p class="lead">${esc(s.undecidedChanges(changes.length))}</p><div class="items" id="d-changes">${changes.map(c =>
-        `<div class="item"><span class="label">${esc(c.label)}<small class="def">${esc(c.text)}</small></span><span>${esc(s.chStatus[c.status])}</span></div>`).join("")}</div>` : ""}
+        `<label class="item"><input type="checkbox" data-unsure="${k.number}" ${choice[k.number] ? "checked" : ""} aria-label="${esc(`${s.addToList}: ${now(k).label}`)}">
+        <span class="label">${esc(now(k).label)}${definition(now(k))}</span><span>${esc(s.addToList)}</span></label>`).join("")}</div>` : ""}
+      ${changes.length ? `<p class="lead">${esc(s.undecidedChanges(changes.length))}</p><div class="items" id="d-changes">${changes.map((c, i) =>
+        `<div class="item"><span class="label">${esc(changeNow(c, i).label)}<small class="def">${esc(c.text)}</small></span><span>${esc(s.chStatus[c.status])}</span></div>`).join("")}</div>` : ""}
       ${phased() ? `</div>` : ""}
       <div class="foot">${pending.length ? `<button class="btn small outline" id="all-keep">${s.keepAll}</button>
         <button class="btn small outline" id="all-remove">${s.removeAll}</button>` : ""}
@@ -1937,6 +1944,7 @@ function openFinish() {
     $("d-cancel").onclick = closeDialog;
     $("d-go").onclick = () => finishSession(choice, unsure.map(k => k.number));
   }
+  redrawFinish = draw;
   draw(); $("overlay").classList.add("on");
 }
 async function finishSession(choice, notSure) {

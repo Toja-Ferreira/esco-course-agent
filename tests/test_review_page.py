@@ -755,3 +755,28 @@ def test_the_review_question_is_the_one_the_analysis_plan_quotes(browser, app):
     pg.wait_for_selector("#s1.on")
     assert quoted == {"PT": pg.evaluate("T.pt.question"), "EN": pg.evaluate("T.en.question")}
     pg.close()
+
+
+def test_a_language_switch_while_the_finish_dialog_is_open(browser, app):
+    """POF's toggle (the dialog covers the page's own switch) while "Finish" is open: the dialog follows."""
+    url, sessions, _ = app(20)
+    pg = open_page(browser, url, "pt")
+    pg.wait_for_selector("#scards.on")
+    for n in range(1, 17):
+        answer(pg, "not_sure")
+        pg.click("#card-next")
+    pg.wait_for_selector("#s2.on")
+    pg.click("#finish")
+    assert "respondeu «Não sei» a estas 16 competências" in pg.text_content("#dialog")
+    pg.locator("#dialog [data-unsure]").first.check()
+    with pg.expect_response("**/api/language"):
+        pg.evaluate("chooseLanguage('en')")
+    pg.wait_for_function("document.querySelector('#dialog').textContent.includes('topic 1')")
+    text = pg.text_content("#dialog")
+    assert "you answered “Not sure” to these 16 skills" in text and "Não sei" not in text and "tema" not in text
+    assert pg.locator("#dialog [data-unsure]").first.is_checked()        # the choice made before the switch stays
+    pg.click("#d-go")
+    pg.wait_for_selector("#s3.on")
+    data = record(sessions)
+    assert [(x["from"], x["to"], x["stage"]) for x in data["language_switches"]] == [("pt", "en", "chat")]
+    pg.close()

@@ -485,6 +485,22 @@ def chat_decisions(d: dict) -> list[tuple[int, dict]]:
             if e["type"] in ("accepted", "rejected") and e.get("phase") == "chat" and not e.get("source")]
 
 
+def refound_in_chat(sessions: list[dict]) -> dict:
+    """Descriptive (12 Dec 2026, pilot): skills the first turn's judge rejected that a search in the conversation then
+    returned as supported by the text (the judge's verdict depends on the batch), and how many are on the final list."""
+    per = {}
+    for d in sessions:
+        ev = suggested_event(d) or {}
+        rejected, found = set(ev.get("judge_rejected") or []), []
+        for e in d["agent"].get("events", []):
+            if e["type"] == "search":
+                found += [i for i in e.get("supported", []) if i in rejected and i not in found]
+        final = {uid(x) for x in d["agent"].get("skills", [])}
+        per[d["_file"]] = {"found again": len(found), "kept": sum(i in final for i in found)}
+    return {"per_session": per, "found again": sum(v["found again"] for v in per.values()),
+            "kept": sum(v["kept"] for v in per.values())}
+
+
 def own_list(sessions: list[dict]) -> dict:
     """A10. The teacher's own list in the conversation: clicks on "Ask ESCO", and the final-list skills added in the
     conversation when one of the teacher's last two messages before it was such a click (reported apart in 2.8)."""
@@ -728,6 +744,7 @@ def analyse_review(sessions: list[dict], codes: Path | None) -> dict:
         "2.6 page length": page_length(done), "2.7 SUS and statements": sus(done),
         "2.8 expected vs final": {"expected_lines_per_session": spread([len(expected(d)) for d in sessions]), **sheets},
         "A10 own list in the conversation": own_list(done),
+        "A9 first-turn rejections found again in the chat (descriptive)": refound_in_chat(done),
         "2.9 cost and time": cost_time(done),
         "2.10 degraded and failed": {**degraded(sessions),
                                      "v3": dict(Counter(suggested_event(d)["review"]["v3"] for d in sessions)),
