@@ -500,3 +500,87 @@ note (A8) and the questionnaire's structure. The answers' codes are unchanged; t
   and one of the teacher's last two messages before it was a click). 2.8's coverage is reported both ways: by the
   first-turn suggestions (unaffected) and over the final list, with the skills added after a click given apart. A click is
   the teacher asking: its decisions count, as buttons do (A5).
+
+### 13 Dec 2026: decision rule, prediction, minimum n and coverage
+
+Written on 13 Dec 2026, before any study session: no study data had been seen. The release stays **536554a** (rule 2);
+nothing in the app changes. The thresholds and the prediction come from committed label results only
+(`docs/ranking_cap_rule.md`, `results/2026-12-10_ranking_test_scores.json`); the pilot sessions were not used. The
+script computes every number below (`eval/study_analysis.py`, keys beginning `B`).
+
+#### B1. Decision rule and prediction for the primary measure
+
+The primary measure is A5's: the pooled share of the first 12 cards answered `yes_shown` ("Yes, and the text shows it").
+
+- **Supported** if the pooled share is at least **0.50** and the lower bound of its 95% interval is at least **0.40**.
+- **Undermined** if the upper bound is below **0.40**.
+- **Inconclusive** otherwise.
+- The interval that decides is the percentile bootstrap over participants (section 3). The t interval of B5 is
+  reported beside it but doesn't decide.
+- **Stated prediction:** a pooled share of **0.50–0.56**. It comes from the committed top-12 strict precision on fresh
+  units (0.507 with the author's labels, 0.564 with Claude's). The report says whether the interval contains this
+  whole range.
+
+#### B2. Minimum number of participants
+
+- Pooled intervals are given only with **8 or more participants**, and B1 is applied only then. This holds for every
+  pooled interval, sensitivity analyses (A7) included.
+- With fewer, the report gives per-session results only and calls the study a **feasibility study**. The script then
+  leaves out every interval and gives no decision.
+- The report gives the number of teachers invited, from the invitations sent. The code file can hold more codes than
+  people, because an address a teacher actually signed in with is added (A6).
+
+#### B3. Coverage of the expected skills: the main recall measure
+
+- **Main recall measure:** how well the expected skills (`expected_skills_list`) are covered by the list at the end of
+  the review. This is the list before the conversation (`review.list`), from every completed review, finished or not (A6).
+- **Codes, one per expected line:** **same**, **narrower**, **broader** or **absent**, under this written rule:
+  - *same:* a skill on the list names what the line describes, at about the same breadth;
+  - *narrower:* the best matching skill covers only part of what the line describes;
+  - *broader:* the best matching skill is a more general skill that includes the line;
+  - *absent:* no skill on the list matches the line.
+  - If several skills match, the line takes the first code in this order: same, narrower, broader.
+- **Blind coding:** the author codes the lines on a sheet (`review_coverage.csv`) that shows only the expected line and
+  the skill names on the list, sorted alphabetically. The rows of all sessions are shuffled together (seed 0). The sheet
+  shows no session, participant, answer or other outcome. A separate key file (`review_coverage_key.csv`) joins the rows
+  back after coding.
+- **Reported:** the share of lines with each code, and the share covered (same, narrower or broader), pooled.
+- **Secondary:** 2.8's coverage over the final list stays, reported with and without the skills added just after an
+  "Ask ESCO" click (A10). On the expected-lines sheet such skills are listed in their own column, and the line is coded
+  a second time without them.
+
+#### B4. Two named secondary measures (descriptive, no tests)
+
+- The share of `yes_shown` among all "Yes" answers (`yes_shown` or `yes_not_shown`), over all cards, unweighted.
+- The share of `no` among the first 12 cards.
+
+#### B5. Rules settled before the data
+
+- **Repeats:** for the same participant and course unit, the first session counts, which is the first with a completed
+  review (A6, rule 6, unchanged).
+- **Pooling:** the share is a ratio over all cards, as in A5. Beside it the report gives the mean of the session shares
+  and a plot of every session's share (from the script's `per_session`).
+- **Intervals:** the percentile bootstrap over participants (section 3), plus a t interval on participant means. A
+  participant's share uses all of their first-12 cards. Both are reported.
+- **Agreement:** answers are mapped to right, borderline or wrong before any κ is computed, and the mapping is A5's:
+  `yes_shown` is right; `yes_not_shown` and `partly` are borderline; `no` is wrong; `not_sure` is left out. It is not
+  changed after seeing the labels.
+- **Weighted shares:** normalised by the sum of the weights (A4). Reported with and without the cards from rank 21 on.
+
+#### B6. Claude's blind labels of the study's suggestions
+
+For A5's agreement analysis, Claude gets only two things for each session:
+
+- the course text as the judge read it (`agent.course`), which is the public course unit page's objectives,
+  learning outcomes and contents;
+- the suggestions, with their ESCO names and definitions, looked up by URI.
+
+Claude never gets the conversation, the answers, the lists, the participant's code, the session's file name or any
+other identifier.
+
+#### B7. Wording
+
+- Figures from labels, not from teachers, are described as "likely optimistic", not as an "upper bound".
+- No text says the study tests something that no measure in this plan covers.
+- Checked on 13 Dec in this plan and in `docs/study_texts.md`: no such claim was found. 2.9's "upper bound" stays,
+  because it is about cost at peak prices, which really is an upper bound.
