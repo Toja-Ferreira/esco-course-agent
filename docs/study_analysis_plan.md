@@ -384,7 +384,7 @@ how long under its own terms, and how a participant asks for their data to be de
 - **No measure uses the traces:** the analysis reads the session files only. A failure of Langfuse can lose traces, never a
   session.
 - Tracing was decided after the supervisor approved the data note. The note's wording to teachers is still true, as it
-  says what is stored and until when, and this copy is kept for a shorter time. TODO: tell the supervisor about it.
+  says what is stored and until when, and this copy is kept for a shorter time. Supervisor informed by email on 12 Dec 2026.
 
 #### A9. Pilot
 
