@@ -4,17 +4,17 @@ Every block says where it runs: **VM** or **laptop**. Emails stay in POF's `.env
 repository, in a commit or in a file on the laptop.
 
 **To fill in**
-- TODO the folder POF is in on the VM (`POF=` below).
+- The folder POF is in on the VM: `<pof-dir>` (`POF=` below; `<...>` as in `deploy/DEPLOY.md`), not written here.
 - The release commit: **536554a** (`RELEASE=` below; master after PR #15); the same one is in the plan's amendment, rule 2.
   7ebf8a3 (master after PR #13) was the first release, superseded on 12–13 Dec by display fixes before any data.
-- TODO the pilot participants' emails are typed once, in step 1.9. They are not written here.
+- The pilot participants' emails are typed once, in step 1.9. They are not written here.
 
 **VM**, first thing in every new terminal (`<...>` as in `deploy/DEPLOY.md`). The VM's shell is zsh, so the blocks are
 written for zsh:
 ```bash
 setopt interactive_comments             # so that "# ..." after a command is a comment (zsh's default: an argument)
 BASE=<base-dir>
-POF=TODO                                # the folder POF is in
+POF=<pof-dir>                           # the folder POF is in
 BACKEND=pof-backend
 RELEASE=536554a                         # the release commit, 7 characters
 # docker compose with the three files: without the second the app loses the GPU, without the third the way to
