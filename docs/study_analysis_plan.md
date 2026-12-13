@@ -164,9 +164,11 @@ study session exists: no study data had been seen. The sessions saved so far are
   7ebf8a3 (master after PR #13) was the first release, superseded on 12–13 Dec by display fixes before any data.
 - The team's code (rule 3a): the author's, the only one. The author has one POF account, an administrator, with
   the code beginning `800536`; there is no separate test account. The full code goes to the analysis (`--team`).
-- TODO, on the VM, the code files of the invited and of the pilot participants (A6; `docs/study_runbook.md`).
-- TODO the contact (A8), in the setting `STUDY_CONTACT`. Without it the start screen says "[por preencher]" /
-  "[to fill in]". The data is kept until the results are published: no date to set.
+- The code files of the invited and of the pilot participants (A6; `docs/study_runbook.md`): `results/invited_codes.txt`
+  and `results/pilot_codes.txt`, gitignored, kept on the study server only.
+- The contact (A8), in the setting `STUDY_CONTACT`: the author's University of Aveiro email, shown on the start screen
+  and in the invitation. Without the setting the start screen says "[por preencher]" / "[to fill in]".
+  The data is kept until the results are published: no date to set.
 
 **Approval.** The supervisor approved the data note (A8) on or before 11 Dec 2026. There was no formal ethics review.
 
@@ -367,7 +369,7 @@ and is in the invitation.
   email. Not the email itself. Everything the teacher pastes is stored as written, text the intake refuses included.
 - **For how long:** until the results are published (a criterion, not a date). Then the session files are deleted;
   this plan's results stay.
-- **Contact:** TODO.
+- **Contact:** the author's University of Aveiro email, shown on the start screen and in the invitation (`STUDY_CONTACT`).
 
 The supervisor approved this note; there was no formal ethics review. Still to write down: what DeepSeek keeps and for
 how long under its own terms, and how a participant asks for their data to be deleted.
