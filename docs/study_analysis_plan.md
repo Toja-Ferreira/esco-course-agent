@@ -160,7 +160,8 @@ study session exists: no study data had been seen. The sessions saved so far are
 
 **To fill in before the first invitation**
 - Study dates (rule 1): **14 to 20 December 2026**, both days included.
-- Release commit the study runs on (rule 2): **7ebf8a3** (master after PR #13; replaces 1608711, which has no review).
+- Release commit the study runs on (rule 2): **536554a** (master after PR #15; replaces 1608711, which has no review).
+  7ebf8a3 (master after PR #13) was the first release, superseded on 12–13 Dec by display fixes before any data.
 - The team's code (rule 3a): the author's, the only one. The author has one POF account, an administrator, with
   the code beginning `800536`; there is no separate test account. The full code goes to the analysis (`--team`).
 - TODO, on the VM, the code files of the invited and of the pilot participants (A6; `docs/study_runbook.md`).
