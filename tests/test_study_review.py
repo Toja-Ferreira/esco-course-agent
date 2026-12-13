@@ -152,7 +152,8 @@ def test_the_sensitivity_analyses_leave_out_the_right_sessions(tmp_path, on):  #
         "degraded sessions or v3 failed": ["degraded", "v3"],
         "teachers not sure on more than 30%": ["unsure"], "fast or identical answers": ["fast", "same"]}
     assert out["A5 answer times"]["by answer"]["no"]["median"] == 8
-    lo, hi = out["A5 answers"]["PRIMARY yes_shown"]["first 12"]["ci95"]
+    assert out["A5 answers"]["PRIMARY yes_shown"]["first 12"]["ci95"] is None         # 7 participants (B2)
+    lo, hi = sa.review_shares(ds)["PRIMARY yes_shown"]["first 12"]["ci95"]
     assert lo <= out["A5 answers"]["PRIMARY yes_shown"]["first 12"]["share"] <= hi
 
 
@@ -281,3 +282,93 @@ def test_first_turn_rejections_found_again_in_the_chat_are_counted(tmp_path, on)
     got = sa.refound_in_chat([d])
     assert got == {"per_session": {"a": {"found again": 2, "kept": 1}}, "found again": 2, "kept": 1}
     assert sa.refound_in_chat([run(tmp_path, "b", ["no"] * 16)])["found again"] == 0
+
+
+def by_rank(d, name, person, top, drawn=()):
+    """A copy of d: its first-12 cards (by rank) answered `top` in order, then its drawn cards `drawn`."""
+    e = json.loads(json.dumps(d)) | {"_file": name, "participant": person}
+    cs = sorted(sa.cards(e), key=lambda c: c["rank"])
+    for c, a in zip(cs, [*top, *drawn]):
+        e["review"]["answers"][c["id"]]["answer"] = a
+    return e
+
+
+def test_the_decision_rule_and_the_prediction(tmp_path, on):  # noqa: F811
+    """13 Dec 2026, B1-B2: supported, undermined or inconclusive; no decision below 8 participants."""
+    d = run(tmp_path, "a", ["no"] * 16)
+    many = lambda ks: [by_rank(d, f"s{i}", f"p{i}", ["yes_shown"] * k + ["no"] * (12 - k)) for i, k in enumerate(ks)]  # noqa: E731
+    assert sa.decision(many([7] * 8)) == {"participants": 8, "pooled": 0.583, "ci95": [0.583, 0.583], "verdict": "supported",
+                                          "prediction": [0.5, 0.56], "interval contains the prediction": False}
+    assert sa.decision(many([3] * 8))["verdict"] == "undermined"                       # 0.25, upper bound under 0.40
+    wide = sa.decision(many([12, 0] * 4))                                              # 0.5, lower bound under 0.40
+    assert wide["verdict"] == "inconclusive" and wide["interval contains the prediction"] is True
+    assert sa.decision(many([7] * 7))["verdict"].startswith("feasibility study")
+
+    few, enough = sa.analyse_review(many([7] * 7), None), sa.analyse_review(many([12, 0] * 4), None)
+    assert few["feasibility study (fewer than 8 participants)"] is True and enough["feasibility study (fewer than 8 participants)"] is False
+    assert few["A5 answers"]["PRIMARY yes_shown"]["first 12"]["ci95"] is None and few["A5 position and rank"]["raise N"]["ci95"] is None
+    assert enough["A5 answers"]["PRIMARY yes_shown"]["first 12"]["ci95"] is not None
+
+
+def test_session_means_and_the_t_interval_on_participant_means(tmp_path, on):  # noqa: F811
+    d = run(tmp_path, "a", ["no"] * 16)
+    ds = [by_rank(d, "a", "p1", ["yes_shown"] * 12), by_rank(d, "b", "p1", ["no"] * 12),          # p1: 12 of 24
+          by_rank(d, "c", "p2", ["yes_shown"] * 9 + ["no"] * 3)]                                 # p2: 9 of 12
+    assert sorted(sa.participant_shares(ds)) == [0.5, 0.75]
+    s = sa.review_shares(ds)
+    assert s["PRIMARY mean of session shares"] == round((1 + 0 + 0.75) / 3, 3)
+    assert s["PRIMARY t interval on participant means"] == {"n": 2, "mean": 0.625, "ci95": [-0.963, 2.213]}  # ± 12.706 × 0.125
+    assert sa.t_interval([0.5]) is None
+
+
+def test_the_named_secondaries_and_the_weights_without_rank_21(tmp_path, on):  # noqa: F811
+    d = by_rank(run(tmp_path, "a", ["no"] * 16), "a", "p1", ["yes_shown"] * 6 + ["yes_not_shown"] * 2 + ["no"] * 4,
+                ["yes_not_shown"] * 3 + ["yes_shown"])
+    far = max(sa.cards(d), key=lambda c: c["rank"])["id"]
+    next(s for k in ("skills", "rejected", "undecided") for s in d["agent"][k] if sa.uid(s) == far)["cap"].update(rank=25, p=1 / 11)
+    s = sa.review_shares([d])
+    assert s["B4 yes_shown among all yes (all cards, unweighted; descriptive)"]["share"] == round(7 / 12, 3)
+    assert s["B4 no among the first 12 (descriptive)"]["share"] == round(4 / 12, 3)
+    got = s["PRIMARY yes_shown"]
+    assert got["whole list, weighted (secondary)"]["share"] == round(17 / 29, 3)     # 6 + 11, of 12 + 3 × 2 + 11
+    assert got["whole list, weighted, without ranks 21+"]["share"] == round(6 / 18, 3)
+
+
+def test_coverage_by_the_list_after_the_review_is_coded_blind(tmp_path, on):  # noqa: F811
+    """B3: every completed review (finished or not) gives one row per expected line, without its session or answers;
+    a key file joins them back."""
+    a = run(tmp_path, "session-a", ["yes_shown"] * 16, finish=False) | {"expected_skills_list": ["C", "debugging"]}
+    b = run(tmp_path, "session-b", ["no"] * 16, "p2") | {"expected_skills_list": ["git"]}
+    codes = tmp_path / "codes"
+    sa.analyse_review([a, b], codes)
+    rows = list(csv.DictReader(open(codes / "review_coverage.csv", encoding="utf-8-sig")))
+    key = list(csv.DictReader(open(codes / "review_coverage_key.csv", encoding="utf-8-sig")))
+    assert len(rows) == 3 and "session" not in (codes / "review_coverage.csv").read_text(encoding="utf-8-sig")
+    assert sorted((k["session"], k["line"]) for k in key) == [("session-a", "1"), ("session-a", "2"), ("session-b", "1")]
+    listed = {k["session"]: r["list after the review"] for k, r in zip(key, rows)}
+    assert listed["session-b"] == "" and len(listed["session-a"].split("; ")) == 16           # "no" to every card: empty
+    assert not (codes / "expected_lines.csv").read_text(encoding="utf-8-sig").count("session-a")  # not finished
+    for r, code in zip(rows, ["same", "absent", "narrower"]):
+        r["code (same/narrower/broader/absent)"] = code
+    with open(codes / "review_coverage.csv", "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, rows[0].keys())
+        w.writeheader()
+        w.writerows(rows)
+    got = sa.analyse_review([a, b], codes)["2.8 expected vs final"]["B3 MAIN RECALL: expected lines by the list after the review"]
+    assert got == {"coded": 3, "same": 0.333, "narrower": 0.333, "broader": 0, "absent": 0.333,
+                   "covered (same, narrower or broader)": 0.667}
+
+
+def test_final_list_coverage_without_the_skills_added_after_a_click(tmp_path):
+    codes, cols = tmp_path, sa.SHEETS["expected_lines.csv"]
+    rows = [["s", 1, "a", "x; y", "", "yes", "first", ""],          # no click: as coded
+            ["s", 2, "b", "x; y", "y", "yes", "later", "no"],       # covered only by y, added after a click
+            ["s", 3, "c", "x; y", "y", "partly", "first", ""]]      # not coded without: left out
+    for name, columns in sa.SHEETS.items():
+        with open(codes / name, "w", newline="", encoding="utf-8-sig") as fh:
+            w = csv.writer(fh)
+            w.writerow(columns)
+            w.writerows(rows if name == "expected_lines.csv" else [])
+    out = sa.coded(codes, [])
+    assert out["2.8 expected lines covered: yes"] == round(2 / 3, 3) and cols[5] == "covered (yes/partly/no)"
+    assert out["2.8 without skills added just after an Ask-ESCO click"] == {"coded": 2, "yes": 0.5, "yes or partly": 0.5}
