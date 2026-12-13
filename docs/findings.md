@@ -1529,3 +1529,27 @@ later search judges those skills again.
 
 **Left for after the study:** keeping the first turn's rejections out of later searches (option 4), or judging a
 skill once per session. Either changes what a search can offer, so not two days before the study.
+
+## 13 Dec 2026 — Labelling models: who labelled each round, and the judge's model
+
+Written on 13 Dec 2026. The labeller model comes from the transcripts of the labelling subagents in the author's
+Claude Code session records (the `model` field of each subagent's own messages, not the parent session's). The
+records are not copied into this repository. "Not recorded" means no subagent transcript survives for that round.
+
+| Date | What was labelled | Labels file | Labeller model |
+|---|---|---|---|
+| 20 Nov 2026 | Judge's evidence on the 6 dev courses (93 rows) | `results/2026-11-20_labels_claude.csv` | not recorded |
+| 3 Dec 2026 | First-turn suggestions on the 6 held-out units (126 rows) and on the 6 dev courses (137 rows); one subagent per course | `results/2026-12-03_heldout_labels_claude.csv`, `results/2026-12-03_dev_labels_claude.csv` | Claude Opus 5.5 (`claude-opus-5-5`), all 12 subagents |
+| 5 Dec 2026 | Overfitting check: the original system's new suggestions (30 rows, 10 courses), then reason codes for suggestions not fully right (12 courses) | `results/2026-12-05_overfit_labels_claude.csv`, `results/2026-12-05_overfit_reasons_claude.csv` | `claude-opus-5-5`, all 22 subagents |
+| 10 Dec 2026 | Page-length test (356 rows, 17 pages; one subagent per page) | `results/2026-12-10_page_length_labels_claude.csv` | `claude-opus-5-5`, all 17 subagents |
+| 10 Dec 2026 | Subject-area test (973 rows, 42 pages) | `results/2026-12-10_subject_area_labels_claude.csv` | `claude-opus-5-5`, all 42 subagents |
+| 10–11 Dec 2026 (UTC evening of 10 Dec) | Top-12 cap test on 12 fresh units (294 rows) | `results/2026-12-10_ranking_test_labels_claude.csv` | `claude-opus-5-5`, all 12 subagents |
+
+- The author's own labels (`*_labels_human.csv`, `2026-12-10_ranking_test_labels_author.csv`) are not model labels.
+- No Gemini labels were made in this repository. Gemini's web app (its unpinned "Auto" model) labelled course lines
+  only in the esco-skill-linker repository.
+- **Judge (the system under test):** DeepSeek. The code asks for `deepseek-chat` (`DEEPSEEK_MODEL`, default
+  `deepseek-chat`). The run files of 3 and 5 Dec record no model. Those of 10 Dec record the requested name
+  `deepseek-chat`, not the served one. The traced runs that record the served model (the audits and
+  prompt-cache runs of 3 Dec, `results/2026-12-03_*`) show `deepseek-flash`, as did the first run on 13 Nov
+  (above).
