@@ -1210,10 +1210,51 @@ arm's suggestions):
 - **Compare only within a labelling round.** This one was stricter on A: 0.565, against 0.621 for the
   same runs in the page-length round.
 - Only 6 dev courses, so the size of A − D is imprecise. The dev courses may also differ in how they
-  were chosen or written.
+  were chosen or written: how they were chosen is in [13 Dec 2026, how the dev and held-out units were
+  chosen](#13-dec-2026--how-the-dev-and-held-out-units-were-chosen-purposively-not-at-random).
 - Both D units of 031 are sociology, and production engineering is in both D and E; this works
   against H1.
 - Claude's labels, not the author's. H ran on 3 Dec with an earlier version of the app.
+
+
+## 13 Dec 2026 — How the dev and held-out units were chosen: purposively, not at random
+
+Written on 13 Dec 2026 from the author's Claude Code session records, which are not copied into this
+repository. It bears on the held-out drop (3 and 4 Dec) and on the subject-area test's reading that the dev
+courses are easier than typical (10 Dec, above).
+
+**The 6 dev courses (19 Nov 2026).** Chosen by Claude Code on the POF server's database, at the author's
+request. **Not random.**
+- **Areas:** six were searched: engineering, health/life sciences, economics/management, humanities,
+  mathematics and computing. A unit matched an area by keywords in its name, and in the FUC's scientific area
+  where there was one.
+- **Filters:** both English fields (learning outcomes, contents) non-empty, at least 300 characters together,
+  a rough check that the text is English, and the latest year for each DPUC code.
+- **Choice:** only the first 4 matches per area, in the database's sort order, were shown. Claude Code then
+  picked one per area by judgment: one explicitly for having the longest text, the others for fitting the area.
+- **Result:** 5 DPUC rows and 1 FUC row. The six units are Industrial Electronics (`industrial-electronics`),
+  Maths and Statistics (`maths-and-statistics`), Molecular and Cell Biology Labs
+  (`molecular-cell-biology-labs`), Plurilingual and Intercultural Education
+  (`plurilingual-intercultural-education`), Programming Fundamentals (`programming-fundamentals`) and
+  Tourism Economics (`tourism-economics`).
+
+**The 6 held-out (test) courses (26 Nov 2026).** Chosen by a rule. **Not random.**
+- **Filters:** both English fields, at least 300 characters, and one row per unit code.
+- **Dev areas excluded** by a pattern on the unit's name.
+- **Slots:** 8 subject slots, chosen by Claude Code and matched by keywords in the name. Picks alternated
+  between units heavy on learning outcomes and units heavy on contents, judged by the length of each field.
+  Each slot took its first match by id.
+- **Author's changes, made on names only, with no text or result seen:** two name patterns were tightened, and
+  two units were swapped for the next rows.
+- **The full rule:** `data/courses/test/SELECTION.md` in the esco-skill-linker repository.
+
+**Consequence (a post hoc reading, not a test):**
+- The dev pages were chosen purposively, and partly for the length of their text. That is a likely cause of
+  their richness: a median of 8.5 learning outcomes, against 5 for all units.
+- It is therefore a likely cause of the gap between dev and held-out (3–5 Dec) and of "easier than typical"
+  (10 Dec).
+- **Neither set is a random sample of units.** No figure from them generalises to the University's units without
+  that caveat.
 
 
 ## 10 Dec 2026 — Why less fitting skills are suggested: they share the evidence of a closer one, and no simple rule removes them
